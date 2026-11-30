@@ -1,0 +1,3206 @@
+{
+  "schema_version": 4,
+  "status": "unified_mixed_oauth_candidate_not_submitted",
+  "tools": [
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Interior capabilities"
+      },
+      "description": "Room, Home and House share the same project, editor, tools and revision store. Automatically choose scope from ordinary user language; no version names required. Read-only.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_capabilitiesArguments",
+        "type": "object"
+      },
+      "name": "get_capabilities",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_capabilitiesDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Interior design and published asset capabilities"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Find Interior assets"
+      },
+      "description": "Search the bounded Interior catalog by natural-language furniture or fixture name before planning or editing. Returns up to eight matching families and their availability; native_source or design_only does not mean a published GLB. Optional family and form together return the exact parameter contract. Read-only; does not browse the public internet.",
+      "inputSchema": {
+        "properties": {
+          "family": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Family"
+          },
+          "form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Form"
+          },
+          "limit": {
+            "default": 8,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "title": "search_assetsArguments",
+        "type": "object"
+      },
+      "name": "search_assets",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "search_assetsDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Find Interior furniture and model availability"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ],
+        "ui": {
+          "resourceUri": "ui://interior/unified-editor-v1.html"
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Plan design"
+      },
+      "description": "Read-only Room/Home/House planning in one Interior UI. For House supply scope=house and house.schema=interior.realworld.site.v1 with real storey elevations, analytic envelopes, voids and explicit stair/lift/ramp connectors. House returns geometry-only preview (no invented models, save or construction certification). For arbitrary single-level uses supply scope=project. Mandatory curved/elliptical constraints must remain explicit. Never substitute a rectangle.",
+      "inputSchema": {
+        "$defs": {
+          "AnalyticRequirements": {
+            "additionalProperties": false,
+            "properties": {
+              "area_basis": {
+                "default": "floor_area_m2",
+                "enum": [
+                  "floor_area_m2",
+                  "unobstructed_floor_area_m2"
+                ],
+                "title": "Area Basis",
+                "type": "string"
+              },
+              "area_tolerance_m2": {
+                "default": 0.5,
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Area Tolerance M2",
+                "type": "number"
+              },
+              "exact_room_counts": {
+                "additionalProperties": {
+                  "maximum": 288,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "description": "Exact declared room-purpose counts, with consistent semantic labels across all floors; other purposes may exist.",
+                "maxProperties": 24,
+                "propertyNames": {
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "title": "Exact Room Counts",
+                "type": "object"
+              },
+              "facade_connected_levels": {
+                "description": "Require geometric interior clearance from an open facade passage on these floors; not certified egress.",
+                "items": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 12,
+                "title": "Facade Connected Levels",
+                "type": "array"
+              },
+              "mandatory_unverified": {
+                "description": "Any mandatory request not representable by verified constraints blocks creation.",
+                "items": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "title": "Mandatory Unverified",
+                "type": "array"
+              },
+              "min_room_area_m2": {
+                "additionalProperties": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000000.0,
+                  "type": "number"
+                },
+                "maxProperties": 24,
+                "propertyNames": {
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "title": "Min Room Area M2",
+                "type": "object"
+              },
+              "storey_count": {
+                "anyOf": [
+                  {
+                    "maximum": 12,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Storey Count"
+              },
+              "target_area_m2": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Target Area M2"
+              }
+            },
+            "title": "AnalyticRequirements",
+            "type": "object"
+          },
+          "AutoFurnitureRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {
+                "maxLength": 160,
+                "minLength": 1,
+                "title": "Asset Id",
+                "type": "string"
+              },
+              "count": {
+                "default": 1,
+                "maximum": 12,
+                "minimum": 1,
+                "title": "Count",
+                "type": "integer"
+              },
+              "level_id": {
+                "maxLength": 40,
+                "minLength": 1,
+                "title": "Level Id",
+                "type": "string"
+              },
+              "room_id": {
+                "maxLength": 40,
+                "minLength": 1,
+                "title": "Room Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "level_id",
+              "room_id",
+              "asset_id"
+            ],
+            "title": "AutoFurnitureRequest",
+            "type": "object"
+          },
+          "GeneralConnection": {
+            "additionalProperties": false,
+            "properties": {
+              "entrance": {
+                "default": false,
+                "title": "Entrance",
+                "type": "boolean"
+              },
+              "from_space": {
+                "title": "From Space",
+                "type": "string"
+              },
+              "height_cm": {
+                "default": 210,
+                "maximum": 500,
+                "minimum": 80,
+                "title": "Height Cm",
+                "type": "number"
+              },
+              "id": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "offset_cm": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Offset Cm"
+              },
+              "sill_cm": {
+                "default": 0,
+                "maximum": 250,
+                "minimum": 0,
+                "title": "Sill Cm",
+                "type": "number"
+              },
+              "to_space": {
+                "default": "exterior",
+                "title": "To Space",
+                "type": "string"
+              },
+              "type": {
+                "default": "door",
+                "enum": [
+                  "door",
+                  "arch",
+                  "french_window",
+                  "window"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "wall_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Wall Id"
+              },
+              "width_cm": {
+                "default": 90,
+                "maximum": 600,
+                "minimum": 60,
+                "title": "Width Cm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "from_space"
+            ],
+            "title": "GeneralConnection",
+            "type": "object"
+          },
+          "GeneralProgram": {
+            "additionalProperties": false,
+            "properties": {
+              "allow_empty_project": {
+                "default": false,
+                "title": "Allow Empty Project",
+                "type": "boolean"
+              },
+              "ceiling_height_cm": {
+                "default": 270,
+                "maximum": 550,
+                "minimum": 210,
+                "title": "Ceiling Height Cm",
+                "type": "number"
+              },
+              "connections": {
+                "items": {
+                  "$ref": "#/$defs/GeneralConnection"
+                },
+                "maxItems": 80,
+                "title": "Connections",
+                "type": "array"
+              },
+              "coordinate_basis": {
+                "enum": [
+                  "concept",
+                  "user_measured"
+                ],
+                "title": "Coordinate Basis",
+                "type": "string"
+              },
+              "intent": {
+                "description": "Advisory natural-language design intent, not a verified requirement",
+                "maxLength": 1000,
+                "minLength": 1,
+                "title": "Intent",
+                "type": "string"
+              },
+              "mandatory_unverified": {
+                "description": "Mandatory constraints not representable by geometry/door/asset validators; if nonempty, block creation",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 30,
+                "title": "Mandatory Unverified",
+                "type": "array"
+              },
+              "schema": {
+                "const": "interior.general.program.v1",
+                "title": "Schema",
+                "type": "string"
+              },
+              "site_outline_cm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array"
+                    },
+                    "maxItems": 64,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional fixed external wall-centreline polygon, exact match required after every edit",
+                "title": "Site Outline Cm"
+              },
+              "spaces": {
+                "items": {
+                  "$ref": "#/$defs/GeneralSpace"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "title": "Spaces",
+                "type": "array"
+              },
+              "wall_thickness_cm": {
+                "default": 20,
+                "maximum": 60,
+                "minimum": 5,
+                "title": "Wall Thickness Cm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "schema",
+              "intent",
+              "coordinate_basis",
+              "spaces"
+            ],
+            "title": "GeneralProgram",
+            "type": "object"
+          },
+          "GeneralSpace": {
+            "additionalProperties": false,
+            "properties": {
+              "boundary_cm": {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "maxItems": 64,
+                "minItems": 4,
+                "title": "Boundary Cm",
+                "type": "array"
+              },
+              "furnish_request": {
+                "anyOf": [
+                  {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Furnish Request"
+              },
+              "id": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "max_net_area_m2": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Max Net Area M2"
+              },
+              "min_net_area_m2": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Min Net Area M2"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Name"
+              },
+              "published_items": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "maxItems": 30,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Published Items"
+              },
+              "purpose": {
+                "description": "User/agent semantic purpose; never restricted to residential categories",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Purpose",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "purpose",
+              "boundary_cm"
+            ],
+            "title": "GeneralSpace",
+            "type": "object"
+          },
+          "RoomBrief": {
+            "additionalProperties": false,
+            "properties": {
+              "allow_empty_room": {
+                "default": false,
+                "title": "Allow Empty Room",
+                "type": "boolean"
+              },
+              "assumed_wall_thickness_cm": {
+                "default": 20,
+                "maximum": 60,
+                "minimum": 5,
+                "title": "Assumed Wall Thickness Cm",
+                "type": "number"
+              },
+              "ceiling_height_cm": {
+                "default": 270,
+                "maximum": 550,
+                "minimum": 210,
+                "title": "Ceiling Height Cm",
+                "type": "number"
+              },
+              "clear_depth_cm": {
+                "maximum": 4000,
+                "minimum": 150,
+                "title": "Clear Depth Cm",
+                "type": "number"
+              },
+              "clear_width_cm": {
+                "maximum": 4000,
+                "minimum": 150,
+                "title": "Clear Width Cm",
+                "type": "number"
+              },
+              "finishes": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional validated floor/wall/ceiling color and material choices",
+                "title": "Finishes"
+              },
+              "furnish_request": {
+                "anyOf": [
+                  {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Furnish Request"
+              },
+              "room_function": {
+                "enum": [
+                  "living",
+                  "dining",
+                  "bedroom",
+                  "study",
+                  "multi_use"
+                ],
+                "title": "Room Function",
+                "type": "string"
+              }
+            },
+            "required": [
+              "room_function",
+              "clear_width_cm",
+              "clear_depth_cm"
+            ],
+            "title": "RoomBrief",
+            "type": "object"
+          },
+          "RoomCounts": {
+            "additionalProperties": false,
+            "description": "Room counts. Either bedrooms/halls shorthand or explicit types.",
+            "properties": {
+              "balcony": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Balcony",
+                "type": "integer"
+              },
+              "bathroom": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Bathroom",
+                "type": "integer"
+              },
+              "bedroom": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Bedroom",
+                "type": "integer"
+              },
+              "bedrooms": {
+                "anyOf": [
+                  {
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Shorthand: 4 means 1 master + 3 bedrooms; do not combine with explicit bedroom or master_bedroom",
+                "title": "Bedrooms"
+              },
+              "closet": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Closet",
+                "type": "integer"
+              },
+              "dining": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Dining",
+                "type": "integer"
+              },
+              "entry": {
+                "const": 1,
+                "description": "Exactly one entry/foyer (must be 1)",
+                "title": "Entry",
+                "type": "integer"
+              },
+              "halls": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      1,
+                      2
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Shorthand: 2 means living + dining; do not combine with explicit living/dining",
+                "title": "Halls"
+              },
+              "kitchen": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Kitchen",
+                "type": "integer"
+              },
+              "laundry": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Laundry",
+                "type": "integer"
+              },
+              "living": {
+                "default": 1,
+                "description": "Required, exactly one living room; omit when using halls shorthand",
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Living",
+                "type": "integer"
+              },
+              "master_bedroom": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Master Bedroom",
+                "type": "integer"
+              },
+              "study": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Study",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "entry"
+            ],
+            "title": "RoomCounts",
+            "type": "object"
+          },
+          "UnifiedDesignBrief": {
+            "additionalProperties": false,
+            "properties": {
+              "analytic_requirements": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AnalyticRequirements"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Preserve mandatory user area, room purpose counts, net area, storey count and declared clearance requirements across revisions."
+              },
+              "analytic_site": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Explicit interior.realworld.site.v1 for Room, Home or Project with analytic line/circle/ellipse boundaries, one storey, declared room_layout and optional openings and published furniture. Alternative to a rectangular room or home template.",
+                "title": "Analytic Site"
+              },
+              "auto_furniture": {
+                "description": "For an analytic site or House, request published floor assets by room and count; the server chooses verified positions.",
+                "items": {
+                  "$ref": "#/$defs/AutoFurnitureRequest"
+                },
+                "maxItems": 40,
+                "title": "Auto Furniture",
+                "type": "array"
+              },
+              "design_domain": {
+                "default": "residential",
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Design Domain",
+                "type": "string"
+              },
+              "home": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WholeHomeBrief"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "house": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Typed interior.realworld.site.v1 architectural floors, voids and vertical connection geometry. Optional per-storey room_layout contains explicit analytic indoor spaces and optional partition_openings. House validates physical partition geometry but cannot claim facade fixtures, egress or building-code approval.",
+                "title": "House"
+              },
+              "project": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/GeneralProgram"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "required_outline_kind": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "rectilinear",
+                      "ellipse",
+                      "elliptical",
+                      "circle",
+                      "circular",
+                      "curved",
+                      "semicircular"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Mandatory original user-requested outer shape. Preserve 椭圆形 as elliptical; never silently substitute rectangle.",
+                "title": "Required Outline Kind"
+              },
+              "room": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RoomBrief"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "schema": {
+                "const": "interior.design.brief.v1",
+                "title": "Schema",
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "room",
+                  "home",
+                  "project",
+                  "house"
+                ],
+                "title": "Scope",
+                "type": "string"
+              }
+            },
+            "required": [
+              "schema",
+              "scope"
+            ],
+            "title": "UnifiedDesignBrief",
+            "type": "object"
+          },
+          "WholeHomeBrief": {
+            "additionalProperties": false,
+            "description": "e.g. {schema:'interior.wholehome.brief.v0',target_area_m2:200,rooms:{entry:1,living:1,dining:1,kitchen:1,master_bedroom:1,bedroom:3,bathroom:2},variants:3}",
+            "examples": [
+              {
+                "area_basis": "gross",
+                "id": "home200",
+                "rooms": {
+                  "bathroom": 2,
+                  "bedroom": 3,
+                  "dining": 1,
+                  "entry": 1,
+                  "kitchen": 1,
+                  "living": 1,
+                  "master_bedroom": 1
+                },
+                "schema": "interior.wholehome.brief.v0",
+                "target_area_m2": 200,
+                "variants": 3
+              }
+            ],
+            "properties": {
+              "area_basis": {
+                "default": "gross",
+                "enum": [
+                  "gross",
+                  "net"
+                ],
+                "title": "Area Basis",
+                "type": "string"
+              },
+              "id": {
+                "default": "brief",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "outline_cm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional measured rectilinear outline in centimetres; no guessed dimensions",
+                "title": "Outline Cm"
+              },
+              "required_outline_kind": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "rectilinear",
+                      "ellipse",
+                      "elliptical",
+                      "circle",
+                      "circular",
+                      "semicircular",
+                      "curved"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "MANDATORY outer shape from the user's original request. Set elliptical/ellipse for 椭圆形; curved for 弧形, semicircular for 半圆形. Never omit this to get a rectangular success: current engine cannot build curved shapes and must return unsupported. Rectangle substitution requires an explicit separate user instruction.",
+                "title": "Required Outline Kind"
+              },
+              "rooms": {
+                "$ref": "#/$defs/RoomCounts",
+                "description": "Exactly one entry and a living room or halls shorthand, plus requested room types"
+              },
+              "schema": {
+                "const": "interior.wholehome.brief.v0",
+                "description": "Required schema discriminator: interior.wholehome.brief.v0",
+                "title": "Schema",
+                "type": "string"
+              },
+              "target_area_m2": {
+                "anyOf": [
+                  {
+                    "maximum": 2000,
+                    "minimum": 20,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Gross or net target area in m?; required if outline_cm omitted",
+                "title": "Target Area M2"
+              },
+              "templates": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional template identifiers",
+                "title": "Templates"
+              },
+              "variants": {
+                "default": 3,
+                "maximum": 3,
+                "minimum": 2,
+                "title": "Variants",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "schema",
+              "rooms"
+            ],
+            "title": "WholeHomeBrief",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "brief": {
+            "$ref": "#/$defs/UnifiedDesignBrief"
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "title": "plan_designArguments",
+        "type": "object"
+      },
+      "name": "plan_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "plan_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Plan any agent-specified interior spatial program"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "ui": {
+          "resourceUri": "ui://interior/unified-editor-v1.html"
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Interior project"
+      },
+      "description": "Create a private Room, Home or House in the SAME revision store after geometry validation. House stores architecture, per-level checks and undo but is not a furnished/code-certified building. OAuth required; private owner identity is verified by the server.",
+      "inputSchema": {
+        "$defs": {
+          "AnalyticRequirements": {
+            "additionalProperties": false,
+            "properties": {
+              "area_basis": {
+                "default": "floor_area_m2",
+                "enum": [
+                  "floor_area_m2",
+                  "unobstructed_floor_area_m2"
+                ],
+                "title": "Area Basis",
+                "type": "string"
+              },
+              "area_tolerance_m2": {
+                "default": 0.5,
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Area Tolerance M2",
+                "type": "number"
+              },
+              "exact_room_counts": {
+                "additionalProperties": {
+                  "maximum": 288,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "description": "Exact declared room-purpose counts, with consistent semantic labels across all floors; other purposes may exist.",
+                "maxProperties": 24,
+                "propertyNames": {
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "title": "Exact Room Counts",
+                "type": "object"
+              },
+              "facade_connected_levels": {
+                "description": "Require geometric interior clearance from an open facade passage on these floors; not certified egress.",
+                "items": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 12,
+                "title": "Facade Connected Levels",
+                "type": "array"
+              },
+              "mandatory_unverified": {
+                "description": "Any mandatory request not representable by verified constraints blocks creation.",
+                "items": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "title": "Mandatory Unverified",
+                "type": "array"
+              },
+              "min_room_area_m2": {
+                "additionalProperties": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000000.0,
+                  "type": "number"
+                },
+                "maxProperties": 24,
+                "propertyNames": {
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "title": "Min Room Area M2",
+                "type": "object"
+              },
+              "storey_count": {
+                "anyOf": [
+                  {
+                    "maximum": 12,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Storey Count"
+              },
+              "target_area_m2": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Target Area M2"
+              }
+            },
+            "title": "AnalyticRequirements",
+            "type": "object"
+          },
+          "AutoFurnitureRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {
+                "maxLength": 160,
+                "minLength": 1,
+                "title": "Asset Id",
+                "type": "string"
+              },
+              "count": {
+                "default": 1,
+                "maximum": 12,
+                "minimum": 1,
+                "title": "Count",
+                "type": "integer"
+              },
+              "level_id": {
+                "maxLength": 40,
+                "minLength": 1,
+                "title": "Level Id",
+                "type": "string"
+              },
+              "room_id": {
+                "maxLength": 40,
+                "minLength": 1,
+                "title": "Room Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "level_id",
+              "room_id",
+              "asset_id"
+            ],
+            "title": "AutoFurnitureRequest",
+            "type": "object"
+          },
+          "GeneralConnection": {
+            "additionalProperties": false,
+            "properties": {
+              "entrance": {
+                "default": false,
+                "title": "Entrance",
+                "type": "boolean"
+              },
+              "from_space": {
+                "title": "From Space",
+                "type": "string"
+              },
+              "height_cm": {
+                "default": 210,
+                "maximum": 500,
+                "minimum": 80,
+                "title": "Height Cm",
+                "type": "number"
+              },
+              "id": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "offset_cm": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Offset Cm"
+              },
+              "sill_cm": {
+                "default": 0,
+                "maximum": 250,
+                "minimum": 0,
+                "title": "Sill Cm",
+                "type": "number"
+              },
+              "to_space": {
+                "default": "exterior",
+                "title": "To Space",
+                "type": "string"
+              },
+              "type": {
+                "default": "door",
+                "enum": [
+                  "door",
+                  "arch",
+                  "french_window",
+                  "window"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "wall_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Wall Id"
+              },
+              "width_cm": {
+                "default": 90,
+                "maximum": 600,
+                "minimum": 60,
+                "title": "Width Cm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "from_space"
+            ],
+            "title": "GeneralConnection",
+            "type": "object"
+          },
+          "GeneralProgram": {
+            "additionalProperties": false,
+            "properties": {
+              "allow_empty_project": {
+                "default": false,
+                "title": "Allow Empty Project",
+                "type": "boolean"
+              },
+              "ceiling_height_cm": {
+                "default": 270,
+                "maximum": 550,
+                "minimum": 210,
+                "title": "Ceiling Height Cm",
+                "type": "number"
+              },
+              "connections": {
+                "items": {
+                  "$ref": "#/$defs/GeneralConnection"
+                },
+                "maxItems": 80,
+                "title": "Connections",
+                "type": "array"
+              },
+              "coordinate_basis": {
+                "enum": [
+                  "concept",
+                  "user_measured"
+                ],
+                "title": "Coordinate Basis",
+                "type": "string"
+              },
+              "intent": {
+                "description": "Advisory natural-language design intent, not a verified requirement",
+                "maxLength": 1000,
+                "minLength": 1,
+                "title": "Intent",
+                "type": "string"
+              },
+              "mandatory_unverified": {
+                "description": "Mandatory constraints not representable by geometry/door/asset validators; if nonempty, block creation",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 30,
+                "title": "Mandatory Unverified",
+                "type": "array"
+              },
+              "schema": {
+                "const": "interior.general.program.v1",
+                "title": "Schema",
+                "type": "string"
+              },
+              "site_outline_cm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array"
+                    },
+                    "maxItems": 64,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional fixed external wall-centreline polygon, exact match required after every edit",
+                "title": "Site Outline Cm"
+              },
+              "spaces": {
+                "items": {
+                  "$ref": "#/$defs/GeneralSpace"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "title": "Spaces",
+                "type": "array"
+              },
+              "wall_thickness_cm": {
+                "default": 20,
+                "maximum": 60,
+                "minimum": 5,
+                "title": "Wall Thickness Cm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "schema",
+              "intent",
+              "coordinate_basis",
+              "spaces"
+            ],
+            "title": "GeneralProgram",
+            "type": "object"
+          },
+          "GeneralSpace": {
+            "additionalProperties": false,
+            "properties": {
+              "boundary_cm": {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "maxItems": 64,
+                "minItems": 4,
+                "title": "Boundary Cm",
+                "type": "array"
+              },
+              "furnish_request": {
+                "anyOf": [
+                  {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Furnish Request"
+              },
+              "id": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "max_net_area_m2": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Max Net Area M2"
+              },
+              "min_net_area_m2": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Min Net Area M2"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Name"
+              },
+              "published_items": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "maxItems": 30,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Published Items"
+              },
+              "purpose": {
+                "description": "User/agent semantic purpose; never restricted to residential categories",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Purpose",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "purpose",
+              "boundary_cm"
+            ],
+            "title": "GeneralSpace",
+            "type": "object"
+          },
+          "RoomBrief": {
+            "additionalProperties": false,
+            "properties": {
+              "allow_empty_room": {
+                "default": false,
+                "title": "Allow Empty Room",
+                "type": "boolean"
+              },
+              "assumed_wall_thickness_cm": {
+                "default": 20,
+                "maximum": 60,
+                "minimum": 5,
+                "title": "Assumed Wall Thickness Cm",
+                "type": "number"
+              },
+              "ceiling_height_cm": {
+                "default": 270,
+                "maximum": 550,
+                "minimum": 210,
+                "title": "Ceiling Height Cm",
+                "type": "number"
+              },
+              "clear_depth_cm": {
+                "maximum": 4000,
+                "minimum": 150,
+                "title": "Clear Depth Cm",
+                "type": "number"
+              },
+              "clear_width_cm": {
+                "maximum": 4000,
+                "minimum": 150,
+                "title": "Clear Width Cm",
+                "type": "number"
+              },
+              "finishes": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional validated floor/wall/ceiling color and material choices",
+                "title": "Finishes"
+              },
+              "furnish_request": {
+                "anyOf": [
+                  {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Furnish Request"
+              },
+              "room_function": {
+                "enum": [
+                  "living",
+                  "dining",
+                  "bedroom",
+                  "study",
+                  "multi_use"
+                ],
+                "title": "Room Function",
+                "type": "string"
+              }
+            },
+            "required": [
+              "room_function",
+              "clear_width_cm",
+              "clear_depth_cm"
+            ],
+            "title": "RoomBrief",
+            "type": "object"
+          },
+          "RoomCounts": {
+            "additionalProperties": false,
+            "description": "Room counts. Either bedrooms/halls shorthand or explicit types.",
+            "properties": {
+              "balcony": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Balcony",
+                "type": "integer"
+              },
+              "bathroom": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Bathroom",
+                "type": "integer"
+              },
+              "bedroom": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Bedroom",
+                "type": "integer"
+              },
+              "bedrooms": {
+                "anyOf": [
+                  {
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Shorthand: 4 means 1 master + 3 bedrooms; do not combine with explicit bedroom or master_bedroom",
+                "title": "Bedrooms"
+              },
+              "closet": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Closet",
+                "type": "integer"
+              },
+              "dining": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Dining",
+                "type": "integer"
+              },
+              "entry": {
+                "const": 1,
+                "description": "Exactly one entry/foyer (must be 1)",
+                "title": "Entry",
+                "type": "integer"
+              },
+              "halls": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      1,
+                      2
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Shorthand: 2 means living + dining; do not combine with explicit living/dining",
+                "title": "Halls"
+              },
+              "kitchen": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Kitchen",
+                "type": "integer"
+              },
+              "laundry": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Laundry",
+                "type": "integer"
+              },
+              "living": {
+                "default": 1,
+                "description": "Required, exactly one living room; omit when using halls shorthand",
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Living",
+                "type": "integer"
+              },
+              "master_bedroom": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Master Bedroom",
+                "type": "integer"
+              },
+              "study": {
+                "default": 0,
+                "maximum": 12,
+                "minimum": 0,
+                "title": "Study",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "entry"
+            ],
+            "title": "RoomCounts",
+            "type": "object"
+          },
+          "UnifiedDesignBrief": {
+            "additionalProperties": false,
+            "properties": {
+              "analytic_requirements": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AnalyticRequirements"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Preserve mandatory user area, room purpose counts, net area, storey count and declared clearance requirements across revisions."
+              },
+              "analytic_site": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Explicit interior.realworld.site.v1 for Room, Home or Project with analytic line/circle/ellipse boundaries, one storey, declared room_layout and optional openings and published furniture. Alternative to a rectangular room or home template.",
+                "title": "Analytic Site"
+              },
+              "auto_furniture": {
+                "description": "For an analytic site or House, request published floor assets by room and count; the server chooses verified positions.",
+                "items": {
+                  "$ref": "#/$defs/AutoFurnitureRequest"
+                },
+                "maxItems": 40,
+                "title": "Auto Furniture",
+                "type": "array"
+              },
+              "design_domain": {
+                "default": "residential",
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Design Domain",
+                "type": "string"
+              },
+              "home": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WholeHomeBrief"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "house": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Typed interior.realworld.site.v1 architectural floors, voids and vertical connection geometry. Optional per-storey room_layout contains explicit analytic indoor spaces and optional partition_openings. House validates physical partition geometry but cannot claim facade fixtures, egress or building-code approval.",
+                "title": "House"
+              },
+              "project": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/GeneralProgram"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "required_outline_kind": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "rectilinear",
+                      "ellipse",
+                      "elliptical",
+                      "circle",
+                      "circular",
+                      "curved",
+                      "semicircular"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Mandatory original user-requested outer shape. Preserve 椭圆形 as elliptical; never silently substitute rectangle.",
+                "title": "Required Outline Kind"
+              },
+              "room": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RoomBrief"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "schema": {
+                "const": "interior.design.brief.v1",
+                "title": "Schema",
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "room",
+                  "home",
+                  "project",
+                  "house"
+                ],
+                "title": "Scope",
+                "type": "string"
+              }
+            },
+            "required": [
+              "schema",
+              "scope"
+            ],
+            "title": "UnifiedDesignBrief",
+            "type": "object"
+          },
+          "WholeHomeBrief": {
+            "additionalProperties": false,
+            "description": "e.g. {schema:'interior.wholehome.brief.v0',target_area_m2:200,rooms:{entry:1,living:1,dining:1,kitchen:1,master_bedroom:1,bedroom:3,bathroom:2},variants:3}",
+            "examples": [
+              {
+                "area_basis": "gross",
+                "id": "home200",
+                "rooms": {
+                  "bathroom": 2,
+                  "bedroom": 3,
+                  "dining": 1,
+                  "entry": 1,
+                  "kitchen": 1,
+                  "living": 1,
+                  "master_bedroom": 1
+                },
+                "schema": "interior.wholehome.brief.v0",
+                "target_area_m2": 200,
+                "variants": 3
+              }
+            ],
+            "properties": {
+              "area_basis": {
+                "default": "gross",
+                "enum": [
+                  "gross",
+                  "net"
+                ],
+                "title": "Area Basis",
+                "type": "string"
+              },
+              "id": {
+                "default": "brief",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "outline_cm": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional measured rectilinear outline in centimetres; no guessed dimensions",
+                "title": "Outline Cm"
+              },
+              "required_outline_kind": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "rectilinear",
+                      "ellipse",
+                      "elliptical",
+                      "circle",
+                      "circular",
+                      "semicircular",
+                      "curved"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "MANDATORY outer shape from the user's original request. Set elliptical/ellipse for 椭圆形; curved for 弧形, semicircular for 半圆形. Never omit this to get a rectangular success: current engine cannot build curved shapes and must return unsupported. Rectangle substitution requires an explicit separate user instruction.",
+                "title": "Required Outline Kind"
+              },
+              "rooms": {
+                "$ref": "#/$defs/RoomCounts",
+                "description": "Exactly one entry and a living room or halls shorthand, plus requested room types"
+              },
+              "schema": {
+                "const": "interior.wholehome.brief.v0",
+                "description": "Required schema discriminator: interior.wholehome.brief.v0",
+                "title": "Schema",
+                "type": "string"
+              },
+              "target_area_m2": {
+                "anyOf": [
+                  {
+                    "maximum": 2000,
+                    "minimum": 20,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Gross or net target area in m?; required if outline_cm omitted",
+                "title": "Target Area M2"
+              },
+              "templates": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional template identifiers",
+                "title": "Templates"
+              },
+              "variants": {
+                "default": 3,
+                "maximum": 3,
+                "minimum": 2,
+                "title": "Variants",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "schema",
+              "rooms"
+            ],
+            "title": "WholeHomeBrief",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "brief": {
+            "$ref": "#/$defs/UnifiedDesignBrief"
+          },
+          "rank": {
+            "default": 1,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "retry_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Retry Token"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "title": "create_designArguments",
+        "type": "object"
+      },
+      "name": "create_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "create_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [
+            "openid"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Create a private Interior project"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Interior project"
+      },
+      "description": "Return a private Room, Home, Project or House plus current revision; OAuth required.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "get_designArguments",
+        "type": "object"
+      },
+      "name": "get_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [
+            "openid"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Read a private Interior project"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Edit Interior project"
+      },
+      "description": "Revision-checked edits. Rectilinear Room/Home/Project use audited item/WallGraph operations. Analytic Room/Home/Project and House use house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture, house_set_fixtures or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
+      "inputSchema": {
+        "$defs": {
+          "AddFurniture": {
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "additionalProperties": true,
+                "description": "V1 relationship-anchored published item; no raw XYZ",
+                "title": "Item",
+                "type": "object"
+              },
+              "kind": {
+                "const": "add_furniture",
+                "title": "Kind",
+                "type": "string"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id",
+              "item"
+            ],
+            "title": "AddFurniture",
+            "type": "object"
+          },
+          "FurnishRequest": {
+            "properties": {
+              "request": {
+                "maxLength": 400,
+                "minLength": 1,
+                "title": "Request",
+                "type": "string"
+              }
+            },
+            "required": [
+              "request"
+            ],
+            "title": "FurnishRequest",
+            "type": "object"
+          },
+          "FurnishSpace": {
+            "properties": {
+              "furnish": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FurnishRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "kind": {
+                "const": "furnish_space",
+                "title": "Kind",
+                "type": "string"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id"
+            ],
+            "title": "FurnishSpace",
+            "type": "object"
+          },
+          "HouseLevelElevation": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "elevation_cm": {
+                "maximum": 300000,
+                "minimum": -30000,
+                "title": "Elevation Cm",
+                "type": "number"
+              },
+              "kind": {
+                "const": "house_set_level_elevation",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "title": "Level Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "elevation_cm",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseLevelElevation",
+            "type": "object"
+          },
+          "HouseLevelEnvelope": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "envelope": {
+                "additionalProperties": true,
+                "title": "Envelope",
+                "type": "object"
+              },
+              "kind": {
+                "const": "house_set_level_envelope",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "envelope",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseLevelEnvelope",
+            "type": "object"
+          },
+          "HouseLevelObstacles": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "fixed_obstacles": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Fixed Obstacles",
+                "type": "array"
+              },
+              "kind": {
+                "const": "house_set_level_fixed_obstacles",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "fixed_obstacles",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseLevelObstacles",
+            "type": "object"
+          },
+          "HouseLevelVoids": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "kind": {
+                "const": "house_set_level_voids",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              },
+              "voids": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Voids",
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "voids",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseLevelVoids",
+            "type": "object"
+          },
+          "HouseRemoveConnector": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "connection_id": {
+                "title": "Connection Id",
+                "type": "string"
+              },
+              "kind": {
+                "const": "house_remove_vertical_connection",
+                "title": "Kind",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "connection_id",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseRemoveConnector",
+            "type": "object"
+          },
+          "HouseRemoveStairRun": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "connection_id": {
+                "title": "Connection Id",
+                "type": "string"
+              },
+              "kind": {
+                "const": "house_remove_stair_run",
+                "title": "Kind",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "connection_id",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseRemoveStairRun",
+            "type": "object"
+          },
+          "HouseSetConnector": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "connection": {
+                "additionalProperties": true,
+                "title": "Connection",
+                "type": "object"
+              },
+              "kind": {
+                "const": "house_set_vertical_connection",
+                "title": "Kind",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "connection",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseSetConnector",
+            "type": "object"
+          },
+          "HouseSetFacadeOpenings": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "facade_openings": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Facade Openings",
+                "type": "array"
+              },
+              "kind": {
+                "const": "house_set_facade_openings",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "facade_openings",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseSetFacadeOpenings",
+            "type": "object"
+          },
+          "HouseSetFixtures": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "fixtures": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Fixtures",
+                "type": "array"
+              },
+              "kind": {
+                "const": "house_set_fixtures",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "fixtures",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseSetFixtures",
+            "type": "object"
+          },
+          "HouseSetFurniture": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "furniture": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Furniture",
+                "type": "array"
+              },
+              "kind": {
+                "const": "house_set_furniture",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "furniture",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseSetFurniture",
+            "type": "object"
+          },
+          "HouseSetRoomLayout": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "kind": {
+                "const": "house_set_room_layout",
+                "title": "Kind",
+                "type": "string"
+              },
+              "level_id": {
+                "title": "Level Id",
+                "type": "string"
+              },
+              "room_layout": {
+                "additionalProperties": true,
+                "title": "Room Layout",
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "level_id",
+              "room_layout",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseSetRoomLayout",
+            "type": "object"
+          },
+          "HouseSetStairRun": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_geometry_change": {
+                "const": true,
+                "title": "Confirm Geometry Change",
+                "type": "boolean"
+              },
+              "connection_id": {
+                "title": "Connection Id",
+                "type": "string"
+              },
+              "kind": {
+                "const": "house_set_stair_run",
+                "title": "Kind",
+                "type": "string"
+              },
+              "stair_run": {
+                "additionalProperties": true,
+                "title": "Stair Run",
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "connection_id",
+              "stair_run",
+              "confirm_geometry_change"
+            ],
+            "title": "HouseSetStairRun",
+            "type": "object"
+          },
+          "MoveFurniture": {
+            "properties": {
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "kind": {
+                "const": "move_furniture",
+                "title": "Kind",
+                "type": "string"
+              },
+              "position_floor_cm": {
+                "description": "Real-world furniture center [x,y] in cm, verified against V1 collision rules",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "title": "Position Floor Cm",
+                "type": "array"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id",
+              "item_id",
+              "position_floor_cm"
+            ],
+            "title": "MoveFurniture",
+            "type": "object"
+          },
+          "OpeningInput": {
+            "additionalProperties": true,
+            "properties": {
+              "between": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Between"
+              },
+              "from_corner": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "From Corner"
+              },
+              "height_cm": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 400,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Height Cm"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "offset_cm": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Offset Cm"
+              },
+              "sill_cm": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Sill Cm"
+              },
+              "type": {
+                "enum": [
+                  "door",
+                  "window",
+                  "arch",
+                  "french_window"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "wall": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Wall"
+              },
+              "width_cm": {
+                "exclusiveMinimum": 0,
+                "maximum": 600,
+                "title": "Width Cm",
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "width_cm"
+            ],
+            "title": "OpeningInput",
+            "type": "object"
+          },
+          "RemoveFurniture": {
+            "additionalProperties": false,
+            "properties": {
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "kind": {
+                "const": "remove_furniture",
+                "title": "Kind",
+                "type": "string"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id",
+              "item_id"
+            ],
+            "title": "RemoveFurniture",
+            "type": "object"
+          },
+          "RemoveOpening": {
+            "properties": {
+              "kind": {
+                "const": "remove_opening",
+                "title": "Kind",
+                "type": "string"
+              },
+              "opening_id": {
+                "title": "Opening Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "opening_id"
+            ],
+            "title": "RemoveOpening",
+            "type": "object"
+          },
+          "ReplacePlan": {
+            "properties": {
+              "confirm_scope_upgrade": {
+                "default": false,
+                "title": "Confirm Scope Upgrade",
+                "type": "boolean"
+              },
+              "confirm_site_outline_change": {
+                "default": false,
+                "title": "Confirm Site Outline Change",
+                "type": "boolean"
+              },
+              "kind": {
+                "const": "replace_plan",
+                "title": "Kind",
+                "type": "string"
+              },
+              "plan": {
+                "additionalProperties": true,
+                "title": "Plan",
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "plan"
+            ],
+            "title": "ReplacePlan",
+            "type": "object"
+          },
+          "SetOpening": {
+            "properties": {
+              "kind": {
+                "const": "set_opening",
+                "title": "Kind",
+                "type": "string"
+              },
+              "opening": {
+                "$ref": "#/$defs/OpeningInput"
+              }
+            },
+            "required": [
+              "kind",
+              "opening"
+            ],
+            "title": "SetOpening",
+            "type": "object"
+          },
+          "SetRoomFinishes": {
+            "additionalProperties": false,
+            "properties": {
+              "finishes": {
+                "additionalProperties": true,
+                "description": "V1-audited floor/wall/ceiling colors or materials",
+                "title": "Finishes",
+                "type": "object"
+              },
+              "kind": {
+                "const": "set_room_finishes",
+                "title": "Kind",
+                "type": "string"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id",
+              "finishes"
+            ],
+            "title": "SetRoomFinishes",
+            "type": "object"
+          },
+          "SetSpaceBoundary": {
+            "properties": {
+              "boundary_cm": {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "title": "Boundary Cm",
+                "type": "array"
+              },
+              "kind": {
+                "const": "set_space_boundary",
+                "title": "Kind",
+                "type": "string"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id",
+              "boundary_cm"
+            ],
+            "title": "SetSpaceBoundary",
+            "type": "object"
+          },
+          "UpdateFurniture": {
+            "additionalProperties": false,
+            "properties": {
+              "changes": {
+                "additionalProperties": true,
+                "description": "Only approved appearance or published parameter tiers",
+                "title": "Changes",
+                "type": "object"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "kind": {
+                "const": "update_furniture",
+                "title": "Kind",
+                "type": "string"
+              },
+              "space_id": {
+                "title": "Space Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "space_id",
+              "item_id",
+              "changes"
+            ],
+            "title": "UpdateFurniture",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "operation": {
+            "discriminator": {
+              "mapping": {
+                "add_furniture": "#/$defs/AddFurniture",
+                "furnish_space": "#/$defs/FurnishSpace",
+                "house_remove_stair_run": "#/$defs/HouseRemoveStairRun",
+                "house_remove_vertical_connection": "#/$defs/HouseRemoveConnector",
+                "house_set_facade_openings": "#/$defs/HouseSetFacadeOpenings",
+                "house_set_fixtures": "#/$defs/HouseSetFixtures",
+                "house_set_furniture": "#/$defs/HouseSetFurniture",
+                "house_set_level_elevation": "#/$defs/HouseLevelElevation",
+                "house_set_level_envelope": "#/$defs/HouseLevelEnvelope",
+                "house_set_level_fixed_obstacles": "#/$defs/HouseLevelObstacles",
+                "house_set_level_voids": "#/$defs/HouseLevelVoids",
+                "house_set_room_layout": "#/$defs/HouseSetRoomLayout",
+                "house_set_stair_run": "#/$defs/HouseSetStairRun",
+                "house_set_vertical_connection": "#/$defs/HouseSetConnector",
+                "move_furniture": "#/$defs/MoveFurniture",
+                "remove_furniture": "#/$defs/RemoveFurniture",
+                "remove_opening": "#/$defs/RemoveOpening",
+                "replace_plan": "#/$defs/ReplacePlan",
+                "set_opening": "#/$defs/SetOpening",
+                "set_room_finishes": "#/$defs/SetRoomFinishes",
+                "set_space_boundary": "#/$defs/SetSpaceBoundary",
+                "update_furniture": "#/$defs/UpdateFurniture"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/FurnishSpace"
+              },
+              {
+                "$ref": "#/$defs/MoveFurniture"
+              },
+              {
+                "$ref": "#/$defs/AddFurniture"
+              },
+              {
+                "$ref": "#/$defs/RemoveFurniture"
+              },
+              {
+                "$ref": "#/$defs/UpdateFurniture"
+              },
+              {
+                "$ref": "#/$defs/SetRoomFinishes"
+              },
+              {
+                "$ref": "#/$defs/SetOpening"
+              },
+              {
+                "$ref": "#/$defs/RemoveOpening"
+              },
+              {
+                "$ref": "#/$defs/SetSpaceBoundary"
+              },
+              {
+                "$ref": "#/$defs/ReplacePlan"
+              },
+              {
+                "$ref": "#/$defs/HouseLevelElevation"
+              },
+              {
+                "$ref": "#/$defs/HouseLevelEnvelope"
+              },
+              {
+                "$ref": "#/$defs/HouseLevelVoids"
+              },
+              {
+                "$ref": "#/$defs/HouseLevelObstacles"
+              },
+              {
+                "$ref": "#/$defs/HouseSetFixtures"
+              },
+              {
+                "$ref": "#/$defs/HouseSetFurniture"
+              },
+              {
+                "$ref": "#/$defs/HouseSetFacadeOpenings"
+              },
+              {
+                "$ref": "#/$defs/HouseSetRoomLayout"
+              },
+              {
+                "$ref": "#/$defs/HouseSetConnector"
+              },
+              {
+                "$ref": "#/$defs/HouseRemoveConnector"
+              },
+              {
+                "$ref": "#/$defs/HouseSetStairRun"
+              },
+              {
+                "$ref": "#/$defs/HouseRemoveStairRun"
+              }
+            ],
+            "title": "Operation"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "retry_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Retry Token"
+          }
+        },
+        "required": [
+          "project_id",
+          "expected_revision",
+          "operation"
+        ],
+        "title": "edit_designArguments",
+        "type": "object"
+      },
+      "name": "edit_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "edit_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [
+            "openid"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Edit room, furniture, walls or openings"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "ui": {
+          "resourceUri": "ui://interior/unified-editor-v1.html"
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Open Interior editor"
+      },
+      "description": "Open the single native Interior card: Room/Home with audited published GLBs or House with actual multi-level architectural geometry (no invented furniture or stair-code compliance).",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "get_sceneArguments",
+        "type": "object"
+      },
+      "name": "get_scene",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_sceneDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [
+            "openid"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Open the unified interactive 2D/3D editor"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Undo Interior edit"
+      },
+      "description": "Undo appends a new immutable revision for Room, Home, Project or House; requires exact expected_revision and OAuth authorization.",
+      "inputSchema": {
+        "properties": {
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "retry_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Retry Token"
+          }
+        },
+        "required": [
+          "project_id",
+          "expected_revision"
+        ],
+        "title": "undo_designArguments",
+        "type": "object"
+      },
+      "name": "undo_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "undo_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [
+            "openid"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Undo latest design change"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Interior project"
+      },
+      "description": "Delete a private Room, Home, Project or House and its revisions irreversibly.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "delete_designArguments",
+        "type": "object"
+      },
+      "name": "delete_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "delete_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [
+            "openid"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Permanently delete private Interior project"
+    }
+  ]
+}

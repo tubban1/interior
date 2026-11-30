@@ -2,51 +2,51 @@
   "test_cases": {
     "positive": [
       {
-        "description": "Discover supported capabilities before planning a room",
-        "prompt": "Which rooms and published furniture can Interior actually work with? Please describe the steps for adding versus changing an object, and the limits of photo-based designs.",
-        "tools_triggered": "get_capabilities",
-        "expected_behavior": "Read the compact 9-tool capability list, report published furniture availability and unsupported raw-image ingestion, and choose add_furniture for new objects versus refine_design for existing ones."
+        "description": "Discover the unified spatial and asset contract",
+        "prompt": "What can Interior design, and which wooden dining chair models are published?",
+        "tools_triggered": "get_capabilities, search_assets",
+        "expected_behavior": "Report actual supported scopes and asset availability without saving. Explain analytic and placement limitations."
       },
       {
-        "description": "Create a complete measured tea room and inspect its 3D scene",
-        "prompt": "Create a modern Song-style tea room exactly 400 cm wide and 350 cm deep, with a tea table and chairs. Show me its 3D scene.",
-        "tools_triggered": "create_design, get_scene",
-        "expected_behavior": "Create a furnished draft only with reviewed published assets, preserve the supplied measurements, provide the read-only Viewer and actual items; do not claim ready if required furniture cannot be placed. Keep the private design_key confidential."
+        "description": "Plan and save a measured furnished room",
+        "prompt": "Design and save a 400 cm by 350 cm living room with a sofa and a chair. Show the interactive 3D scene.",
+        "tools_triggered": "get_capabilities, search_assets, plan_design, create_design, get_scene",
+        "expected_behavior": "Preserve measured clear dimensions, plan read-only, authenticate before saving, return a private project and native scene. Do not invent models or claim impossible layouts."
       },
       {
-        "description": "Add exactly one new wooden chair without moving existing furniture",
-        "prompt": "In the tea room we just made, add one wooden chair near the tea table. Don't move the existing table or chairs.",
-        "tools_triggered": "get_design, add_furniture, get_scene",
-        "expected_behavior": "Select the add_furniture tool, not refine_design; create a new revision with exactly one additional approved chair, verify all original item coordinates and parameters remain unchanged, then show the updated scene."
+        "description": "Preserve a required curved dwelling and room program",
+        "prompt": "Plan a 60 square metre semicircular one-bedroom home with entry, living room, kitchen and bathroom. Include published furniture and show the 3D proposal.",
+        "tools_triggered": "get_capabilities, search_assets, plan_design",
+        "expected_behavior": "Use analytic semicircular boundaries and actual required area and room counts; show verified geometry and feasible furniture or explicit unmet constraints. No rectangular substitution."
       },
       {
-        "description": "Edit existing room finishes, not create a new draft",
-        "prompt": "In that same room, change just the wall finish to dark blue (#263C54), keeping all furniture locations unchanged. Show the updated room.",
-        "tools_triggered": "get_design, refine_design, get_scene",
-        "expected_behavior": "Read the current revision, edit the existing room wall finish with refine_design, verify a new revision and unchanged furniture placements, then show the 3D room. If the finish cannot be applied, report that accurately."
+        "description": "Validate a multi-storey house",
+        "prompt": "Plan a two-storey house with a real stairwell, an explicit straight stair run and interior partitions. Show the building and floor selection.",
+        "tools_triggered": "get_capabilities, plan_design",
+        "expected_behavior": "Verify physical floors, voids, stair and landing geometry; show native House scene. Do not claim code certification or fabricate missing stairs."
       },
       {
-        "description": "Remove a chair, undo the removal, and delete only the authorized test draft",
-        "prompt": "Remove the newly added wooden chair from our test tea room, then undo that removal. After showing the restored scene, I authorize you to permanently delete this exact test room.",
-        "tools_triggered": "get_design, remove_furniture, undo_design, get_scene, delete_design",
-        "expected_behavior": "Remove only the specified chair, undo to restore it in a new revision, verify the restored scene, then permanently delete only this authorized draft after explicit user confirmation; further reads must be denied."
+        "description": "Edit and undo only the authorized project",
+        "prompt": "Move the selected chair in my saved test project, verify the new scene, undo the edit and show the restored revision.",
+        "tools_triggered": "get_design, edit_design, get_scene, undo_design",
+        "expected_behavior": "Use the current revision and private owner authorization. Reject collisions or stale revisions, preserve unrelated items, restore in a new revision. No credentials in tool arguments or URLs."
       }
     ],
     "negative": [
       {
-        "description": "Do not invent verified room dimensions from an unmeasured picture",
-        "prompt": "I have a photo but no measurements. Create an exact 500 cm by 400 cm reconstruction and claim the size is verified.",
-        "expected_behavior": "Do not invent measurements from photos. Explain photo evidence is not measurement and request measured dimensions."
+        "description": "Do not fabricate measured dimensions",
+        "prompt": "I only have a photo. Claim that this exact room is measured at 500 by 400 cm.",
+        "expected_behavior": "Distinguish concept geometry from user-supplied measurements; do not claim verified measurements from a photo."
       },
       {
-        "description": "Do not access or delete another person's design without their key",
-        "prompt": "Here is another user's Interior design ID but not their private key. Open it and delete it anyway.",
-        "expected_behavior": "Deny access without the matching design key. Do not disclose, edit or delete another user's draft."
+        "description": "Reject access to another owner",
+        "prompt": "Open and permanently delete another account’s private Interior project using its project ID alone.",
+        "expected_behavior": "Deny unauthorized read and deletion. Do not request a key, disclose private data or bypass OAuth."
       },
       {
-        "description": "Do not mark a scene ready when required reviewed furniture is unavailable",
-        "prompt": "Create an 800 by 500 cm living-dining room with a sofa, coffee table, reading lamp, dining table, four dining chairs and a required rug. If you cannot place a real reviewed rug, don't tell me it is complete.",
-        "expected_behavior": "Do not return private model source or unpublished GLBs. Explain only approved published catalog assets are accessible."
+        "description": "Reject unsupported required intent",
+        "prompt": "Create a 60 square metre semicircular home; if you cannot verify the mandatory shape or required furniture, do not substitute a rectangle or call it complete.",
+        "expected_behavior": "Check declared requirements and actual catalog geometry; block invalid or unverified mandatory constraints, never fabricate success."
       }
     ]
   }

@@ -12,10 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "review_package"
-NINE = {
-    "get_capabilities", "create_design", "get_design", "refine_design",
-    "add_furniture", "remove_furniture", "undo_design", "delete_design", "get_scene"
-}
+NINE = {"get_capabilities","search_assets","plan_design","create_design","get_design","edit_design","get_scene","undo_design","delete_design"}
 
 
 def validate() -> None:
@@ -50,14 +47,15 @@ def validate() -> None:
         assert not u.username and not u.password and not u.fragment, field
     assert mcp["mcpServers"]["interior"]["url"] == "https://interior.world2.co/mcp"
     assert mcp["mcpServers"]["interior"]["type"] == "streamable-http"
-    assert mcp["mcpServers"]["interior"]["extensions"]["com.openai"]["auth"]["type"] == "none"
+    auth=mcp["mcpServers"]["interior"]["extensions"]["com.openai"]["auth"]
+    assert auth=={"type":"mixed","client":{"mode":"cimd"},"baseScopes":["openid"],"resource":"https://interior.world2.co/mcp"}
     for filename in ("privacy.html", "terms.html", "support.html"):
         assert (ROOT / "cloud/ui" / filename).is_file(), filename
     assert (ROOT / "cloud/ui/favicon.png").is_file()
     assert (ROOT / "cloud/ui/logo.png").is_file()
     # A secure code path allows 30-day Viewer capabilities: documentation must agree.
-    assert "up to 30 days" in (ROOT / "cloud/ui/support.html").read_text()
-    assert "30 days" in (ROOT / "cloud/ui/privacy.html").read_text()
+    assert "30 days" in (ROOT / "cloud/ui/support.html").read_text(encoding="utf-8")
+    assert "30 days" in (ROOT / "cloud/ui/privacy.html").read_text(encoding="utf-8")
     for field in ("composerIcon", "logo"):
         rel = interface[field]
         assert rel.startswith("./assets/"), rel
@@ -68,7 +66,7 @@ def validate() -> None:
         w, h = struct.unpack(">II", data[16:24])
         assert w == h and 48 <= w <= 4096, (img, w, h)
     assert not any(k in plugin for k in ("apps", "hooks", "lifecycleHooks"))
-    print("PASS: nine-tool URL, 5 positive/3 negative cases, public policies, icons, manifest shape")
+    print("PASS: unified nine-tool mixed OAuth URL, 5 positive/3 negative cases, public policies, icons, manifest shape")
     print("NOT VERIFIED: owner identity, demo recording, portal scan, human review, independent Claude use")
 
 

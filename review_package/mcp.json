@@ -7,7 +7,14 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "none"
+            "type": "mixed",
+            "client": {
+              "mode": "cimd"
+            },
+            "baseScopes": [
+              "openid"
+            ],
+            "resource": "https://interior.world2.co/mcp"
           }
         }
       }

@@ -25,6 +25,12 @@ Candidate: PR #215, existing feat/house-m3-structural-stairs-20261129. No produc
 - Semantic constraints 3/3 plus real isolated PostgreSQL revision preservation/rejection/undo 1/1; earlier analytic scopes/automatic furniture group 8/8. Discoverable analytic grammar added to get_capabilities.
 - Read-only Neon default main branch database interior inventory: five required schema tables exist, active legacy drafts 0, active wholehome projects 0. No migration or writes. Verify actual deployment database binding at cutover; this result is only for that identified branch.
 
+## Review package
+- Candidate package 0.2.0 now declares mixed OAuth/CIMD with openid and the existing HTTPS MCP resource, and includes five positive/three negative cases for the unified scopes and private project operations.
+- The CI review checker now snapshots actual unified tools/list discovery metadata (not the legacy deployed registry); nine tools, public/private schemes, annotations, input/output schemas and editor resource metadata verified. Old snapshot remains historical evidence only.
+- Candidate privacy, terms and support pages describe OAuth, private projects, no public sharing link issuance and 30-day rolling retention. They must be published with the unified cutover, not separately as a claim about the current deployment. Legal owner signoff and portal review remain required.
+- Reference: https://developers.openai.com/plugins/build/plugins and https://developers.openai.com/plugins/build/auth . No submission or production change performed.
+
 ## Independent acceptance blockers
 - OAuth candidate 6f649c3 passed both Windows and Ubuntu complete CI in run 46447666812. Re-run CI for subsequent placement/fixture changes.
 - Exercise the actual hosted Neon authorization code + PKCE flow through ChatGPT on the configured resource, including cancellation, login, consent, token renewal and wrong audience. Mocked issuer tests and signed JWT tests do not establish live provider interoperability. Production login/consent currently belongs to the old deployment. Do not claim OpenAI review approval or deploy before independent acceptance.

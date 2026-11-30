@@ -7,12 +7,11 @@ import json
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-CONTRACT=ROOT/"docs/contracts/openai_mcp_v3_noauth_candidate.json"
-NAMES=("get_capabilities","create_design","get_design","refine_design",
-       "add_furniture","remove_furniture","undo_design","delete_design",
-       "get_scene")
-READ_ONLY={"get_capabilities","get_design","get_scene"}
-DESTRUCTIVE={"refine_design","remove_furniture","undo_design","delete_design"}
+CONTRACT=ROOT/"docs/contracts/openai_unified_oauth_candidate.json"
+NAMES=("get_capabilities","search_assets","plan_design","create_design","get_design","edit_design","get_scene","undo_design","delete_design")
+PUBLIC={"get_capabilities","search_assets","plan_design"}
+READ_ONLY=PUBLIC|{"get_design","get_scene"}
+DESTRUCTIVE={"edit_design","undo_design","delete_design"}
 
 class SubmissionFenceTests(unittest.TestCase):
     def test_exact_public_intent_tools_and_annotations(self):
@@ -24,8 +23,11 @@ class SubmissionFenceTests(unittest.TestCase):
             self.assertEqual(a["readOnlyHint"],t["name"] in READ_ONLY)
             self.assertEqual(a["destructiveHint"],t["name"] in DESTRUCTIVE)
             self.assertIs(a["openWorldHint"],False)
-            self.assertTrue(t["input_schema"].get("type"))
-            self.assertIsInstance(t["output_schema"],dict)
+            self.assertTrue(t["inputSchema"].get("type"))
+            self.assertIsInstance(t["outputSchema"],dict)
+            self.assertEqual(t["securitySchemes"],[{"type":"noauth"}] if t["name"] in PUBLIC else [{"type":"oauth2","scopes":["openid"]}])
+            self.assertEqual(t["_meta"]["securitySchemes"],t["securitySchemes"])
+            self.assertNotIn("project_key",t["inputSchema"]["properties"])
             self.assertNotIn("export",t["name"])
             self.assertNotIn("download",t["name"])
     def test_no_production_claim_for_source_only_manifest(self):

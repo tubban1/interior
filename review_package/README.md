@@ -1,16 +1,13 @@
-# Interior OpenAI plugin package — release candidate 0.1.1
+# Interior OpenAI plugin package — unified candidate 0.2.0
 
-This directory contains an **unsubmitted** portable plugin ZIP source:
-- `plugin.json`: listing, icons, five positive/three negative review cases, release notes
-- `mcp.json`: remote Streamable HTTP endpoint `https://interior.world2.co/mcp`
-- `assets/logo.png`, `assets/icon.png`: owner-provided `interior` mark
-- `review_test_cases.json`: exact review-case mirror for verification
+This unsubmitted portable package declares one remote MCP, mixed public planning and OAuth-protected private project operations, and a CIMD-preferred OAuth client. It must not be used to represent the current production deployment until the unified candidate is independently accepted and cut over.
 
-Static validation: `python tools/review/check_submission_package.py` from repository root.
-Live schema freeze: `python tools/review/check_tool_contract.py`.
+- plugin.json: listing, existing icons, five positive and three negative review cases
+- mcp.json: HTTPS Streamable HTTP endpoint and mixed OAuth declaration
+- review_test_cases.json: exact case mirror
 
-**Do not upload as a final public listing without real acceptance.** Missing external evidence includes a reviewer-accessible demo recording URL, verified developer/publisher identity, real ChatGPT/Claude agent test receipts, final privacy and security owner signoff, tool scan and domain challenge values issued by the portal. For Claude MCP App carousel, capture 3–5 real app-response-only PNG images width >=1000px.
+Run `python tools/review/check_tool_contract.py` and `python tools/review/check_submission_package.py` from the repository root. These verify the unified candidate, not production. Use `--submission-gate` for the explicit live evidence blocker.
 
-Do not invent URLs, login details, OAuth approval, or platform review decisions. Review the per-design model-visible authorization key with each platform; the key is not an account password, but its handling is still a privacy/security review concern.
+Live ChatGPT OAuth/PKCE, independent Claude review, final production scan, domain challenge, demo recording and publisher approval are not established by these checks. No secrets or invented proof are included. Do not upload before those gates and the actual deployment binding are verified.
 
-See `docs/OPENAI_CLAUDE_DIRECTORY_HANDOFF_20261115.md` for complete release order and evidence requirements. All nine MCP tool names remain unchanged from the prior deployed version; submission still depends on Codex's authorized deployment and post-deploy tests.
+References: https://developers.openai.com/plugins/build/plugins and https://developers.openai.com/plugins/build/auth .
