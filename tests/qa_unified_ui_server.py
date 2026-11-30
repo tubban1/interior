@@ -78,6 +78,11 @@ class Handler(BaseHTTPRequestHandler):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
         if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
+        if url=="/api/furnished-house":
+            from tests.test_house_published_furniture import furnished
+            from tests.test_house_facade_clearance import opening
+            site=furnished();site["storeys"][0]["facade_openings"]=[opening()]
+            return self.send(json.dumps(build_house(site)),"application/json")
         if url=="/api/stairhouse":return self.send(json.dumps(build_house(stair_house())),"application/json")
         if url=="/api/house-updated":
             site=house(with_pillar=True)

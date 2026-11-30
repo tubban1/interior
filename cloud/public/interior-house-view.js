@@ -25,6 +25,13 @@ function validate(data){
    for(const part of l.mesh.partitions||[]){
      if(!Number.isFinite(part.thickness_cm)||part.thickness_cm<=0||!Array.isArray(part.solid_spans_cm)||!part.solid_spans_cm.every(s=>Array.isArray(s)&&s.length===2&&s.every(validPoint)))throw Error("Invalid House partition spans");
    }
+   if(!Array.isArray(l.furniture||[])||(l.furniture||[]).length>40)throw Error("Invalid furniture list");
+   for(const item of l.furniture||[]){
+     if(typeof item.asset_id!=="string"||typeof item.glb_url!=="string"||
+       !/^https:\/\/vlwyg51hasygvszb\.public\.blob\.vercel-storage\.com\/interior\/[A-Za-z0-9_.\/-]+\.glb$/.test(item.glb_url)||
+       !Array.isArray(item.position_cm)||item.position_cm.length!==3||!item.position_cm.every(Number.isFinite)||
+       !Number.isFinite(item.rotation_deg)||!Array.isArray(item.footprint_cm)||item.footprint_cm.length!==4||!item.footprint_cm.every(validPoint))throw Error("Invalid published furniture scene");
+   }
    for(const m of meshes){
      if(!m||!Array.isArray(m.vertices_cm)||!Array.isArray(m.triangles)||
        !m.vertices_cm.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))||
@@ -96,10 +103,12 @@ function mount(host,data){
  status.setAttribute("role","status");
  const trueFlights=(data.vertical_connections||[]).filter(c=>c.stair_run&&
     c.geometry_status==="parametric_stair_treads_geometry_verified");
+ const assetStatus=dom("div","font:12px/1.5 system-ui;color:#405f4a");
+ assetStatus.setAttribute("role","status");assetStatus.dataset.houseAssetStatus="";
  const caution=dom("div","padding:8px;background:#fff4df;color:#86562b;font:11px/1.5 system-ui;border-radius:7px",
    "仅建筑几何验证："+(trueFlights.length?"明确参数化楼梯已有实体踏步与跨层相机路径；": "楼梯仍只有连接足迹，不能跨层行走；")+
-   "已声明的室内隔墙和洞口按实体几何展示；疏散、门窗产品、家具、扶手及当地建筑规范未获验证。");
- panel.append(toolbar,stage,status,caution);
+   "已声明的室内隔墙和洞口按实体几何展示；已声明的落地家具使用已发布模型；疏散、门窗产品、自动全屋家具规划、扶手及当地建筑规范未获验证。");
+ panel.append(toolbar,stage,status,assetStatus,caution);
  host.append(panel);
  let proj=null;
  const current=()=>levels[index];
@@ -112,8 +121,18 @@ function mount(host,data){
      return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<w.thickness_cm/2+25;
    }));
  }
+ function furnitureClear(l,p){
+   return !(l.furniture||[]).some(item=>{
+     const poly=item.footprint_cm;
+     return inside(p,poly)||poly.some((a,i)=>{
+       const b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1];
+       const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
+       return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<25;
+     });
+   });
+ }
  function onFloor(l,p){
-   return partitionClear(l,p)&&inside(p,l.outline_cm)&&!(l.voids||[]).some(v=>inside(p,v.outline_cm))&&
+   return furnitureClear(l,p)&&partitionClear(l,p)&&inside(p,l.outline_cm)&&!(l.voids||[]).some(v=>inside(p,v.outline_cm))&&
       !(l.fixed_obstacles||[]).some(x=>inside(p,x.outline_cm));
  }
  function stairPoint(p,c){
@@ -213,6 +232,9 @@ function mount(host,data){
      ctx.strokeStyle="#53685b";ctx.lineWidth=Math.max(2,wall.thickness_cm*s);
      for(const [a,b] of wall.solid_spans_cm){ctx.beginPath();ctx.moveTo(...proj.pos(a));ctx.lineTo(...proj.pos(b));ctx.stroke();}
    }
+   for(const item of l.furniture||[]){
+     outline({outline_cm:item.footprint_cm},"#94b1a0","#456753");
+   }
    ctx.beginPath();l.outline_cm.forEach((p,i)=>i?ctx.lineTo(...proj.pos(p)):ctx.moveTo(...proj.pos(p)));
    ctx.closePath();ctx.strokeStyle="#263f32";ctx.lineWidth=2;ctx.stroke();
    for(const opening of l.facade_openings||[]){
@@ -238,6 +260,9 @@ function mount(host,data){
    }
    ui.drawCanvasCallouts(ctx,proj,l.outline_cm,l.exterior_walls,selection);
    plan.dataset.houseLevel=l.id;
+   plan.dataset.furnitureCount=String((l.furniture||[]).length);
+   plan.dataset.partitionCount=String((l.mesh.partitions||[]).length);
+   plan.dataset.facadeOpeningCount=String((l.facade_openings||[]).length);
    plan.dataset.selectedStructuralItem=picked?.id||"";
    plan.dataset.outsideSegments=String(l.exterior_walls.length);
  }
@@ -254,6 +279,7 @@ function mount(host,data){
  });
  function stop3d(){
    ++rendererGeneration;
+   assetStatus.textContent="";
    walk?.dispose();walk=null;orbit?.dispose();orbit=null;
    observer3d?.disconnect();observer3d=null;
    if(raf){cancelAnimationFrame(raf);raf=0;}
@@ -278,8 +304,8 @@ function mount(host,data){
  async function display3d(next){
    stop3d();
    const requestId=rendererGeneration;
-   const [THREE,{OrbitControls}]=await Promise.all([
-     import("three"),import("three/addons/controls/OrbitControls.js")]);
+   const [THREE,{OrbitControls},{GLTFLoader}]=await Promise.all([
+     import("three"),import("three/addons/controls/OrbitControls.js"),import("three/addons/loaders/GLTFLoader.js")]);
    if(destroyed||view!==next||rendererGeneration!==requestId)return;
    const r=new THREE.WebGLRenderer({antialias:true});
    renderer=r;r.setPixelRatio(Math.min(root.devicePixelRatio||1,2));
@@ -349,6 +375,22 @@ function mount(host,data){
      if(walk?.active)walk.update(dt);else orbit.update();
      renderer.render(scene,camera);};
    loop();
+   const items=shapes.flatMap(l=>l.furniture||[]),loader=new GLTFLoader();
+   let loaded=0,failed=0,nextAsset=0;
+   const active=()=>!destroyed&&renderer===r&&rendererGeneration===requestId;
+   const progress=()=>{if(active()){assetStatus.textContent=items.length?`已发布 GLB：${loaded}/${items.length} 已加载，${failed} 失败`:"";r.domElement.dataset.houseModelsLoaded=String(loaded);r.domElement.dataset.houseModelsFailed=String(failed);}};
+   progress();
+   async function loadItem(it){
+     let timer;
+     try{
+       const result=await Promise.race([loader.loadAsync(it.glb_url),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("GLB_TIMEOUT")),20000);})]);
+       if(!active()){result.scene.traverse(obj=>{obj.geometry?.dispose?.();for(const m of Array.isArray(obj.material)?obj.material:obj.material?[obj.material]:[])m.dispose?.();});return;}
+       result.scene.position.set(it.position_cm[0]/100,it.position_cm[2]/100,-it.position_cm[1]/100);
+       result.scene.rotation.y=it.rotation_deg*Math.PI/180;
+       scene.add(result.scene);colliders.push(result.scene);loaded++;
+     }catch{failed++;}finally{clearTimeout(timer);progress();}
+   }
+   void Promise.all(Array.from({length:Math.min(4,items.length)},async()=>{while(active()&&nextAsset<items.length)await loadItem(items[nextAsset++]);}));
  }
  function changeView(next){
    if(destroyed)return;

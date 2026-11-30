@@ -59,6 +59,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "topology, physical partitions and explicit partition_openings, not egress. Use the returned wall id and offset_origin_cm to author openings in physical arclength. "
             "plan_design will validate genuine 3D floor and wall meshes and "
             "display the House in the SAME card, with level selection. "
+            "Use facade_openings with segment index and local arclength. For authored floor furniture use search_assets exact family/form to obtain published asset_id; supply storeys[].furniture with id, room_id, asset_id, position_cm=[x,y], rotation_deg. Bounds and openings are verified, no automatic comprehensive furnishing claim. "
             "House structural geometry can be saved in the same private "
             "project store with immutable revisions, authorized project_key, "
             "verified edits and undo. Saved does NOT mean fully furnished. "
@@ -148,9 +149,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                     "renderer": "same native Interior card; level selector and 2D/3D",
                     "verified": ["analytic boundaries", "floor meshes with voids",
                                  "real exterior walls", "verified vertical connector footprints",
-                                 "optional authored per-floor rooms, partitions, openings and usable areas"],
+                                 "optional authored per-floor rooms, partitions, openings and usable areas",
+                                 "authored floor furniture using exact published GLBs and checked bounds"],
                     "not_verified": ["3D stair walking without explicit verified stair_run",
-                                     "room egress", "door/window product geometry", "furniture GLBs",
+                                     "room egress", "door/window product geometry", "automatic comprehensive furnishing",
                                      "building-code compliance"],
                     "saved": True,
                     "storage": "same private wholehome_projects with revisions and undo",
@@ -174,7 +176,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "residential_preset_optional": "home",
                 "user_needs_tool_names": False,
             },
-            "unsupported": ["House room/furniture placement and full stair-code compliance",
+            "unsupported": ["automatic whole-House furnishing, non-floor mounts and full stair-code compliance",
                              "curved Room/Home persistence; House geometry preview is supported",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
@@ -197,6 +199,11 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                     raise ValueError("Choose query search, family page or exact form, not a mixture")
                 result = (catalog_discovery.form(family, form) if form is not None
                           else catalog_discovery.family(family, offset))
+                if form is not None:
+                    published = [a for a in engine.TIERS.get((family, form), []) if a.get("reviewed") is True and a.get("public_url")]
+                    result["available_assets"] = [{"asset_id":a["id"], "params":a["params"], "bbox_cm":a["bbox"], "mount":a.get("mount")} for a in published[:12]]
+                    result["available_asset_count"] = len(published)
+
             else:
                 result = catalog_discovery.search(query, limit, offset)
             return {**result, "ok": True}
@@ -242,7 +249,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
+                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project", destructive=True))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:

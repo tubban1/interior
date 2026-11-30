@@ -251,6 +251,25 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         undone=project_store.undo(pid,2,owner_id=owner)
         self.assertEqual(undone["result"]["levels"][0]["facade_opening_count"],0)
 
+    def test_published_floor_furniture_edit_reopen_undo(self):
+        from tests.test_house_floor_room_topology import building
+        from tests.test_house_published_furniture import item
+        owner="oauth|house-furniture-tests"
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house","site":building(),"required_outline_kind":None}
+        saved=project_store.create(plan,"Furniture test",owner_id=owner)
+        pid=saved["project_id"]
+        op={"kind":"house_set_furniture","level_id":"ground","furniture":[item()],"confirm_geometry_change":True}
+        changed=project_store.mutate(pid,op,1,owner_id=owner)
+        self.assertEqual(changed["result"]["levels"][0]["furniture_count"],1)
+        self.assertEqual(changed["space_digests"]["upper"],saved["space_digests"]["upper"])
+        bad=copy.deepcopy(op);bad["furniture"][0]["position_cm"]=[280,300]
+        self.assertEqual(self.code(project_store.mutate,pid,bad,2,owner_id=owner),"REALWORLD_CONNECTOR_BLOCKED_BY_STRUCTURE")
+        loaded=project_store.get(pid,owner_id=owner)
+        self.assertEqual(loaded["revision"],2)
+        self.assertEqual(unified_design.house_scene.build(loaded["plan"]["site"])["levels"][0]["furniture"][0]["asset_id"],item()["asset_id"])
+        undone=project_store.undo(pid,2,owner_id=owner)
+        self.assertEqual(undone["result"]["levels"][0]["furniture_count"],0)
+
     def test_connection_mutation_explicit_and_undo_receipt(self):
         project=self.created()
         pid=project["project_id"]

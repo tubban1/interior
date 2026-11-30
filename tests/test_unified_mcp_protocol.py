@@ -187,6 +187,7 @@ class UnifiedMCPProtocol(unittest.TestCase):
         self.assertIn("dining_wood", [f["form"] for f in forms["forms"]])
         exact = self.invoke("search_assets", {"family": "chair", "form": "dining_wood"})
         self.assertTrue(exact["ok"], exact)
+        self.assertIn("chair_dining_wood_4f2593547e25098c", [a["asset_id"] for a in exact["available_assets"]])
         bad = self.invoke("search_assets", {"query": "chair", "limit": 9})
         self.assertFalse(bad["ok"], bad)
         self.assertIsNone(self.fixture.plan)
