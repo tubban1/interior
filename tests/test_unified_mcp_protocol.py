@@ -1,4 +1,4 @@
-"""Unified eight-tool MCP protocol test over real ASGI transport, fake DB only.
+"""Unified nine-tool MCP protocol test over real ASGI transport, fake DB only.
 
 No production Neon access. Tool security, noauth exposure, scene resource,
 one-room creation/edit/undo and unsupported curved homes are exercised.
@@ -155,18 +155,41 @@ class UnifiedMCPProtocol(unittest.TestCase):
                 "room": {"room_function": "living", "clear_width_cm": 400,
                          "clear_depth_cm": 350, "allow_empty_room": True}}
 
-    def test_one_registry_has_only_eight_named_tools(self):
+    def test_one_registry_has_only_nine_named_tools(self):
         tools = self.request("tools/list", {})
         names = [x["name"] for x in tools["tools"]]
         self.assertEqual(set(names), set(unified_mcp.TOOL_NAMES))
-        self.assertEqual(len(names), 8)
+        self.assertEqual(len(names), 9)
         self.assertNotIn("plan_home", names)
         self.assertNotIn("get_home_scene", names)
         for tool in tools["tools"]:
             self.assertEqual(tool["securitySchemes"], [{"type": "noauth"}])
         cap = self.invoke("get_capabilities", {})
-        self.assertEqual(len(cap["tools"]), 8)
+        self.assertEqual(len(cap["tools"]), 9)
         self.assertFalse(cap["auto_routing"]["user_needs_tool_names"])
+
+    def test_asset_discovery_and_explicit_safety_annotations(self):
+        listing = {t["name"]: t for t in self.request("tools/list", {})["tools"]}
+        for name, tool in listing.items():
+            hints = tool["annotations"]
+            for key in ("readOnlyHint", "destructiveHint", "openWorldHint"):
+                self.assertIs(type(hints[key]), bool, (name, key))
+            self.assertFalse(hints["openWorldHint"])
+        self.assertTrue(listing["search_assets"]["annotations"]["readOnlyHint"])
+        for name in ("edit_design", "undo_design", "delete_design"):
+            self.assertTrue(listing[name]["annotations"]["destructiveHint"])
+        found = self.invoke("search_assets", {"query": "椅子", "limit": 2})
+        self.assertTrue(found["ok"], found)
+        self.assertLessEqual(found["returned"], 2)
+        self.assertTrue(found["results"])
+        forms = self.invoke("search_assets", {"family": "chair"})
+        self.assertTrue(forms["ok"], forms)
+        self.assertIn("dining_wood", [f["form"] for f in forms["forms"]])
+        exact = self.invoke("search_assets", {"family": "chair", "form": "dining_wood"})
+        self.assertTrue(exact["ok"], exact)
+        bad = self.invoke("search_assets", {"query": "chair", "limit": 9})
+        self.assertFalse(bad["ok"], bad)
+        self.assertIsNone(self.fixture.plan)
 
     def test_transport_plans_one_measured_room_without_saving(self):
         res = self.invoke("plan_design", {"brief": self.room()})

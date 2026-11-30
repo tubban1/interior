@@ -24,7 +24,7 @@ from wholehome.input_contract import UnifiedOperation, as_dict
 
 HERE = pathlib.Path(__file__).resolve().parent
 EDITOR_URI = "ui://interior/unified-editor-v1.html"
-TOOL_NAMES = ["get_capabilities", "plan_design", "create_design", "get_design",
+TOOL_NAMES = ["get_capabilities", "search_assets", "plan_design", "create_design", "get_design",
               "edit_design", "get_scene", "undo_design", "delete_design"]
 
 
@@ -41,7 +41,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "any semantic room purposes, centimetre polygons, constraints "
             "and connections to adjacent spaces or exterior. Use scope=project "
             "and schema interior.general.program.v1. This is not a fixed room "
-            "or building type list. Agents must actually propose geometry: "
+            "or building type list. Call search_assets to discover real catalog families, "
+            "published forms and availability before requesting unfamiliar furniture. "
+            "Agents must actually propose geometry: "
             "do not pretend the deterministic engine generated a drawing "
             "directly from natural language. Use concept as coordinate_basis "
             "unless measurements came from the user. The server verifies "
@@ -129,7 +131,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="get_capabilities", title="Interior design and published asset capabilities",
-        description="One-room and whole-home design share the same project, editor, tools and revision store. Automatically choose scope from ordinary user language; no version names required. Read-only.",
+        description="Room, Home and House share the same project, editor, tools and revision store. Automatically choose scope from ordinary user language; no version names required. Read-only.",
         annotations=marks("Interior capabilities", readonly=True))
     def get_capabilities() -> dict[str, Any]:
         source = agent_service.compact_capabilities()
@@ -178,8 +180,30 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                              "national building-code certification",
                              "unpublished GLB assets", "unverified mandatory constraints"],
             "catalog": source.get("catalog", {}),
-            "asset_discovery": "interior://catalog/search/{query}",
+            "asset_discovery": "search_assets",
         }
+
+    @service.tool(
+        name="search_assets", title="Find Interior furniture and model availability",
+        description="Search the bounded Interior catalog by natural-language furniture or fixture name before planning or editing. Returns up to eight matching families and their availability; native_source or design_only does not mean a published GLB. Optional family and form together return the exact parameter contract. Read-only; does not browse the public internet.",
+        annotations=marks("Find Interior assets", readonly=True))
+    def search_assets(query: str = "", limit: int = 8, offset: int = 0,
+                      family: str | None = None, form: str | None = None) -> dict[str, Any]:
+        try:
+            if form is not None and family is None:
+                raise ValueError("Form requires family")
+            if family is not None:
+                if query or limit != 8 or (form is not None and offset != 0):
+                    raise ValueError("Choose query search, family page or exact form, not a mixture")
+                result = (catalog_discovery.form(family, form) if form is not None
+                          else catalog_discovery.family(family, offset))
+            else:
+                result = catalog_discovery.search(query, limit, offset)
+            return {**result, "ok": True}
+        except ValueError as exc:
+            return {"ok": False, "error": {"code": "INVALID_ASSET_QUERY", "message": str(exc)[:160]}}
+        except Exception as exc:
+            return fail(exc)
 
     @service.tool(
         name="plan_design", title="Plan any agent-specified interior spatial program",
@@ -209,7 +233,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="get_design", title="Read a private Interior project",
-                  description="Return a single room or entire home plus current revision; keep project_key private.",
+                  description="Return a private Room, Home, Project or House plus current revision; keep project_key private.",
                   annotations=marks("Get Interior project", readonly=True))
     async def get_design(project_id: str, project_key: str) -> dict[str, Any]:
         try:
@@ -219,7 +243,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
                   description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
-                  annotations=marks("Edit Interior project"))
+                  annotations=marks("Edit Interior project", destructive=True))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:
         try:
@@ -250,7 +274,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="delete_design", title="Permanently delete private Interior project",
-                  description="Delete the private room or whole-home project and its revisions irreversibly.",
+                  description="Delete a private Room, Home, Project or House and its revisions irreversibly.",
                   annotations=marks("Delete Interior project", destructive=True))
     async def delete_design(project_id: str, project_key: str) -> dict[str, Any]:
         try:

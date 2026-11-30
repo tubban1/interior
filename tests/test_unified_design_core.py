@@ -224,11 +224,11 @@ class UnifiedDesignCore(unittest.TestCase):
         create.assert_called_once()
         self.assertEqual(create.call_args.args[0]["plan_scope"], "room")
 
-    def test_mcp_exposes_eight_unified_tools_with_no_v1_v2_duplicates(self):
+    def test_mcp_exposes_nine_unified_tools_with_no_v1_v2_duplicates(self):
         service = unified_mcp.create_server("https://interior.world2.co")
         self.assertEqual(set(service._tool_manager._tools),
                          set(unified_mcp.TOOL_NAMES))
-        self.assertEqual(len(service._tool_manager._tools), 8)
+        self.assertEqual(len(service._tool_manager._tools), 9)
         self.assertIn(unified_mcp.EDITOR_URI,
                       {str(uri) for uri in service._resource_manager._resources})
         resource = next(iter(service._resource_manager._resources.values()))
