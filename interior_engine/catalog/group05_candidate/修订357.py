@@ -52,7 +52,12 @@ def _stations(k):
 
 
 def layout(w, d, h, light):
-    """Every vertical station in cm. Pure arithmetic, used by the build and by offline checks."""
+    """Every vertical station in cm. Pure arithmetic, used by the build and by offline checks.
+
+    The light centre cannot sit above the top of the outline (the flame tip is z = h), so a request
+    above it is held at the top: every light <= h keeps its exact effect, anything higher builds the
+    highest flame that fits (1.15 cm, light centre at the tip) instead of an inverted one."""
+    light = min(light, h)
     rw = w / 2
     tip = h
     base = light - LIGHT_ABOVE_BASE_CM
