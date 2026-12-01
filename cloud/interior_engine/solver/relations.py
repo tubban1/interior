@@ -119,6 +119,12 @@ def resolve(scene,space,models):
                     reason=f"wall {wid} along {along}, face projection {projection}cm"
             if mount=="wall":
                 z=float(p.get("height_cm",declared.get("mount_height_cm",150)))-size[2]/2-base["min"][2]
+                # A wall item that declares it stands on the floor against the wall (group-05
+                # lean-to greenhouse, base datum) keeps its bbox bottom on the floor unless the
+                # scene gives an explicit height_cm.
+                if meta["metadata"].get("wall_stands_on_floor") and "height_cm" not in p:
+                    z=-base["min"][2]
+                    reason+=", standing on the floor"
             elif mount=="ceiling":
                 # Anchor by actual object-space top, even for nonzero bbox.min.z.
                 z=float(space["parameters"]["ceiling"]["height_cm"])-base["max"][2]
@@ -144,6 +150,9 @@ def resolve(scene,space,models):
                 z=roof_height(space["parameters"],x,y)-base["max"][2]-8
             elif mount=="wall":
                 z=float(p.get("height_cm",declared.get("mount_height_cm",150)))-size[2]/2
+                if meta["metadata"].get("wall_stands_on_floor") and "height_cm" not in p:
+                    z=-base["min"][2]
+                    reason+=", standing on the floor"
         else:
             dep=dependencies(item)[0]
             host=results.get(dep)
