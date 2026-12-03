@@ -10,7 +10,7 @@ const BASE=process.env.INTERIOR_UI_QA_URL||"http://127.0.0.1:8830";
                       "--disable-gpu-sandbox"]});
  try{
  for(const viewport of [{width:1180,height:850},{width:390,height:844}]){
-   const page=await browser.newPage({viewport,deviceScaleFactor:1});
+   const page=await browser.newPage({viewport,deviceScaleFactor:1,locale:"en-US"});
    page.setDefaultTimeout(60000);
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    try{

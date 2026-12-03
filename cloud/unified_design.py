@@ -169,6 +169,14 @@ def _resolve_analytic(b):
     return source,result
 
 
+def _preview_scene(evaluation, plan, scope, basis):
+    """Native read-only preview of the same validated plan, never a saved draft."""
+    if not evaluation.get("ok"):
+        return None
+    return {**scene.project(evaluation,plan), "ok":True,"saved":False,
+            "viewer_url":None,"design_scope":scope,"plan_basis":basis}
+
+
 def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
     """Read-only; a single room or a complete dwelling uses the same gate stack."""
     b = _parsed(brief)
@@ -180,10 +188,22 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
         return {**result, "resolved_site":source} if b.auto_furniture else result
     if b.scope == "home":
         result = floorplan.generate(as_dict(b.home))
+        previews = []
+        if result.get("ok"):
+            for row in result["variants"]:
+                view=_preview_scene(row["evaluation"],row["plan"],"home",row["plan_basis"])
+                if view is not None:
+                    previews.append({"rank":row["rank"],"variant_id":row["variant_id"],"scene":view})
         return {**result, "schema": "interior.design.plan.v1",
-                "scope": "home", "saved": False}
+                "scope": "home", "saved": False, "previews":previews}
     if b.scope == "project":
-        return general_design.plan(b.project)
+        result=general_design.plan(b.project)
+        if result.get("ok"):
+            plan=result["plan"]
+            view=_preview_scene(validator.evaluate(plan),plan,"project",plan.get("plan_basis","agent_concept"))
+            if view is not None:
+                result["previews"]=[{"rank":1,"variant_id":"project_01","scene":view}]
+        return result
     plan = _room_plan(b.room)
     checked = validator.evaluate(plan)
     if not checked["ok"]:
@@ -199,7 +219,8 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
                           "gates": checked["gates"]}],
             "assumptions": {"wall_thickness_cm": b.room.assumed_wall_thickness_cm,
                             "assumed_not_measured": True},
-            "plan": plan}
+            "plan": plan, "previews":[{"rank":1,"variant_id":"room_01",
+                "scene":_preview_scene(checked,plan,"room","measured_clear_internal")}]}
 
 
 def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int = 1,

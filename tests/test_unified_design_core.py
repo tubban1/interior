@@ -238,7 +238,8 @@ class UnifiedDesignCore(unittest.TestCase):
             self.assertIn(tool, html)
         for obsolete in ('"get_home"', '"edit_home"', '"get_home_scene"', '"undo_home"'):
             self.assertNotIn(obsolete, html)
-        self.assertIn("INTERIOR · VERIFIED DESIGN", html)
+        self.assertIn(">INTERIOR</div>", html[:html.find("/* Verified multi-storey")])
+        self.assertTrue("InteriorThreeRuntime" in html and 'type="importmap"' not in html)
         self.assertIn("appearance_materials", html)
 
 

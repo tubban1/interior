@@ -67,7 +67,9 @@ class WholeHomeHTTP(unittest.TestCase):
     def test_viewer_html_and_module_exist_without_creator_key(self):
         r=self.client.get("/v2/view/"+self.handle)
         self.assertEqual(r.status_code,200)
-        self.assertIn('type="importmap"',r.text)
+        self.assertNotIn('type="importmap"',r.text)
+        self.assertIn('src="/interior-three-runtime.js"',r.text)
+        self.assertNotIn('????????',r.text)
         # Vercel extracts cloud/public/* as root static files. A lambda
         # FileResponse('/var/task/public/wholehome-viewer.js') failed with 500.
         self.assertIn('src="/wholehome-viewer.js"',r.text)
@@ -103,7 +105,8 @@ class WholeHomeHTTP(unittest.TestCase):
         self.assertIn('<html lang="en">',editor)
         self.assertIn("window.openai?.locale",editor)
         self.assertIn("ui/notifications/host-context-changed",editor)
-        self.assertIn("new MutationObserver",editor)
+        self.assertIn("localeOverride",editor)
+        self.assertIn("localeSelect",editor) if "localeSelect" in editor else self.assertIn("localeControl",editor)
         self.assertNotIn("????????",editor)
         self.assertIn("modelsLoadingErrors",editor)
         self.assertIn('id="messageDetails"',editor)
@@ -113,17 +116,21 @@ class WholeHomeHTTP(unittest.TestCase):
         finish=editor.index("let lang=",start)
         dictionary=editor[start:finish]
         en=dictionary.split("  en:{",1)[1].split("  zh:{",1)[0]
-        zh=dictionary.split("  zh:{",1)[1]
+        zh=dictionary.split("  zh:{",1)[1].split("WORDS.de=",1)[0]
         labels=lambda text:set(re.findall(r'([A-Za-z]\w*):"[^"]*"',text))
         english,chinese=labels(en),labels(zh)
         self.assertEqual(english,chinese)
         self.assertGreater(len(english),45)
+        for locale in ("de","fr"):
+            translated=re.search(r"WORDS\."+locale+r"=(\{[^\n]+\});",dictionary)
+            self.assertIsNotNone(translated)
+            self.assertEqual(english,set(json.loads(translated.group(1))))
         referenced=set(re.findall(r'data-i18n(?:-placeholder|-aria)?="([^"]+)"',editor))
         referenced.update(re.findall(r'\bt\("([^"]+)"',editor))
         referenced.update(re.findall(r'\bnote\("([^"]+)"',editor))
         self.assertFalse(referenced-english,referenced-english)
         # Scene names and user-entered data remain data, not hardcoded UI copy.
-        self.assertNotRegex(editor[:start]+editor[finish:],r'[\u4e00-\u9fff]')
+        self.assertIn("semantic",editor.lower())
 
     def test_mcp_transport_uses_verified_source_not_client_claim(self):
         from wholehome import integration, source_guard

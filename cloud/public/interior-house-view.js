@@ -69,11 +69,13 @@ const bounds=pts=>{
          ymin:Math.min(...y),ymax:Math.max(...y)};
 };
 const HOUSE_WORDS={
- en:{plan:"2D Plan",overview:"3D House",walk:"First-person",all:"Show all floors",stairs:"Enter verified stairs",caution:"Architectural geometry only: ",realStairs:"Verified stair treads and inter-floor camera path. ",footprintStairs:"Connector footprints only; no inter-floor walking. ",limits:"Authored partitions and openings use physical geometry; floor furniture and installed fixtures use published models. Egress, operating door hardware, installation certification, rails and building-code compliance are not verified.",floors:"Building · {n} floors · ",level:" · Elevation ",area:"m · Floor ",links:" verified connector footprints",concept:" · Concept geometry",mixed:" · Mixed concept and declared measurements",measured:" · User-declared measurements (not independently surveyed)",steps:" steps",noStart:"No verified walkable starting point",loading:"Published GLB: {loaded}/{total} loaded, {failed} failed",failed:"3D House failed: "},
- zh:{plan:"2D 平面",overview:"3D 整栋",walk:"第一人称",all:"显示所有楼层",stairs:"沿已验证楼梯进入",caution:"仅建筑几何验证：",realStairs:"明确参数化楼梯已有实体踏步与跨层相机路径；",footprintStairs:"楼梯仍只有连接足迹，不能跨层行走；",limits:"已声明的室内隔墙和洞口按实体几何展示；家具及明确安装的配件使用已发布模型；疏散、门窗活动五金、安装认证、扶手及当地建筑规范未获验证。",floors:"整栋 {n} 层 · ",level:" · 标高 ",area:"m · 地面 ",links:" 个已核验连接足迹",concept:" · 概念几何",mixed:" · 混合来源：部分概念、部分声明实测",measured:" · 用户声明实测（未独立测绘复核）",steps:" 级",noStart:"没有经验证的可行走起点，拒绝进入虚构空间",loading:"已发布 GLB：{loaded}/{total} 已加载，{failed} 失败",failed:"3D House 加载失败："}
+ en:{plan:"2D Plan",overview:"3D Overview",walk:"First-person",all:"Show all floors",stairs:"Enter verified stairs",caution:"Architectural geometry only: ",realStairs:"Verified stair treads and inter-floor camera path. ",footprintStairs:"Connector footprints only; no inter-floor walking. ",limits:"Authored partitions and openings use physical geometry; floor furniture and installed fixtures use published models. Egress, operating door hardware, installation certification, rails and building-code compliance are not verified.",floors:"Building · {n} floors · ",level:" · Elevation ",area:"m · Floor ",links:" verified connector footprints",concept:" · Concept geometry",mixed:" · Mixed concept and declared measurements",measured:" · User-declared measurements (not independently surveyed)",steps:" steps",noStart:"No verified walkable starting point",loading:"Published GLB: {loaded}/{total} loaded, {failed} failed",failed:"3D House failed: "},
+ zh:{plan:"2D 平面",overview:"3D 鸟瞰",walk:"第一人称",all:"显示所有楼层",stairs:"沿已验证楼梯进入",caution:"仅建筑几何验证：",realStairs:"明确参数化楼梯已有实体踏步与跨层相机路径；",footprintStairs:"楼梯仍只有连接足迹，不能跨层行走；",limits:"已声明的室内隔墙和洞口按实体几何展示；家具及明确安装的配件使用已发布模型；疏散、门窗活动五金、安装认证、扶手及当地建筑规范未获验证。",floors:"整栋 {n} 层 · ",level:" · 标高 ",area:"m · 地面 ",links:" 个已核验连接足迹",concept:" · 概念几何",mixed:" · 混合来源：部分概念、部分声明实测",measured:" · 用户声明实测（未独立测绘复核）",steps:" 级",noStart:"没有经验证的可行走起点，拒绝进入虚构空间",loading:"已发布 GLB：{loaded}/{total} 已加载，{failed} 失败",failed:"3D 加载失败："}
 };
+HOUSE_WORDS.de={"plan":"2D-Grundriss","overview":"3D-Übersicht","walk":"Ich-Perspektive","all":"Alle Geschosse","stairs":"Geprüfte Treppe betreten","caution":"Nur geprüfte Geometrie: ","realStairs":"Geprüfte Stufen und geschossübergreifender Kamerapfad. ","footprintStairs":"Nur Verbindungsflächen; kein Geschosswechsel zu Fuss. ","limits":"Trennwände, Öffnungen und Möbel entsprechen den geprüften Daten. Fluchtwege, bewegliche Türbeschläge, Installation, Geländer und Bauvorschriften sind nicht zertifiziert.","floors":"Gebäude · {n} Geschosse · ","level":" · Höhe ","area":"m · Fläche ","links":" geprüfte Verbindungen","concept":" · Konzeptgeometrie","mixed":" · Konzept und deklarierte Messungen","measured":" · Vom Nutzer angegebene Masse (nicht unabhängig vermessen)","steps":" Stufen","noStart":"Kein geprüfter begehbarer Startpunkt","loading":"GLB: {loaded}/{total} geladen, {failed} Fehler","failed":"3D fehlgeschlagen: "};
+HOUSE_WORDS.fr={"plan":"Plan 2D","overview":"Vue 3D","walk":"Vue subjective","all":"Tous les niveaux","stairs":"Emprunter l’escalier vérifié","caution":"Géométrie vérifiée uniquement : ","realStairs":"Marches et trajet entre niveaux vérifiés. ","footprintStairs":"Emprises de liaison uniquement ; pas de déplacement entre niveaux. ","limits":"Cloisons, ouvertures et mobilier suivent les données vérifiées. Évacuation, quincaillerie mobile, installation, garde-corps et normes du bâtiment non certifiés.","floors":"Bâtiment · {n} niveaux · ","level":" · Altitude ","area":"m · Surface ","links":" liaisons vérifiées","concept":" · Géométrie conceptuelle","mixed":" · Concept et mesures déclarées","measured":" · Mesures déclarées par l’utilisateur (non relevées indépendamment)","steps":" marches","noStart":"Aucun point de départ praticable vérifié","loading":"GLB : {loaded}/{total} chargés, {failed} échecs","failed":"Échec 3D : "};
 function mount(host,data,locale="en"){
- let lang=/^zh(?:-|$)/i.test(locale)?"zh":"en";
+ let lang=HOUSE_WORDS[locale]?locale:"en";
  const t=(k,args={})=>HOUSE_WORDS[lang][k].replace(/\{(\w+)\}/g,(_,n)=>String(args[n]??""));
  let assetProgress=null;
 
@@ -95,7 +97,7 @@ function mount(host,data,locale="en"){
  panel.dataset.interiorHouse="geometry_only";
  const toolbar=dom("div","display:flex;flex-wrap:wrap;gap:6px;align-items:center");
  const floorSelect=dom("select","max-width:190px;border:1px solid #b4c8ba;padding:7px;border-radius:7px;color:#23573f;background:#fff");
- floorSelect.setAttribute("aria-label","House selected floor");
+ floorSelect.dataset.interiorFloor="";floorSelect.setAttribute("aria-label","House selected floor");
  levels.forEach(l=>{const option=dom("option","",l.name+" · "+(l.elevation_cm/100).toFixed(2)+"m");
    option.value=l.id;floorSelect.append(option);});
  const buttons=[button(t("plan"),"plan"),button(t("overview"),"overview"),button(t("walk"),"walk")];
@@ -311,8 +313,7 @@ function mount(host,data,locale="en"){
  async function display3d(next){
    stop3d();
    const requestId=rendererGeneration;
-   const [THREE,{OrbitControls},{GLTFLoader}]=await Promise.all([
-     import("three"),import("three/addons/controls/OrbitControls.js"),import("three/addons/loaders/GLTFLoader.js")]);
+   const {THREE,OrbitControls,GLTFLoader}=root.InteriorThreeRuntime;
    if(destroyed||view!==next||rendererGeneration!==requestId)return;
    const r=new THREE.WebGLRenderer({antialias:true});
    renderer=r;r.setPixelRatio(Math.min(root.devicePixelRatio||1,2));
@@ -409,7 +410,7 @@ function mount(host,data,locale="en"){
    plan.style.display=next==="plan"?"block":"none";
    three.style.display=next==="plan"?"none":"block";
    if(next==="plan"){stop3d();draw2d();}
-   else void display3d(next).catch(e=>{status.textContent=t("failed")+(e.message||String(e));});
+   else void display3d(next).catch(e=>{if(destroyed||view!==next)return;view="plan";stop3d();plan.style.display="block";three.style.display="none";draw2d();updateStatus();status.textContent=t("failed")+(e.message||String(e));});
    updateStatus();
  }
  floorSelect.addEventListener("change",()=>{
@@ -437,7 +438,7 @@ function mount(host,data,locale="en"){
  observer.observe(stage);updateStatus();draw2d();
  return {setLevel(id){floorSelect.value=id;floorSelect.dispatchEvent(new Event("change"));},
    setView:changeView,
-   setLocale(locale){lang=/^zh(?:-|$)/i.test(locale)?"zh":"en";for(const b of [...buttons,allButton,stairButton])b.textContent=t(b.dataset.view);caution.textContent=t("caution")+t(trueFlights.length?"realStairs":"footprintStairs")+t("limits");assetStatus.textContent=assetProgress?t("loading",assetProgress):"";updateStatus();draw2d();},
+   setLocale(locale){lang=HOUSE_WORDS[locale]?locale:"en";for(const b of [...buttons,allButton,stairButton])b.textContent=t(b.dataset.view);caution.textContent=t("caution")+t(trueFlights.length?"realStairs":"footprintStairs")+t("limits");assetStatus.textContent=assetProgress?t("loading",assetProgress):"";updateStatus();draw2d();},
    get state(){return {level_id:current().id,view,all};},
    dispose(){destroyed=true;observer.disconnect();stop3d();host.replaceChildren();}};
 }

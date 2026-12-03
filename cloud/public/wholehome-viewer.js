@@ -1,6 +1,4 @@
-import * as THREE from "three";
-import {OrbitControls} from "three/addons/controls/OrbitControls.js";
-import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+const {THREE,OrbitControls,GLTFLoader,RoomEnvironment}=globalThis.InteriorThreeRuntime;
 import "./interior-ui-core.js";
 import "./interior-navigation.js";
 

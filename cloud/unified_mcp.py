@@ -117,32 +117,32 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                          "https://interior.world2.co",
                          "https://vlwyg51hasygvszb.public.blob.vercel-storage.com"],
                          "resourceDomains": [
-                             "https://cdn.jsdelivr.net",
                              "https://interior.world2.co",
                              "https://vlwyg51hasygvszb.public.blob.vercel-storage.com"],
                          "frameDomains": []}}})
     def unified_editor() -> str:
         # Reuse the existing (vetted) 3D editor; do not fork its rendering core.
         from wholehome.ui_runtime import editor_html
-        html = editor_html()
-        for old, new in (('"get_home_scene"', '"get_scene"'),
-                         ('"get_home"', '"get_design"'),
-                         ('"edit_home"', '"edit_design"'),
-                         ('"undo_home"', '"undo_design"')):
-            html = html.replace(old, new)
-        # The host attaches OAuth bearer credentials to tool calls; widget never handles tokens or keys.
-        html = html.replace('projectId=null,key=null,','projectId=null,')
-        html = html.replace('&&key','').replace(' && key','').replace('||!key','')
-        html = html.replace('if(projectId && projectId!==r.project_id)key=null;','')
-        html = html.replace('projectId=null;key=null;','projectId=null;')
-        html = html.replace('if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}', 'if(r.saved===true && r.project_id && !r.schema){projectId=r.project_id;void refresh();return;}')
-        html = html.replace('if(a?.project_id&&a?.project_key){','if(a?.project_id){').replace('projectId=a.project_id;key=a.project_key;','projectId=a.project_id;')
-        html = html.replace(',project_key:key','')
-        html = html.replace('Private credentials stay out of links.','Private projects require your signed-in account.').replace('私有密钥不会进入分享链接','私有项目由已登录账号保护')
-        if 'project_key' in html or 'key=null' in html:
-            raise RuntimeError('Private key references in unified editor')
-        return html.replace("Interior Whole-home", "Interior Design").replace(
-            "INTERIOR · VERIFIED WHOLE-HOME", "INTERIOR · VERIFIED DESIGN")
+        def rewrite(html):
+            for old, new in (('"get_home_scene"', '"get_scene"'),
+                             ('"get_home"', '"get_design"'),
+                             ('"edit_home"', '"edit_design"'),
+                             ('"undo_home"', '"undo_design"')):
+                html = html.replace(old, new)
+            # The host attaches OAuth bearer credentials to tool calls; widget never handles tokens or keys.
+            html = html.replace('projectId=null,key=null,','projectId=null,')
+            html = html.replace('&&key','').replace(' && key','').replace('||!key','')
+            html = html.replace('if(projectId && projectId!==r.project_id)key=null;','')
+            html = html.replace('projectId=null;key=null;','projectId=null;')
+            html = html.replace('if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}', 'if(r.saved===true && r.project_id && !r.schema){projectId=r.project_id;void refresh();return;}')
+            html = html.replace('if(a?.project_id&&a?.project_key){','if(a?.project_id){').replace('projectId=a.project_id;key=a.project_key;','projectId=a.project_id;')
+            html = html.replace(',project_key:key','')
+            html = html.replace('Private credentials stay out of links.','Private projects require your signed-in account.').replace('私有密钥不会进入分享链接','私有项目由已登录账号保护')
+            if 'project_key' in html or 'key=null' in html:
+                raise RuntimeError('Private key references in unified editor')
+            return html.replace("Interior Whole-home", "Interior Design").replace(
+                "INTERIOR · VERIFIED WHOLE-HOME", "INTERIOR · VERIFIED DESIGN")
+        return editor_html(rewrite)
 
     @service.tool(
         name="get_capabilities", title="Interior design and published asset capabilities",

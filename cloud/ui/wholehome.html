@@ -7,25 +7,25 @@
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{font:14px/1.5 system-ui,-apple-system,sans-serif;margin:0;background:#f5f3ee;color:#24272a}header{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;background:white;border-bottom:1px solid #e5e0d8}h1{font-size:17px;margin:0}.tag{color:#74808a;font-size:12px}main{display:grid;grid-template-columns:1fr 270px;height:calc(100vh - 60px)}#stage{position:relative;min-height:400px}canvas{display:block}aside{border-left:1px solid #ddd;background:white;overflow:auto;padding:16px}h2{font-size:14px;margin:0 0 8px}#rooms{padding:0;list-style:none}#rooms li{border-bottom:1px solid #eceae6;padding:7px 0;display:flex;justify-content:space-between;gap:12px}.stat{font-size:12px;color:#697782}#viewerControls{position:absolute;z-index:5;top:12px;left:12px;display:flex;gap:5px;background:#ffffffdc;padding:5px;border:1px solid #d8ded8;border-radius:10px;box-shadow:0 4px 15px #3a4f4322}#viewerControls button{min-height:38px;padding:6px 10px;border:1px solid transparent;border-radius:7px;background:#fafcf8;color:#32523d;font:600 12px system-ui;cursor:pointer}#viewerControls button[aria-pressed=true]{background:#285941;color:white}#viewerControls button:focus-visible{outline:2px solid #2e694b;outline-offset:2px}#planDimensions{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}#planDimensions[hidden]{display:none}#error{position:absolute;top:70px;left:20px;right:20px;z-index:3;padding:10px 15px;background:#fff6e4;border:1px solid #d1ae63;display:none}#status{position:absolute;bottom:18px;left:20px;font-size:12px;color:#55606a;background:rgba(255,255,255,.9);padding:5px 10px;border-radius:6px}@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:minmax(390px,65vh) 1fr}aside{border-left:0;border-top:1px solid #ddd}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script src="/interior-three-runtime.js"></script>
 </head><body><script>
 // A module can fail to resolve before its body executes, leaving the
 // pre-render status stuck forever. Report this instead of a blank 3D page.
 setTimeout(function () {
   const stat=document.getElementById("status"), hint=document.getElementById("error");
   if(!stat||!hint||document.querySelector("#stage canvas")) return;
-  if(stat.textContent.includes("??") || stat.textContent.includes("Loading")) {
-    hint.textContent="3D ????????????????????? ChatGPT ????????";
+  if(stat.dataset.renderStarted!=="yes") {
+    hint.textContent="3D renderer could not start. Refresh or reopen the design.";
     hint.style.display="block";
-    stat.textContent="????";
+    stat.textContent="Loading failed";
   }
 }, 12000);
 window.addEventListener("unhandledrejection", function () {
   const stat=document.getElementById("status"), hint=document.getElementById("error");
   if(!stat||!hint||document.querySelector("#stage canvas")) return;
-  hint.textContent="3D ???????????????????? ChatGPT ????????";
+  hint.textContent="3D renderer could not start. Refresh or reopen the design.";
   hint.style.display="block";
-  stat.textContent="????";
+  stat.textContent="Loading failed";
 });
 window.addEventListener("error", function () {
   const hint=document.getElementById("error"), stat=document.getElementById("status");

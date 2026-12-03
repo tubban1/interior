@@ -1,0 +1,10 @@
+﻿import {build} from 'esbuild';
+import {fileURLToPath} from 'node:url';
+import {readFile,writeFile} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+const here=dirname(fileURLToPath(import.meta.url));
+const target=resolve(here,'../../cloud/public/interior-three-runtime.js');
+await build({absWorkingDir:here,entryPoints:['runtime.mjs'],outfile:target,bundle:true,format:'iife',platform:'browser',target:'es2022',minify:true,legalComments:'inline',charset:'utf8',sourcemap:false});
+const content=await readFile(target,'utf8');
+if(/<\/script/i.test(content))throw Error('Unsafe inline script terminator');
+console.log('Interior Three runtime bytes',Buffer.byteLength(content));

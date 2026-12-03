@@ -212,6 +212,12 @@ def claude_directory_icon():
                         headers={"Cache-Control": "public, max-age=3600",
                                  "X-Content-Type-Options": "nosniff"})
 
+@app.get("/interior-three-runtime.js", include_in_schema=False)
+def interior_three_runtime():
+    return FileResponse(HERE / "public" / "interior-three-runtime.js", media_type="application/javascript",
+                        headers={"Cache-Control": "public,max-age=86400", "X-Content-Type-Options": "nosniff"})
+
+
 @app.get("/logo.png", include_in_schema=False)
 def logo():
     return FileResponse(HERE / "ui" / "logo.png", media_type="image/png",

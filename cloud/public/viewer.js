@@ -1,9 +1,6 @@
-import * as THREE from "three";
+const {THREE,OrbitControls,GLTFLoader,RoomEnvironment}=globalThis.InteriorThreeRuntime;
 import "./interior-ui-core.js";
 import "./interior-navigation.js";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { applyVerifiedMaterials } from "./item_appearance.js";
 
 // Read-only Viewer. Browser fetches QA-approved GLB assets to render;

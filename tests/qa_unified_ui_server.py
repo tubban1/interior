@@ -67,16 +67,34 @@ def editor_html():
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         if "404" in fmt % args: print("HTTP error",fmt%args)
-    def send(self, body, kind="text/html"):
+    def send(self, body, kind="text/html", csp=None):
         if isinstance(body,str):body=body.encode("utf8")
         self.send_response(200)
         self.send_header("Content-Type",kind)
         self.send_header("Cache-Control","no-store")
+        if csp:self.send_header("Content-Security-Policy",csp)
         self.send_header("Content-Length",str(len(body)))
         self.end_headers();self.wfile.write(body)
     def do_GET(self):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
+        if url=="/sandbox-editor":
+            blob="https://vlwyg51hasygvszb.public.blob.vercel-storage.com"
+            return self.send(editor_html(),csp=f"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://interior.world2.co {blob}; connect-src {blob}; base-uri 'none'; form-action 'none'")
+        if url=="/sandbox-host":
+            return self.send("""<!doctype html><html><meta charset="utf-8"><iframe id="card" sandbox="allow-scripts" src="/sandbox-editor" style="border:0;width:100%;height:95vh"></iframe><script>
+            const frame=document.getElementById('card');
+            window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;const m=e.data;if(m.method==='ui/initialize')frame.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,result:{hostContext:{locale:'en-US'}}},'*');if(m.method==='ui/request-display-mode')frame.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,result:{mode:'fullscreen'}},'*');});
+            window.deliver=(payload)=>frame.contentWindow.postMessage({jsonrpc:'2.0',method:'ui/notifications/tool-result',params:{structuredContent:payload}},'*');
+            window.locale=(locale)=>frame.contentWindow.postMessage({jsonrpc:'2.0',method:'ui/notifications/host-context-changed',params:{locale}},'*');
+            </script></html>""")
+        if url in ("/api/preview-room","/api/preview-home"):
+            import unified_design as u
+            from tests.test_unified_design_core import brief
+            b=brief(furnished=True) if url.endswith("room") else dict(schema="interior.design.brief.v1",scope="home",home={"schema":"interior.wholehome.brief.v0","target_area_m2":200,"rooms":{"entry":1,"living":1,"dining":1,"kitchen":1,"master_bedroom":1,"bedroom":3,"bathroom":2},"variants":3})
+            result=u.plan_design(b)
+            # Retain exact real native render projection; omit planning diagnostics in the test transport only.
+            return self.send(json.dumps({k:v for k,v in result.items() if k in ("ok","schema","scope","saved","previews","error")}),"application/json")
         if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
         if url in ("/api/fixture-house","/api/fixture-house-updated","/api/fixture-house-opening"):
             from tests.test_house_fixtures import site
@@ -103,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
         if url in ("/favicon.png","/logo.png"):
             return self.send((ROOT/"ui"/url[1:]).read_bytes(),"image/png")
         if url in ("/viewer.css","/viewer.js","/wholehome-viewer.js",
-                   "/interior-ui-core.js","/interior-navigation.js","/item_appearance.js"):
+                   "/interior-ui-core.js","/interior-navigation.js","/item_appearance.js","/interior-three-runtime.js"):
             return self.send((ROOT/"public"/url[1:]).read_bytes(),
                  "text/css" if url.endswith(".css") else "application/javascript")
         self.send_error(404,"Not found")
