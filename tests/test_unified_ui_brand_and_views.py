@@ -88,3 +88,13 @@ class UnifiedViewerAndBrand(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PackagedRuntimeTests(unittest.TestCase):
+    def test_packaged_runtime_matches_static_artifacts(self):
+        import base64, gzip
+        from wholehome.ui_runtime_data import RUNTIMES
+        for name, packed in RUNTIMES.items():
+            expected=(ROOT / "cloud" / "public" / name).read_bytes()
+            # Git checkouts can normalize text newlines across platforms.
+            self.assertEqual(gzip.decompress(base64.b64decode(packed)).replace(b"\r\n",b"\n"),expected.replace(b"\r\n",b"\n"),name)
