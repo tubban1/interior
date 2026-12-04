@@ -3,10 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f0e9"><title>Interior · Design Viewer</title>
 <link rel="stylesheet" href="/viewer.css?v=20261114-icons">
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
-</script><link rel="icon" type="image/png" href="/favicon.png"></head>
+<script src="/interior-three-runtime.js"></script><link rel="icon" type="image/png" href="/favicon.png"></head>
 <body>
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <symbol id="ic-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h8V3M11 10v11M11 15h10M16 15v-5"/></symbol>
@@ -21,7 +18,7 @@
   <symbol id="ic-item" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></symbol>
 </svg>
 <header>
-  <div class="brand"><span class="monogram">I</span><div><strong>INTERIOR</strong><span class="subbrand">Agent-designed spaces</span></div></div>
+  <div class="brand"><img class="brandMark" src="/logo.png" width="38" height="38" alt="Interior logo"><div><strong>INTERIOR</strong><span class="subbrand">Agent-designed spaces</span></div></div>
   <div class="headerActions"><span class="label" id="sceneTitle">Loading scene…</span><a href="/" class="iconLink" aria-label="About Interior" title="About Interior"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-info"></use></svg></a></div>
 </header>
 <main>
@@ -32,8 +29,9 @@
     <div class="cameraControls" role="group" aria-label="Camera viewpoint">
       <button id="interiorView" class="active" aria-pressed="true" aria-label="3D room" title="3D room"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-cube"></use></svg></button>
       <button id="planView" aria-pressed="false" aria-label="Floor plan" title="Floor plan"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-plan"></use></svg></button>
+      <button id="walkView" aria-pressed="false" aria-label="First-person walkthrough" title="Enter first-person walkthrough">👣</button>
     </div>
-    <div class="hint">Drag to rotate · Scroll or pinch to zoom</div>
+    <div class="hint">Plan: tap furniture to show/hide its dimensions · Walk: WASD / drag or touch</div>
   </section>
   <aside class="sidebar">
     <div class="eyebrow">YOUR DESIGN</div>

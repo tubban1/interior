@@ -92,6 +92,52 @@ def _check_retry(key):
 
 
 def _evaluate_ok(plan):
+    if isinstance(plan,dict) and (plan.get("schema")=="interior.house.plan.v1" or plan.get("plan_scope")=="house"):
+        from . import house_scene, house_ops
+        if plan.get("schema")!="interior.house.plan.v1" or set(plan)-{
+                "schema","plan_scope","site","required_outline_kind","analytic_requirements"}:
+            raise CloudError("INVALID_HOUSE_PLAN",
+                             "Only a typed House site and immutable mandatory outline are accepted")
+        try:
+            preview=house_scene.build(plan.get("site"),
+                required_outline_kind=plan.get("required_outline_kind"), design_scope=plan.get("plan_scope"))
+            if plan.get("analytic_requirements") is not None:
+                from .analytic_requirements import verify
+                preview["requirements_audit"]=verify(preview,plan["analytic_requirements"])
+        except Exception as exc:
+            from .curved_geometry import CurveError
+            if isinstance(exc,CurveError):
+                raise CloudError(exc.code,str(exc)[:180]) from None
+            raise
+        if preview.get("ok") is not True or preview.get("status")!="geometry_validated_only":
+            raise CloudError("HOUSE_VALIDATION_FAILED","House geometry validation failed")
+        # Store compact verified facts with immutable revisioned source, not
+        # tens of thousands of triangles per revision. Recompile on get_scene.
+        result={
+            "schema":"interior.house.validation.v1","ok":True,"scope":plan["plan_scope"],
+            "status":"geometry_validated_only","full_3d_complete":False,
+            "release_approved":False,
+            "levels":[{"id":l["id"],"elevation_cm":l["elevation_cm"],
+                       "shape":l["shape"],"floor_area_m2":l["floor_area_m2"],
+                       "facade_opening_count":len(l["facade_openings"]),
+                       "furniture_count":len(l["furniture"]),
+                       "fixture_count":len(l["fixtures"]),
+                       "clearance_audit":l["clearance_audit"],
+                       **({"room_topology_status":l["room_graph"]["status"],
+                           "room_count":len(l["room_graph"]["rooms"])}
+                          if "room_graph" in l else {})}
+                      for l in preview["levels"]],
+            "vertical_connections":[{
+                "id":c["id"],"from":c["from"],"to":c["to"],
+                "geometry_status":c["geometry_status"]}
+                for c in preview["vertical_connections"]],
+            "totals":preview["totals"],
+            "outstanding_gates":preview["outstanding_gates"],
+            **({"requirements_audit":preview["requirements_audit"]} if "requirements_audit" in preview else {}),
+            "level_digests":house_ops.level_digests(plan),
+            "fingerprint":_sha(plan),
+        }
+        return result
     result = validator.evaluate(plan)
     if not result["ok"]:
         errors = result.get("errors") or [
@@ -123,8 +169,10 @@ def _require_v2_schema(cur):
 
 
 def _creation_source(owner, source_hash):
+    if owner.startswith("mcp-oauth:"):
+        return hashlib.sha256(owner.encode("utf8")).hexdigest()
     if not owner.startswith("anonymous:"):
-        return None  # verified internal OAuth owners remain isolated from MCP
+        return None  # verified internal owners remain isolated from MCP
     if not isinstance(source_hash, str) or re.fullmatch(r"[0-9a-f]{64}", source_hash) is None:
         raise CloudError("SOURCE_UNVERIFIED",
                          "A verified network source is required to create a whole-home")
@@ -132,7 +180,7 @@ def _creation_source(owner, source_hash):
 
 
 def _creation_network(owner, network_hash):
-    if not owner.startswith("anonymous:"):
+    if not owner.startswith(("anonymous:","mcp-oauth:")):
         return None
     if not isinstance(network_hash, str) or re.fullmatch(r"[0-9a-f]{64}", network_hash) is None:
         raise CloudError("SOURCE_UNVERIFIED",
@@ -370,7 +418,11 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
             raise CloudError("VERSION_CONFLICT", "Refresh the latest project revision before editing",
                              reference=project["head_revision"])
         head = _revision(cur, handle, expected_revision)
-    new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
+    if head["plan"].get("schema")=="interior.house.plan.v1":
+        from . import house_ops
+        new_plan,affected,post=house_ops.apply(head["plan"],op)
+    else:
+        new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
     # A strict V2 project cannot disable its physical safety gate on a
     # replace_plan operation or any other subsequent revision.
     if head["plan"].get("door_swing_required") is True and new_plan.get("door_swing_required") is not True:

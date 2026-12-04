@@ -31,7 +31,7 @@ class WallMuralBrowserContracts(unittest.TestCase):
         self.assertIn('(wall.openings||[]).length',js)
         self.assertIn('world.userData.roomWallMeshes.push(group)',js)
         self.assertIn('if(muralHere)addAccentWallMural(wall,accent,ceilingCm)',js)
-        self.assertIn('wall.visible = current==="plan"',js)
+        self.assertIn('wall.visible = current==="walk" || current==="plan"',js)
 
     def test_initial_camera_faces_the_accent_wall_from_the_room_interior(self):
         js=self.js

@@ -54,6 +54,10 @@ class WholeHomeBrief(BaseModel):
     area_basis: Literal["gross","net"] = "gross"
     outline_cm: list[list[float]] | None = Field(default=None,
         description="Optional measured rectilinear outline in centimetres; no guessed dimensions")
+    required_outline_kind: Literal["rectilinear", "ellipse", "elliptical", "circle", "circular",
+                                   "semicircular", "curved"] | None = Field(
+        default=None,
+        description="MANDATORY outer shape from the user's original request. Set elliptical/ellipse for 椭圆形; curved for 弧形, semicircular for 半圆形. Never omit this to get a rectangular success: current engine cannot build curved shapes and must return unsupported. Rectangle substitution requires an explicit separate user instruction.")
     variants: int = Field(default=3, ge=2, le=3)
     templates: list[str] | None = Field(default=None, description="Optional template identifiers")
 
@@ -138,6 +142,103 @@ class ReplacePlan(BaseModel):
     plan: dict[str,Any]
     confirm_scope_upgrade: bool = False
     confirm_site_outline_change: bool = False
+
+class HouseLevelElevation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_elevation"]
+    level_id: str = Field(pattern=r"^[a-z][a-z0-9_]{0,39}$")
+    elevation_cm: float = Field(ge=-30000,le=300000,allow_inf_nan=False)
+    confirm_geometry_change: Literal[True]
+
+
+class HouseLevelEnvelope(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_envelope"]
+    level_id: str
+    envelope: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseLevelVoids(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_voids"]
+    level_id: str
+    voids: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseLevelObstacles(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_fixed_obstacles"]
+    level_id: str
+    fixed_obstacles: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseSetFixtures(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_fixtures"]
+    level_id: str
+    fixtures: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+class HouseSetFurniture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_furniture"]
+    level_id: str
+    furniture: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+class HouseSetFacadeOpenings(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_facade_openings"]
+    level_id: str
+    facade_openings: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+class HouseSetRoomLayout(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_room_layout"]
+    level_id: str
+    room_layout: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+class HouseSetConnector(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_vertical_connection"]
+    connection: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseRemoveConnector(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_remove_vertical_connection"]
+    connection_id: str
+    confirm_geometry_change: Literal[True]
+
+
+class HouseSetStairRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_stair_run"]
+    connection_id: str
+    stair_run: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseRemoveStairRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_remove_stair_run"]
+    connection_id: str
+    confirm_geometry_change: Literal[True]
+
+
+UnifiedOperation = Annotated[
+    FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
+    SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan|
+    HouseLevelElevation|HouseLevelEnvelope|HouseLevelVoids|HouseLevelObstacles|
+    HouseSetFixtures|HouseSetFurniture|HouseSetFacadeOpenings|HouseSetRoomLayout|HouseSetConnector|HouseRemoveConnector|HouseSetStairRun|HouseRemoveStairRun,
+    Field(discriminator="kind")]
+
 
 HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
                        SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,

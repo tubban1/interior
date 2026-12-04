@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Interior · 全屋设计 V2</title>
+<title>Interior · 全屋设计</title><link rel="icon" type="image/png" href="/favicon.png">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box}body{font:14px/1.5 system-ui,-apple-system,sans-serif;margin:0;background:#f5f3ee;color:#24272a}header{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;background:white;border-bottom:1px solid #e5e0d8}h1{font-size:17px;margin:0}.tag{color:#74808a;font-size:12px}main{display:grid;grid-template-columns:1fr 270px;height:calc(100vh - 60px)}#stage{position:relative;min-height:400px}canvas{display:block}aside{border-left:1px solid #ddd;background:white;overflow:auto;padding:16px}h2{font-size:14px;margin:0 0 8px}#rooms{padding:0;list-style:none}#rooms li{border-bottom:1px solid #eceae6;padding:7px 0;display:flex;justify-content:space-between;gap:12px}.stat{font-size:12px;color:#697782}#error{position:absolute;top:20px;left:20px;right:20px;z-index:3;padding:10px 15px;background:#fff6e4;border:1px solid #d1ae63;display:none}#status{position:absolute;bottom:18px;left:20px;font-size:12px;color:#55606a;background:rgba(255,255,255,.9);padding:5px 10px;border-radius:6px}@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:minmax(390px,65vh) 1fr}aside{border-left:0;border-top:1px solid #ddd}}
+:root{color-scheme:light}*{box-sizing:border-box}body{font:14px/1.5 system-ui,-apple-system,sans-serif;margin:0;background:#f5f3ee;color:#24272a}header{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;background:white;border-bottom:1px solid #e5e0d8}h1{font-size:17px;margin:0}.tag{color:#74808a;font-size:12px}main{display:grid;grid-template-columns:1fr 270px;height:calc(100vh - 60px)}#stage{position:relative;min-height:400px}canvas{display:block}aside{border-left:1px solid #ddd;background:white;overflow:auto;padding:16px}h2{font-size:14px;margin:0 0 8px}#rooms{padding:0;list-style:none}#rooms li{border-bottom:1px solid #eceae6;padding:7px 0;display:flex;justify-content:space-between;gap:12px}.stat{font-size:12px;color:#697782}#viewerControls{position:absolute;z-index:5;top:12px;left:12px;display:flex;gap:5px;background:#ffffffdc;padding:5px;border:1px solid #d8ded8;border-radius:10px;box-shadow:0 4px 15px #3a4f4322}#viewerControls button{min-height:38px;padding:6px 10px;border:1px solid transparent;border-radius:7px;background:#fafcf8;color:#32523d;font:600 12px system-ui;cursor:pointer}#viewerControls button[aria-pressed=true]{background:#285941;color:white}#viewerControls button:focus-visible{outline:2px solid #2e694b;outline-offset:2px}#planDimensions{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}#planDimensions[hidden]{display:none}#error{position:absolute;top:70px;left:20px;right:20px;z-index:3;padding:10px 15px;background:#fff6e4;border:1px solid #d1ae63;display:none}#status{position:absolute;bottom:18px;left:20px;font-size:12px;color:#55606a;background:rgba(255,255,255,.9);padding:5px 10px;border-radius:6px}@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:minmax(390px,65vh) 1fr}aside{border-left:0;border-top:1px solid #ddd}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script src="/interior-three-runtime.js"></script>
 </head><body><script>
 // A module can fail to resolve before its body executes, leaving the
 // pre-render status stuck forever. Report this instead of a blank 3D page.
 setTimeout(function () {
   const stat=document.getElementById("status"), hint=document.getElementById("error");
   if(!stat||!hint||document.querySelector("#stage canvas")) return;
-  if(stat.textContent.includes("??") || stat.textContent.includes("Loading")) {
-    hint.textContent="3D ????????????????????? ChatGPT ????????";
+  if(stat.dataset.renderStarted!=="yes") {
+    hint.textContent="3D renderer could not start. Refresh or reopen the design.";
     hint.style.display="block";
-    stat.textContent="????";
+    stat.textContent="Loading failed";
   }
 }, 12000);
 window.addEventListener("unhandledrejection", function () {
   const stat=document.getElementById("status"), hint=document.getElementById("error");
   if(!stat||!hint||document.querySelector("#stage canvas")) return;
-  hint.textContent="3D ???????????????????? ChatGPT ????????";
+  hint.textContent="3D renderer could not start. Refresh or reopen the design.";
   hint.style.display="block";
-  stat.textContent="????";
+  stat.textContent="Loading failed";
 });
 window.addEventListener("error", function () {
   const hint=document.getElementById("error"), stat=document.getElementById("status");
@@ -35,7 +35,7 @@ window.addEventListener("error", function () {
   stat.textContent="加载失败";
 });
 </script>
-<header><h1>interior <span class="tag">/ 全屋设计 V2</span></h1><span class="tag">只读 3D · 厘米级尺寸</span></header>
-<main><section id="stage"><div id="error" role="alert"></div><div id="status">正在加载已验证的全屋项目…</div></section>
+<header><h1 style="display:flex;align-items:center;gap:9px"><img src="/logo.png" alt="Interior" width="30" height="30" style="object-fit:contain">Interior <span class="tag">/ 全屋查看</span></h1><span class="tag">单一项目 · 统一视图</span></header>
+<main><section id="stage"><div id="viewerControls" role="group" aria-label="Viewing mode"><button id="planView" type="button" aria-pressed="false">2D 平面</button><button id="birdView" type="button" aria-pressed="true">3D 鸟瞰</button><button id="walkView" type="button" aria-pressed="false">第一人称</button></div><svg id="planDimensions" role="img" aria-label="Outside wall dimensions; select furniture to show its measurements" hidden></svg><div id="error" role="alert"></div><div id="status">正在加载已验证的全屋项目…</div></section>
 <aside><h2>房间与家具</h2><div id="summary" class="stat"></div><ol id="rooms"></ol><h2>已知限制</h2><p id="gaps" class="stat">正在检查家具模型…</p><p class="stat">当前为概念户型，并非实测施工图。家具只加载已审核发布的真实模型。</p></aside></main>
 <script type="module" src="/wholehome-viewer.js" onerror="document.getElementById('error').textContent='3D 渲染模块加载失败，请刷新重试。';document.getElementById('error').style.display='block';document.getElementById('status').textContent='加载失败';"></script></body></html>

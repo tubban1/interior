@@ -27,7 +27,7 @@ class ViewerPBREnvironmentTests(unittest.TestCase):
             "syncCutawayWalls();",
             "world.userData.roomWallMeshes = [];",
             "world.userData.roomWallMeshes.push(brick);",
-            'wall.visible = current==="plan"',
+            'wall.visible = current==="walk" || current==="plan"',
             "(dx*vx+dz*vz) <= 0.08*viewLength*wallLength",
         ):
             with self.subTest(required=exact):self.assertIn(exact,source)

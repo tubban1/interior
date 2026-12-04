@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from mcp.types import ToolAnnotations
 from . import integration, source_guard
+from .ui_runtime import editor_html
 import pathlib
 import os
 
@@ -42,12 +43,11 @@ def register(service, base_url, run_blocking, fail):
                                                  *([preview_origin] if preview_origin else [])],
                              "frameDomains": []}}})
     def wholehome_editor() -> str:
-        return (pathlib.Path(__file__).resolve().parent / "ui" /
-                "wholehome-card-v1.html").read_text(encoding="utf-8")
+        return editor_html()
 
     @service.tool(
         name="plan_home", title="生成并比较全屋方案",
-        description="根据结构化需求生成 2–3 套按评分排序的全屋概念方案，包含门窗、已发布家具和布局验证。本工具不保存项目；只有用户提供实测尺寸时才声称为实测，否则 plan_basis=concept。示例 brief：{'schema':'interior.wholehome.brief.v0','target_area_m2':200,'rooms':{'entry':1,'living':1,'dining':1,'kitchen':1,'master_bedroom':1,'bedroom':3,'bathroom':2},'variants':3}。",
+        description="按结构化需求生成并评分 2–3 套全屋概念方案（不保存）。必须原样保留用户强制外轮廓，例如“椭圆形180㎡大平层”须传 brief.required_outline_kind='elliptical'，不能省略椭圆形并生成矩形。椭圆、圆形、曲线外墙暂不支持，应返回 CURVED_OUTLINE_UNSUPPORTED；替代矩形或阶梯形必须先征得用户明确同意，且不可宣称原需求已完成。只有实测尺寸才声称实测，其他均标记 concept。",
         annotations=marks("生成并比较全屋方案", True))
     async def plan_home(brief: WholeHomeBrief) -> dict:
         try:
@@ -70,7 +70,7 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="create_home", title="创建并保存全屋设计",
-        description="按排名创建一套全新私人全屋项目。首次返回 project_id 和只显示一次的秘密 project_key，后续编辑必须提供此密钥，绝不能公开或放入 URL。Viewer 链接只包含独立签名的只读凭证。概念方案不得冒充实测施工图。项目从创建或最后编辑起保留 30 天；按用户/可信网络来源限额，不会挤掉其他人的项目。创建后调用 get_home_scene 打开 ChatGPT 内交互式编辑器。需要安全重试时，使用不变且随机的长度至少 32 的 base64url retry_token。",
+        description="严格按照原用户所有必需约束创建方案，特别要把椭圆形等强制外轮廓写入 brief.required_outline_kind；没有明确同意替换之前，绝不将椭圆请求降级成矩形并创建。按排名创建一套全新私人全屋项目。首次返回 project_id 和只显示一次的秘密 project_key，后续编辑必须提供此密钥，绝不能公开或放入 URL。Viewer 链接只包含独立签名的只读凭证。概念方案不得冒充实测施工图。项目从创建或最后编辑起保留 30 天；按用户/可信网络来源限额，不会挤掉其他人的项目。创建后调用 get_home_scene 打开 ChatGPT 内交互式编辑器。需要安全重试时，使用不变且随机的长度至少 32 的 base64url retry_token。",
         meta={"ui": {"resourceUri": HOME_CARD_URI}},
         annotations=marks("创建并保存全屋设计"))
     async def create_home(brief: WholeHomeBrief, title: str = "", rank: int = 1,

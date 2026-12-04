@@ -17,9 +17,10 @@ def annotate_tool_list(server, schemes):
                 # MCP SDK currently retains forward-compatible unknown fields.
                 if item.__pydantic_extra__ is None:
                     item.__pydantic_extra__ = {}
-                item.__pydantic_extra__["securitySchemes"] = [dict(x) for x in schemes]
+                selected = schemes(item.name) if callable(schemes) else schemes
+                item.__pydantic_extra__["securitySchemes"] = [dict(x) for x in selected]
                 item.meta = {**(item.meta or {}),
-                             "securitySchemes": [dict(x) for x in schemes]}
+                             "securitySchemes": [dict(x) for x in selected]}
         return response
 
     server._mcp_server.request_handlers[ListToolsRequest] = declared

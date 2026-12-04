@@ -1,4 +1,4 @@
-"""Unified eight-tool MCP protocol test over real ASGI transport, fake DB only.
+"""Unified nine-tool MCP protocol test over real ASGI transport, fake DB only.
 
 No production Neon access. Tool security, noauth exposure, scene resource,
 one-room creation/edit/undo and unsupported curved homes are exercised.
@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "cloud"))
 
 import unified_mcp
+import mcp_identity
 import unified_design
 import tool_auth
 from wholehome import ops, validator
@@ -33,7 +34,7 @@ HEADERS = {"Accept": "application/json,text/event-stream",
 
 class FakeUnifiedStore:
     def __init__(self):
-        self.key = "unified-private-test-key"
+        self.key = "mcp-oauth:"+"a"*64
         self.project_id = "imp_" + "a"*32
         self.plan = None
         self.history = []
@@ -50,24 +51,24 @@ class FakeUnifiedStore:
                 "project_id": self.project_id, "revision": self.revision,
                 "expires_at": "2030-01-01"}
 
-    def create_anonymous(self, plan, title="", *, source_hash=None, network_hash=None):
-        assert source_hash == "verified-test-source"
+    def create(self, plan, title="", *, owner_id=None, network_hash=None, idempotency_key=None):
+        assert owner_id == self.key
         assert network_hash == "verified-test-network"
         if self.plan is not None:
             raise engine.CloudError("DUPLICATE", "Fixture only supports one project")
         self.plan = copy.deepcopy(plan)
         self.revision = 1
         self.history = [copy.deepcopy(plan)]
-        return self._saved(), self.key
+        return self._saved()
 
-    def get(self, project_id, *, anonymous_key=None, **kwargs):
-        if project_id != self.project_id or anonymous_key != self.key:
+    def get(self, project_id, *, owner_id=None, **kwargs):
+        if project_id != self.project_id or owner_id != self.key:
             raise engine.CloudError("PROJECT_ACCESS_DENIED", "Project not found")
         return self._saved()
 
-    def mutate(self, project_id, op, expected_revision, *, anonymous_key=None,
+    def mutate(self, project_id, op, expected_revision, *, owner_id=None,
                idempotency_key=None):
-        current = self.get(project_id, anonymous_key=anonymous_key)
+        current = self.get(project_id, owner_id=owner_id)
         if expected_revision != self.revision:
             raise engine.CloudError("VERSION_CONFLICT", "Stale revision")
         plan, affected, post = ops.apply(current["plan"], current["result"], op)
@@ -79,9 +80,9 @@ class FakeUnifiedStore:
         self.revision += 1
         return self._saved()
 
-    def undo(self, project_id, expected_revision, *, anonymous_key=None,
+    def undo(self, project_id, expected_revision, *, owner_id=None,
              idempotency_key=None):
-        self.get(project_id, anonymous_key=anonymous_key)
+        self.get(project_id, owner_id=owner_id)
         if expected_revision != self.revision:
             raise engine.CloudError("VERSION_CONFLICT", "Stale revision")
         if len(self.history) < 2:
@@ -91,8 +92,8 @@ class FakeUnifiedStore:
         self.revision += 1
         return self._saved()
 
-    def delete(self, project_id, *, anonymous_key=None):
-        self.get(project_id, anonymous_key=anonymous_key)
+    def delete(self, project_id, *, owner_id=None):
+        self.get(project_id, owner_id=owner_id)
         self.deleted = True
 
 
@@ -100,7 +101,6 @@ class UnifiedMCPProtocol(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.server = unified_mcp.create_server("http://localhost:8000")
-        tool_auth.annotate_tool_list(cls.server, tool_auth.NOAUTH_ONLY)
 
         @asynccontextmanager
         async def lifespan(_app):
@@ -108,6 +108,13 @@ class UnifiedMCPProtocol(unittest.TestCase):
                 yield
 
         app = FastAPI(lifespan=lifespan)
+        @app.middleware("http")
+        async def test_identity(request, call_next):
+            # Test-only trusted identity injection; actual JWT verification has a separate HTTP suite.
+            val=request.headers.get("X-Test-Owner")
+            token=mcp_identity.bind(mcp_identity.Identity(val) if val else None)
+            try:return await call_next(request)
+            finally:mcp_identity.reset(token)
         app.mount("/", cls.server.streamable_http_app())
         cls.client = TestClient(app, base_url="http://localhost:8000")
         cls.client.__enter__()
@@ -119,8 +126,8 @@ class UnifiedMCPProtocol(unittest.TestCase):
     def setUp(self):
         self.fixture = FakeUnifiedStore()
         patches = [
-            patch.object(unified_design.project_store, "create_anonymous",
-                         self.fixture.create_anonymous),
+            patch.object(unified_design.project_store, "create",
+                         self.fixture.create),
             patch.object(unified_design.project_store, "get", self.fixture.get),
             patch.object(unified_design.project_store, "mutate", self.fixture.mutate),
             patch.object(unified_design.project_store, "undo", self.fixture.undo),
@@ -136,16 +143,18 @@ class UnifiedMCPProtocol(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def request(self, method, params, rid=3):
-        response = self.client.post("/mcp", headers=HEADERS, json={
+    def request(self, method, params, rid=3, owner="default"):
+        headers=dict(HEADERS)
+        if owner is not None:headers["X-Test-Owner"]=self.fixture.key if owner=="default" else owner
+        response = self.client.post("/mcp", headers=headers, json={
             "jsonrpc": "2.0", "id": rid, "method": method, "params": params,
         })
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()["result"]
 
-    def invoke(self, name, args):
-        r = self.request("tools/call", {"name": name, "arguments": args})
-        data = json.loads(r["content"][0]["text"])
+    def invoke(self, name, args, owner="default"):
+        r = self.request("tools/call", {"name": name, "arguments": args}, owner=owner)
+        data = r.get("structuredContent") or json.loads(r["content"][0]["text"])
         self.assertEqual(bool(r.get("isError")), data.get("ok") is False, r)
         return data
 
@@ -155,18 +164,51 @@ class UnifiedMCPProtocol(unittest.TestCase):
                 "room": {"room_function": "living", "clear_width_cm": 400,
                          "clear_depth_cm": 350, "allow_empty_room": True}}
 
-    def test_one_registry_has_only_eight_named_tools(self):
+    def test_one_registry_has_only_nine_named_tools(self):
         tools = self.request("tools/list", {})
         names = [x["name"] for x in tools["tools"]]
         self.assertEqual(set(names), set(unified_mcp.TOOL_NAMES))
-        self.assertEqual(len(names), 8)
+        self.assertEqual(len(names), 9)
         self.assertNotIn("plan_home", names)
         self.assertNotIn("get_home_scene", names)
         for tool in tools["tools"]:
-            self.assertEqual(tool["securitySchemes"], [{"type": "noauth"}])
+            expected=[{"type":"noauth"}] if tool["name"] in mcp_identity.PUBLIC_TOOLS else [{"type":"oauth2","scopes":["openid"]}]
+            self.assertEqual(tool["securitySchemes"],expected)
+            self.assertEqual(tool["_meta"]["securitySchemes"],expected)
+            self.assertNotIn("project_key",tool["inputSchema"]["properties"])
+            self.assertNotIn("owner_id",tool["inputSchema"]["properties"])
         cap = self.invoke("get_capabilities", {})
-        self.assertEqual(len(cap["tools"]), 8)
+        self.assertEqual(len(cap["tools"]), 9)
         self.assertFalse(cap["auto_routing"]["user_needs_tool_names"])
+        guide=cap["analytic_site_contract"]
+        self.assertEqual(guide["site_schema"],"interior.realworld.site.v1")
+        self.assertIn("radius_x_cm",guide["segments"]["ellipse_arc"])
+        self.assertIn("published_fixtures",guide["required_features"])
+        self.assertIn("analytic_requirements",guide["brief_fields"])
+
+    def test_asset_discovery_and_explicit_safety_annotations(self):
+        listing = {t["name"]: t for t in self.request("tools/list", {})["tools"]}
+        for name, tool in listing.items():
+            hints = tool["annotations"]
+            for key in ("readOnlyHint", "destructiveHint", "openWorldHint"):
+                self.assertIs(type(hints[key]), bool, (name, key))
+            self.assertFalse(hints["openWorldHint"])
+        self.assertTrue(listing["search_assets"]["annotations"]["readOnlyHint"])
+        for name in ("edit_design", "undo_design", "delete_design"):
+            self.assertTrue(listing[name]["annotations"]["destructiveHint"])
+        found = self.invoke("search_assets", {"query": "椅子", "limit": 2})
+        self.assertTrue(found["ok"], found)
+        self.assertLessEqual(found["returned"], 2)
+        self.assertTrue(found["results"])
+        forms = self.invoke("search_assets", {"family": "chair"})
+        self.assertTrue(forms["ok"], forms)
+        self.assertIn("dining_wood", [f["form"] for f in forms["forms"]])
+        exact = self.invoke("search_assets", {"family": "chair", "form": "dining_wood"})
+        self.assertTrue(exact["ok"], exact)
+        self.assertIn("chair_dining_wood_4f2593547e25098c", [a["asset_id"] for a in exact["available_assets"]])
+        bad = self.invoke("search_assets", {"query": "chair", "limit": 9})
+        self.assertFalse(bad["ok"], bad)
+        self.assertIsNone(self.fixture.plan)
 
     def test_transport_plans_one_measured_room_without_saving(self):
         res = self.invoke("plan_design", {"brief": self.room()})
@@ -195,39 +237,36 @@ class UnifiedMCPProtocol(unittest.TestCase):
         self.assertTrue(create["ok"],create)
         self.assertEqual(create["project_id"], self.fixture.project_id)
         self.assertEqual(create["revision"], 1)
-        self.assertEqual(create["project_key"],self.fixture.key)
+        self.assertNotIn("project_key",create)
         self.assertNotIn(self.fixture.key, create.get("viewer_url") or "")
-        created = self.invoke("get_scene", {"project_id":self.fixture.project_id,
-                                           "project_key":self.fixture.key})
+        created = self.invoke("get_scene", {"project_id":self.fixture.project_id})
         self.assertEqual(created["design_scope"],"room")
         self.assertEqual(len(created["rooms"]),1)
         self.assertEqual(created["schema"],"interior.wholehome.scene.v2")
         changed = self.invoke("edit_design", {
-            "project_id":self.fixture.project_id,"project_key":self.fixture.key,
+            "project_id":self.fixture.project_id,
             "expected_revision":1,
             "operation":{"kind":"set_space_boundary","space_id":"room_01",
                          "boundary_cm":[[0,0],[430,0],[430,370],[0,370]]}})
         self.assertTrue(changed["ok"],changed)
         self.assertEqual(changed["revision"],2)
         stale = self.invoke("edit_design", {
-            "project_id":self.fixture.project_id,"project_key":self.fixture.key,
+            "project_id":self.fixture.project_id,
             "expected_revision":1,
             "operation":{"kind":"set_space_boundary","space_id":"room_01",
                          "boundary_cm":[[0,0],[440,0],[440,370],[0,370]]}})
         self.assertFalse(stale["ok"])
         self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
         back = self.invoke("undo_design", {
-            "project_id":self.fixture.project_id,"project_key":self.fixture.key,
+            "project_id":self.fixture.project_id,
             "expected_revision":2})
         self.assertTrue(back["ok"],back)
         self.assertEqual(back["revision"],3)
         self.assertEqual(self.fixture.plan["spaces"][0]["boundary_cm"][1][0],420)
-        after = self.invoke("get_design", {"project_id":self.fixture.project_id,
-                                           "project_key":self.fixture.key})
+        after = self.invoke("get_design", {"project_id":self.fixture.project_id})
         self.assertEqual(after["scope"],"room")
         self.assertEqual(after["project"]["revision"],3)
-        denied = self.invoke("get_design", {"project_id":self.fixture.project_id,
-                                            "project_key":"wrong-key"})
+        denied = self.invoke("get_design", {"project_id":self.fixture.project_id},owner="mcp-oauth:"+"b"*64)
         self.assertFalse(denied["ok"])
 
     @staticmethod
@@ -269,7 +308,7 @@ class UnifiedMCPProtocol(unittest.TestCase):
         self.assertEqual(saved["revision"], 1)
         self.assertNotIn(self.fixture.key, saved.get("viewer_url") or "")
         projection = self.invoke("get_scene", {
-            "project_id": self.fixture.project_id, "project_key": self.fixture.key})
+            "project_id": self.fixture.project_id})
         self.assertTrue(projection["ok"])
         self.assertEqual(projection["design_scope"], "project")
         self.assertEqual({r["function"] for r in projection["rooms"]},
@@ -277,7 +316,7 @@ class UnifiedMCPProtocol(unittest.TestCase):
         self.assertTrue(projection["validation"]["ok"])
         self.assertEqual(len(projection["validation"]["gates"]), 8)
         changed = self.invoke("edit_design", {
-            "project_id": self.fixture.project_id, "project_key": self.fixture.key,
+            "project_id": self.fixture.project_id,
             "expected_revision": 1,
             "operation": {
                 "kind": "set_room_finishes", "space_id": "gallery",
@@ -286,11 +325,11 @@ class UnifiedMCPProtocol(unittest.TestCase):
         self.assertTrue(changed["ok"], changed)
         self.assertEqual(changed["revision"], 2)
         edited = self.invoke("get_scene", {
-            "project_id": self.fixture.project_id, "project_key": self.fixture.key})
+            "project_id": self.fixture.project_id})
         gallery = next(r for r in edited["rooms"] if r["id"] == "gallery")
         self.assertEqual(gallery["surfaces"]["wall"]["color"], "#CCBB99")
         undone = self.invoke("undo_design", {
-            "project_id": self.fixture.project_id, "project_key": self.fixture.key,
+            "project_id": self.fixture.project_id,
             "expected_revision": 2})
         self.assertTrue(undone["ok"], undone)
         self.assertEqual(undone["revision"], 3)

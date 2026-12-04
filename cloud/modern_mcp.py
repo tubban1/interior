@@ -102,7 +102,7 @@ async def handle(request:Request,service)->JSONResponse:
             "supportedVersions":VERSIONS,
             "capabilities":{"tools":{},"resources":{},"prompts":{}},
             "instructions":"Interior provides nine design tools and bounded read-only catalog resources. "
-                           "Private design_key is never placed in URLs.",
+                           "Private project tools require OAuth in the unified registry; credentials never belong in URLs.",
             "ttlMs":3600000,"cacheScope":"public","_meta":META,
         }
         return JSONResponse({"jsonrpc":"2.0","id":id_,"result":result})

@@ -84,8 +84,9 @@ def read(project_id: str, project_key: str, base_url: str = "") -> dict:
 
 
 def edit(project_id: str, project_key: str, expected_revision: int,
-         operation: dict, retry_token: str | None = None, base_url: str = "") -> dict:
-    current = project_store.get(project_id, anonymous_key=project_key)
+         operation: dict, retry_token: str | None = None, base_url: str = "", *, owner_id=None) -> dict:
+    auth={"owner_id":owner_id} if owner_id is not None else {"anonymous_key":project_key}
+    current = project_store.get(project_id, **auth)
     # This independent preflight uses the current revision but never writes;
     # project_store.mutate then re-verifies expected_revision under the row lock.
     # Replayed idempotent edits are handled by project_store itself.
@@ -103,7 +104,7 @@ def edit(project_id: str, project_key: str, expected_revision: int,
                 "code": "DOOR_SWING_BLOCKED",
                 "doors": [x for x in swings["doors"] if not x["pass"]]}}
     saved = project_store.mutate(project_id, operation, expected_revision,
-                                 anonymous_key=project_key, idempotency_key=retry_token)
+                                 **auth, idempotency_key=retry_token)
     return summary(saved, base_url)
 
 
