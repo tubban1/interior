@@ -13,6 +13,9 @@ HANG_CLEARANCE_MOUNTS=('eave',)
 # greenhouse). They declare wall_stands_on_floor: without an explicit height_cm the solvers
 # then put the bbox bottom on the floor instead of the 150 cm hanging centre.
 FLOOR_STANDING_DATUMS=('base',)
+# Skirting boards (INT-B-400) hang from their back plane like other wall items, but their
+# bbox bottom belongs on the floor along the wall foot, not at the 150 cm hanging centre.
+FLOOR_STANDING_WALL_FAMILIES=('skirting',)
 def descriptor(entry):
     m=entry['metadata'];original=entry['contract']['metadata'];mount=m['mount']
     role=m['role'];roles={'dining','seating','sofa','storage','lighting','decor','other','bed','occasional_table','rug'}
@@ -26,6 +29,6 @@ def descriptor(entry):
     if face is not None and mode=='wall':meta['wall_face_depth_fraction']=face
     drop=(m.get('clearance_cm') or {}).get('下方')
     if mount in HANG_CLEARANCE_MOUNTS and mode=='host' and drop is not None:meta['hang_clearance_below_cm']=float(drop)
-    if mode=='wall' and raw.get('type')=='wall' and raw.get('datum') in FLOOR_STANDING_DATUMS and lo[2]==0:meta['wall_stands_on_floor']=True
+    if mode=='wall' and raw.get('type')=='wall' and ((raw.get('datum') in FLOOR_STANDING_DATUMS and lo[2]==0) or entry['contract']['family'] in FLOOR_STANDING_WALL_FAMILIES):meta['wall_stands_on_floor']=True
     return meta,[{'relation':relation,'description':description}]
 

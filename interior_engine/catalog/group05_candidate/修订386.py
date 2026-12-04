@@ -1,21 +1,35 @@
-"""活体绿篱屏：浅色实木种植槽 + 修剪成型的连续常绿绿篱。
+"""活体绿篱屏：浅色实木种植槽 + 修剪成平顶方块的连续常绿绿篱。
 
 A light oiled-ash planter trough (recessed plinth, three horizontal boards with V-joints, a
-rounded rim cap and a mulched soil surface below the rim) holds a row of evergreen shrubs at the
-contract plant spacing (round(width / 35 cm), at least three). Each shrub rises from a root flare in
-a small soil mound as a tapered, slightly leaning trunk that forks into two or three stems; the stems
-disappear into one continuous, clipped hedge body. The hedge is a dark, lumpy inner canopy (the
-shadowed depth seen through gaps) carrying a dense shell of individual leaves. Every leaf is a
-closed, ovate leaf blade with a pointed tip, a raised midrib, slightly curled margins and a gentle
-lengthwise arch; leaves come in four greens (mature, fresh, mid and light new growth near the top),
-and a few longer new shoots stand out of the clipped surface. The foliage starts a few centimetres above the rim,
-so only a short growth zone of trunks shows above the soil.
+rounded rim cap and a bark-mulch surface below the rim) holds a row of evergreen shrubs at the
+contract plant spacing (round(width / 35 cm), at least three). Each shrub rises from a root crown
+in a small mulch mound and splits low into four to six stems with side branches, which fan out
+along the row and grow up into one continuous hedge, so the short growth zone between the mulch
+and the foliage is full of branching wood rather than a few posts.
+
+The hedge is clipped to a flat-topped block: vertical faces with a slight batter (a little
+narrower at the top, as hedges are trimmed), square ends and rounded clipped edges. Inside it is
+a dark, shadowed foliage mass (a slightly lumpy rounded block with a dark leaf texture), the depth
+seen through gaps; over it lies a shell of individual leaves, about two leaf layers deep. Every
+leaf is a thin, closed blade (1-2 mm at the midrib, the two faces meet at the margin) with an
+ovate outline, a gentle lengthwise arch, a soft midrib fold and smooth shading. One leaf texture
+carries eight leaf drawings (four greens, two vein patterns) with midrib, curved lateral veins, a
+lighter margin and a slight mottle, plus a matching vein relief; each leaf's UVs are authored so it
+shows exactly one whole drawing. A few longer new shoots stand out of the clipped surface.
+
+Textures are generated here (numpy, nothing downloaded). The export bakes every material to one
+1024 px tile and cross-fades it with itself rolled by half a tile; every pattern here repeats
+every half tile, so it passes through unchanged. Leaf UVs are written to the exporter's
+"authored_m" layer, pre-compensated for the exporter's per-island offset, so every leaf lands on
+its drawing.
 
 All lengths are centimetres in the finished frame. They are mapped back through the contract
 calibration (the fit the runtime uses for edited parameters), so the default fit and the calibrated
 fit both land exactly on the contract box: the planter defines the X/Y extent and the hedge top is
 scaled to touch the contract height exactly.
 """
+import bisect
+import hashlib
 import math
 import random
 
@@ -26,17 +40,40 @@ WALL_IN_CM = 0.6         # board face sits this far inside the rim cap
 SOIL_DROP_CM = 4.5       # mulch surface below the rim top
 CORNER_CM = 1.5          # outer corner radius of the trough
 GRID_CM = 4.5            # vertex spacing along the trough (mulch relief resolution)
-LEAF_TRIS = 24
-LEAF_SHADES = (('deep_green', .42), ('fresh_green', .33), ('forest', .17), ('new_growth_leaf', .08))
+
+# clipped hedge (outer leaf surface) and the dark foliage mass inside it
+HEDGE_END_CM = 4.5       # hedge ends stand this far inside the trough ends
+HEDGE_SIDE_CM = 6.5      # long faces stand this far inside the trough faces
+HEDGE_BASE_CM = 3.5      # clipped underside above the rim top (the visible growth zone)
+HEDGE_TOP_GAP_CM = 3.0   # outer surface below the contract top before the final fit
+HEDGE_EDGE_R_CM = 6.5    # clipped edge radius
+BATTER = .06             # the hedge narrows by this share of its depth towards the top
+SHELL_CM = 3.2           # leaf shell depth: the dark mass sits this far inside the clipped surface
+CLIP_TOL_CM = 1.8       # leaves may stand this far out of the clipped surface
+LEAF_COVER = 2.1         # leaf area / clipped surface area
+LEAF_LEN_CM = (9.5, 13.5)
+LEAF_ASPECT = (.38, .46)
+LEAF_SPACING_CM = 2.3    # minimum distance between leaf bases (on the inner mass)
+
+# leaf texture: one 512 px cell (half the 1024 px export tile) holds 2 x 4 leaf drawings
+TEX_PX = 1024
+CELL_PX = 512
+SUB_W, SUB_H = 256, 128  # one leaf drawing
+DRAW_X0, DRAW_LEN = 8, 240
+DRAW_ASPECT = .42
+LEAF_STATIONS = (.04, .13, .28, .48, .68, .86)  # outline stations along the blade (mesh and drawing)
+LEAF_ROWS = ('deep', 'mid', 'fresh', 'new')  # texture row per green
+LEAF_SRGB = {'deep': '2f4c27', 'mid': '3c5e2f', 'fresh': '4d7336', 'new': '72974a'}
+LEAF_SHARE = (('deep', .36), ('mid', .31), ('fresh', .25), ('new', .08))
+LEAF_MAT = 'fresh_green'  # the contract's leaf slot default
 FINISH = {
-    'deep_green': ('3f6338', .52),
-    'fresh_green': ('6d9150', .50),
-    'forest': ('4f7346', .54),
-    'new_growth_leaf': ('8fb06a', .48),
-    'leaf_dark': ('263d24', .9),
-    'bark': ('6e5a47', .86),
+    LEAF_MAT: ('476b36', .56),
+    'leaf_dark': ('1b2a16', .9),
+    'bark': ('6b5846', .86),
     'soil': ('4a3a2c', .95),
 }
+# The export tile follows the first Noise node's scale (300 / scale metres); a bare node sets it.
+EXPORT_TILE_M = {'leaf_dark': .60, 'soil': .50}
 
 
 # ----------------------------------------------------------------------------- small vector helpers
@@ -65,11 +102,19 @@ def norm(a):
     return mul(a, 1 / length) if length > 1e-12 else (0., 0., 1.)
 
 
+def clamp(x, lo, hi):
+    return lo if x < lo else hi if x > hi else x
+
+
 class Part:
-    """Vertices (cm) and faces of one exported object; sharp lists vertex pairs kept crisp."""
+    """Vertices (cm) and faces of one exported object; sharp lists vertex pairs kept crisp.
+
+    uv/isl are only used by the leaf object: the target texture position of each vertex (in export
+    tile units) and the index of the leaf (mesh island) it belongs to."""
 
     def __init__(self, mat):
         self.mat, self.v, self.f, self.sharp, self.slot = mat, [], [], [], []
+        self.uv, self.isl = [], []
 
     def tri_count(self):
         return sum(len(f) - 2 for f in self.f)
@@ -227,49 +272,66 @@ def curve(p0, p1, bend, steps):
     return out
 
 
-# ----------------------------------------------------------------------------- hedge canopy body
-def canopy(W, D, zb, zt, rng):
-    """Clipped hedge body: a lumpy, rounded box (superellipsoid) along X."""
-    ax, ay = W / 2 - 5.5, D / 2 - 8.5
-    az, zc = (zt - zb) / 2, (zt + zb) / 2
-    e1, e2 = .42, .22
-    NU, NV = 26, 112
+# ----------------------------------------------------------------------------- clipped hedge body
+def close_cap(part, base, pts, nx, ny2, c, z, up):
+    """Close one rounded-rectangle ring (from ring()) with a centre line along X and end fans."""
+    N = len(pts)
+    a_end = ny2 + c
+    centre = {}
+    for k in range(a_end, a_end + nx + 1):
+        centre[k] = len(part.v)
+        part.v.append((pts[k][0], 0., z))
+    faces = []
+    for k in range(a_end, a_end + nx):
+        faces.append((base + k, base + k + 1, centre[k + 1], centre[k]))
+        faces.append((centre[k], centre[k + 1], base + (N - k - 1) % N, base + (N - k) % N))
+    chain = [(N - a_end + i) % N for i in range(2 * a_end + 1)]
+    faces += [(centre[a_end], base + chain[i], base + chain[i + 1]) for i in range(len(chain) - 1)]
+    chain = list(range(a_end + nx, N - a_end - nx + 1))
+    faces += [(centre[a_end + nx], base + chain[i], base + chain[i + 1]) for i in range(len(chain) - 1)]
+    if not up:
+        faces = [tuple(reversed(f)) for f in faces]
+    part.f += faces
 
-    def C(w, e):
-        c = math.cos(w)
-        return math.copysign(abs(c) ** e, c)
 
-    def S(w, e):
-        s = math.sin(w)
-        return math.copysign(abs(s) ** e, s)
+def block(hx, hy, zb, zt, rr, rng, step=4.0):
+    """Closed rounded block (flat top and underside, square ends, edges of radius rr) centred on
+    x = y = 0, narrowed towards the top by BATTER and gently lumpy, as a clipped hedge mass."""
+    nx = max(12, round(2 * (hx - rr) / step))
+    ny2 = max(2, round((hy - rr) / step))
+    c, arcs = 4, 4
+    prof = []
+    for k in range(arcs + 1):
+        a = math.pi / 2 * k / arcs
+        prof.append((rr * (1 - math.sin(a)), zb + rr * (1 - math.cos(a))))
+    side = zt - zb - 2 * rr
+    ns = max(2, round(side / step))
+    for k in range(1, ns):
+        prof.append((0., zb + rr + side * k / ns))
+    for k in range(arcs, -1, -1):
+        a = math.pi / 2 * k / arcs
+        prof.append((rr * (1 - math.sin(a)), zt - rr * (1 - math.cos(a))))
     part = Part('leaf_dark')
-    v = part.v
-    v.append((0., 0., zc - az))
-    for j in range(1, NU):
-        u = -math.pi / 2 + math.pi * j / NU
-        for k in range(NV):
-            w = 2 * math.pi * k / NV
-            v.append((ax * C(u, e1) * C(w, e2), ay * C(u, e1) * S(w, e2), zc + az * S(u, e1)))
-    v.append((0., 0., zc + az))
-    top = len(v) - 1
-    for k in range(NV):
-        k1 = (k + 1) % NV
-        part.f.append((0, 1 + k1, 1 + k))
-        part.f.append((top, 1 + (NU - 2) * NV + k, 1 + (NU - 2) * NV + k1))
-    for j in range(NU - 2):
-        a, b = 1 + j * NV, 1 + (j + 1) * NV
-        for k in range(NV):
-            k1 = (k + 1) % NV
+    rings = [ring(2 * hx, 2 * hy, inset, z, rr - inset, nx, ny2, c) for inset, z in prof]
+    N = len(rings[0])
+    for rr_pts in rings:
+        part.v += rr_pts
+    for j in range(len(rings) - 1):
+        a, b = j * N, (j + 1) * N
+        for k in range(N):
+            k1 = (k + 1) % N
             part.f.append((a + k, a + k1, b + k1, b + k))
-    # lumps along the outward normal
+    close_cap(part, 0, rings[0], nx, ny2, c, prof[0][1], False)
+    close_cap(part, (len(rings) - 1) * N, rings[-1], nx, ny2, c, prof[-1][1], True)
+    # batter, then shallow lumps along the normal (clipped, not sheared flat)
+    part.v = [(x, y * (1 - BATTER * (z - zb) / (zt - zb)), z) for x, y, z in part.v]
     normals = vertex_normals(part)
-    ph = [rng.uniform(0, 2 * math.pi) for _ in range(9)]
-    for i, p in enumerate(v):
+    ph = [rng.uniform(0, 2 * math.pi) for _ in range(6)]
+    for i, p in enumerate(part.v):
         x, y, z = p
-        h = (1.5 * math.sin(.105 * x + ph[0]) * math.sin(.13 * z + ph[1]) + 1.0 * math.sin(.21 * x + .17 * y + ph[2])
-             + .9 * math.sin(.29 * z - .23 * x + ph[3]) + .7 * math.sin(.47 * x + .41 * z + ph[4]) * math.sin(.5 * y + ph[5])
-             + .5 * math.sin(.83 * x + .2 * z + ph[6]) * math.sin(.77 * z - .3 * y + ph[7]) + .35 * math.sin(1.3 * x - 1.1 * z + ph[8]))
-        v[i] = add(p, mul(normals[i], h))
+        h = (.55 * math.sin(.07 * x + ph[0]) * math.sin(.11 * z + ph[1]) + .4 * math.sin(.16 * x + .2 * y + ph[2])
+             + .3 * math.sin(.27 * z - .19 * x + ph[3]) + .25 * math.sin(.41 * x + .37 * z + ph[4]) * math.sin(.5 * y + ph[5]))
+        part.v[i] = add(p, mul(normals[i], h))
     return part
 
 
@@ -290,47 +352,91 @@ def face_normal(v, f):
 
 
 # ----------------------------------------------------------------------------- leaves
-def leaf(part, base, d, up, length, width, rng):
-    """Closed ovate leaf blade: raised midrib, curled margins, arched along its length.
+def _shape(t):
+    return math.sin(math.pi * t ** .8) ** .75
 
-    Local frame: d along the blade, up out of its upper side, s = up x d to the right.
-    Top: base, 4 stations x (left, midrib, right), tip. The underside spans left to right."""
+
+LEAF_PROFILE = [(0., 0.)] + [(t, _shape(t)) for t in LEAF_STATIONS] + [(1., 0.)]
+
+
+def leaf_half(t):
+    """Outline half width (share of the blade width) at t along the blade: piecewise linear through
+    the mesh stations, so the texture drawing has exactly the mesh outline."""
+    t = clamp(t, 0., 1.)
+    for (t0, h0), (t1, h1) in zip(LEAF_PROFILE, LEAF_PROFILE[1:]):
+        if t <= t1:
+            return h0 + (h1 - h0) * (t - t0) / (t1 - t0)
+    return 0.
+
+
+def leaf_area(length, width):
+    area = 0.
+    for (t0, h0), (t1, h1) in zip(LEAF_PROFILE, LEAF_PROFILE[1:]):
+        area += (t1 - t0) * (h0 + h1) * .5
+    return area * length * width
+
+
+def leaf(part, base, d, up, length, width, rng, cell=None, mirror=1, index=0):
+    """Thin closed leaf blade: ovate outline, arched along its length, a soft fold at the midrib.
+
+    Local frame: d along the blade, up out of its upper side, s = up x d to the right. Top: base,
+    the LEAF_STATIONS x (left, midrib, right), tip; the underside spans left to right, so the blade is
+    1-2 mm thick at the midrib and the two faces meet at the margin. cell = (column, row) of the
+    leaf drawing in the texture; each vertex gets its texture position in export tile units."""
     s = cross(up, d)
-    stations = (.13, .34, .58, .80)
-    arch = rng.uniform(.04, .09) * length
-    droop = rng.uniform(.02, .07) * length
-    tw = rng.uniform(-.25, .25)
+    arch = rng.uniform(.04, .08) * length
+    droop = rng.uniform(.02, .05) * length
+    tw = rng.uniform(-.2, .2)
 
     def at(t, side):
-        half = .5 * width * (math.sin(math.pi * t ** .85) ** .9) * (1.06 - .12 * t)
+        half = .5 * width * leaf_half(t)
         lift = arch * 4 * t * (1 - t) - droop * t * t
         if side == 0:
-            off = .12 * width * (1 - .4 * t) + .25 * width * .1
-            return add(add(base, mul(d, t * length)), mul(up, lift + off * .35))
-        curl = .09 * width * (.4 + t)
-        twist = tw * side * half * .25
-        return add(add(add(base, mul(d, t * length)), mul(s, side * half)), mul(up, lift - curl + twist))
+            return add(add(base, mul(d, t * length)), mul(up, lift + .05 + .08 * (1 - t))), 0.
+        curl = .018 * width * (.3 + t)
+        twist = tw * side * half * .2
+        return add(add(add(base, mul(d, t * length)), mul(s, side * half)), mul(up, lift - curl + twist)), side * half
+    S = len(LEAF_STATIONS)
     i0 = len(part.v)
+    local = [(0., 0.)]
     part.v.append(base)
-    for t in stations:
-        part.v += [at(t, -1), at(t, 0), at(t, 1)]
+    B = i0
+    L, M, R = [], [], []
+    for k, t in enumerate(LEAF_STATIONS):
+        # the first and the last station have no midrib vertex: the blade is too narrow there for
+        # the fold to show, so the base and the tip close those strips (four triangles fewer)
+        for side, store in ((-1, L), (0, M), (1, R)):
+            if side == 0 and k in (0, S - 1):
+                store.append(None)
+                continue
+            p, y = at(t, side)
+            store.append(len(part.v))
+            part.v.append(p)
+            local.append((t, y))
+    T = len(part.v)
     part.v.append(add(add(base, mul(d, length)), mul(up, -droop)))
-    B, T = i0, i0 + 13
-    L = [i0 + 1 + 3 * k for k in range(4)]
-    M = [i0 + 2 + 3 * k for k in range(4)]
-    R = [i0 + 3 + 3 * k for k in range(4)]
+    local.append((1., 0.))
+    if cell is not None:
+        col, row = cell
+        ky = mirror * .5 * DRAW_ASPECT * DRAW_LEN / (.5 * width)
+        for t, y in local:
+            part.uv.append(((col * SUB_W + DRAW_X0 + DRAW_LEN * t) / TEX_PX, (row * SUB_H + SUB_H / 2 + y * ky) / TEX_PX))
+            part.isl.append(index)
     f = part.f
-    f += [(B, L[0], M[0]), (B, M[0], R[0])]
-    for k in range(3):
+    # top: fans from the second and the next-to-last midrib vertex close the base and the tip
+    # (every top triangle holds a raised midrib vertex, so no top face lies on the underside)
+    m, n = M[1], M[S - 2]
+    f += [(m, R[1], R[0]), (m, R[0], B), (m, B, L[0]), (m, L[0], L[1])]
+    for k in range(1, S - 2):
         f += [(L[k], L[k + 1], M[k + 1]), (L[k], M[k + 1], M[k]), (M[k], M[k + 1], R[k + 1]), (M[k], R[k + 1], R[k])]
-    f += [(L[3], T, M[3]), (M[3], T, R[3])]
+    f += [(n, L[-2], L[-1]), (n, L[-1], T), (n, T, R[-1]), (n, R[-1], R[-2])]
     f += [(B, R[0], L[0])]
-    for k in range(3):
+    for k in range(S - 1):
         f += [(L[k], R[k], R[k + 1]), (L[k], R[k + 1], L[k + 1])]
-    f += [(L[3], R[3], T)]
-    outline = [B] + L + [T]
-    part.sharp += list(zip(outline, outline[1:])) + list(zip([B] + R + [T], ([B] + R + [T])[1:]))
-    part.sharp += list(zip([B] + M + [T], ([B] + M + [T])[1:]))
+    f += [(L[-1], R[-1], T)]
+    # only the margin is crisp: top and underside meet there; the midrib fold stays smooth
+    for chain in ([B] + L + [T], [B] + R + [T]):
+        part.sharp += list(zip(chain, chain[1:]))
 
 
 # ----------------------------------------------------------------------------- whole model
@@ -345,30 +451,42 @@ def geometry(W, D, H, spacing):
         x = -W / 2 + (j + .5) * pitch + rng.uniform(-.06, .06) * pitch
         plants.append((x, rng.uniform(-2.0, 2.0)))
     trough, zs = planter(W, D, rng, plants)
-    zb, zt = P + 5.0, H - 5.5
-    core = canopy(W, D, zb, zt, rng)
 
-    # trunks, forks and stems (bark)
+    # clipped outer surface and the dark mass one leaf shell inside it
+    hx_o, hy_o = W / 2 - HEDGE_END_CM, D / 2 - HEDGE_SIDE_CM
+    zb_o, zt_o = P + HEDGE_BASE_CM, H - HEDGE_TOP_GAP_CM
+    hx_c, hy_c = hx_o - SHELL_CM, hy_o - SHELL_CM
+    zb_c, zt_c = zb_o + SHELL_CM, zt_o - SHELL_CM
+    core = block(hx_c, hy_c, zb_c, zt_c, max(2.0, HEDGE_EDGE_R_CM - SHELL_CM), rng, step=5.0)
+    in_x, in_y = W / 2 - RIM_W_CM - .6, D / 2 - RIM_W_CM - .6
+
+    # root crowns splitting low into four to six stems with side branches (bark)
     bark = Part('bark')
     for x, y in plants:
-        lean = (rng.uniform(-1.2, 1.2), rng.uniform(-.8, .8), 0)
-        r0 = rng.uniform(1.55, 1.85)
-        fork = (x + lean[0], y + lean[1], zs + rng.uniform(4.5, 6.0))
-        tube(bark, [((x, y, zs - 4.0), r0 * 1.15), ((x, y, zs + .2), r0 * 1.25), ((x + lean[0] * .3, y + lean[1] * .3, zs + 1.6), r0),
-                    (fork, r0 * .86)], 9)
-        stems = rng.choice((2, 3, 3))
+        r0 = rng.uniform(1.5, 1.8)
+        crown = (x + rng.uniform(-.6, .6), y + rng.uniform(-.5, .5), zs + rng.uniform(2.0, 3.0))
+        tube(bark, [((x, y, zs - 4.0), r0 * 1.15), ((x, y, zs + .2), r0 * 1.25),
+                    (((x + crown[0]) / 2, (y + crown[1]) / 2, zs + 1.2), r0), (crown, r0 * .9)], 9)
+        stems = rng.choice((4, 5, 5, 6))
+        phase = rng.uniform(0, 2 * math.pi)
         for k in range(stems):
-            a = 2 * math.pi * (k + rng.uniform(-.2, .2)) / stems + rng.uniform(0, 2 * math.pi)
-            spread = rng.uniform(5, 11)
-            end = (x + spread * math.cos(a) * 1.3, y + spread * math.sin(a) * .5, zb + rng.uniform(10, 16))
-            start = add(fork, (0, 0, -1.5))
-            bend = (spread * .25 * math.cos(a), spread * .25 * math.sin(a), 0)
-            pts = curve(start, end, bend, 4)
-            rr = r0 * rng.uniform(.62, .72)
-            tube(bark, [(p, rr * (1 - .45 * i / 4)) for i, p in enumerate(pts)], 7)
+            a = phase + 2 * math.pi * (k + rng.uniform(-.25, .25)) / stems
+            sx, sy = math.cos(a) * rng.uniform(5, 14), math.sin(a) * rng.uniform(2, 6)
+            end = (clamp(x + sx, -(hx_c - 3), hx_c - 3), clamp(y + sy, -(hy_c - 2.5), hy_c - 2.5), zb_c + rng.uniform(7, 15))
+            start = add(crown, (0, 0, -1.2))
+            pts = curve(start, end, (sx * .3, sy * .3, 0), 5)
+            rr = r0 * rng.uniform(.46, .58)
+            tube(bark, [(p, rr * (1 - .5 * i / 5)) for i, p in enumerate(pts)], 7)
+            if rng.random() < .75:
+                q0 = pts[3]
+                q1 = (clamp(q0[0] + sx * .5 + rng.uniform(-3, 3), -(hx_c - 2), hx_c - 2),
+                      clamp(q0[1] + sy * .6 + rng.uniform(-2, 2), -(hy_c - 2), hy_c - 2), max(q0[2], zb_c) + rng.uniform(6, 11))
+                q0 = add(q0, mul(norm(sub(q1, q0)), -.3))
+                tube(bark, [(p, rr * .5 * (1 - .45 * i / 3)) for i, p in enumerate(curve(q0, q1, (0, 0, -1.0), 3))], 6)
 
-    # leaf placement over the canopy surface (area weighted, with a minimum spacing)
+    # leaf placement over the dark mass (area weighted, minimum spacing between leaf bases)
     tris = []
+    cx_lim = max(0., hx_c - hy_c)
     for f in core.f:
         for i in range(1, len(f) - 1):
             a, b, c = core.v[f[0]], core.v[f[i]], core.v[f[i + 1]]
@@ -377,116 +495,135 @@ def geometry(W, D, H, spacing):
             if area < 1e-9:
                 continue
             nn = norm(nrm)
-            weight = area * (.55 if nn[2] < -.6 else 1.0)
+            m = mul(add(add(a, b), c), 1 / 3)
+            axis = (clamp(m[0], -cx_lim, cx_lim), 0., clamp(m[2], zb_c + hy_c, zt_c - hy_c))
+            if dot(nn, sub(m, axis)) < 0:
+                nn = mul(nn, -1)
+            # the clipped top, the square ends and the clipped edges get as many leaves per area as
+            # the long faces (the mass is smaller there than the clipped surface, and edge leaves are
+            # often rejected by the clip test); the underside fewer
+            weight = area * (.3 if nn[2] < -.6 else 2.6 if abs(nn[0]) > .5 else 1.6 if nn[2] > .5 else 1.0)
             tris.append((a, b, c, nn, weight))
     total = sum(t[4] for t in tris)
     cum, acc = [], 0.
     for t in tris:
         acc += t[4]
         cum.append(acc)
-    target = int(total * .058)
-    spacing_min = 2.3
-    cell = spacing_min
+    outer = 2 * (2 * hx_o) * (zt_o - zb_o) + 2 * (2 * hy_o) * (zt_o - zb_o) + (2 * hx_o) * (2 * hy_o)
+    mean_len, mean_asp = sum(LEAF_LEN_CM) / 2, sum(LEAF_ASPECT) / 2
+    target = int(LEAF_COVER * outer / leaf_area(mean_len, mean_len * mean_asp))
+    cell = LEAF_SPACING_CM
     grid = {}
-    shades = {name: Part(name) for name, _ in LEAF_SHADES}
-    up_axis = (0., 0., 1.)
+    leaves = Part(LEAF_MAT)
     xlim, ylim = W / 2 - .4, D / 2 - .4
-    rim_x, rim_y = W / 2 - RIM_W_CM - .4, D / 2 - RIM_W_CM - .4
 
     def fits(pts):
         for p in pts:
             if abs(p[0]) > xlim or abs(p[1]) > ylim:
                 return False
-            if p[2] < P + .4 and (abs(p[0]) > rim_x or abs(p[1]) > rim_y):
+            if p[2] < P + .4 and (abs(p[0]) > in_x or abs(p[1]) > in_y):
                 return False
-            if p[2] < zs + 2.5:
+            if p[2] < zs + 3.0:
                 return False
         return True
 
-    def shade_for(z):
+    def tone(z):
         roll = rng.random()
-        if z > zt - 10 and roll < .22:
-            return 'new_growth_leaf'
+        if z > zt_o - 12 and roll < .25:
+            return 'new'
         acc2 = 0.
-        for name, share in LEAF_SHADES:
+        for name, share in LEAF_SHARE:
             acc2 += share
             if roll < acc2:
                 return name
-        return LEAF_SHADES[0][0]
+        return LEAF_SHARE[0][0]
 
-    def place_leaf(base, d, up, length, width):
+    count = [0]
+    zm, hz_o = (zb_o + zt_o) / 2, (zt_o - zb_o) / 2
+    rr_o = HEDGE_EDGE_R_CM
+
+    def clipped(p):
+        """Signed distance (cm) outside the clipped hedge surface (rounded block with batter)."""
+        frac = clamp((p[2] - zb_o) / (zt_o - zb_o), 0., 1.)
+        q = (abs(p[0]) - (hx_o - rr_o), abs(p[1]) / (1 - BATTER * frac) - (hy_o - rr_o), abs(p[2] - zm) - (hz_o - rr_o))
+        out = math.sqrt(sum(max(c, 0.) ** 2 for c in q))
+        return out + min(max(q), 0.) - rr_o
+
+    def place_leaf(base, d, up, length, width, shade, clip=True):
         tmp = Part('tmp')
-        leaf(tmp, base, d, up, length, width, rng)
+        cellpos = (rng.randrange(2), LEAF_ROWS.index(shade))
+        leaf(tmp, base, d, up, length, width, rng, cellpos, rng.choice((-1, 1)), count[0])
         if not fits(tmp.v):
             return False
-        part = shades[shade_for(base[2])]
-        off = len(part.v)
-        part.v += tmp.v
-        part.f += [tuple(i + off for i in f) for f in tmp.f]
-        part.sharp += [(a + off, b + off) for a, b in tmp.sharp]
+        if clip and max(clipped(q) for q in tmp.v) > CLIP_TOL_CM:
+            return False
+        off = len(leaves.v)
+        leaves.v += tmp.v
+        leaves.f += [tuple(i + off for i in f) for f in tmp.f]
+        leaves.sharp += [(a + off, b + off) for a, b in tmp.sharp]
+        leaves.uv += tmp.uv
+        leaves.isl += tmp.isl
+        count[0] += 1
         return True
 
-    import bisect
+    up_axis = (0., 0., 1.)
     placed, tries = 0, 0
-    while placed < target and tries < target * 6:
+    while placed < target and tries < target * 8:
         tries += 1
-        pick = bisect.bisect_left(cum, rng.random() * total)
-        a, b, c, nn, _ = tris[min(pick, len(tris) - 1)]
+        pick = min(bisect.bisect_left(cum, rng.random() * total), len(tris) - 1)
+        a, b, c, nn, _ = tris[pick]
         r1, r2 = rng.random(), rng.random()
         if r1 + r2 > 1:
             r1, r2 = 1 - r1, 1 - r2
         p = add(a, add(mul(sub(b, a), r1), mul(sub(c, a), r2)))
         key = (int(p[0] // cell), int(p[1] // cell), int(p[2] // cell))
-        close = False
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for dz in (-1, 0, 1):
-                    for q in grid.get((key[0] + dx, key[1] + dy, key[2] + dz), ()):
-                        if dot(sub(p, q), sub(p, q)) < spacing_min ** 2:
-                            close = True
-                            break
-        if close:
+        if any(dot(sub(p, q), sub(p, q)) < cell * cell
+               for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+               for q in grid.get((key[0] + dx, key[1] + dy, key[2] + dz), ())):
             continue
-        # random tangent with an upward bias, tilted out of the surface
-        rv = norm((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
-        upt = sub(up_axis, mul(nn, dot(up_axis, nn)))
-        t = sub(rv, mul(nn, dot(rv, nn)))
-        t = norm(add(norm(t), mul(upt, .7)))
-        phi = math.radians(rng.uniform(6, 32))
-        d = norm(add(mul(t, math.cos(phi)), mul(nn, math.sin(phi))))
-        up0 = norm(sub(nn, mul(d, dot(nn, d))))
-        roll = math.radians(rng.uniform(-32, 32))
-        up = norm(add(mul(up0, math.cos(roll)), mul(cross(d, up0), math.sin(roll))))
-        base = add(p, mul(nn, rng.uniform(-.9, .5)))
-        length = rng.uniform(9.0, 12.5)
-        if place_leaf(base, d, up, length, length * rng.uniform(.38, .46)):
-            grid.setdefault(key, []).append(p)
-            placed += 1
+        for attempt in range(4):  # near the clipped edges a leaf may need another heading
+            rv = norm((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+            t = norm(sub(rv, mul(nn, dot(rv, nn))))
+            if abs(nn[2]) < .6 and attempt < 2:  # sides: shoots grow upwards before they are clipped
+                upt = sub(up_axis, mul(nn, dot(up_axis, nn)))
+                t = norm(add(t, mul(upt, .7)))
+            length = rng.uniform(*LEAF_LEN_CM)
+            off_n = rng.uniform(.5, 2.4)
+            reach = (SHELL_CM + CLIP_TOL_CM - off_n) / length
+            phi = math.radians(rng.uniform(6, max(7., min(32., math.degrees(math.asin(clamp(reach, .1, 1.)))))))
+            d = norm(add(mul(t, math.cos(phi)), mul(nn, math.sin(phi))))
+            up0 = norm(sub(nn, mul(d, dot(nn, d))))
+            roll = math.radians(rng.uniform(-18, 18))
+            up = norm(add(mul(up0, math.cos(roll)), mul(cross(d, up0), math.sin(roll))))
+            base = add(p, mul(nn, off_n))
+            if place_leaf(base, d, up, length, length * rng.uniform(*LEAF_ASPECT), tone(base[2])):
+                grid.setdefault(key, []).append(p)
+                placed += 1
+                break
 
-    # longer new shoots standing out of the clipped surface, mostly on top and the long faces
-    shoots = round(W * .2)
+    # a few longer new shoots standing out of the clipped top and upper faces
+    shoots = max(6, round(W * .06))
     made = 0
-    used = set()  # one shoot per canopy triangle: two shoots there would share a coincident base cap
-    for _ in range(shoots * 8):
+    used = set()  # one shoot per triangle of the mass
+    for _ in range(shoots * 10):
         if made >= shoots:
             break
         pick = min(bisect.bisect_left(cum, rng.random() * total), len(tris) - 1)
         a, b, c, nn, _ = tris[pick]
-        if nn[2] < -.3 or pick in used:
+        if pick in used or nn[2] < -.1 or a[2] < (zb_c + zt_c) / 2:
             continue
         p = add(a, mul(add(sub(b, a), sub(c, a)), .33))
-        reach = rng.uniform(4, 9)
-        dirn = norm(add(nn, (rng.uniform(-.4, .4), rng.uniform(-.25, .25), rng.uniform(.3, .9))))
+        reach = rng.uniform(5, 9)
+        dirn = norm(add(nn, (rng.uniform(-.4, .4), rng.uniform(-.25, .25), rng.uniform(.4, .9))))
         tip = add(p, mul(dirn, reach))
         start = sub(p, mul(nn, 2.0))
         if not fits([tip, add(tip, (0, 0, 3))]):
             continue
         twig = Part('bark')
-        tube(twig, [(start, .3), (p, .24), (add(p, mul(dirn, reach * .55)), .17), (tip, .1)], 5)
-        ok = True
-        tmp_leaves = []
+        tube(twig, [(start, .32), (p, .26), (add(p, mul(dirn, reach * .55)), .18), (tip, .11)], 5)
+        specs = []
         side = 1
-        for k, t in enumerate((.45, .7, .9, 1.0)):
+        for t in (.4, .62, .82, 1.0):
             q = add(p, mul(dirn, reach * t))
             s = norm(cross(dirn, (0, 0, 1)) if abs(dirn[2]) < .95 else (1, 0, 0))
             if t < 1:
@@ -496,40 +633,289 @@ def geometry(W, D, H, spacing):
                 d = dirn
             up = sub((0, 0, 1), mul(d, dot((0, 0, 1), d)))
             up = norm(up) if dot(up, up) > .04 else norm(cross(s, d))
-            length = rng.uniform(5.5, 7.5) if t > .8 else rng.uniform(6.5, 8.5)
-            tmp_leaves.append((q, d, up, length, length * rng.uniform(.38, .44)))
-        for args in tmp_leaves:
-            tl = Part('tmp')
-            leaf(tl, *args, rng)
-            if not fits(tl.v):
-                ok = False
-                break
-        if not ok:
+            length = rng.uniform(6.0, 8.0) if t > .8 else rng.uniform(7.0, 9.5)
+            specs.append((q, d, up, length, length * rng.uniform(.38, .44)))
+        trial = Part('tmp')
+        for args in specs:
+            leaf(trial, *args, rng)
+        if not fits(trial.v) or max(q[2] for q in trial.v + twig.v) > zt_o + HEDGE_TOP_GAP_CM:
             continue
         off = len(bark.v)
         bark.v += twig.v
         bark.f += [tuple(i + off for i in f) for f in twig.f]
-        for args in tmp_leaves:
-            q, d, up, length, width = args
-            part = shades['new_growth_leaf' if rng.random() < .55 else 'fresh_green']
-            leaf(part, q, d, up, length, width, rng)
+        for args in specs:
+            place_leaf(*args, 'new' if rng.random() < .6 else 'fresh', clip=False)
         used.add(pick)
         made += 1
 
     # the hedge top touches the contract height exactly
-    foliage = [core] + list(shades.values())
+    foliage = [core, leaves]
     top = max(p[2] for part in foliage + [bark] for p in part.v)
-    k = (H - zb) / (top - zb)
+    k = (H - zb_o) / (top - zb_o)
 
     def zmap(p):
-        return p if p[2] <= zb else (p[0], p[1], zb + (p[2] - zb) * k)
+        return p if p[2] <= zb_o else (p[0], p[1], zb_o + (p[2] - zb_o) * k)
     for part in foliage + [bark]:
         part.v = [zmap(p) for p in part.v]
-    return {'trough': trough, 'core': core, 'bark': bark, 'leaves': shades, 'plants': plants, 'zs': zs,
+    return {'trough': trough, 'core': core, 'bark': bark, 'leaves': leaves, 'plants': plants, 'zs': zs,
             'placed': placed, 'target': target, 'shoots': made, 'k': k}
 
 
+# ----------------------------------------------------------------------------- textures (numpy)
+def _lin(hexcode):
+    s = [int(hexcode[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in s]
+
+
+def _to_srgb(a):
+    import numpy as np
+    a = np.clip(a, 0, 1)
+    return np.where(a <= .0031308, a * 12.92, 1.055 * np.power(a, 1 / 2.4) - .055)
+
+
+def _smooth(x, e0, e1):
+    import numpy as np
+    t = np.clip((x - e0) / (e1 - e0), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def _waves(rng, n, kmin, kmax, count, stretch=(1., 1.)):
+    """Sum of sinusoids with whole periods across n pixels (periodic), unit standard deviation."""
+    import numpy as np
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    out = np.zeros((n, n), np.float32)
+    for _ in range(count):
+        while True:
+            kx, ky = int(rng.integers(-kmax, kmax + 1) * stretch[0]), int(rng.integers(-kmax, kmax + 1) * stretch[1])
+            if kmin <= math.hypot(kx, ky) <= kmax * max(stretch):
+                break
+        out += np.sin(2 * math.pi * (kx * x + ky * y) / n + rng.uniform(0, 2 * math.pi)).astype(np.float32)
+    return out / max(float(out.std()), 1e-6)
+
+
+def leaf_maps():
+    """One 512 px cell of 2 x 4 leaf drawings (rows: deep, mid, fresh, light new growth; columns: two
+    vein patterns), tiled 2 x 2. Returns (sRGB colour, height) arrays of TEX_PX square."""
+    import numpy as np
+    rng = np.random.default_rng(3861)
+    n = CELL_PX
+    Y, X = np.mgrid[0:n, 0:n].astype(np.float32) + .5
+    col = (X // SUB_W).astype(int)
+    row = (Y // SUB_H).astype(int)
+    lx = X - col * SUB_W
+    ly = Y - row * SUB_H - SUB_H / 2
+    t = (lx - DRAW_X0) / DRAW_LEN
+    tc = np.clip(t, 0, 1)
+    ts = np.array([p[0] for p in LEAF_PROFILE], np.float32)
+    hs = np.array([p[1] for p in LEAF_PROFILE], np.float32)
+    half = .5 * DRAW_ASPECT * DRAW_LEN * np.interp(tc, ts, hs)
+    inside = (t >= 0) & (t <= 1) & (np.abs(ly) <= half)
+    s = np.clip(np.abs(ly) / np.maximum(half, .5), 0, 1)
+    base = np.array([_lin(LEAF_SRGB[r]) for r in LEAF_ROWS], np.float32)[row]
+    spacing = np.where(col == 0, 17.0, 21.0)
+    slant = np.where(col == 0, 1.0, 1.25)
+    phase = (tc * DRAW_LEN - slant * np.abs(ly) * (1 + .35 * s)) / spacing
+    dist = (phase - np.round(phase)) * spacing / np.sqrt(1 + slant * slant)
+    fade = _smooth(s, .07, .16) * (1 - _smooth(s, .72, .93)) * _smooth(tc, .03, .1) * (1 - _smooth(tc, .86, .96))
+    vein = np.exp(-(dist / 1.0) ** 2) * fade * inside
+    width = .7 + 1.3 * (1 - tc)
+    mid = np.exp(-(ly / width) ** 2) * inside * (tc < .985)
+    mottle = _waves(rng, n, 2, 9, 14)
+    pucker = _waves(rng, n, 14, 30, 18)
+    fine = rng.standard_normal((n, n)).astype(np.float32)
+    rim = np.exp(-(((1 - s) * half) / 1.4) ** 2) * inside
+    # blade tone: lighter along the midrib, darker towards the margin and the base, a warmer or a
+    # cooler cast per vein pattern, a soft mottle; veins are pale and the tissue between them is
+    # slightly puckered (darker just beside each vein)
+    cast = np.where(col == 0, 1.0, -1.0)[..., None] * np.array([.035, .01, -.03], np.float32)
+    c = base * (1 + cast) * (1 + .16 * (1 - s * s) - .10 * (1 - _smooth(tc, .0, .25)))[..., None]
+    c = c * (1 + .06 * mottle + .015 * fine)[..., None]
+    beside = np.exp(-((np.abs(dist) - 2.2) / 1.6) ** 2) * fade * inside
+    c = c * (1 - .07 * beside)[..., None]
+    vein_col = base * 1.7 + np.array([.016, .02, 0.], np.float32)
+    mid_col = base * 1.9 + np.array([.03, .035, .004], np.float32)
+    c = c + (vein_col - c) * (.7 * vein)[..., None]
+    c = c + (mid_col - c) * (.75 * mid)[..., None]
+    c = c * (1 + .10 * rim)[..., None]
+    c = c + np.array([.015, .012, 0.], np.float32) * (np.exp(-tc / .04) * inside)[..., None]
+    outside = base * (.96 + .03 * mottle)[..., None]
+    c = np.where(inside[..., None], c, outside)
+    h = np.where(inside, .5 - .30 * mid - .14 * vein + .03 * pucker * fade + .03 * rim, .5)
+    return np.tile(_to_srgb(c), (2, 2, 1)), np.tile(np.clip(h, 0, 1), (2, 2))
+
+
+def _stamp(img, cy, cx, mask_fn, size, apply):
+    """Apply a shape centred at (cy, cx) on a periodic image (wraps at the borders)."""
+    import numpy as np
+    n = img.shape[0]
+    r = int(size) + 2
+    rows = (np.arange(int(cy) - r, int(cy) + r + 1)) % n
+    cols = (np.arange(int(cx) - r, int(cx) + r + 1)) % n
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1].astype(np.float32)
+    yy += int(cy) - cy
+    xx += int(cx) - cx
+    m = mask_fn(yy, xx)
+    sl = np.ix_(rows, cols)
+    img[sl] = apply(img[sl], m)
+
+
+def _blade(yy, xx, ang, length, aspect, grow=0.):
+    """Soft ovate leaf/chip mask (0..1) in a local window; grow widens it (for drop shadows)."""
+    import numpy as np
+    u = xx * math.cos(ang) + yy * math.sin(ang)
+    w = -xx * math.sin(ang) + yy * math.cos(ang)
+    t = u / length + .5
+    tc = np.clip(t, 0, 1)
+    half = .5 * aspect * length * np.clip(np.sin(math.pi * tc ** .8), 0, 1) ** .75 + grow
+    inside = np.clip((half - np.abs(w)) / 1.2, 0, 1) * np.clip(np.minimum(t, 1 - t) * length / 1.2 + grow / 1.2, 0, 1)
+    return inside, u, w, half
+
+
+def shadow_foliage_map():
+    """Dark interior foliage: overlapping leaf silhouettes in deep greens over shadow (512 px cell)."""
+    import numpy as np
+    rng = np.random.default_rng(3862)
+    n = CELL_PX
+    c = np.empty((n, n, 3), np.float32)
+    c[:] = _lin('0c130a')
+    c *= (1 + .15 * _waves(rng, n, 2, 8, 10))[..., None]
+    greens = [_lin(h) for h in ('172512', '1d2e16', '24371b', '2a4020', '314a27', '1e2b17')]
+    for _ in range(150):
+        cy, cx = rng.uniform(0, n), rng.uniform(0, n)
+        ang, length, asp = rng.uniform(0, 2 * math.pi), rng.uniform(140, 220), rng.uniform(.36, .46)
+        colour = np.array(greens[int(rng.integers(len(greens)))], np.float32) * rng.uniform(.7, 1.1)
+        size = length * .55
+
+        def shade(region, m, ang=ang, length=length, asp=asp):
+            sh, _, _, _ = _blade(*m, ang, length, asp, grow=4.0)
+            return region * (1 - .45 * sh)[..., None]
+        _stamp(c, cy, cx, lambda yy, xx: (yy, xx), size, shade)
+
+        def draw(region, m, ang=ang, length=length, asp=asp, colour=colour):
+            ins, u, w, half = _blade(*m, ang, length, asp)
+            lit = colour * (1 + .12 * np.clip(1 - np.abs(w) / np.maximum(half, .5), 0, 1))[..., None]
+            lit = lit * (1 + .25 * np.exp(-(w / 1.1) ** 2) * (np.abs(u) < .45 * length))[..., None]
+            return region + (lit - region) * ins[..., None]
+        _stamp(c, cy, cx, lambda yy, xx: (yy, xx), size, draw)
+    # deep inside a clipped hedge little light arrives: the gaps read as shade, not as a green body
+    return np.tile(_to_srgb(c * .55), (2, 2, 1))
+
+
+def mulch_map():
+    """Bark-mulch chips (about 0.7-2.7 cm) and crumbly soil between them (512 px cell)."""
+    import numpy as np
+    rng = np.random.default_rng(3863)
+    n = CELL_PX
+    c = np.empty((n, n, 3), np.float32)
+    c[:] = _lin('2e2219')
+    c *= (1 + .18 * _waves(rng, n, 3, 12, 12) + .10 * rng.standard_normal((n, n)).astype(np.float32))[..., None]
+    browns = [_lin(h) for h in ('6e4c33', '7d573a', '5b3e2a', '8a6a4a', '6a6052', '4f3726', '957552', '74533a')]
+    for _ in range(1300):
+        cy, cx = rng.uniform(0, n), rng.uniform(0, n)
+        ang, length, asp = rng.uniform(0, 2 * math.pi), rng.uniform(8, 52) * rng.uniform(.6, 1.), rng.uniform(.2, .55)
+        colour = np.array(browns[int(rng.integers(len(browns)))], np.float32) * rng.uniform(.8, 1.15)
+        fib = rng.uniform(2.5, 4.5)
+        ph = rng.uniform(0, 2 * math.pi)
+        size = length * .6
+
+        def shade(region, m, ang=ang, length=length, asp=asp):
+            sh, _, _, _ = _chip(*m, ang, length, asp, 2.5)
+            return region * (1 - .5 * sh)[..., None]
+        _stamp(c, cy, cx, lambda yy, xx: (yy, xx), size, shade)
+
+        def draw(region, m, ang=ang, length=length, asp=asp, colour=colour, fib=fib, ph=ph):
+            ins, u, w, half = _chip(*m, ang, length, asp, 0.)
+            streak = 1 + .10 * np.sin(2 * math.pi * w / fib + ph) + .05 * np.sin(2 * math.pi * w / (fib * .43) + 2 * ph)
+            edge = 1 - .22 * np.clip(1 - (half - np.abs(w)) / 2.0, 0, 1)
+            lit = colour * (streak * edge)[..., None]
+            return region + (lit - region) * ins[..., None]
+        _stamp(c, cy, cx, lambda yy, xx: (yy, xx), size, draw)
+    return np.tile(_to_srgb(c), (2, 2, 1))
+
+
+def _chip(yy, xx, ang, length, asp, grow):
+    """Elongated, blunt-ended mulch chip mask (superellipse)."""
+    import numpy as np
+    u = xx * math.cos(ang) + yy * math.sin(ang)
+    w = -xx * math.sin(ang) + yy * math.cos(ang)
+    a, b = length / 2 + grow, asp * length / 2 + grow
+    th = np.arctan2(w / b, u / a)
+    jag = 1 + .16 * np.sin(3 * th + length) + .09 * np.sin(5 * th + 23 * asp) + .05 * np.sin(9 * th + length * .7)
+    r = ((np.abs(u) / a) ** 2.4 + (np.abs(w) / b) ** 1.8) * jag
+    ins = np.clip((1 - r) * 4, 0, 1)
+    half = b * np.clip(1 - (np.abs(u) / a) ** 2.4, 0, 1) ** (1 / 1.8)
+    return ins, u, w, half
+
+
+def bark_map():
+    """Grey-brown young bark: fine streaks along the stem (U) and small pale lenticels (512 px cell)."""
+    import numpy as np
+    rng = np.random.default_rng(3864)
+    n = CELL_PX
+    c = np.empty((n, n, 3), np.float32)
+    c[:] = _lin('665343')
+    streak = _waves(rng, n, 6, 40, 24, stretch=(.08, 1.))
+    c *= (1 + .13 * streak + .05 * _waves(rng, n, 2, 6, 8) + .04 * rng.standard_normal((n, n)).astype(np.float32))[..., None]
+    pale = np.array(_lin('a39079'), np.float32)
+    for _ in range(140):
+        cy, cx = rng.uniform(0, n), rng.uniform(0, n)
+        ln, wd = rng.uniform(5, 10), rng.uniform(1.4, 2.4)
+
+        def draw(region, m, ln=ln, wd=wd):
+            yy, xx = m
+            ins = np.clip(1 - (xx / wd) ** 2 - (yy / ln) ** 2, 0, 1) ** .5
+            return region + (pale - region) * (.7 * ins)[..., None]
+        _stamp(c, cy, cx, lambda yy, xx: (yy, xx), ln, draw)
+    return np.tile(_to_srgb(c), (2, 2, 1))
+
+
 # ----------------------------------------------------------------------------- Blender side
+def _image(name, pixels, data):
+    import bpy
+    import numpy as np
+    old = bpy.data.images.get(name)
+    if old:
+        bpy.data.images.remove(old)
+    size = pixels.shape[0]
+    tex = np.ones((size, size, 4), np.float32)
+    tex[:, :, :3] = pixels if pixels.ndim == 3 else pixels[:, :, None]
+    img = bpy.data.images.new(name, width=size, height=size, alpha=False, is_data=data)
+    if data:
+        img.colorspace_settings.name = 'Non-Color'
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
+    return img
+
+
+def _textured(b, key, colour, height=None, bump=(.3, .001), rough=.6, specular=.4):
+    """The material made by the builder for key, with an image base colour (and image relief)."""
+    mat = b.material(key)
+    nt = mat.node_tree
+    p = next(nd for nd in nt.nodes if nd.type == 'BSDF_PRINCIPLED')
+    node = nt.nodes.new('ShaderNodeTexImage')
+    node.image = _image('Texture_' + key, colour, False)
+    node.extension = 'REPEAT'
+    nt.links.new(node.outputs['Color'], p.inputs['Base Color'])
+    if height is not None:
+        hnode = nt.nodes.new('ShaderNodeTexImage')
+        hnode.image = _image('Relief_' + key, height, True)
+        hnode.extension = 'REPEAT'
+        bn = nt.nodes.new('ShaderNodeBump')
+        bn.inputs['Strength'].default_value = bump[0]
+        if 'Distance' in bn.inputs:
+            bn.inputs['Distance'].default_value = bump[1]
+        nt.links.new(hnode.outputs['Color'], bn.inputs['Height'])
+        nt.links.new(bn.outputs['Normal'], p.inputs['Normal'])
+    if key in EXPORT_TILE_M:
+        noise = nt.nodes.new('ShaderNodeTexNoise')
+        noise.label = 'export tile size'
+        noise.inputs['Scale'].default_value = 300.0 / EXPORT_TILE_M[key]
+    p.inputs['Roughness'].default_value = rough
+    if 'Specular IOR Level' in p.inputs:
+        p.inputs['Specular IOR Level'].default_value = specular
+    return mat
+
+
 def build(n, b):
     from .geometry import FORM_PBR
     from .finishes import finish_material
@@ -548,11 +934,16 @@ def build(n, b):
     for key, (colour, rough) in FINISH.items():
         FORM_PBR[key] = {'sRGB': colour, 'roughness': rough}
     finish_material('oiled_ash', b.material)
+    colour, height = leaf_maps()
+    _textured(b, LEAF_MAT, colour, height, bump=(.35, .0008), rough=FINISH[LEAF_MAT][1], specular=.22)
+    _textured(b, 'leaf_dark', shadow_foliage_map(), rough=FINISH['leaf_dark'][1], specular=.25)
+    _textured(b, 'soil', mulch_map(), rough=FINISH['soil'][1], specular=.3)
+    _textured(b, 'bark', bark_map(), rough=FINISH['bark'][1], specular=.3)
     g = geometry(W, D, H, spacing)
 
     def emit(name, part, recalc, smooth, extra=()):
         # Bulk creation (foreach_set) instead of per-loop Python: the factory replaces every UV
-        # layer with its own box projection before export, so no UVs are authored here.
+        # layer with its own box projection before export, except an "authored_m" layer.
         import bpy
         import bmesh
         from array import array
@@ -583,10 +974,39 @@ def build(n, b):
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
         b.objects.append(ob)
+        if part.uv:
+            author_leaf_uv(ob, part)
         return ob
     emit('planter.trough.mulch', g['trough'], True, False, ('soil',))
     emit('hedge.inner.canopy', g['core'], True, True)
     emit('hedge.trunks.stems', g['bark'], True, True)
-    for name, part in g['leaves'].items():
-        if part.f:
-            emit('hedge.leaves.' + name, part, False, True)
+    emit('hedge.leaves', g['leaves'], False, True)
+
+
+def author_leaf_uv(ob, part):
+    """Write each leaf's texture position to the exporter's authored UV layer.
+
+    The exporter maps authored_m / tile + a per-island offset (sha256 of "<object>:<island>"), with
+    islands numbered by their lowest vertex index; every leaf is one island and its vertices are
+    contiguous, so island k is leaf k. Writing tile * (target - offset) makes every leaf land on its
+    drawing whatever the offset."""
+    from array import array
+    from interior_engine.export.gltf_materials import AUTHORED_UV, tile_size_m
+    me = ob.data
+    tile = tile_size_m(me.materials[0])
+    offsets = {}
+    per_vertex = []
+    for (u, v), k in zip(part.uv, part.isl):
+        if k not in offsets:
+            h = hashlib.sha256(f'{ob.name}:{k}'.encode('utf-8')).digest()
+            offsets[k] = (h[0] / 255.0 * 2.0, h[1] / 255.0 * 2.0)
+        ou, ov = offsets[k]
+        per_vertex.append((tile * (u - ou), tile * (v - ov)))
+    vi = array('i', [0]) * len(me.loops)
+    me.loops.foreach_get('vertex_index', vi)
+    flat = array('f')
+    for i in vi:
+        flat.extend(per_vertex[i])
+    layer = me.uv_layers.new(name=AUTHORED_UV)
+    layer.data.foreach_set('uv', flat)
+    me.update()
