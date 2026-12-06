@@ -62,6 +62,23 @@ def place(solver, record, where):
 
 
 class DeclaredFloorStandingWallTest(unittest.TestCase):
+    def test_skirting_sits_on_the_floor_on_every_wall_and_size(self):
+        entry, meta = descriptor(400)
+        self.assertIs(meta[KEY], True)
+        params = entry["contract"]["params"]
+        for index, path in enumerate(SOLVERS):
+            solver = load(path, f"relations_skirting_w{index}")
+            for wall in room()["walls"]:
+                for level in ("minimum", "default", "maximum"):
+                    w, d, h = (params[k][level] for k in ("width_cm", "depth_cm", "height_cm"))
+                    lo, hi = meta["bbox_cm"]["min"], meta["bbox_cm"]["max"]
+                    rec = {"bbox_cm": {"min": [-w / 2, -d, -h / 2], "max": [w / 2, 0, h / 2], "size": [w, d, h]},
+                           "metadata": {k: v for k, v in meta.items() if k != "bbox_cm"}, "actual_params": {}}
+                    bottom, top, item = place(solver, rec, {"wall": wall["id"]})
+                    self.assertAlmostEqual(bottom, 0.0, places=6)
+                    self.assertAlmostEqual(top, h, places=6)
+                    self.assertIn("standing on the floor", item["basis"])
+
     def test_solver_copies_are_identical(self):
         a, b = ((ROOT / p).read_bytes() for p in SOLVERS)
         self.assertEqual(a, b)
@@ -75,12 +92,15 @@ class DeclaredFloorStandingWallTest(unittest.TestCase):
                 flagged.append(file.stem)
                 self.assertIs(meta[KEY], True)
                 self.assertEqual(meta["mount"], "wall")
-                self.assertEqual((raw["type"], raw["datum"]), ("wall", "base"))
-                self.assertEqual(meta["bbox_cm"]["min"][2], 0)
+                if entry["contract"]["family"] == "skirting":
+                    self.assertEqual((raw["type"], raw["datum"]), ("wall", "back"))
+                else:
+                    self.assertEqual((raw["type"], raw["datum"]), ("wall", "base"))
+                    self.assertEqual(meta["bbox_cm"]["min"][2], 0)
             elif meta["mount"] == "wall":
                 # Every other wall item hangs from its back plane.
                 self.assertEqual(raw.get("datum"), "back", file.stem)
-        self.assertEqual(flagged, ["INT-B-385"])
+        self.assertEqual(flagged, ["INT-B-385", "INT-B-400"])
 
     def test_greenhouse_stands_on_the_floor_on_every_wall_and_size(self):
         entry, meta = descriptor(385)

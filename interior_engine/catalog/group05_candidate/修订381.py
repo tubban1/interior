@@ -14,15 +14,19 @@ Construction (front is local -Y, the gate stands on the floor at z = 0):
   the inner and front faces of the post; the upper knuckle is welded to a strap bolted to the
   front of the hinge stile.
 * Active (right) leaf: a slide bolt on the middle rail shoots into a keeper on the passive leaf,
-  and D pull handles are fitted to the front and rear of its meeting stile. Passive (left) leaf:
-  a cane (drop) bolt that drops into a ground socket.
+  and D pull handles are fitted to the front and rear of its meeting stile. Each handle is turned
+  work (lathe profiles with many segments): a round grip bar with rounded ends on two stand-off
+  pins with domed roses. Passive (left) leaf: a cane (drop) bolt that drops into a ground socket.
 
 Materials stay within the contract: the leaf frames and caps use the contract's alternative
 warm_gray_powder_coat, the hardware its default graphite_powder_coat. Both are matte powder-coat
-paint; the large frame also carries a fine orange-peel normal.
-Pins and bolts are satin galvanised steel. The posts and boards are a pale oiled timber with grain
-along each board (generated from the shared procedural oak, re-tinted). Everything is procedural;
-no image or model is downloaded.
+paint; the large frame is a fine-structure powder coat (a ~1.5 mm surface texture in the normal)
+with a soft tonal mottle, so it does not read as flat untextured grey. Pins and bolts are satin galvanised steel. The posts and boards are a
+pale oiled ash: one procedurally generated flat-sawn plank (irregular growth rings, soft cathedral
+figure near the pith, straight grain towards the edges, open earlywood pores, slow tone changes
+across the plank). Every board gets its own grain coordinates and the export step gives each board
+its own offset into the plank, so neighbouring boards differ in figure and tone. Everything is
+procedural; no image or model is downloaded.
 
 Parts of one kind (all boards of a leaf, all bolt heads of a side, ...) are merged into one object
 as separate closed islands, which keeps the item at about 26 objects.
@@ -31,6 +35,7 @@ All lengths are centimetres in the finished frame. They are mapped back through 
 contract calibration, so the default fit and the calibrated fit used for edited parameters both
 land exactly on the contract box. Hardware keeps real-world sizes when the outline changes.
 """
+import hashlib
 import math
 
 # -- posts ---------------------------------------------------------------------------------
@@ -63,8 +68,27 @@ KNUCKLE_HALF = 6.0   # each knuckle's length
 PIN_R = .55
 PIN_HEAD = .5        # domed-off pin head sitting on the leaf knuckle
 EMBED = .05          # a fixing plate sinks this far into the part it is fixed to
+GRIP_R = .9          # pull-handle grip bar radius (18 mm bar)
+GRIP_END = .42       # radius of the rounded grip ends
+ROSE_R = 1.3         # handle rose radius
+ROSE_T = .5          # rose projection in front of the stile
+TURNED = 40          # segments around turned handle parts
 
-EASE = {'post': .6, 'plinth': .8, 'cap': .3, 'frame': .35, 'board': .3, 'hardware': .12, 'knuckle': .15}
+# 'none': no bevel modifier (turned parts carry their own rounded profile).
+EASE = {'post': .6, 'plinth': .8, 'cap': .3, 'frame': .35, 'board': .3, 'hardware': .12, 'knuckle': .15, 'none': 0}
+
+# -- timber grain (one generated plank; coordinates follow the glTF step's AUTHORED_UV convention:
+# a UV layer of that name in metres, divided there by the material tile) --------------------
+AUTHORED_UV = 'authored_m'
+PLANK_LEN_M = 1.0    # one plank repeat along the grain (512 px: ~5 px per cm along the board)
+PLANK_WIDE_M = .24   # one plank repeat across the grain (512 px: ~21 px per cm; a board is ~7.4 cm of it)
+PLANK_RISE = .92
+RING_M = .0050       # mean growth-ring spacing (widths vary log-normally around it)
+TILE_PX = 1024
+WOOD_SRGB = (.862, .770, .628)   # pale oiled ash, mean colour of the plank
+# Each face direction starts at a different place in the plank (front and back of a board differ).
+FACE_SHIFT = {(0, -1): (.13, .19), (0, 1): (.41, .61), (1, -1): (0., 0.), (1, 1): (.29, .37),
+              (2, -1): (.71, .53), (2, 1): (.57, .83)}
 
 
 # ------------------------------------------------------------------------------ primitives
@@ -80,8 +104,7 @@ def _sorted_box(a, b):
     return tuple(min(p, q) for p, q in zip(a, b)), tuple(max(p, q) for p, q in zip(a, b))
 
 
-def _cylinder(p1, p2, r, seg=24):
-    """Closed cylinder between two points (cm)."""
+def _frame_of(p1, p2):
     d = [b - a for a, b in zip(p1, p2)]
     length = math.sqrt(sum(c * c for c in d))
     axis = [c / length for c in d]
@@ -90,6 +113,12 @@ def _cylinder(p1, p2, r, seg=24):
     ul = math.sqrt(sum(c * c for c in u))
     u = [c / ul for c in u]
     v = [axis[1] * u[2] - axis[2] * u[1], axis[2] * u[0] - axis[0] * u[2], axis[0] * u[1] - axis[1] * u[0]]
+    return axis, u, v
+
+
+def _cylinder(p1, p2, r, seg=24):
+    """Closed cylinder between two points (cm)."""
+    axis, u, v = _frame_of(p1, p2)
     vs = []
     for end in (p1, p2):
         for j in range(seg):
@@ -101,7 +130,51 @@ def _cylinder(p1, p2, r, seg=24):
     return vs, fs
 
 
-def _sphere(c, r, seg=16, rings=8):
+def _lathe(p1, p2, profile, seg=TURNED):
+    """Closed turned solid around the axis p1 -> p2 (cm). `profile` is [(radius, distance from p1)]
+    from one pole (radius 0) to the other; every ring has `seg` vertices, each pole one."""
+    axis, u, v = _frame_of(p1, p2)
+    vs, rings = [], []
+    for r, t in profile:
+        c = [p1[k] + axis[k] * t for k in range(3)]
+        if r <= 1e-9:
+            rings.append([len(vs)])
+            vs.append(tuple(c))
+            continue
+        ring = []
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            ring.append(len(vs))
+            vs.append(tuple(c[k] + r * (math.cos(a) * u[k] + math.sin(a) * v[k]) for k in range(3)))
+        rings.append(ring)
+    fs = []
+    for a, b in zip(rings, rings[1:]):
+        for j in range(seg):
+            k = (j + 1) % seg
+            face = list(dict.fromkeys([a[j % len(a)], a[k % len(a)], b[k % len(b)], b[j % len(b)]]))
+            fs.append(tuple(face))
+    return vs, fs
+
+
+def _rounded_bar(p1, p2, r, end, steps=6):
+    """Round bar with fully rounded (quarter-round) ends."""
+    length = math.dist(p1, p2)
+    arc = [(r - end + end * math.sin(math.pi / 2 * i / steps), end - end * math.cos(math.pi / 2 * i / steps)) for i in range(steps + 1)]
+    prof = [(0, 0), ((r - end) * .5, 0)] + arc
+    prof += [(rr, length - t) for rr, t in reversed(arc)] + [((r - end) * .5, length), (0, length)]
+    return _lathe(p1, p2, prof)
+
+
+def _rose(p1, p2, r, depth, edge=.22, steps=4):
+    """Round rose plate from its back (p1, sunk into the stile) towards p2; rounded front edge."""
+    # The back ring and its support ring stay inside the stile, so the smooth side shades evenly.
+    prof = [(0, 0), (r * .6, 0), (r, 0), (r, .1), (r, depth - edge)]
+    prof += [(r - edge + edge * math.cos(math.pi / 2 * i / steps), depth - edge + edge * math.sin(math.pi / 2 * i / steps)) for i in range(1, steps + 1)]
+    prof += [(r * .5, depth), (0, depth)]
+    return _lathe(p1, p2, prof)
+
+
+def _sphere(c, r, seg=24, rings=12):
     vs = [(c[0], c[1], c[2] - r)]
     for i in range(1, rings):
         t = math.pi * i / rings
@@ -239,35 +312,110 @@ def layout(dims, thickness):
     box('latch plates', (MEET_GAP + .6, front - .4, zm - 1.9), (13.0, front + EMBED, zm + 1.9), 'hardware', 'hardware')
     for j, (a, c) in enumerate(((2.2, 4.2), (9.6, 11.6))):
         box('latch plates', (a, front - 2.2, zm - 1.25), (c, front - .35, zm + 1.25), 'hardware', 'hardware')
-    add('latch bolt', _cylinder((-5.0, yb, zm), (12.4, yb, zm), .6, 20), 'pin', 'hardware', True)
-    add('latch knob', _cylinder((7.0, yb, zm), (7.0, yb - 2.8, zm), .42, 16), 'hardware', 'hardware', True)
+    add('latch bolt', _cylinder((-5.0, yb, zm), (12.4, yb, zm), .6, 28), 'pin', 'hardware', True)
+    add('latch knob', _cylinder((7.0, yb, zm), (7.0, yb - 2.8, zm), .42, 20), 'hardware', 'hardware', True)
     add('latch knob', _sphere((7.0, yb - 3.2, zm), .8), 'hardware', 'hardware', True)
     box('latch plates', (-6.0, front - 2.4, zm - 1.5), (-MEET_GAP - .7, front + .06, zm + 1.5), 'hardware', 'hardware')
 
-    # D pull handles on both faces of the active leaf's meeting stile.
+    # D pull handles on both faces of the active leaf's meeting stile: turned roses, stand-off pins
+    # and a round grip bar with rounded ends (no bevel modifier: the profiles carry the rounding).
     hx = MEET_GAP + STILE / 2
     for face, sign in (('front', -1), ('rear', 1)):
         skin = sign * t / 2
         out = skin + sign * 4.2
         for j, zz in enumerate((zm + 11.0, zm + 27.0)):
-            add(f'{face} pull handle', _cylinder((hx, skin - sign * .08, zz), (hx, skin + sign * .45, zz), 1.3, 20), 'hardware', 'hardware', True)
-            add(f'{face} pull handle', _cylinder((hx, skin - sign * .1, zz), (hx, out, zz), .55, 16), 'hardware', 'hardware', True)
-        add(f'{face} pull handle', _cylinder((hx, out, zm + 9.0), (hx, out, zm + 29.0), .9, 20), 'hardware', 'hardware', True)
+            add(f'{face} pull handle', _rose((hx, skin - sign * .08, zz), (hx, skin + sign * ROSE_T, zz), ROSE_R, ROSE_T + .08), 'hardware', 'none', True)
+            add(f'{face} pull handle', _cylinder((hx, skin + sign * .2, zz), (hx, out, zz), .55, 32), 'hardware', 'none', True)
+        add(f'{face} pull handle', _rounded_bar((hx, out, zm + 9.0), (hx, out, zm + 29.0), GRIP_R, GRIP_END), 'hardware', 'none', True)
 
     # Cane bolt on the passive (left) leaf, dropping into a ground socket.
     cx, cy = -(MEET_GAP + STILE / 2), front - 1.3
     for j, zz in enumerate((zb + 4.0, zb + 24.0)):
         box('cane bolt guides', (cx - 1.25, front - 2.2, zz - 1.1), (cx + 1.25, front + .07, zz + 1.1), 'hardware', 'hardware')
-    add('cane bolt rod', _cylinder((cx, cy, .4), (cx, cy, zb + 30.4), .65, 16), 'pin', 'hardware', True)
-    add('cane bolt fittings', _cylinder((cx, cy, zb + 30.0), (cx, cy - 3.0, zb + 30.0), .45, 16), 'hardware', 'hardware', True)
+    add('cane bolt rod', _cylinder((cx, cy, .4), (cx, cy, zb + 30.4), .65, 20), 'pin', 'hardware', True)
+    add('cane bolt fittings', _cylinder((cx, cy, zb + 30.0), (cx, cy - 3.0, zb + 30.0), .45, 20), 'hardware', 'hardware', True)
     add('cane bolt fittings', _sphere((cx, cy - 3.4, zb + 30.0), .75), 'hardware', 'hardware', True)
-    add('cane bolt fittings', _cylinder((cx, cy, 0.0), (cx, cy, .9), 2.0, 24), 'hardware', 'hardware', True)
+    add('cane bolt fittings', _cylinder((cx, cy, 0.0), (cx, cy, .9), 2.0, 32), 'hardware', 'hardware', True)
     return parts
+
+
+# ------------------------------------------------------------------------------ timber plank
+def plank_tile(seed, n=TILE_PX // 2, su=8, sv=2):
+    """One flat-sawn ash plank, periodic both ways: shade multipliers (n, n, 3) and relief in metres (n, n).
+
+    Rows run across the plank (PLANK_WIDE_M), columns along the grain (PLANK_LEN_M). Growth rings are
+    level lines of the distance to a pith that sinks slowly along the plank: soft cathedral arches
+    near the centre line, straight grain towards the edges. Ring widths are irregular (log-normal),
+    the earlywood band of each ring is darker and open-pored (ash is ring-porous), and the tone drifts
+    slowly across the plank, so boards cut from different places differ. The fine detail is
+    super-sampled and box-filtered, so no line is thinner than a texel (no aliasing, no moire)."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    tau = 2 * math.pi
+    wide = PLANK_WIDE_M
+    nu, nv = n * su, n * sv
+    u = (np.arange(nu, dtype=np.float32) + .5) / nu
+    v = (np.arange(nv, dtype=np.float32) + .5) / nv - .5
+    uu, vv = u[None, :], v[:, None]
+    ph = rng.uniform(0, tau, 20)
+
+    def smooth(x, a, b):
+        t = np.clip((x - a) / (b - a), 0, 1)
+        return t * t * (3 - 2 * t)
+    g = np.where(u < PLANK_RISE, u / PLANK_RISE, .5 * (1 + np.cos(math.pi * (u - PLANK_RISE) / (1 - PLANK_RISE))))
+    k = np.fft.rfftfreq(nu, 1 / nu)
+    g = np.fft.irfft(np.fft.rfft(g) * np.exp(-.5 * (tau * k * .014) ** 2), nu).astype(np.float32)
+    dd = .018 + .046 * g + .0010 * np.sin(tau * 3 * u + ph[0]) + .0004 * np.sin(tau * 7 * u + ph[1])
+    centre = .006 * np.sin(tau * u + ph[2]) + .0018 * np.sin(tau * 3 * u + ph[3])
+    a = np.abs(vv * wide - centre[None, :] * (1 - smooth(np.abs(vv) * wide, .04, .09)))
+    wobble = (.0011 * np.sin(tau * 2 * uu + 1.7 * np.sin(tau * vv + ph[4]) + ph[5])
+              + .0005 * np.sin(tau * (5 * uu + 2 * vv) + ph[6]) + .00025 * np.sin(tau * (11 * uu - 3 * vv) + ph[7]))
+    wobble = wobble * smooth(a, 0, .012)
+    edge = smooth(a, .045, .095)
+    deep = dd[None, :] * (1 - edge) + float(dd.mean()) * edge
+    q = np.sqrt((a + wobble) ** 2 + deep ** 2) / RING_M + .6 * np.sin(tau * vv + ph[8]) + .3 * np.sin(tau * 2 * vv + ph[9])
+    rings = 120
+    width = rng.lognormal(0, .42, rings)
+    width /= width.mean()
+    start = np.concatenate([[0], np.cumsum(width)[:-1]])
+    depth = rng.uniform(.65, 1.15, rings).astype(np.float32)
+    idx = np.clip(np.searchsorted(start, q.ravel(), side='right') - 1, 0, rings - 1).reshape(q.shape)
+    into = (q - start[idx].astype(np.float32)) / width[idx].astype(np.float32)
+    early = np.exp(-into / .22) * depth[idx]
+    late = np.exp(-(1 - into) / .12)
+
+    def streaks(prob, length):
+        hit = (rng.random((nv, nu), dtype=np.float32) < prob).astype(np.float32)
+        hit = np.maximum(hit, np.roll(hit, 1, axis=0))
+        run = np.cumsum(np.concatenate([hit[:, -length:], hit], axis=1), axis=1)
+        return np.minimum(run[:, length:] - run[:, :-length], 1.0)
+    pores = streaks(.0010 + .014 * np.minimum(early, 1), 20) + .6 * streaks(.0003 + .0035 * np.minimum(early, 1), 44)
+
+    def box(x):
+        return x.reshape(n, sv, n, su).mean(axis=(1, 3))
+    early, late, pores = box(early), box(late), box(np.minimum(pores, 1.4))
+    m = 16
+    coarse = rng.standard_normal((n, n // m)).astype(np.float32)
+    t = np.arange(m, dtype=np.float32) / m
+    t = t * t * (3 - 2 * t)
+    fibre = np.repeat(coarse, m, axis=1)
+    fibre = fibre + (np.repeat(np.roll(coarse, -1, axis=1), m, axis=1) - fibre) * np.tile(t, n // m)[None, :]
+    fibre = (fibre + np.roll(fibre, 1, axis=0)) * .5
+    uu, vv = uu[:, su // 2::su], vv[sv // 2::sv, :]
+    drift = (.55 * np.sin(tau * (uu + .3 * np.sin(tau * vv + ph[10])) + ph[11]) + .45 * np.sin(tau * (2 * vv + uu) + ph[12])
+             + .35 * np.sin(tau * (3 * vv - 2 * uu) + ph[13]))
+    # Slow tone change across the plank: boards taken from different places differ a little.
+    tone = .040 * np.sin(tau * vv + ph[14]) + .025 * np.sin(tau * 2 * vv + ph[15]) + .015 * np.sin(tau * 3 * vv + ph[16])
+    shade = 1 - .22 * early - .05 * late - .07 * pores + .010 * fibre + .018 * drift + tone
+    shade = shade / float(shade.mean())
+    warm = (1 - shade)[:, :, None] * np.array([-.20, 0, .45], np.float32)[None, None, :]
+    relief = -(16e-6 * np.minimum(early, 1) + 34e-6 * pores)
+    return np.clip(shade[:, :, None] - warm, .5, 1.12), relief
 
 
 # ------------------------------------------------------------------------------ finishes
 def _paint(name, hexcode, roughness, mottle=0, peel=None):
-    """Powder-coat paint: optionally a fine orange-peel normal and a faint large-scale tonal mottle.
+    """Powder-coat paint: optionally a fine orange-peel normal and a soft two-scale tonal mottle.
 
     Each procedural input costs one Cycles bake at export, so small parts stay plain."""
     import bpy
@@ -279,27 +427,39 @@ def _paint(name, hexcode, roughness, mottle=0, peel=None):
     lin = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in lin]
     geo = nt.nodes.new('ShaderNodeNewGeometry')
     if peel:
-        # The first noise sets the export bake tile (gltf_materials.tile_size_m): ~0.46 m here.
+        # The first noise sets the export bake tile (gltf_materials.tile_size_m): ~0.46 m here, so
+        # the ~1.5 mm texture of a fine-structure powder coat gets ~3 texels per bump.
         peel_noise = nt.nodes.new('ShaderNodeTexNoise')
         peel_noise.inputs['Scale'].default_value = 650
         peel_noise.inputs['Detail'].default_value = 2
         nt.links.new(geo.outputs['Position'], peel_noise.inputs['Vector'])
         bump = nt.nodes.new('ShaderNodeBump')
-        bump.inputs['Strength'].default_value = .14
+        bump.inputs['Strength'].default_value = .55
         bump.inputs['Distance'].default_value = peel
         nt.links.new(peel_noise.outputs['Fac'], bump.inputs['Height'])
         nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
     if mottle:
+        # Broad clouds (~10 cm) plus a finer, fainter layer (~2 cm): the coat reads as a real
+        # sprayed surface, not a flat fill, without looking weathered.
         cloud = nt.nodes.new('ShaderNodeTexNoise')
         cloud.inputs['Scale'].default_value = 9
         cloud.inputs['Detail'].default_value = 3
         nt.links.new(geo.outputs['Position'], cloud.inputs['Vector'])
+        fine = nt.nodes.new('ShaderNodeTexNoise')
+        fine.inputs['Scale'].default_value = 48
+        fine.inputs['Detail'].default_value = 2
+        nt.links.new(geo.outputs['Position'], fine.inputs['Vector'])
+        mix = nt.nodes.new('ShaderNodeMath')
+        mix.operation = 'MULTIPLY_ADD'
+        mix.inputs[1].default_value = .35
+        nt.links.new(fine.outputs['Fac'], mix.inputs[0])
+        nt.links.new(cloud.outputs['Fac'], mix.inputs[2])
         ramp = nt.nodes.new('ShaderNodeValToRGB')
-        ramp.color_ramp.elements[0].position = .3
+        ramp.color_ramp.elements[0].position = .42
         ramp.color_ramp.elements[0].color = (*[c * (1 - mottle) for c in lin], 1)
-        ramp.color_ramp.elements[1].position = .7
+        ramp.color_ramp.elements[1].position = .92
         ramp.color_ramp.elements[1].color = (*[min(1, c * (1 + mottle)) for c in lin], 1)
-        nt.links.new(cloud.outputs['Fac'], ramp.inputs['Fac'])
+        nt.links.new(mix.outputs['Value'], ramp.inputs['Fac'])
         nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
     else:
         p.inputs['Base Color'].default_value = (*lin, 1)
@@ -324,23 +484,53 @@ def _concrete(name):
     return mat.name
 
 
-def _timber(name, desired='#D6BE99', roughness=.52):
-    """Pale oiled timber: the shared procedural oak (grain along each part's long axis), re-tinted."""
+def _timber(name, roughness=.52):
+    """Pale oiled ash: the generated plank as a colour image and a pore/earlywood normal image.
+
+    Both images hold the plank twice in each direction, so the export step's seamless crossfade
+    (which blends each tile with itself rolled by half a tile) changes nothing and leaves no ghost
+    lines. The images are sampled through the AUTHORED_UV layer that build() writes on every
+    timber face."""
     import bpy
-    from interior_engine.materials import pbr
-    mat = pbr.create('oak').copy()
-    mat.name = name
-    tint, original = pbr.rgba(desired), pbr.rgba('#C99B68')
-    shader = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    socket = shader.inputs['Base Color']
-    old = socket.links[0].from_socket
-    scale = mat.node_tree.nodes.new('ShaderNodeVectorMath')
-    scale.operation = 'MULTIPLY'
-    scale.inputs[1].default_value = tuple(a / b for a, b in zip(tint[:3], original[:3]))
-    mat.node_tree.links.new(old, scale.inputs[0])
-    mat.node_tree.links.new(scale.outputs['Vector'], socket)
+    import numpy as np
+    existing = bpy.data.materials.get(name)
+    if existing:
+        return existing.name
+    seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], 'big')
+    shade, relief = plank_tile(seed)
+    s = TILE_PX
+    tex = np.ones((s, s, 4), np.float32)
+    tex[:, :, :3] = np.tile(np.clip(np.array(WOOD_SRGB, np.float32)[None, None, :] * shade, 0, 1), (2, 2, 1))
+    img = bpy.data.images.new('Texture_' + name, width=s, height=s, alpha=False)
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
+    half = s // 2
+    du, dv = PLANK_LEN_M / half, PLANK_WIDE_M / half
+    slope_u = (np.roll(relief, -1, axis=1) - np.roll(relief, 1, axis=1)) / (2 * du)
+    slope_v = (np.roll(relief, -1, axis=0) - np.roll(relief, 1, axis=0)) / (2 * dv)
+    normal = np.stack([-slope_u, -slope_v, np.ones_like(slope_u)], axis=2)
+    normal /= np.linalg.norm(normal, axis=2, keepdims=True)
+    tex[:, :, :3] = np.tile(normal * .5 + .5, (2, 2, 1))
+    bump = bpy.data.images.new('Relief_' + name, width=s, height=s, alpha=False, is_data=True)
+    bump.colorspace_settings.name = 'Non-Color'
+    bump.pixels.foreach_set(tex.ravel())
+    bump.pack()
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    tree = mat.node_tree
+    shader = next(nd for nd in tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+    colour = tree.nodes.new('ShaderNodeTexImage')
+    colour.image = img
+    tree.links.new(colour.outputs['Color'], shader.inputs['Base Color'])
+    relief_node = tree.nodes.new('ShaderNodeTexImage')
+    relief_node.image = bump
+    normal_node = tree.nodes.new('ShaderNodeNormalMap')
+    tree.links.new(relief_node.outputs['Color'], normal_node.inputs['Color'])
+    tree.links.new(normal_node.outputs['Normal'], shader.inputs['Normal'])
+    shader.inputs['Metallic'].default_value = 0
     shader.inputs['Roughness'].default_value = roughness
-    mat.diffuse_color, mat.roughness = tint, roughness
+    lin = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in WOOD_SRGB]
+    mat.diffuse_color, mat.roughness = (*lin, 1), roughness
     return mat.name
 
 
@@ -356,19 +546,57 @@ def _steel(name):
     return mat.name
 
 
+# The contract's warm grey, nudged a little warmer (it read as cool grey-beige next to the ash).
+WARM_GRAY_SRGB = 'a89d88'
+
+
 def finishes(b):
     frame_key = str(b.layout.get('material', {}).get('alternative') or 'warm_gray_powder_coat')
     hardware_key = str(b.layout.get('material', {}).get('proposed_default') or 'graphite_powder_coat')
     from .geometry import PALETTE
+    frame_hex = WARM_GRAY_SRGB if frame_key == 'warm_gray_powder_coat' else PALETTE.get(frame_key, 'a09b8f')
     return {
-        'frame': _paint(frame_key, PALETTE.get(frame_key, 'a09b8f'), .46, peel=.000035),
-        'hardware': _paint(hardware_key, PALETTE.get(hardware_key, '4e5354'), .40),
+        'frame': _paint(frame_key, frame_hex, .46, mottle=.10, peel=.0003),
+        'hardware': _paint(hardware_key, PALETTE.get(hardware_key, '4e5354'), .35),
         'timber': _timber('pale_oiled_ash'),
         'concrete': _concrete('light_cast_concrete'),
         'pin': _steel('satin_galvanised_steel'),
     }
 
 
+# ------------------------------------------------------------------------------ grain coordinates
+def _export_tile(material):
+    try:
+        from interior_engine.export import gltf_materials
+        return gltf_materials.tile_size_m(material)
+    except Exception:
+        return .25
+
+
+def grain_uv(mesh, scale, shift, tile):
+    """Plank coordinates (AUTHORED_UV, metres x tile) on every face of a timber part.
+
+    The grain runs along Z (posts and boards are vertical). Across the grain each face uses its own
+    horizontal coordinate, and every face direction starts at a different place in the plank. The
+    export step adds a different offset for every island (board), so no two boards match."""
+    layer = mesh.uv_layers.get(AUTHORED_UV) or mesh.uv_layers.new(name=AUTHORED_UV)
+    cos = [tuple(v.co[k] * scale[k] + shift[k] for k in range(3)) for v in mesh.vertices]
+    for poly in mesh.polygons:
+        nrm = poly.normal
+        facing = max(range(3), key=lambda k: abs(nrm[k]))
+        out = 1 if nrm[facing] > 0 else -1
+        su, sv = FACE_SHIFT[(facing, out)]
+        for i in poly.loop_indices:
+            x, y, z = cos[mesh.loops[i].vertex_index]
+            if facing == 2:          # end grain (housed in the rails or under caps)
+                along, across = x, y
+            else:
+                along, across = z, (y if facing == 0 else x)
+            layer.data[i].uv = ((along / (2 * PLANK_LEN_M) + su * .5) * tile,
+                                (across / (2 * PLANK_WIDE_M) + sv * .5) * tile)
+
+
+# ------------------------------------------------------------------------------ build
 def fit_of(n, dims):
     """Scale and shift (metres) that the runtime applies to this item when a parameter is edited."""
     from .runtime import definition
@@ -390,11 +618,13 @@ def groups(parts):
 
 
 def build(n, b):
+    import bpy
     w, d, h = b.dims
     thickness = float(b.params.get('panel_thickness_cm', 4.0))
     scale, shift = fit_of(n, b.dims)
     to_m = lambda p: tuple((c / 100 - shift[k]) / scale[k] for k, c in enumerate(p))
     mats = finishes(b)
+    timber = []
     for (name, finish, ease, smooth, angle), (verts, faces) in groups(layout((w, d, h), thickness)).items():
         ob = b.create(name, [to_m(v) for v in verts], faces, mats[finish], smooth=smooth, recalc=True)
         if smooth:
@@ -403,6 +633,8 @@ def build(n, b):
             for poly in ob.data.polygons:
                 if len(poly.vertices) > 4:
                     poly.use_smooth = False
+        if not EASE[ease]:
+            continue
         mod = ob.modifiers.new('edge_softening', 'BEVEL')
         mod.width = EASE[ease] / 100
         mod.segments = 3 if EASE[ease] >= .25 else 2
@@ -410,3 +642,16 @@ def build(n, b):
         mod.angle_limit = math.radians(angle)
         # Hardened normals keep flat faces flat; on round parts they would show the facets.
         mod.harden_normals = not smooth
+        if finish == 'timber':
+            timber.append(ob)
+    if timber:
+        # Freeze the eased edges of the timber parts now, so the grain coordinates are written on
+        # the final faces (the runtime keeps every data layer when it freezes the rest).
+        tile = _export_tile(bpy.data.materials[mats['timber']])
+        bpy.context.view_layer.update()
+        graph = bpy.context.evaluated_depsgraph_get()
+        for ob in timber:
+            mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(graph), depsgraph=graph, preserve_all_data_layers=True)
+            ob.modifiers.clear()
+            ob.data = mesh
+            grain_uv(mesh, scale, shift, tile)

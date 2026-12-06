@@ -1,15 +1,18 @@
 """浴室地垫：吸水绒面 + 包边 + 下防滑层，三层各为一个封闭网格，互不共面。
 
-- 防滑底层：圆角矩形薄片，四周比外廓内收 1.5 mm，外缘倒圆，平贴地面 (z = 0)。
+- 防滑底层：圆角矩形薄片（约 2 mm 乳胶），四周比外廓内收 1.5 mm，外缘倒圆，平贴地面 (z = 0)。
 - 吸水面：一整块高度场。条纹沿 Y 向延伸，横向节距严格等于 pattern_pitch_cm，以 x = 0 为一条
-  条纹中线左右对称排布，所以两端余量相同；条纹截面是圆顶、沟底圆滑的绒条。靠近包边约 1 cm 内
-  绒面被缝线压低，条纹渐平后伸进包边内部。
-- 包边：沿圆角矩形外廓扫掠的一圈布带，截面外缘为半椭圆、顶面略拱，内侧有一道缝线浅槽，内缘向下
-  收进绒面，与绒面相交成一条干净的缝线。布带纹理坐标沿周长展开（authored_m），周长取整数个贴图
-  长度，不会在边上拉伸或出现接缝。
-- 材质：绒面与包边都是 numpy 生成的周期贴图（带限噪声绒圈 + 细纤维 + 色斑；经线 + 斜纹），底色与
-  切线法线各一张；图案每半张贴图重复一次，导出时 gltf_materials 的半张交叉淡化不会把它糊掉。
-  哑光并带少量 sheen。（程序节点烘焙太慢，单线程 Blender 会超出构建时限。）
+  条纹中线左右对称排布，所以两端余量相同；条纹截面是余弦形的软绒条（宽而圆的沟，没有窄沟，约 3.3 mm），
+  绒条顶略高于包边，沟底略低于包边，整体与包边基本齐平，读作软垫而不是浅托盘。靠近包边约 2 cm 内
+  条纹逐渐压平，在包边内缘处已完全平整，所以包边内缘是一条直的干净缝线（没有条纹端头露出的波浪边）。
+- 包边：沿圆角矩形外廓扫掠的一圈布带，截面外缘为饱满的半椭圆（软圆边），顶面略拱，有一道缝线浅槽，
+  内缘以圆弧向下卷进绒面。布带纹理坐标沿周长展开（authored_m），周长取整数个贴图长度。
+- 浏览器 WebGL 远景下一个条纹不到一个像素，窄而陡的沟的明暗被逐像素欠采样成一串串深色点（“脏点”；
+  在 three.js 里关掉贴图与法线贴图仍然出现，换成不受光的材质就消失，所以是几何明暗的混叠）。余弦截面把
+  明暗变化摊到整个节距上，最大坡度约 0.4，远景下不再出现深点。
+- 材质：绒面与包边都是 numpy 生成的周期贴图（绒面：约 3-4 mm 的柔和绒圈簇 + 极轻的行纹与色斑，
+  低对比、无深色斑点，法线很温和；包边：经线 + 斜纹），底色与切线法线各一张；图案每半张贴图重复一次，
+  导出时 gltf_materials 的半张交叉淡化不会把它糊掉。哑光并带少量 sheen。
 
 尺寸全部按厘米写（圆角、包边宽、倒圆为实际尺度，不随外廓缩放）；最外点正好落在合同外廓
 [-W/2, W/2] x [-D/2, D/2] x [0, H] 上，所以默认与改参（合同校准缩放约为 1）两条路径都贴合外廓。
@@ -20,20 +23,24 @@ import math
 AUTHORED_UV = 'authored_m'
 
 CORNER_R = 2.5        # 平面圆角半径 cm
-BIND_W = 1.8          # 外缘到包边缝线 cm
+BIND_W = 1.8          # 外缘到包边内侧（藏在绒面里的竖面）cm
 FIELD_IN = 0.9        # 吸水面外缘（藏在包边内部）离外缘 cm
 BACK_IN = 0.15        # 防滑底层外缘内收 cm
 ARC_SEG = 12          # 每个圆角的分段
-RIB_SAMPLES = 12      # 每个条纹节距的采样列数
-EASE_CM = 1.1         # 缝线内侧绒面由压平恢复到满高的宽度
+RIB_SAMPLES = 6       # 每个条纹节距的采样列数（圆滑截面，6 列已足够）
+EASE_CM = 2.0         # 包边内侧绒面由压平恢复到满条纹的宽度
+ROW_STEP = 3.0        # 绒面中部（条纹沿 Y 不变）的行距 cm
+NOSE_W = .55          # 包边外缘半椭圆的水平半轴 cm（软圆边）
+ROLL_S = 1.35         # 包边顶面开始向内卷下的位置（离外缘）cm
 
 # 高度按 H 的比例（H 允许 1.32–1.68 cm）
-BACK_TOP = .20        # 防滑底层顶面
-FIELD_BOTTOM = .19    # 绒面底面（略压入底层，层压在一起）
-BIND_BOTTOM = .17     # 包边下表面（包住底层上缘）
-BIND_TOP = .90        # 包边顶面
-FIELD_EDGE = .68      # 缝线处被压低的绒面高度
-RIB_AMP = .34         # 条纹起伏，条纹顶 = H
+BACK_TOP = .12        # 防滑底层顶面（约 1.8 mm 乳胶）
+FIELD_BOTTOM = .11    # 绒面底面（略压入底层，层压在一起，不共面）
+BIND_BOTTOM = .08     # 包边下表面（包住底层上缘）
+BIND_TOP = .94        # 包边顶面：与绒面基本齐平
+FIELD_EDGE = .88      # 包边内缘处被压平的绒面高度（接近绒面平均高度，包边只高出约 0.9 mm）
+RIB_AMP = .22         # 条纹起伏上限（按 H），条纹顶 = H
+RIB_SLOPE = .132      # 条纹起伏不超过节距的这一比例：最大坡度 = pi * 比例 ≈ 0.41（WebGL 远景明暗混叠）
 
 TONES = {             # 包边布带颜色（sRGB），随绒面饰材取同色系、明显深一档，读作独立的布带
     'sand_weave': '7a654c',   # 浅驼色棉带（9b8a70 在 AgX 下与绒面几乎同色，包边分辨不出）
@@ -51,7 +58,12 @@ def rib(x, pitch):
     """条纹截面 0..1：x = 0 为条纹中线，沟在 ±pitch/2。圆顶、沟底圆滑。"""
     t = (x / pitch + .5) % 1.0
     u = abs(2 * t - 1)
-    return (.5 + .5 * math.cos(math.pi * u)) ** .55
+    return .5 + .5 * math.cos(math.pi * u)   # 余弦截面：明暗变化均匀摊开，没有窄沟
+
+
+def rib_amp(H, pitch):
+    """条纹起伏 cm。"""
+    return min(RIB_AMP * H, RIB_SLOPE * pitch)
 
 
 def rounded_path(W, D, R, seg=ARC_SEG):
@@ -85,12 +97,15 @@ def path_lengths(path, R, inset):
 
 
 def binding_profile(H):
-    """包边截面 (离外缘距离 s, z)，闭合环；从藏在绒面里的内侧面开始。"""
+    """包边截面 (离外缘距离 s, z)，闭合环；从藏在绒面里的内侧竖面底部开始。
+
+    外缘：饱满的半椭圆软圆边；顶面略拱并有一道缝线浅槽；内缘以四分之一椭圆向下卷进绒面，
+    卷到绒面压平高度以下，所以包边与绒面交成一条直的缝线。"""
     zb, zt = BIND_BOTTOM * H, BIND_TOP * H
 
     def crown(s):
-        return zt - .03 * H * ((s - 1.0) / .6) ** 2
-    a = .42
+        return zt - .03 * H * ((s - .85) / .5) ** 2
+    a = NOSE_W
     top_a = crown(a)
     zm = (zb + top_a) / 2
     lower, upper = zm - zb, top_a - zm
@@ -102,13 +117,17 @@ def binding_profile(H):
         z = zm + (lower if sn < 0 else upper) * sn
         s = a - a * math.cos(th)
         prof.append((0.0 if k == 6 else s, z))
-    for s in (.62, .82, 1.02, 1.18, 1.27):
+    for s in (.7, .85, 1.0, 1.1):
         prof.append((s, crown(s)))
-    prof.append((1.33, crown(1.33) - .035 * H))     # 缝线浅槽
-    for s in (1.39, 1.48, 1.58):
+    prof.append((1.17, crown(1.17) - .015 * H))     # 缝线浅槽（仍比压平绒面高约 0.5 mm）
+    for s in (1.24, ROLL_S):
         prof.append((s, crown(s)))
-    prof.append((BIND_W - .07, zt - .17 * H))       # 内缘向下收进绒面
-    prof.append((BIND_W, zt - .30 * H))
+    z0 = crown(ROLL_S)
+    rv = z0 - (FIELD_EDGE - .20) * H                # 卷到压平绒面之下 .20 H：以约 25° 斜穿绒面，缝线干净
+    rh = BIND_W - ROLL_S
+    for k in range(1, 7):
+        t = math.radians(15 * k)
+        prof.append((ROLL_S + rh * math.sin(t), z0 - rv + rv * math.cos(t)))
     return prof
 
 
@@ -163,7 +182,7 @@ def field_depth(x, y, W, D):
     return -outside
 
 
-EDGE_ROWS = (0, .4, .7, .82, .9, .98, 1.08, 1.2, 1.34, 1.5, 1.7, 1.95, 2.3)
+EDGE_ROWS = (0, .4, .7, .82, .9, 1.0, 1.15, 1.35, 1.6, 1.9, 2.2, 2.5, 2.9, 3.3)
 
 
 def field_rows(ymax, interior):
@@ -177,13 +196,14 @@ def field_rows(ymax, interior):
 def field_height(x, y, W, D, H, pitch):
     seam = BIND_W - FIELD_IN
     f = smoothstep((field_depth(x, y, W, D) - seam) / EASE_CM)
-    ze, zg = FIELD_EDGE * H, (1 - RIB_AMP) * H
-    return ze + (zg - ze) * f + RIB_AMP * H * rib(x, pitch) * f
+    amp = rib_amp(H, pitch)
+    ze, zg = FIELD_EDGE * H, H - amp
+    return ze + (zg - ze) * f + amp * rib(x, pitch) * f
 
 
 def field_mesh(W, D, H, pitch):
     xs = field_columns(W, pitch)
-    interior = max(2, math.ceil(2 * (D / 2 - FIELD_IN - EDGE_ROWS[-1]) / 3.0))
+    interior = max(2, math.ceil(2 * (D / 2 - FIELD_IN - EDGE_ROWS[-1]) / ROW_STEP))
     nc = len(xs)
     nr = 2 * len(EDGE_ROWS) + interior - 1
     verts = []
@@ -196,25 +216,33 @@ def field_mesh(W, D, H, pitch):
             a = c * nr + r
             faces.append((a, a + nr, a + nr + 1, a + 1))
             kinds.append('top')
-    ring = [r for r in range(nr)]
-    ring += [c * nr + nr - 1 for c in range(1, nc)]
-    ring += [(nc - 1) * nr + r for r in range(nr - 2, -1, -1)]
-    ring += [c * nr for c in range(nc - 2, 0, -1)]
-    # Flat underside as the same quad grid (no long n-gon with collinear rim points, which would
-    # triangulate into slivers), hidden inside the latex backing.
-    base = len(verts)
+    # Closed underside, hidden inside the latex backing: one flat strip per column (no long n-gon with
+    # collinear rim points), vertical walls at the two Y ends, and fan-triangulated vertical walls at the
+    # two X ends (planar, x = const). Every edge is shared by exactly two faces.
     zf = FIELD_BOTTOM * H
-    verts += [(x, y, zf) for x, y, _ in verts[:base]]
+    b0, b1 = [], []
+    for c in range(nc):
+        x, y0, _ = verts[c * nr]
+        b0.append(len(verts))
+        verts.append((x, y0, zf))
+        x, y1, _ = verts[c * nr + nr - 1]
+        b1.append(len(verts))
+        verts.append((x, y1, zf))
     for c in range(nc - 1):
-        for r in range(nr - 1):
-            a = base + c * nr + r
-            faces.append((a, a + 1, a + nr + 1, a + nr))
-            kinds.append('bottom')
-    L = len(ring)
-    for k in range(L):
-        k2 = (k + 1) % L
-        faces.append((ring[k], ring[k2], base + ring[k2], base + ring[k]))
+        faces.append((b0[c], b1[c], b1[c + 1], b0[c + 1]))
+        kinds.append('bottom')
+        faces.append((c * nr, b0[c], b0[c + 1], (c + 1) * nr))
         kinds.append('wall')
+        faces.append((c * nr + nr - 1, (c + 1) * nr + nr - 1, b1[c + 1], b1[c]))
+        kinds.append('wall')
+    m = nr // 2
+    for c, flip in ((0, True), (nc - 1, False)):
+        tris = [(c * nr + r + 1, c * nr + r, b0[c]) for r in range(m)]
+        tris += [(c * nr + r + 1, c * nr + r, b1[c]) for r in range(m, nr - 1)]
+        tris.append((c * nr + m, b0[c], b1[c]))
+        for t in tris:
+            faces.append(tuple(reversed(t)) if flip else t)
+            kinds.append('wall')
     return verts, faces, kinds
 
 
@@ -316,8 +344,35 @@ def _textile(name, swatch, shade, height, rms_slope, rough, sheen):
     return mat
 
 
+def _loop_pile(rng, n, period=16, jitter=3, sigma=3.6):
+    """Periodic height field of soft round terry loops: a staggered lattice (one loop every
+    `period` px, alternate rows offset by half) with random jitter and loop height, each loop a
+    gaussian bump. Zero mean, unit std."""
+    import numpy as np
+    imp = np.zeros((n, n), np.float32)
+    rows = n // period
+    for j in range(rows):
+        xs = (np.arange(n // period) * period + (period // 2 if j % 2 else 0)
+              + rng.integers(-jitter, jitter + 1, n // period)) % n
+        ys = (j * period + rng.integers(-jitter, jitter + 1, n // period)) % n
+        imp[ys, xs] += rng.uniform(.55, 1.0, n // period).astype(np.float32)
+    f = np.fft.fftfreq(n)
+    k = np.exp(-2 * (np.pi * sigma) ** 2 * (f[None, :] ** 2 + f[:, None] ** 2))   # gaussian, periodic
+    out = np.real(np.fft.ifft2(np.fft.fft2(imp) * k)).astype(np.float32)
+    return (out - out.mean()) / max(float(out.std()), 1e-9)
+
+
+RIB_PX = 128           # texture columns per rib (4 ribs per half tile); the field UVs are scaled per pitch
+RIB_UV_M = HALF_M * RIB_PX / HALF   # UV metres per rib (0.03125 m)
+
+
 def terry_material(key):
-    """吸水绒面：约 1.7 mm 的绒圈 + 0.6 mm 纤维毛羽 + 数厘米的轻微色斑；哑光略带绒光。"""
+    """吸水绒面：沿条纹方向成行、交错排列的约 3 mm 柔和圆绒圈（高度与位置随机），再叠一层与条纹对齐的
+    柔和明暗（绒条顶略亮、沟里略暗，周期 = 一个条纹，绒面 UV 按节距缩放使贴图条纹与几何条纹重合），
+    加数厘米的极轻色斑。
+
+    明暗都是平滑的低对比起伏（底色 0.91-1.07 之间，没有深色斑点或孤立暗像素），法线温和；没有亚毫米级
+    的高频噪声，浏览器远景 mip 缩小时不会闪烁成脏点。"""
     import bpy
     import numpy as np
     from .geometry import PALETTE
@@ -326,12 +381,16 @@ def terry_material(key):
         return name
     rng = np.random.default_rng(366)
     n = HALF
-    loops = np.tanh(1.3 * _band_noise(rng, n, 58, 90))            # rounded loop tops, ~1.7 mm
-    fibre = _band_noise(rng, n, 150, 230)                         # fine fuzz, ~0.6 mm
-    mottle = _band_noise(rng, n, 1, 3)                            # very soft tonal drift, 4-12 cm
-    height = loops + .35 * fibre
-    shade = 1 + .05 * loops + .02 * fibre + .008 * mottle
-    mat = _textile(name, PALETTE.get(key, 'c6b08a'), shade, height, .32, .93, .32)
+    loops = _loop_pile(rng, n, period=16, jitter=2, sigma=3.0)
+    clumps = _band_noise(rng, n, 10, 18)                          # loose tufting variation (~8 mm)
+    mottle = _band_noise(rng, n, 1, 3)                            # very soft tonal drift, 3-10 cm
+    x = np.arange(n, dtype=np.float32)
+    crest = (.5 + .5 * np.cos(2 * np.pi * x / RIB_PX))[None, :] * np.ones((n, 1), np.float32)
+    height = loops + .25 * clumps
+    shade = (1 + .055 * np.tanh(loops) + .012 * clumps + .008 * mottle
+             + .055 * (crest - .5) * 2)
+    shade = np.clip(shade, .91, 1.07)
+    mat = _textile(name, PALETTE.get(key, 'c6b08a'), shade, height, .34, .94, .30)
     mat['bath_mat_part'] = 'terry'
     return name
 
@@ -399,11 +458,13 @@ def build(n, b):
         poly.use_smooth = kinds[poly.index] == 'top'
     co = verts
 
+    rib_uv = RIB_UV_M / pitch          # UV metres per cm: one texture rib per geometric rib
+
     def field_uv(fi, k, vi):
         x, y, z = co[vi]
         if kinds[fi] == 'wall':
-            return ((x + y) / 100, z / 100)
-        return (x / 100, y / 100)
+            return ((x + y) * rib_uv, z * rib_uv)
+        return (x * rib_uv, y * rib_uv)
     _authored(ob, field_uv)
 
     # 包边布带
