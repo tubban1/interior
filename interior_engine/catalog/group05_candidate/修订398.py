@@ -14,9 +14,18 @@ A fixed, curb-mounted roof skylight, built as a manufactured unit sits on its ro
   its crown has a chamfered inner face and a rounded outer arris, a leg bears on the curb top and an
   apron hangs down outside the curb, overlapping the flashing upstand by about 2 cm with a kicked
   drip edge and a ventilated gap, so the curb-to-roof joint is lapped and weathertight.
-* Insulating glass unit: two 4 mm panes (clear, faint grey-green body, strong specular, green sawn
-  edges) held apart by a dark edge-seal spacer; the unit is panel_thickness_cm thick overall and
-  bears on a black glazing gasket on the curb top.
+* Insulating glass unit: two 4 mm panes (near-neutral, slightly cool body, clear coat, green sawn
+  edges) held apart by a matte black warm-edge spacer; the unit is panel_thickness_cm thick overall
+  and bears on a black glazing gasket on the curb top. The outer pane carries a faint, soft sky sheen
+  (brighter toward the far edge, one broad diagonal band) so it reads as a glazed sheet at the top of
+  the curb even in a neutral studio; its image is mapped once across the pane (AUTHORED_UV).
+* Cap profile: the visible arrises are real radii in the section itself (6 mm on the outer crown,
+  2 mm under the crown, 4 mm where the top meets the chamfered glazing bead, 2.5 mm on the bead
+  nose), not only a modifier ease.
+* Lining grain: rift/flat-sawn ash with uneven growth-ring widths (log-normal, in growth spurts),
+  gentle drift along the board, varying latewood darkness, soft pores and slow tone changes. One
+  isotropic 40 cm tile (about 26 px/cm, sampled through AUTHORED_UV), each board starting at its own
+  offset; the relief is only a faint pore texture, so the lining is no longer ribbed.
 
 Real-scale part sizes (curb board, sheet thicknesses, profile, gaskets, panes) do not stretch with the
 envelope; the envelope and the two opening sizes set the lengths and the height stack:
@@ -63,13 +72,13 @@ FINISH = {   # name: (sRGB, roughness, metallic, coat)
     CAP: ('ebe7dd', .38, 0.0, .12),
     FLASH: ('50575b', .48, 0.0, .0),
     GASKET_MAT: ('1d2021', .78, 0.0, .0),
-    SEAL: ('3a3f42', .45, .35, .0),
+    SEAL: ('2a2d2f', .62, 0.0, .0),          # matte black warm-edge spacer
 }
 WOOD_SRGB = 'cda677'      # light oiled oak/ash tone (visual standard light oak #C99B68)
 WOOD_ROUGH = .50
-# Per-board shift of the grain tile (UV units, 1 unit = 25 cm). The four boards are cut from
-# different parts of the log, so their ring phase and slow figure differ and each butt joint reads
-# as two boards meeting rather than one continuous sheet folded round the corner.
+# Per-board shift of the grain tile (tile units, 1 unit = WOOD_TILE_M). The four boards are cut
+# from different parts of the log, so their ring phase and slow figure differ and each butt joint
+# reads as two boards meeting rather than one continuous sheet folded round the corner.
 WOOD_UV_SHIFT = {
     'curb.board.long.l': (.137, .061),
     'curb.board.long.r': (.412, .233),
@@ -79,6 +88,14 @@ WOOD_UV_SHIFT = {
 CROWN = 2.4           # height of the cap crown band above its shadow-line soffit
 CROWN_OUT = 0.4       # the crown stands this far proud of the apron below it
 TEX_PX = 1024
+WOOD_TILE_M = 0.40    # one 1024 px grain tile covers 40 cm (2 x 2 blocks of 20 cm), ~26 px/cm
+WOOD_BUMP = .07       # faint pore relief only
+AUTHORED_UV = 'authored_m'   # interior_engine.export.gltf_materials.AUTHORED_UV (metres / tile)
+EXPORT_TILE_M = 0.25  # export tile of an image-only material (gltf_materials.tile_size_m)
+# Outer pane: near-black, slightly cool body (linear) plus a soft sky sheen (linear peak added).
+GLASS_BODY = (.016, .021, .023)
+GLASS_SHEEN = (.46, .48, .51)
+GLASS_ALPHA = .28
 
 CONTRACT = Path(__file__).resolve().parent / 'contracts' / 'INT-B-398.json'
 
@@ -91,6 +108,12 @@ def cuboid(lo, hi):
     vs = [(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
     fs = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
     return vs, fs
+
+
+def arc(cx, cz, r, a0, a1, steps=4):
+    """Points of a circular arc in the (o, z) section, a0 -> a1 degrees, both ends included."""
+    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / steps)),
+             cz + r * math.sin(math.radians(a0 + (a1 - a0) * k / steps))) for k in range(steps + 1)]
 
 
 def signed_area(poly):
@@ -165,11 +188,17 @@ def layout(w, d, h, ow, oh, t):
     E = T - GLASS_SET                         # glass edge
     oc = T + CAP_OUT                          # apron outer face
     za, lip = s['apron'], s['lip']
-    cap = [(LIP, lip), (E + .15, lip), (E + .15, zc), (oc - .2, zc), (oc - .2, za + .6),
-           (oc + .25, za), (oc + .5, za + .12), (oc, za + .8), (oc, h - CROWN),
-           (oc + CROWN_OUT, h - CROWN), (oc + CROWN_OUT, h - .45), (oc - .1, h),
-           (2.5, h), (LIP, lip + .5)]
-    add('glazing.cap.counterflashing', ring(cap, hx, hy), CAP, .1)
+    co = oc + CROWN_OUT                       # crown face
+    rc, rs, rt, rn = .6, .2, .4, .25          # crown, soffit, bead top and bead nose radii
+    tb = rt * math.tan(math.radians(22.5))    # 45 deg bead: tangent length of the top round
+    tn = rn * math.tan(math.radians(22.5))
+    cap = ([(LIP, lip), (E + .15, lip), (E + .15, zc), (oc - .2, zc), (oc - .2, za + .6),
+            (oc + .25, za), (oc + .5, za + .12), (oc, za + .8), (oc, h - CROWN)]
+           + arc(co - rs, h - CROWN + rs, rs, -90, 0)            # rounded crown underside arris
+           + arc(co - rc, h - rc, rc, 0, 90)                     # rounded outer crown arris
+           + arc(2.5 + tb, h - rt, rt, 90, 135, 2)               # top -> 45 deg glazing bead
+           + arc(LIP + rn, lip + .5 - tn, rn, 135, 180, 2))      # bead -> vertical nose
+    add('glazing.cap.counterflashing', ring(cap, hx, hy), CAP, .06)
 
     # Gaskets: glazing tape on the curb top, wedge gasket between the glass and the cap lip.
     add('glazing.gasket.lower', ring([(1.0, zc), (2.3, zc), (2.3, zc + GASKET), (1.0, zc + GASKET)], hx, hy), GASKET_MAT, .05)
@@ -240,34 +269,79 @@ def _put(p, name, value):
 
 
 def ash_tile(n=TEX_PX // 2, seed=398):
-    """One half-tile block (12.5 cm square at the 0.25 m export tile) of straight-grained ash.
-    Columns run along the grain. Integer frequencies keep the block periodic, so the 2 x 2 tiling is
-    unchanged by the export's half-tile cross-fade. Returns sRGB shade multipliers and a relief."""
+    """One half-tile block (WOOD_TILE_M / 2 square) of rift/flat-sawn ash; columns run along the grain.
+
+    Growth rings have log-normal widths grouped in growth spurts (wide and tight runs), drift gently
+    along the board and vary in latewood darkness; pores are soft short streaks in the earlywood;
+    slow tone bands and fine fibre break up the rest. Every term has whole periods per block, so the
+    2 x 2 tiling is unchanged by the export's half-tile cross-fade. Returns shade multipliers (mean 1)
+    and a pore relief (1 = surface)."""
     import numpy as np
     tau = 2 * math.pi
     rng = np.random.default_rng(seed)
     v, u = np.mgrid[:n, :n].astype(np.float32) / n
-    # about 34 growth rings per 12.5 cm (3.7 mm), uneven widths, slow wander along the board
-    ring = (34 * v + .9 * np.sin(tau * v + .7) + .35 * np.sin(tau * 2 * v + 2.1)
-            + .14 * np.sin(tau * (u + .15 * np.sin(tau * v)) + 1.3) + .03 * np.sin(tau * (2 * u + v) + .4))
-    frac = ring - np.floor(ring)
-    late = np.exp(-((frac - .82) / .06) ** 2) + .35 * np.exp(-((frac - .60) / .20) ** 2)
-    early = np.exp(-frac / .15)
-    pores = np.repeat(rng.standard_normal((n, n // 16)).astype(np.float32), 16, axis=1)
-    pores = (pores + np.roll(pores, 1, axis=0)) * .5
-    pores = np.clip(pores - .9, 0, None) * (.35 + early)
-    fibre = .018 * np.sin(tau * (2 * u + v) + .3) + .012 * np.sin(tau * (5 * v - u) + 1.9)
-    shade = 1.04 - .24 * late - .06 * early - .12 * pores + fibre
+    nr = 56                                   # rings per 20 cm block: 3.6 mm mean, 1-8 mm spread
+    k = np.arange(nr)
+    widths = (rng.lognormal(0, .40, nr) * (1 + .55 * np.sin(tau * 2 * k / nr + 1.1))
+              * (1 + .25 * np.sin(tau * 5 * k / nr + .3)))
+    widths = np.clip(widths, .25, None)
+    widths = widths / widths.sum() * nr
+    starts = np.concatenate([[0], np.cumsum(widths)[:-1]])
+    ph = rng.uniform(0, tau, 12)
+    q = (nr * v + .55 * np.sin(tau * (u + .12 * np.sin(tau * v + ph[0])) + ph[1])
+         + .30 * np.sin(tau * (u + 2 * v) + ph[2]) + .12 * np.sin(tau * (2 * u - 3 * v) + ph[3])
+         + .05 * np.sin(tau * (4 * u + 5 * v) + ph[4]) + 2.4 * np.sin(tau * v + ph[5])
+         + .9 * np.sin(tau * 3 * v + ph[11]))
+    q = np.mod(q, nr)
+    idx = np.clip(np.searchsorted(starts, q.ravel(), side='right') - 1, 0, nr - 1).reshape(q.shape)
+    into = (q - starts[idx]) / widths[idx]
+    depth = rng.uniform(.45, 1.15, nr)[idx]
+    tone_ring = rng.normal(0, .018, nr)[idx]
+    late = np.exp(-(1 - into) / .09) + .4 * np.exp(-into / .03)
+    early = np.exp(-into / .25)
+
+    def streaks(prob, length):
+        hit = (rng.random((n, n)) < prob).astype(np.float32)
+        hit = np.maximum(hit, np.roll(hit, 1, axis=0))
+        c = np.cumsum(np.concatenate([hit[:, -length:], hit], axis=1), axis=1)
+        return np.minimum(c[:, length:] - c[:, :-length], 1.0)
+    pores = streaks(.002 + .020 * early, 9) + .5 * streaks(.0004 + .003 * early, 26)
+    pores = np.minimum(pores, 1.3)
+    pores = .5 * pores + .25 * (np.roll(pores, 1, axis=0) + np.roll(pores, -1, axis=0))
+    m = 16
+    coarse = rng.standard_normal((n, n // m)).astype(np.float32)
+    t = np.arange(m, dtype=np.float32) / m
+    t = t * t * (3 - 2 * t)
+    fib = np.repeat(coarse, m, axis=1)
+    fib = fib + (np.repeat(np.roll(coarse, -1, axis=1), m, axis=1) - fib) * np.tile(t, n // m)[None, :]
+    fib = (fib + np.roll(fib, 1, axis=0)) * .5
+    tone = (.022 * np.sin(tau * (v + .1 * np.sin(tau * u + ph[6])) + ph[7]) + .016 * np.sin(tau * (3 * v + u) + ph[8])
+            + .012 * np.sin(tau * (2 * u - 5 * v) + ph[9]) + .010 * np.sin(tau * 7 * v + ph[10]))
+    shade = 1 + tone + tone_ring - .20 * late * depth - .03 * early - .045 * pores + .010 * fib
     shade = shade / float(shade.mean())
-    relief = np.clip(1 - .55 * late - .9 * pores, 0, 1)
+    relief = np.clip(1 - .9 * pores, 0, 1)
     return shade.astype(np.float32), relief.astype(np.float32)
+
+
+def _image(name, rgb, data=False):
+    """Byte image from an (s, s, 3) array; colour images take sRGB values through .pixels."""
+    import bpy
+    import numpy as np
+    s = rgb.shape[0]
+    tex = np.ones((s, s, 4), np.float32)
+    tex[:, :, :3] = rgb
+    img = bpy.data.images.new(name, width=s, height=s, alpha=False, is_data=data)
+    if data:
+        img.colorspace_settings.name = 'Non-Color'
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
+    return img
 
 
 def wood_material():
     import bpy
     import numpy as np
-    mat = bpy.data.materials.get(WOOD)
-    if mat is not None:
+    if bpy.data.materials.get(WOOD) is not None:
         return
     mat = bpy.data.materials.new(WOOD)
     mat.use_nodes = True
@@ -277,26 +351,15 @@ def wood_material():
     base = np.array([int(WOOD_SRGB[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
     warm = (1 - shade)[:, :, None] * np.array([-.10, 0, .22], np.float32)
     col = np.clip(base[None, None, :] * shade[:, :, None] - warm, 0, 1)
-    s = 2 * shade.shape[0]
-    tex = np.ones((s, s, 4), np.float32)
-    tex[:, :, :3] = np.tile(col, (2, 2, 1))           # byte sRGB image: sRGB values via .pixels
-    img = bpy.data.images.new('Texture_' + WOOD, width=s, height=s, alpha=False)
-    img.pixels.foreach_set(tex.ravel())
-    img.pack()
     node = nt.nodes.new('ShaderNodeTexImage')
-    node.image = img
+    node.image = _image('Texture_' + WOOD, np.tile(col, (2, 2, 1)))
     node.extension = 'REPEAT'
     nt.links.new(node.outputs['Color'], p.inputs['Base Color'])
-    tex[:, :, :3] = np.tile(relief, (2, 2))[:, :, None]
-    himg = bpy.data.images.new('Relief_' + WOOD, width=s, height=s, alpha=False, is_data=True)
-    himg.colorspace_settings.name = 'Non-Color'
-    himg.pixels.foreach_set(tex.ravel())
-    himg.pack()
     hnode = nt.nodes.new('ShaderNodeTexImage')
-    hnode.image = himg
+    hnode.image = _image('Relief_' + WOOD, np.repeat(np.tile(relief, (2, 2))[:, :, None], 3, axis=2), data=True)
     hnode.extension = 'REPEAT'
     bump = nt.nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .22
+    bump.inputs['Strength'].default_value = WOOD_BUMP
     if 'Distance' in bump.inputs:
         bump.inputs['Distance'].default_value = .0003
     nt.links.new(hnode.outputs['Color'], bump.inputs['Height'])
@@ -304,6 +367,30 @@ def wood_material():
     _put(p, 'Metallic', 0.0)
     _put(p, 'Roughness', WOOD_ROUGH)
     mat.diffuse_color = (*_rgb(WOOD_SRGB), 1)
+
+
+def sheen_image(px=TEX_PX):
+    """Outer pane colour (linear): dark cool body plus a soft sky sheen. The pane is mapped onto the
+    central half of the tile (0.25..0.75 in u and v), which the export's seamless cross-fade leaves
+    untouched; outside it the pattern is edge-extended. s runs along +X, t along +Y of the pane."""
+    import numpy as np
+    c = (np.arange(px, dtype=np.float32) + .5) / px
+    s = np.clip((c - .25) / .5, 0, 1)[None, :]
+    t = np.clip((c - .25) / .5, 0, 1)[:, None]
+    d = .62 * s + .78 * t
+    band = np.exp(-((d - .90) / .13) ** 2)                 # broad sky band toward the far corner
+    streak = np.exp(-((d - 1.14) / .035) ** 2)             # a narrower parallel second reflection
+    fall = .5 * (t + (1 - s))                              # Fresnel: brighter toward the far edge
+    sheen = np.clip(.62 * band + .30 * streak + .22 * fall, 0, 1)
+    body = np.array(GLASS_BODY, np.float32)[None, None, :]
+    lift = np.array(GLASS_SHEEN, np.float32)[None, None, :]
+    return body + lift * sheen[:, :, None]
+
+
+def _srgb(x):
+    import numpy as np
+    x = np.clip(x, 0, 1)
+    return np.where(x <= .0031308, x * 12.92, 1.055 * np.power(x, 1 / 2.4) - .055)
 
 
 def make_materials():
@@ -321,11 +408,12 @@ def make_materials():
             _put(p, 'Coat Weight', coat); _put(p, 'Coat Roughness', .25)
         mat.diffuse_color = (*rgb, 1)
     # Glass: no transmission lobe (the web viewer drops transmissive panes behind another
-    # transmissive pane). The outer pane has a faint grey-green body (the tint of a laminated
-    # low-e pane, enough to read as a sheet in a neutral studio) under a clear specular and coat
-    # layer; the inner pane is nearly black and faint, so the two do not add up to a milky film.
-    for key, tint, alpha, rough in ((GLASS, (.11, .16, .15), .23, .01), (GLASS_INNER, (.012, .02, .018), .08, .01),
-                                    (GLASS_EDGE, (.10, .28, .20), .65, .10)):
+    # transmissive pane). The outer pane has a near-black, slightly cool body (so the view through it
+    # darkens a little instead of being veiled grey-green), a faint sky sheen in its colour image and
+    # a clear specular + coat layer; the inner pane is nearly black and faint, so the two do not add
+    # up to a milky film. The sawn edges keep the green of float glass.
+    for key, tint, alpha, rough in ((GLASS, GLASS_BODY, GLASS_ALPHA, .01), (GLASS_INNER, (.010, .014, .015), .06, .01),
+                                    (GLASS_EDGE, (.10, .26, .20), .65, .10)):
         if bpy.data.materials.get(key) is not None:
             continue
         mat = bpy.data.materials.new(key)
@@ -336,11 +424,62 @@ def make_materials():
         _put(p, 'Alpha', alpha)
         if key != GLASS_EDGE:
             _put(p, 'Coat Weight', 1.0); _put(p, 'Coat Roughness', .02); _put(p, 'Coat IOR', 1.52)
+        if key == GLASS:
+            node = mat.node_tree.nodes.new('ShaderNodeTexImage')
+            node.image = _image('Texture_' + GLASS, _srgb(sheen_image()))
+            node.extension = 'EXTEND'
+            mat.node_tree.links.new(node.outputs['Color'], p.inputs['Base Color'])
         mat.diffuse_color = (*tint, alpha)
         if hasattr(mat, 'surface_render_method'):
             mat.surface_render_method = 'BLENDED'
         mat.use_backface_culling = False
     wood_material()
+
+
+# ---------------------------------------------------------------- texture coordinates
+def export_frame(material, name):
+    """(export tile in metres, island offset in tile units) that the glTF step will apply."""
+    import hashlib
+    h = hashlib.sha256(f'{name}:0'.encode('utf-8')).digest()
+    tile, shift = EXPORT_TILE_M, (h[0] / 255 * 2, h[1] / 255 * 2)
+    try:
+        from interior_engine.export import gltf_materials
+        tile, shift = gltf_materials.tile_size_m(material), gltf_materials._offset(f'{name}:0')
+    except Exception:
+        pass
+    return tile, shift
+
+
+def authored(ob, verts_cm, uv_of):
+    """Write AUTHORED_UV (export-tile metres) from uv_of(point_cm, normal_axis) -> final tile coords.
+    The glTF step maps it back as authored / tile + island offset, so the final coordinates are exact."""
+    mesh = ob.data
+    tile, (ou, ov) = export_frame(mesh.materials[0] if mesh.materials else None, ob.name)
+    layer = mesh.uv_layers.get(AUTHORED_UV) or mesh.uv_layers.new(name=AUTHORED_UV)
+    for poly in mesh.polygons:
+        axis = max(range(3), key=lambda k: abs(poly.normal[k]))
+        for li in poly.loop_indices:
+            uu, vv = uv_of(verts_cm[mesh.loops[li].vertex_index], axis)
+            layer.data[li].uv = ((uu - ou) * tile, (vv - ov) * tile)
+
+
+def board_uv(long_axis, shift):
+    """Grain along the board's long axis on every face; isotropic WOOD_TILE_M tile, own offset."""
+    def uv_of(p, axis):
+        others = [k for k in range(3) if k != long_axis]
+        if axis != long_axis:
+            a, c = long_axis, next(k for k in others if k != axis)
+        else:
+            a, c = others[0], others[1]
+        return p[a] / 100 / WOOD_TILE_M + shift[0], p[c] / 100 / WOOD_TILE_M + shift[1]
+    return uv_of
+
+
+def pane_uv(lo, hi):
+    """The pane once across the central half of its tile (see sheen_image)."""
+    def uv_of(p, axis):
+        return (.25 + .5 * (p[0] - lo[0]) / (hi[0] - lo[0]), .25 + .5 * (p[1] - lo[1]) / (hi[1] - lo[1]))
+    return uv_of
 
 
 # ---------------------------------------------------------------- build
@@ -355,10 +494,13 @@ def build(n, b):
     make_materials()
     for name, verts, faces, mat, bevel, smooth in parts:
         ob = b.create(name, [to_m(v) for v in verts], faces, mat, smooth, recalc=True)
-        if mat == WOOD and name in WOOD_UV_SHIFT:
-            du, dv = WOOD_UV_SHIFT[name]
-            for loop_uv in ob.data.uv_layers.active.data:
-                loop_uv.uv = (loop_uv.uv[0] + du, loop_uv.uv[1] + dv)
+        if mat == WOOD:
+            # Final coordinates in WOOD_TILE_M units: one baked image tile spans WOOD_TILE_M.
+            authored(ob, verts, board_uv(1 if '.long.' in name else 0, WOOD_UV_SHIFT.get(name, (0, 0))))
+        if mat == GLASS:
+            xs = [v[0] for v in verts]
+            ys = [v[1] for v in verts]
+            authored(ob, verts, pane_uv((min(xs), min(ys)), (max(xs), max(ys))))
         if mat in (GLASS, GLASS_INNER):
             # The sawn edges of each pane take the green edge finish.
             mesh = ob.data

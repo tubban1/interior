@@ -23,16 +23,22 @@ on the wall plane y = 0 and it sits in the board's rear channel with 0.3 mm runn
 other faces, so clip and board never share or cross a face. They are seen only from behind. Spacing
 is about 50 cm, the end clips 12 cm in from each end; the count follows the length.
 
-Timber: one generated, original pale-ash image (rift-sawn, nearly straight grain: uneven growth-ring
-spacing, a dark open-pored earlywood band at each ring, short pore streaks along the grain, fibre
-and only a very faint tonal drift, so the surface reads as continuous grain, not blotches) plus its
-pore relief as a tangent normal map. The export bakes each material to one 1024 px tile with one
+Timber: one generated, original pale-ash image (rift-sawn, nearly straight grain) plus its pore
+relief as a tangent normal map. The figure is deliberately low in contrast: growth rings come in
+tight and wide zones with log-normal scatter, each ring's earlywood band has its own prominence
+(some barely show), the rings wander gently and independently along the board, and pores, fibre
+and a faint tonal drift sit on top, so the face reads as natural oiled ash veneer rather than a
+printed, evenly ruled stripe pattern. The export bakes each material to one 1024 px tile with one
 roughness; this finish sets a 0.40 m tile through a noise-scale probe, i.e. 25.6 px per cm, enough
 for crisp grain in the 45 cm material shot. The image repeats every half tile (so the export's
 half-tile crossfade leaves it unchanged); the grain runs along the block diagonal, so along the board
-it repeats only every 28 cm and across every 14 cm (more than the board height). Grain coordinates are
-authored (authored_m layer) as one continuous wrap round the profile: U along the board, V up the
-front, over the chamfer and top and down the back; the end faces get their own mapping.
+it repeats only every 28 cm and across every 14 cm (more than the board height).
+Grain coordinates are authored (authored_m layer) as one continuous wrap round the profile: U along
+the board, V the true arc length round the section, from the hidden back-bottom arris up the back,
+over the top, the chamfered nosing and its eased arrises, down the front and along the underside.
+Every face therefore gets grain at its real width (the earlier linear wrap collapsed the 45-degree
+nosing chamfer to a single texel row, which rendered as smeared cross-bands); the end faces keep
+their own mapping.
 
 All lengths are centimetres in the finished frame and are mapped back through the contract
 calibration, so the default fit and the calibrated fit used for edited parameters both land exactly
@@ -55,7 +61,7 @@ ASH_ROUGHNESS = .55
 CLIP_ROUGHNESS = .62
 WOOD_TILE_M = 0.40                   # export bake tile of the ash finish (noise-scale probe)
 WOOD_PX = 512                        # one period of the grain image = half a tile
-RINGS = 40                           # growth rings per grain strand (14.1 cm across -> 3.5 mm)
+RINGS = 34                           # growth rings per grain strand (14.1 cm across -> 4.2 mm mean)
 GRAIN_ANGLE = math.pi / 4            # grain runs along the (1, 1) diagonal of the periodic block
 
 BEVEL_CM = 0.12                      # eased arris
@@ -241,24 +247,29 @@ def ash_maps(seed=400, n=WOOD_PX, ss=2):
     s = V - U            # across the grain (one strand per unit)
     t = U + V            # along the grain
     ph = rng.uniform(0, TAU, 16)
-    # Rift-sawn ash is nearly straight-grained: uneven ring spacing across the strand, and the
-    # rings drift by well under a ring width along the board.
+    # Rift-sawn ash is nearly straight-grained, but the rings are not ruled lines: they wander
+    # gently along the board (a few tenths of a ring over a tile) and differ in spacing.
     phase = (RINGS * s + 1.10 * np.sin(TAU * s + ph[0]) + .35 * np.sin(TAU * 2 * s + ph[1])
-             + .08 * np.sin(TAU * t + ph[2]) + .04 * np.sin(TAU * V + ph[3])
-             + .03 * np.sin(TAU * (3 * V - U) + ph[4]) + .025 * np.sin(TAU * (3 * U - V) + ph[9]))
-    # Uneven growth: ring widths drawn from a log-normal spread (normalised so the strand still
-    # holds exactly RINGS rings and stays periodic). The earlywood pore band has a near-constant
-    # absolute width, so narrow rings read darker and wide rings show more pale latewood.
-    widths = rng.lognormal(0, .45, RINGS)
+             + .14 * np.sin(TAU * t + ph[2]) + .10 * np.sin(TAU * (U + 2 * V) + ph[10])
+             + .08 * np.sin(TAU * (2 * U + V) + ph[14]) + .06 * np.sin(TAU * V + ph[3])
+             + .04 * np.sin(TAU * (3 * V - U) + ph[4]) + .04 * np.sin(TAU * (3 * U - V) + ph[9]))
+    # Uneven growth: ring widths come in slow-grown (tight) and fast-grown (wide) zones with a
+    # log-normal scatter on top (normalised so the strand still holds exactly RINGS rings and stays
+    # periodic). The earlywood pore band has a near-constant absolute width, so tight zones read a
+    # little darker and wide zones show more plain pale latewood.
+    k = np.arange(RINGS)
+    zones = np.exp(.55 * np.sin(TAU * 2 * k / RINGS + ph[11]) + .30 * np.sin(TAU * 5 * k / RINGS + ph[12]))
+    widths = zones * rng.lognormal(0, .55, RINGS)
     widths *= RINGS / widths.sum()
     starts = np.concatenate([[0.0], np.cumsum(widths)[:-1]])
     q = np.mod(phase, RINGS)
     ring = np.clip(np.searchsorted(starts, q.ravel(), side='right') - 1, 0, RINGS - 1).reshape(q.shape)
     into = q - starts[ring]
     left = widths[ring] - into
-    amp = rng.uniform(.6, 1.35, RINGS)[ring]
-    early = np.exp(-into / .17) * amp
-    late = np.exp(-np.maximum(left, 0) / .05) * (.6 + .4 * amp)
+    # Ring prominence varies a lot from ring to ring (some earlywood bands barely show).
+    amp = (rng.uniform(.15, 1.0, RINGS) ** 1.3)[ring]
+    early = np.exp(-into / .24) * amp
+    late = np.exp(-np.maximum(left, 0) / .06) * (.4 + .6 * amp)
 
     def streak(field, length):
         acc = np.zeros_like(field)
@@ -275,14 +286,18 @@ def ash_maps(seed=400, n=WOOD_PX, ss=2):
              + .5 * np.minimum(widen(streak((rng.random((N, N)) < .0004).astype(np.float64), 36 * ss)), 1.0))
     fibre = streak(rng.standard_normal((N, N)), 24 * ss) / math.sqrt(24 * ss)
     fibre = (fibre + np.roll(fibre, 1, axis=1)) * .5
-    drift = (.010 * np.sin(TAU * t + ph[5]) + .010 * np.sin(TAU * s + ph[6])
-             + .005 * np.sin(TAU * (2 * U + V) + ph[7]))
-    shade = 1 - .30 * early - .12 * late - .13 * np.minimum(pores, 1.2) + .03 * fibre + drift
+    # Soft tonal drift: a slightly lighter and darker zone across the strand and a faint
+    # along-grain variation, low enough to read as natural colour, not as blotches.
+    drift = (.012 * np.sin(TAU * t + ph[5]) + .016 * np.sin(TAU * s + ph[6])
+             + .010 * np.sin(TAU * 2 * s + ph[13]) + .005 * np.sin(TAU * (2 * U + V) + ph[7]))
+    # Low-contrast figure: earlywood and pores are a gentle tone step on pale oiled ash, so the
+    # board reads as fine natural veneer rather than a printed stripe pattern.
+    shade = 1 - .19 * early - .05 * late - .07 * np.minimum(pores, 1.2) + .022 * fibre + drift
 
     def down(x):
         return x.reshape(n, ss, n, ss).mean(axis=(1, 3))
     shade = down(shade)
-    relief = down(-(12e-6 * np.minimum(early, 1) + 20e-6 * np.minimum(pores, 1)))
+    relief = down(-(9e-6 * np.minimum(early, 1) + 14e-6 * np.minimum(pores, 1)))
     shade = shade / shade.mean()
     warm = (1 - shade)[:, :, None] * np.array([-.12, 0.0, .06])[None, None, :]
     col = np.clip(np.array(ASH_SRGB)[None, None, :] * shade[:, :, None] - warm, 0, 1)
@@ -362,28 +377,55 @@ def _uv(along_m, across_m):
     return (along_m * ca - across_m * sa, along_m * sa + across_m * ca)
 
 
-def grain_coords(p, normal, d, h):
-    """(along, across) in metres for a point p (cm) on a face with this normal.
+def profile_arc(poly, h):
+    """Arc length (cm) round the closed profile, for the wrap of the long faces.
 
-    Long faces share one linear wrap: across = height above the floor minus the distance behind
-    the front face, so the grain runs on unbroken from the front over the top and down the back.
-    The square ends take their own (y, z) mapping, so their coordinates never degenerate."""
+    The wrap starts at the back-bottom arris (y = 0, z = -h/2), which stands in the floor/wall
+    corner and is never seen, and runs once round the section in profile order. Returns
+    start[i] = arc length at profile vertex i and seg[i] = length of the edge i -> i + 1, so every
+    long face spans exactly its own true width in grain space: the narrow top chamfer and its
+    eased arrises get as much grain as their real width (no degenerate, stretched strip), and the
+    grain runs on unbroken from the front face over the nosing onto the top and down the back."""
+    n = len(poly)
+    seam = min(range(n), key=lambda i: abs(poly[i][0]) + abs(poly[i][1] + h / 2))
+    seg = [math.hypot(poly[(i + 1) % n][0] - poly[i][0], poly[(i + 1) % n][1] - poly[i][1])
+           for i in range(n)]
+    start = [0.0] * n
+    acc = 0.0
+    for k in range(n):
+        i = (seam + k) % n
+        start[i] = acc
+        acc += seg[i]
+    return start, seg
+
+
+def end_coords(p, normal_x, d, h):
+    """(along, across) in metres on a square-cut end face (the accepted earlier end mapping)."""
     x, y, z = p
     across = (z + h / 2) - (y + d)
-    nl = math.sqrt(_dot(normal, normal)) or 1.0
-    if abs(normal[0]) / nl > .5:
-        along = .137 + (-y if normal[0] > 0 else y) / 100 * 3.1
-        return along, across / 100 + .061
-    return x / 100 + .137, across / 100 + .061
+    along = .137 + (-y if normal_x > 0 else y) / 100 * 3.1
+    return along, across / 100 + .061
 
 
-def grain_uv(me, verts_cm, d, h):
+def grain_uv(me, verts_cm, poly, d, h):
+    """Author the grain coordinates: U along the board, V = true arc length round the profile."""
     layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
-    for poly in me.polygons:
-        loop_verts = [me.loops[li].vertex_index for li in poly.loop_indices]
+    n = len(poly)
+    start, seg = profile_arc(poly, h)
+    for mp in me.polygons:
+        loop_verts = [me.loops[li].vertex_index for li in mp.loop_indices]
         nrm = face_normal(verts_cm, loop_verts)
-        for li, vi in zip(poly.loop_indices, loop_verts):
-            layer.data[li].uv = _uv(*grain_coords(verts_cm[vi], nrm, d, h))
+        nl = math.sqrt(_dot(nrm, nrm)) or 1.0
+        if abs(nrm[0]) / nl > .5:
+            for li, vi in zip(mp.loop_indices, loop_verts):
+                layer.data[li].uv = _uv(*end_coords(verts_cm[vi], nrm[0], d, h))
+            continue
+        ids = {vi % n for vi in loop_verts}
+        assert len(ids) == 2, ids
+        i = next(j for j in ids if (j + 1) % n in ids)
+        for li, vi in zip(mp.loop_indices, loop_verts):
+            across = start[i] + (seg[i] if vi % n != i else 0.0)
+            layer.data[li].uv = _uv(verts_cm[vi][0] / 100 + .137, across / 100 + .061)
 
 
 # --------------------------------------------------------------------------- build
@@ -423,7 +465,7 @@ def build(n, b):
         mod.profile = .7
         mod.use_clamp_overlap = True
         if kind == 'board':
-            grain_uv(me, verts, D, H)
+            grain_uv(me, verts, profile(D, H, e)[0], D, H)
             weights = board_weights(verts, faces, roles)
             mod.width = BEVEL_CM / 100 / max(scale)
             _edge_attr(me, 'bevel_weight_edge', 'FLOAT',

@@ -3,18 +3,21 @@
 INT-B-389 mailbox post (single). Front = local -Y, the post stands on the floor at z = 0.
 
 Box: a warm-white powder-coated sheet-steel tunnel (flat floor, straight sides, a true semicircular
-roof) closed by a rear panel with a rolled 3.5 mm edge. The roof is a 64-segment arc, smooth
+roof) closed by a rear panel with a rolled 3.5 mm edge. Just behind the door's hem the tunnel has
+a swaged seating groove (2.2 mm deep, 4.6 mm long), so the door seam shows a shadow line. The roof is a 64-segment arc, smooth
 shaded, with support loops so the flat faces stay flat. The front door is a hollow cap of sheet
-steel of panel_thickness_cm: a flat front with a 4 mm rounded edge, a 2.6 cm flange that laps over
-the box tunnel and ends in a rolled rim. Door and tunnel are offset by the sheet thickness plus a
-0.3 mm running clearance, so the door seam reads as a fine lapped edge, not an open black gap.
+steel of panel_thickness_cm: a flat front with a 4 mm rounded edge and a 2.6 cm flange that laps
+over the box tunnel. The flange ends in a hem curled inward into a 3.5 mm bead (thicker sheet, larger
+bead) that rides the tunnel with a 0.3 mm running clearance, so the door stands proud of the body by
+the bead and its seam reads as a stepped, beaded edge all round the arch, not a seamless skin.
 The door pivots on two domed brass rivets low on the side flanges; their crowns are the X extremes
 of the contract box. On the door: a satin-brass letter plate (raised frame ring, a dark recessed
 throat in its opening and a hinged flap hanging from a rolled barrel between two lugs) and an
 ash pull bar on two brass roses near the top (the bar's front is the -Y extreme). The standoffs
 are screwed into the bar (they end at its axis inside the wood, as a threaded insert would).
 
-Support: the box rests on a light ash mounting board on top of a square ash post, stiffened front
+Support: the box rests on a light ash mounting board on top of a square ash post (3.2 mm eased
+vertical arrises, 2 mm rounded ends), stiffened front
 and back by 45-degree ash knee braces let 2 mm into the post and the board. The post stands in a
 welded warm-white steel socket on a 28 cm square base plate (0.8 x width), fixed to the floor by
 four anchor studs with washers and hex nuts; two domed carriage-bolt heads pin the post in the
@@ -22,7 +25,8 @@ socket. Contacts are faces resting on faces (opposite-facing), except the let-in
 socket welded 0.2 mm into the plate and the roses' threaded ends inside the pull bar.
 
 Timber: one generated, original pale-ash image (straight rift-sawn grain with uneven ring spacing,
-earlywood pore bands, pore streaks, fibre and a slow tonal drift) plus its pore relief as a
+earlywood pore bands, pore streaks, fibre and a faint tonal drift; the rings drift sideways by well
+under a millimetre, so long members read straight, not wavy) plus its pore relief as a
 tangent normal map. The export bakes each material to one 1024 px tile; this one is set to a
 0.30 m tile (34 px per cm, enough for crisp grain in the 45 cm material shot). The image repeats
 every half tile, so the export's half-tile crossfade leaves it unchanged; the grain runs at 45
@@ -266,7 +270,8 @@ def merge(*shells):
 def layout(W, D, H, t):
     L = {}
     L['t'] = t
-    L['g'] = t + 0.03                     # door sheet + running clearance over the tunnel
+    L['db'] = max(0.35, 2 * t + 0.05)    # rolled hem bead on the door rim (curled inward)
+    L['g'] = L['db'] + 0.03               # hem bead + running clearance over the tunnel
     L['a_d'] = W / 2 - 0.15               # door outer half width (rivet crowns reach W/2)
     L['zb'] = 0.728 * H                   # box floor = top of the mounting board
     L['z_db'] = L['zb'] - L['g']          # door bottom flange
@@ -280,6 +285,7 @@ def layout(W, D, H, t):
     L['y_bf'] = L['y_df'] + t + 0.3       # tunnel front end, inside the door
     L['y_c'] = (L['y_df'] + D / 2) / 2    # post centre under the box
     L['p'] = 0.12 * W + 0.085 * D         # square post
+    L['rp'] = 0.32                        # eased (rounded) vertical arrises of the post
     L['zbt'] = L['zb'] - 2.6              # board underside = post top
     L['bw'] = min(0.33 * W, L['a_d'] - L['g'] - 2.0)
     L['yb0'] = L['y_dr'] + 0.6
@@ -316,16 +322,25 @@ def parts(W, D, H, t):
     re, d = 0.4, 0.2
     specs = [(re + d, yd)]
     specs += [(re - re * math.sin(f), yd + re - re * math.cos(f)) for f in (math.pi / 2 * j / 5 for j in range(6))]
-    specs += [(0.0, yd + re + d), (0.0, yr - t / 2 - 0.1)]
-    specs += [(t / 2 - t / 2 * math.cos(f), yr - t / 2 + t / 2 * math.sin(f)) for f in (math.pi * j / 6 for j in range(7))]
-    specs += [(t, yr - t / 2 - 0.1), (t, yd + t)]
+    db = L['db']
+    R = db / 2
+    ycb = yr - R
+    specs += [(0.0, yd + re + d), (0.0, ycb - 0.12)]
+    specs += [(R - R * math.cos(f), ycb + R * math.sin(f)) for f in (math.pi * j / 8 for j in range(9))]
+    specs += [(db, ycb - 0.06), (t + 0.55 * (db - t), ycb - R - 0.05), (t, ycb - 2 * R - 0.1), (t, yd + t)]
     out.append(('mailbox.front.door', [oriented(sweep(door, specs, 'Y', 0.2))], WHITE, None))
 
-    # ---- tunnel body with rolled rear edge
+    # ---- tunnel body: hidden eased front end inside the door, a swaged seating groove just
+    # behind the door's hem bead (a 2.2 mm deep, 4.6 mm long cove that gives the door seam a
+    # shadow line all round the arch), straight run, rolled rear edge
+    rf, df = 0.25, 0.15
+    specs = [(g + rf + df, yb)]
+    specs += [(g + rf - rf * math.sin(f), yb + rf - rf * math.cos(f)) for f in (math.pi / 2 * j / 4 for j in range(5))]
+    hg = 0.22
+    specs += [(g, yb + rf + df), (g, yr - 0.06), (g + 0.04, yr - 0.01), (g + 0.12, yr + 0.03), (g + hg, yr + 0.08),
+              (g + hg, yr + 0.28), (g + 0.12, yr + 0.35), (g + 0.04, yr + 0.40), (g, yr + 0.46), (g, yr + 0.52)]
     rb, d = 0.35, 0.2
-    specs = [(g + rb + d, yb)]
-    specs += [(g + rb - rb * math.sin(f), yb + rb - rb * math.cos(f)) for f in (math.pi / 2 * j / 4 for j in range(5))]
-    specs += [(g, yb + rb + d), (g, D / 2 - rb - d)]
+    specs += [(g, D / 2 - rb - d)]
     specs += [(g + rb - rb * math.sin(f), D / 2 - rb + rb * math.cos(f)) for f in (math.pi / 2 * j / 4 for j in range(4, -1, -1))]
     specs.append((g + rb + d, D / 2))
     out.append(('arched.mailbox.body', [oriented(sweep(door, specs, 'Y', 0.2))], WHITE, None))
@@ -358,7 +373,9 @@ def parts(W, D, H, t):
     y_bax = yd - Tf - 0.24
     z_bax = zl + 2.04
     flap_hw = hw - fw + 0.5
-    flap = slab(rounded_rect(0.0, -2.04, flap_hw, 1.8, 0.5, 3), -0.08, 0.08, 0.06, 0.03, 'Y', 3)
+    # 1.6 mm flap: edge round + support (0.075) fits twice into the thickness with a 0.1 mm flat
+    # band between, so the edge profile runs forward and does not fold back on itself.
+    flap = slab(rounded_rect(0.0, -2.04, flap_hw, 1.8, 0.5, 3), -0.08, 0.08, 0.05, 0.025, 'Y', 3)
     tilt = math.radians(4.0)
     ct, st = math.cos(tilt), math.sin(tilt)
     flap = transformed(flap, lambda v: (v[0], y_bax + v[1] * ct + v[2] * st, z_bax - v[1] * st + v[2] * ct))
@@ -393,8 +410,9 @@ def parts(W, D, H, t):
                 ('box', (0, 1, 0), (1, 0, 0), (0, 0, 1))))
 
     # ---- square ash post
-    post = rounded_rect(0.0, yc, p / 2, p / 2, 0.5, 4)
-    out.append(('square.mail.post', [oriented(slab(post, 1.2, L['zbt'], 0.3, 0.12, 'Z'))], ASH,
+    rp = L['rp']
+    post = rounded_rect(0.0, yc, p / 2, p / 2, rp, 4)
+    out.append(('square.mail.post', [oriented(slab(post, 1.2, L['zbt'], 0.2, 0.08, 'Z'))], ASH,
                 ('box', (0, 0, 1), (1, 0, 0), (0, 1, 0))))
 
     # ---- 45 degree knee braces, let 2 mm into the post and the board
@@ -417,7 +435,7 @@ def parts(W, D, H, t):
 
     # ---- welded socket sleeve on the base plate
     so, si = 0.55, 0.5
-    sleeve = rounded_rect(0.0, yc, p / 2 + so, p / 2 + so, 0.5 + so, 6)
+    sleeve = rounded_rect(0.0, yc, p / 2 + so, p / 2 + so, L['rp'] + so, 6)
     z0, z1, r_o, r_i = 1.18, 10.2, 0.2, 0.12
     specs = [(0.0, z0), (0.0, z0 + 0.05), (0.0, z1 - r_o - 0.08)]
     specs += [(r_o * (1 - math.cos(f)), z1 - r_o + r_o * math.sin(f)) for f in (q * j / 3 for j in range(4))]
@@ -484,11 +502,12 @@ def ash_maps(seed=389, n=WOOD_PX):
     s = V - U            # across the grain (one strand per unit)
     t = U + V            # along the grain
     ph = rng.uniform(0, TAU, 16)
-    # Ring spacing varies about +-30 % across the strand; the rings drift only a ring or so
-    # sideways along the length (rift-sawn ash is nearly straight-grained).
-    phase = (RINGS * s + .95 * np.sin(TAU * s + ph[0]) + .28 * np.sin(TAU * 2 * s + ph[1])
-             + .15 * np.sin(TAU * t + ph[2]) + .12 * np.sin(TAU * V + ph[3])
-             + .09 * np.sin(TAU * (3 * V - U) + ph[4]) + .06 * np.sin(TAU * (3 * U - V) + ph[9]))
+    # Ring spacing varies about +-20 % across the strand. Along the length the rings drift
+    # sideways by well under a millimetre: the along-grain period is only 10.6 cm, so any larger
+    # drift reads as a wavy, warped board (c08 review: the post looked bent).
+    phase = (RINGS * s + .62 * np.sin(TAU * s + ph[0]) + .20 * np.sin(TAU * 2 * s + ph[1])
+             + .035 * np.sin(TAU * t + ph[2]) + .025 * np.sin(TAU * V + ph[3])
+             + .012 * np.sin(TAU * (3 * V - U) + ph[4]) + .008 * np.sin(TAU * (3 * U - V) + ph[9]))
     idx = np.floor(phase)
     f = phase - idx
     amp = rng.uniform(.55, 1.35, RINGS)[(idx.astype(np.int64)) % RINGS]
@@ -505,8 +524,9 @@ def ash_maps(seed=389, n=WOOD_PX):
     pores = np.minimum(streak(hits, 16), 1.0) + .5 * np.minimum(streak((rng.random((n, n)) < .0012).astype(np.float64), 40), 1.0)
     fibre = streak(rng.standard_normal((n, n)), 24) / math.sqrt(24)
     fibre = (fibre + np.roll(fibre, 1, axis=1)) * .5
-    drift = (.030 * np.sin(TAU * t + ph[5]) + .022 * np.sin(TAU * s + ph[6])
-             + .014 * np.sin(TAU * (2 * U + V) + ph[7]) + .010 * np.sin(TAU * (U - 2 * V) + ph[8]))
+    # Slow tone kept faint: a 10.6 cm tonal band on an 8 cm post face reads as a shading bulge.
+    drift = (.010 * np.sin(TAU * t + ph[5]) + .009 * np.sin(TAU * s + ph[6])
+             + .005 * np.sin(TAU * (2 * U + V) + ph[7]) + .004 * np.sin(TAU * (U - 2 * V) + ph[8]))
     shade = 1 - .25 * early - .10 * late - .12 * np.minimum(pores, 1.2) + .022 * fibre + drift
     shade = shade / shade.mean()
     warm = (1 - shade)[:, :, None] * np.array([-.16, 0.0, .30])[None, None, :]

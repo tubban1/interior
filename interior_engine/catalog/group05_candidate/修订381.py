@@ -18,15 +18,21 @@ Construction (front is local -Y, the gate stands on the floor at z = 0):
   work (lathe profiles with many segments): a round grip bar with rounded ends on two stand-off
   pins with domed roses. Passive (left) leaf: a cane (drop) bolt that drops into a ground socket.
 
-Materials stay within the contract: the leaf frames and caps use the contract's alternative
-warm_gray_powder_coat, the hardware its default graphite_powder_coat. Both are matte powder-coat
-paint; the large frame is a fine-structure powder coat (a ~1.5 mm surface texture in the normal)
-with a soft tonal mottle, so it does not read as flat untextured grey. Pins and bolts are satin galvanised steel. The posts and boards are a
-pale oiled ash: one procedurally generated flat-sawn plank (irregular growth rings, soft cathedral
-figure near the pith, straight grain towards the edges, open earlywood pores, slow tone changes
-across the plank). Every board gets its own grain coordinates and the export step gives each board
-its own offset into the plank, so neighbouring boards differ in figure and tone. Everything is
-procedural; no image or model is downloaded.
+Finishes (all generated here as images; nothing is downloaded):
+* Leaf frames and post caps: warm white fine-texture powder coat on steel (soft orange peel and
+  a fine sand texture in the normal map, a faint pigment speckle), so the frame reads as coated
+  steel, not flat PVC, and sits with the light timber as the brief asks.
+* Hinge brackets and straps, knuckles, bolt heads, latch plates, keeper and cane-bolt guides:
+  hot-dip galvanised steel (fully metallic; zinc spangle crystals with their own tilt and
+  brightness, feathered dendrites, faint grain boundaries).
+* Pins, slide bolt, cane-bolt rod and the turned pull handles: zinc-plated satin steel.
+* Posts and boards: pale oiled ash, one procedurally generated flat-sawn plank (irregular growth
+  rings, cathedral figure near the pith, straight grain towards the edges, open earlywood pores,
+  slow tone changes). Every infill board is cut from its own place in that plank (board_row):
+  straight-grain, edge-figure, off-centre and centred cathedral boards are mixed, never the same
+  figure twice in a row, about two in five are turned end for end, and each board has its own
+  slight ring spacing and taper. Board coordinates cancel the export step's per-island offset,
+  so the picks hold in the GLB. The posts keep the export step's random offset.
 
 Parts of one kind (all boards of a leaf, all bolt heads of a side, ...) are merged into one object
 as separate closed islands, which keeps the item at about 26 objects.
@@ -80,15 +86,52 @@ EASE = {'post': .6, 'plinth': .8, 'cap': .3, 'frame': .35, 'board': .3, 'hardwar
 # -- timber grain (one generated plank; coordinates follow the glTF step's AUTHORED_UV convention:
 # a UV layer of that name in metres, divided there by the material tile) --------------------
 AUTHORED_UV = 'authored_m'
-PLANK_LEN_M = 1.0    # one plank repeat along the grain (512 px: ~5 px per cm along the board)
+PLANK_LEN_M = 1.1    # one plank repeat along the grain (512 px: ~4.7 px per cm along the board)
 PLANK_WIDE_M = .24   # one plank repeat across the grain (512 px: ~21 px per cm; a board is ~7.4 cm of it)
-PLANK_RISE = .92
+PLANK_RISE = .95     # the pith depth rises over this share of the plank and drops back over the rest
 RING_M = .0050       # mean growth-ring spacing (widths vary log-normally around it)
 TILE_PX = 1024
 WOOD_SRGB = (.862, .770, .628)   # pale oiled ash, mean colour of the plank
 # Each face direction starts at a different place in the plank (front and back of a board differ).
 FACE_SHIFT = {(0, -1): (.13, .19), (0, 1): (.41, .61), (1, -1): (0., 0.), (1, 1): (.29, .37),
               (2, -1): (.71, .53), (2, 1): (.57, .83)}
+# Where each infill board is cut from the plank (across = distance of the board centre from the
+# pith line as a share of PLANK_WIDE_M): a real gate mixes straight-grain boards, boards with the
+# figure running off one edge, off-centre and centred cathedral boards.
+FIGURES = (('straight', .34, (.38, .50)), ('edge', .24, (.20, .29)), ('off', .22, (.08, .15)), ('centre', .20, (0., .035)))
+CLEAR_U = .05        # plank start kept off the board: the pith low point there draws closed ovals
+
+
+def board_row(side, field, face, count, length_cm):
+    """Deterministic plank picks for one row of boards:
+    [(start along, centre across, flipped, along stretch, across stretch)].
+
+    Neighbours never get the same figure, the along start keeps the pith low point (closed oval
+    figure) and the steep return off the board wherever the board length allows, and about
+    two boards in five are turned end for end, so the cathedral arches do not all point up.
+    Each board also gets its own slight scale (a log grows faster or slower, and its taper
+    differs), so the arches differ in length and the rings in spacing from board to board."""
+    import random
+    rnd = random.Random(int.from_bytes(hashlib.sha256(f'381:{side}:{field}:{face}'.encode()).digest()[:8], 'big'))
+    picks, last = [], None
+    for _ in range(count):
+        stretch = rnd.uniform(.88, 1.35)
+        ring = rnd.uniform(.9, 1.1)
+        span = length_cm / (PLANK_LEN_M * 100 * stretch)
+        hi = max(CLEAR_U, PLANK_RISE - CLEAR_U * .4 - span)
+        kind = last
+        while kind == last:
+            r, kind = rnd.random(), FIGURES[-1][0]
+            for name, weight, _rng in FIGURES:
+                if r < weight:
+                    kind = name
+                    break
+                r -= weight
+        lo_c, hi_c = next(f[2] for f in FIGURES if f[0] == kind)
+        across = rnd.uniform(lo_c, hi_c) * rnd.choice((-1, 1))
+        picks.append((rnd.uniform(CLEAR_U, hi), across, rnd.random() < .4, stretch, ring))
+        last = kind
+    return picks
 
 
 # ------------------------------------------------------------------------------ primitives
@@ -324,9 +367,9 @@ def layout(dims, thickness):
         skin = sign * t / 2
         out = skin + sign * 4.2
         for j, zz in enumerate((zm + 11.0, zm + 27.0)):
-            add(f'{face} pull handle', _rose((hx, skin - sign * .08, zz), (hx, skin + sign * ROSE_T, zz), ROSE_R, ROSE_T + .08), 'hardware', 'none', True)
-            add(f'{face} pull handle', _cylinder((hx, skin + sign * .2, zz), (hx, out, zz), .55, 32), 'hardware', 'none', True)
-        add(f'{face} pull handle', _rounded_bar((hx, out, zm + 9.0), (hx, out, zm + 29.0), GRIP_R, GRIP_END), 'hardware', 'none', True)
+            add(f'{face} pull handle', _rose((hx, skin - sign * .08, zz), (hx, skin + sign * ROSE_T, zz), ROSE_R, ROSE_T + .08), 'pin', 'none', True)
+            add(f'{face} pull handle', _cylinder((hx, skin + sign * .2, zz), (hx, out, zz), .55, 32), 'pin', 'none', True)
+        add(f'{face} pull handle', _rounded_bar((hx, out, zm + 9.0), (hx, out, zm + 29.0), GRIP_R, GRIP_END), 'pin', 'none', True)
 
     # Cane bolt on the passive (left) leaf, dropping into a ground socket.
     cx, cy = -(MEET_GAP + STILE / 2), front - 1.3
@@ -414,58 +457,137 @@ def plank_tile(seed, n=TILE_PX // 2, su=8, sv=2):
 
 
 # ------------------------------------------------------------------------------ finishes
-def _paint(name, hexcode, roughness, mottle=0, peel=None):
-    """Powder-coat paint: optionally a fine orange-peel normal and a soft two-scale tonal mottle.
+IMAGE_TILE_M = .25    # export tile of an image-only material (gltf_materials.tile_size_m)
+FRAME_SRGB = (.878, .851, .800)   # warm white powder coat (leaf frames and post caps)
+ZINC_SRGB = (.690, .712, .712)    # hot-dip galvanised zinc, slightly blue-grey
 
-    Each procedural input costs one Cycles bake at export, so small parts stay plain."""
+
+def _bands(rng, n, metres_per_px):
+    """Periodic band-limited noise fields (unit deviation) with features of a given size (m)."""
+    import numpy as np
+    fy = np.fft.fftfreq(n)[:, None]
+    fx = np.fft.rfftfreq(n)[None, :]
+
+    def band(size_m):
+        size = size_m / metres_per_px
+        spec = np.fft.rfft2(rng.standard_normal((n, n))) * np.exp(-2 * (fx * fx + fy * fy) * size * size)
+        field = np.fft.irfft2(spec, s=(n, n)).astype(np.float32)
+        return field / float(field.std())
+    return band
+
+
+def _slope_normal(height, metres_per_px):
+    import numpy as np
+    sx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / (2 * metres_per_px)
+    sy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / (2 * metres_per_px)
+    normal = np.stack([-sx, -sy, np.ones_like(sx)], axis=2)
+    return normal / np.linalg.norm(normal, axis=2, keepdims=True)
+
+
+def _rms_slope(field, metres_per_px):
+    import numpy as np
+    sx = (np.roll(field, -1, axis=1) - np.roll(field, 1, axis=1)) / (2 * metres_per_px)
+    sy = (np.roll(field, -1, axis=0) - np.roll(field, 1, axis=0)) / (2 * metres_per_px)
+    return float(np.sqrt((sx * sx + sy * sy).mean()))
+
+
+def powder_tile(seed, n=TILE_PX // 2, half_m=IMAGE_TILE_M / 2):
+    """Fine-texture powder coat, half a tile, periodic: sRGB colour (n, n, 3) and normals (n, n, 3).
+
+    A soft orange peel (~4 mm undulation, ~1.7 deg slope) under a fine sand texture (~0.7 mm,
+    ~3.5 deg), a faint speckle of the pigment and very soft cloudiness of the spray coat."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    mpp = half_m / n
+    band = _bands(rng, n, mpp)
+    peel, sand = band(.004), band(.0007)
+    height = peel * (.030 / _rms_slope(peel, mpp)) + sand * (.062 / _rms_slope(sand, mpp))
+    shade = 1 + .016 * band(.0005) + .007 * band(.02) - .010 * np.clip(sand, 0, None)
+    colour = np.clip(np.array(FRAME_SRGB, np.float32)[None, None, :] * shade[:, :, None], 0, 1)
+    return colour, _slope_normal(height, mpp)
+
+
+def spangle_tile(seed, n=TILE_PX // 2, half_m=IMAGE_TILE_M / 2, cell_m=.009):
+    """Hot-dip galvanised zinc, half a tile, periodic: sRGB colour and normals.
+
+    Zinc crystals (spangles, ~9 mm) are facets with their own slight tilt and brightness, with
+    thin darker grain boundaries and a faint fern-like texture inside each crystal."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    mpp = half_m / n
+    count = max(8, int(round((half_m / cell_m) ** 2)))
+    pts = rng.random((count, 2)).astype(np.float32)
+    y, x = (np.mgrid[:n, :n].astype(np.float32) + .5) / n
+    best = np.full((n, n), np.inf, np.float32)
+    second = np.full((n, n), np.inf, np.float32)
+    idx = np.zeros((n, n), np.int32)
+    for i, (px, py) in enumerate(pts):
+        dx = (x - px + .5) % 1 - .5
+        dy = (y - py + .5) % 1 - .5
+        dist = dx * dx + dy * dy
+        closer = dist < best
+        second = np.where(closer, best, np.minimum(second, dist))
+        idx = np.where(closer, i, idx)
+        best = np.where(closer, dist, best)
+    edge_px = (np.sqrt(second) - np.sqrt(best)) * n * .5      # half gap to the neighbour cell, px
+    bright = 1 + .028 * rng.standard_normal(count).astype(np.float32)
+    tilt = .022 * np.sqrt(rng.random(count)).astype(np.float32)
+    turn = rng.uniform(0, 2 * math.pi, count).astype(np.float32)
+    band = _bands(rng, n, mpp)
+    # Feathery dendrites: fine streaks along each crystal's own growth direction.
+    fy = np.fft.fftfreq(n)[:, None]
+    fx = np.fft.rfftfreq(n)[None, :]
+
+    def streak(long_px, short_px):
+        spec = np.fft.rfft2(rng.standard_normal((n, n))) * np.exp(-2 * ((fx * long_px) ** 2 + (fy * short_px) ** 2))
+        field = np.fft.irfft2(spec, s=(n, n)).astype(np.float32)
+        return field / float(field.std())
+    along_x, along_y = streak(9, 1.2), streak(1.2, 9).astype(np.float32)
+    c2 = np.cos(turn[idx]) ** 2
+    feather = c2 * along_x + (1 - c2) * along_y
+    boundary = np.exp(-(edge_px / .9) ** 2)
+    shade = bright[idx] * (1 + .022 * feather + .012 * band(.0004)) * (1 - .035 * boundary) * (1 + .02 * band(.03))
+    colour = np.clip(np.array(ZINC_SRGB, np.float32)[None, None, :] * shade[:, :, None], 0, 1)
+    tx = tilt[idx] * np.cos(turn[idx]) + .010 * feather
+    ty = tilt[idx] * np.sin(turn[idx]) + .010 * band(.0005)
+    normal = np.stack([tx, ty, np.ones_like(tx)], axis=2)
+    return colour, normal / np.linalg.norm(normal, axis=2, keepdims=True)
+
+
+def _image_material(name, colour, normal, metallic, roughness):
+    """Material from half-tile sRGB colour and normal images, tiled 2 x 2 (the export step's
+    seamless crossfade then changes nothing)."""
     import bpy
+    import numpy as np
+    s = TILE_PX
+    tex = np.ones((s, s, 4), np.float32)
+    tex[:, :, :3] = np.tile(colour, (2, 2, 1))
+    img = bpy.data.images.new('Texture_' + name, width=s, height=s, alpha=False)
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
-    nt = mat.node_tree
-    p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
-    lin = [int(hexcode[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    lin = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in lin]
-    geo = nt.nodes.new('ShaderNodeNewGeometry')
-    if peel:
-        # The first noise sets the export bake tile (gltf_materials.tile_size_m): ~0.46 m here, so
-        # the ~1.5 mm texture of a fine-structure powder coat gets ~3 texels per bump.
-        peel_noise = nt.nodes.new('ShaderNodeTexNoise')
-        peel_noise.inputs['Scale'].default_value = 650
-        peel_noise.inputs['Detail'].default_value = 2
-        nt.links.new(geo.outputs['Position'], peel_noise.inputs['Vector'])
-        bump = nt.nodes.new('ShaderNodeBump')
-        bump.inputs['Strength'].default_value = .55
-        bump.inputs['Distance'].default_value = peel
-        nt.links.new(peel_noise.outputs['Fac'], bump.inputs['Height'])
-        nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
-    if mottle:
-        # Broad clouds (~10 cm) plus a finer, fainter layer (~2 cm): the coat reads as a real
-        # sprayed surface, not a flat fill, without looking weathered.
-        cloud = nt.nodes.new('ShaderNodeTexNoise')
-        cloud.inputs['Scale'].default_value = 9
-        cloud.inputs['Detail'].default_value = 3
-        nt.links.new(geo.outputs['Position'], cloud.inputs['Vector'])
-        fine = nt.nodes.new('ShaderNodeTexNoise')
-        fine.inputs['Scale'].default_value = 48
-        fine.inputs['Detail'].default_value = 2
-        nt.links.new(geo.outputs['Position'], fine.inputs['Vector'])
-        mix = nt.nodes.new('ShaderNodeMath')
-        mix.operation = 'MULTIPLY_ADD'
-        mix.inputs[1].default_value = .35
-        nt.links.new(fine.outputs['Fac'], mix.inputs[0])
-        nt.links.new(cloud.outputs['Fac'], mix.inputs[2])
-        ramp = nt.nodes.new('ShaderNodeValToRGB')
-        ramp.color_ramp.elements[0].position = .42
-        ramp.color_ramp.elements[0].color = (*[c * (1 - mottle) for c in lin], 1)
-        ramp.color_ramp.elements[1].position = .92
-        ramp.color_ramp.elements[1].color = (*[min(1, c * (1 + mottle)) for c in lin], 1)
-        nt.links.new(mix.outputs['Value'], ramp.inputs['Fac'])
-        nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
-    else:
-        p.inputs['Base Color'].default_value = (*lin, 1)
-    p.inputs['Metallic'].default_value = 0
-    p.inputs['Roughness'].default_value = roughness
-    mat.diffuse_color = (*lin, 1)
+    tree = mat.node_tree
+    shader = next(nd for nd in tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+    node = tree.nodes.new('ShaderNodeTexImage')
+    node.image = img
+    tree.links.new(node.outputs['Color'], shader.inputs['Base Color'])
+    if normal is not None:
+        tex[:, :, :3] = np.tile(normal * .5 + .5, (2, 2, 1))
+        bump = bpy.data.images.new('Relief_' + name, width=s, height=s, alpha=False, is_data=True)
+        bump.colorspace_settings.name = 'Non-Color'
+        bump.pixels.foreach_set(tex.ravel())
+        bump.pack()
+        relief_node = tree.nodes.new('ShaderNodeTexImage')
+        relief_node.image = bump
+        normal_node = tree.nodes.new('ShaderNodeNormalMap')
+        tree.links.new(relief_node.outputs['Color'], normal_node.inputs['Color'])
+        tree.links.new(normal_node.outputs['Normal'], shader.inputs['Normal'])
+    shader.inputs['Metallic'].default_value = metallic
+    shader.inputs['Roughness'].default_value = roughness
+    mean = colour.reshape(-1, 3).mean(axis=0).tolist()
+    lin = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in mean]
+    mat.diffuse_color, mat.roughness = (*lin, 1), roughness
     return mat.name
 
 
@@ -535,29 +657,31 @@ def _timber(name, roughness=.52):
 
 
 def _steel(name):
+    """Zinc-plated (bright galvanised) steel for pins, bolts and the turned pull handles: plain,
+    fully metallic, satin."""
     import bpy
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     p = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    p.inputs['Base Color'].default_value = (.50, .50, .48, 1)
+    p.inputs['Base Color'].default_value = (.53, .54, .53, 1)
     p.inputs['Metallic'].default_value = 1
-    p.inputs['Roughness'].default_value = .34
-    mat.diffuse_color = (.50, .50, .48, 1)
+    p.inputs['Roughness'].default_value = .30
+    mat.diffuse_color = (.53, .54, .53, 1)
     return mat.name
 
 
-# The contract's warm grey, nudged a little warmer (it read as cool grey-beige next to the ash).
-WARM_GRAY_SRGB = 'a89d88'
+def _seed(name):
+    return int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], 'big')
 
 
 def finishes(b):
-    frame_key = str(b.layout.get('material', {}).get('alternative') or 'warm_gray_powder_coat')
-    hardware_key = str(b.layout.get('material', {}).get('proposed_default') or 'graphite_powder_coat')
-    from .geometry import PALETTE
-    frame_hex = WARM_GRAY_SRGB if frame_key == 'warm_gray_powder_coat' else PALETTE.get(frame_key, 'a09b8f')
+    """Warm white powder-coated steel frames and caps, pale oiled ash posts and boards, hot-dip
+    galvanised hinges, plates and guides, zinc-plated pins, bolts and handles, cast plinths."""
+    frame = 'warm_white_powder_coat'
+    zinc = 'hot_dip_galvanised_steel'
     return {
-        'frame': _paint(frame_key, frame_hex, .46, mottle=.10, peel=.0003),
-        'hardware': _paint(hardware_key, PALETTE.get(hardware_key, '4e5354'), .35),
+        'frame': _image_material(frame, *powder_tile(_seed(frame)), metallic=0, roughness=.50),
+        'hardware': _image_material(zinc, *spangle_tile(_seed(zinc)), metallic=1, roughness=.42),
         'timber': _timber('pale_oiled_ash'),
         'concrete': _concrete('light_cast_concrete'),
         'pin': _steel('satin_galvanised_steel'),
@@ -594,6 +718,83 @@ def grain_uv(mesh, scale, shift, tile):
                 along, across = z, (y if facing == 0 else x)
             layer.data[i].uv = ((along / (2 * PLANK_LEN_M) + su * .5) * tile,
                                 (across / (2 * PLANK_WIDE_M) + sv * .5) * tile)
+
+
+def _island_roots(mesh):
+    """Lowest vertex index of each vertex's connected island (the export step's own rule)."""
+    parent = list(range(len(mesh.vertices)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for e in mesh.edges:
+        a, c = find(e.vertices[0]), find(e.vertices[1])
+        if a != c:
+            parent[max(a, c)] = min(a, c)
+    return [find(i) for i in range(len(mesh.vertices))]
+
+
+def _export_offset(name, rank):
+    """The per-island texture offset (in tiles) the glTF step adds; the board coordinates subtract
+    it, so every board shows exactly the part of the plank picked for it."""
+    try:
+        from interior_engine.export import gltf_materials
+        return gltf_materials._offset(f'{name}:{rank}')
+    except Exception:
+        h = hashlib.sha256(f'{name}:{rank}'.encode('utf-8')).digest()
+        return h[0] / 255 * 2, h[1] / 255 * 2
+
+
+def board_uv(ob, scale, shift, tile, side, split_z):
+    """Plank coordinates for the infill boards of one leaf: each board (island) is cut from its own
+    place in the plank (board_row), separately for its front and its back face."""
+    mesh = ob.data
+    layer = mesh.uv_layers.get(AUTHORED_UV) or mesh.uv_layers.new(name=AUTHORED_UV)
+    cos = [tuple(v.co[k] * scale[k] + shift[k] for k in range(3)) for v in mesh.vertices]
+    roots = _island_roots(mesh)
+    box = {}
+    for i, r in enumerate(roots):
+        lo, hi = box.setdefault(r, ([1e9] * 3, [-1e9] * 3))
+        for k in range(3):
+            lo[k] = min(lo[k], cos[i][k])
+            hi[k] = max(hi[k], cos[i][k])
+    rank = {r: j for j, r in enumerate(sorted(box))}
+    rows = {}
+    for r, (lo, hi) in box.items():
+        field = 0 if (lo[2] + hi[2]) / 2 < split_z else 1
+        rows.setdefault(field, []).append(r)
+    pick = {}
+    for field, members in rows.items():
+        members.sort(key=lambda r: abs(box[r][0][0] + box[r][1][0]))   # from the meeting stile outwards
+        length = max(box[r][1][2] - box[r][0][2] for r in members) * 100
+        for face in ('front', 'back'):
+            for r, choice in zip(members, board_row(side, field, face, len(members), length)):
+                pick[(r, face)] = choice
+    offset = {r: _export_offset(ob.name, rank[r]) for r in box}
+    for poly in mesh.polygons:
+        nrm = poly.normal
+        facing = max(range(3), key=lambda k: abs(nrm[k]))
+        out = 1 if nrm[facing] > 0 else -1
+        r = roots[mesh.loops[poly.loop_indices[0]].vertex_index]
+        lo, hi = box[r]
+        xc = (lo[0] + hi[0]) / 2
+        face = 'back' if facing == 1 and out > 0 else 'front'
+        start, centre, flip, stretch, ring = pick[(r, face)]
+        ou, ov = offset[r]
+        for i in poly.loop_indices:
+            x, y, z = cos[mesh.loops[i].vertex_index]
+            along = hi[2] - z if flip else z - lo[2]
+            if face == 'back':
+                across = xc - x
+            elif facing == 0:            # long edge: the front's grain carries round the corner
+                across = x - xc + out * (y - lo[1])
+            else:
+                across = x - xc
+            u = (start + along / (PLANK_LEN_M * stretch)) / 2
+            v = (centre + across / (PLANK_WIDE_M * ring) + .5) / 2
+            layer.data[i].uv = ((u - ou) * tile, (v - ov) * tile)
 
 
 # ------------------------------------------------------------------------------ build
@@ -650,8 +851,13 @@ def build(n, b):
         tile = _export_tile(bpy.data.materials[mats['timber']])
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
+        zb, zt = LEAF_FOOT, h - LEAF_HEAD
+        split_z = (zb + MID_SHARE * (zt - zb)) / 100
         for ob in timber:
             mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(graph), depsgraph=graph, preserve_all_data_layers=True)
             ob.modifiers.clear()
             ob.data = mesh
-            grain_uv(mesh, scale, shift, tile)
+            if 'infill boards' in ob.name:
+                board_uv(ob, scale, shift, tile, ob.name.split()[0], split_z)
+            else:
+                grain_uv(mesh, scale, shift, tile)

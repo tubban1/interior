@@ -14,8 +14,15 @@ Vertical layout, all hanging off ``light_position_cm`` (L, the light centre of t
 The glTF step keeps constant Principled values only (colour, roughness, alpha, emission colour and
 strength), so the flame reads by construction: a translucent warm mantle with a faint blue root around a
 strongly emissive pale-yellow core. Every flame part is mostly transparent and carries its brightness in
-emission (alpha x strength sets the look), because a real flame throws no shadow onto its own melt pool. Wax: satin body with a fine baked mottle, a faintly glowing
-lip, a softly glowing inner wall and a glossy liquid pool.
+emission (alpha x strength sets the look), because a real flame throws no shadow onto its own melt pool.
+
+Wax: satin body with a fine baked mottle. The glTF has no subsurface scattering, so the light a burning
+pillar lets through its top is built from thin bands below the lip whose tint warms and whose faint glow
+grows in small steps up to the lip, then the softly glowing inner wall and a glossy, warmer liquid pool.
+
+The two flat discs of the pillar (the standing face underneath and the liquid pool) are filled with
+concentric rings whose segment count halves towards the centre, and are flat shaded with a plane UV, so
+neither shows the radial wedges a smooth-shaded triangle fan with a cylindrical UV produces.
 """
 import math
 
@@ -23,7 +30,7 @@ SEGMENTS = 64            # around the pillar; a multiple of 4 so the outline tou
 BASE_EDGE_CM = .25       # rounded bottom edge
 LIP_CM = .32             # rounded rim crest
 HOLLOW_CM = .60          # rim crest above the liquid pool
-POOL_SHARE = .62         # liquid pool radius as a share of the pillar radius
+POOL_SHARE = .66         # liquid pool radius as a share of the pillar radius
 WICK_GAP_CM = .30        # visible wick between the pool and the flame base
 LIGHT_ABOVE_BASE_CM = 1.15
 WICK_EMBED_CM = .55      # wick anchored in the wax below the pool
@@ -37,7 +44,14 @@ CORE_TAPER = 1.10
 CORE_SPAN = .46          # share of the flame height filled by the core
 CORE_WIDTH = .52         # core half width as a share of the mantle half width
 ROOT_SHARE = .13         # lower share of the mantle that burns blue
+GLOW_CM = 3.2            # outer wall below the lip that warms towards the flame
+GLOW_BANDS = 10          # steps of that warming (each well below a visible colour step)
+GLOW_TOP = .055          # glow strength of the highest band (lip .06, inner wall .11)
+DISC_RINGS = ((1.0, 64), (.68, 32), (.42, 16), (.20, 8))   # (radius share, segments) of a flat disc
 AUTHORED_UV = 'authored_m'   # interior_engine.export.gltf_materials.AUTHORED_UV
+
+# Face slots of the pillar mesh.
+BODY, INNER, POOL, LIP, GLOW0 = 0, 1, 2, 3, 4
 
 
 def _shape(t, p):
@@ -73,23 +87,31 @@ def layout(w, d, h, light):
                 core0=core0, core1=core0 + CORE_SPAN, wick_top=base + inside, r_pool=POOL_SHARE * rw)
 
 
-def wax_profile(g):
-    """(radius, z, material slot) from the bottom pole to the pool centre. Slot of the face band that
-    starts at this station: 0 body wax, 1 inner wall, 2 liquid pool, 3 rounded lip (the thin rim of a
-    burning pillar lets a little flame light through, less than the inner wall)."""
+def glow_share(i):
+    """Warming share 0..1 of glow band i (0 = lowest); the lip is share 1."""
+    return ((i + 1) / (GLOW_BANDS + 1)) ** 1.6
+
+
+def wax_side(g):
+    """(radius, z, slot) of the turned side from the outer edge of the standing face to the outer edge
+    of the pool. Slot of the face band that starts at this station."""
     rw, rim, pool, rp = g['rw'], g['rim'], g['pool'], g['r_pool']
     eb, et = BASE_EDGE_CM, LIP_CM
-    pts = [(0.0, 0.0, 0), (rw - eb, 0.0, 0)]
+    pts = [(rw - eb, 0.0, BODY)]
     for k in range(1, 7):
         a = math.radians(-90 + 15 * k)
-        pts.append((rw - eb + eb * math.cos(a), eb + eb * math.sin(a), 0))
+        pts.append((rw - eb + eb * math.cos(a), eb + eb * math.sin(a), BODY))
+    top = rim - et
+    glow0 = top - min(GLOW_CM, .45 * (top - eb))
     # Two extra wall rings keep the long side quads well shaped for the export's box projection.
     for f in (1 / 3, 2 / 3):
-        pts.append((rw, eb + (rim - et - eb) * f, 0))
-    pts.append((rw, rim - et, 3))
+        pts.append((rw, eb + (glow0 - eb) * f, BODY))
+    for i in range(GLOW_BANDS):
+        pts.append((rw, glow0 + (top - glow0) * i / GLOW_BANDS, GLOW0 + i))
+    pts.append((rw, top, LIP))
     for k in range(1, 11):
         a = math.radians(15 * k)
-        pts.append((rw - et + et * math.cos(a), rim - et + et * math.sin(a), 3 if k < 10 else 1))
+        pts.append((rw - et + et * math.cos(a), top + et * math.sin(a), LIP if k < 10 else INNER))
     ra, za = pts[-1][0], pts[-1][1]
     # Inner wall: leaves the lip along its tangent and meets the pool flat (a meniscus, no crease).
     k1 = .5 * (za - pool) / .866
@@ -99,10 +121,84 @@ def wax_profile(g):
         c = ((1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s ** 3)
         r = sum(ci * q[0] for ci, q in zip(c, (p0, p1, p2, p3)))
         z = sum(ci * q[1] for ci, q in zip(c, (p0, p1, p2, p3)))
-        pts.append((r, z, 1 if j < 8 else 2))
-    pts.append((.5 * rp, pool, 2))
-    pts.append((0.0, pool, 2))
+        pts.append((r, z, INNER))
     return pts
+
+
+class _Mesh:
+    """Vertices (cm), faces, face slots, per-face corner UVs (metres) and per-face flat flags."""
+
+    def __init__(self):
+        self.verts, self.faces, self.slots, self.uvs, self.flat = [], [], [], [], []
+
+    def ring(self, r, z, n, sy):
+        out = []
+        for j in range(n):
+            a = 2 * math.pi * j / n
+            out.append(len(self.verts))
+            self.verts.append((r * math.cos(a), sy * r * math.sin(a), z))
+        return out
+
+    def face(self, idx, slot, uv, flat):
+        self.faces.append(list(idx))
+        self.slots.append(slot)
+        self.uvs.append(dict(zip(idx, uv)))
+        self.flat.append(flat)
+
+
+def _disc(m, outer, r0, z, slot, sy, down=False):
+    """Fill a flat disc inside the existing ring ``outer`` (radius r0, len 64) with concentric rings that
+    halve their segment count inwards and a small 8-triangle centre. Plane UV in metres, flat faces,
+    wound to face +Z (the pool) or -Z (``down``, the standing face)."""
+    def puv(v):
+        x, y, _z = m.verts[v]
+        return (x / 100, y / 100)
+
+    def add(idx):
+        idx = tuple(reversed(idx)) if down else tuple(idx)
+        m.face(idx, slot, [puv(v) for v in idx], True)
+    prev = outer
+    for share, n in DISC_RINGS[1:]:
+        cur = m.ring(share * r0, z, n, sy)
+        assert len(prev) == 2 * n
+        for j in range(n):
+            a0, a1, a2 = prev[2 * j], prev[2 * j + 1], prev[(2 * j + 2) % len(prev)]
+            b0, b1 = cur[j], cur[(j + 1) % n]
+            add((a0, a1, b0))
+            add((a1, a2, b1, b0))
+        prev = cur
+    centre = len(m.verts)
+    m.verts.append((0.0, 0.0, z))
+    for j in range(len(prev)):
+        a, b = prev[j], prev[(j + 1) % len(prev)]
+        add((a, b, centre))
+
+
+def pillar(g, segments=SEGMENTS):
+    """Closed wax pillar: ring-filled standing face, turned smooth side, ring-filled pool."""
+    assert segments == DISC_RINGS[0][1]
+    side = wax_side(g)
+    sy = g['sy']
+    m = _Mesh()
+    rings = [m.ring(r, z, segments, sy) for r, z, _slot in side]
+    # Cylindrical UV in metres on the turned side: U around (circumference rounded to whole texture
+    # tiles so the periodic mottle closes without a seam), V along the profile.
+    tile_m = .25
+    span = tile_m * max(1, round(2 * math.pi * g['rw'] / 100 / tile_m))
+    arc, s = [g['rw'] / 100], g['rw'] / 100
+    for (r0, z0, _), (r1, z1, _) in zip(side, side[1:]):
+        s += math.hypot(r1 - r0, z1 - z0) / 100
+        arc.append(s)
+    for i in range(len(rings) - 1):
+        a, b = rings[i], rings[i + 1]
+        for j in range(segments):
+            k = (j + 1) % segments
+            u0, u1 = j / segments * span, (j + 1) / segments * span
+            m.face((a[j], a[k], b[k], b[j]), side[i][2],
+                   [(u0, arc[i]), (u1, arc[i]), (u1, arc[i + 1]), (u0, arc[i + 1])], False)
+    _disc(m, rings[0], side[0][0], 0.0, BODY, sy, down=True)
+    _disc(m, rings[-1], side[-1][0], side[-1][1], POOL, sy)
+    return m
 
 
 def flame_profiles(g):
@@ -158,45 +254,6 @@ def revolve(profile, segments, sy=1.0):
             faces.append(face)
             slots.append(profile[i][2])
     return verts, faces, slots
-
-
-def wrap_uv(profile, segments, verts, faces, tile_m=.25):
-    """Cylindrical coordinates in metres for every face corner of a ``revolve`` mesh: U runs around the
-    pillar, V along the profile. The circumference is rounded to whole texture tiles so the periodic
-    wax mottle closes without a seam; a box projection would switch axis every 45 degrees around the
-    pillar and print faint vertical seams into the mottle."""
-    arc, s, prev = [], 0.0, None
-    for r, z, _slot in profile:
-        if prev is not None:
-            s += math.hypot(r - prev[0], z - prev[1])
-        arc.append(s / 100)
-        prev = (r, z)
-    rw = max(r for r, _z, _s in profile) / 100
-    span = tile_m * max(1, round(2 * math.pi * rw / tile_m))
-    where = []                                    # vertex -> (profile index, angle or None at a pole)
-    for i, (r, _z, _slot) in enumerate(profile):
-        if r <= 1e-9:
-            where.append((i, None))
-        else:
-            where.extend((i, 2 * math.pi * j / segments) for j in range(segments))
-    assert len(where) == len(verts)
-    out = []
-    for face in faces:
-        angles = [where[v][1] for v in face if where[v][1] is not None]
-        wraps = max(angles) - min(angles) > math.pi
-        if wraps:
-            angles = [a + 2 * math.pi if a < math.pi else a for a in angles]
-        mean = sum(angles) / len(angles)
-        corner = {}
-        for v in face:
-            i, a = where[v]
-            if a is None:
-                a = mean
-            elif wraps and a < math.pi:
-                a += 2 * math.pi
-            corner[v] = (a / (2 * math.pi) * span, arc[i])
-        out.append(corner)
-    return out
 
 
 def tube(path, around=12):
@@ -273,13 +330,13 @@ def _tune(b, key, base, roughness, emit=None, strength=0.0, alpha=1.0, specular=
     return key
 
 
-def _mottle(mat, tint, seed=357, px=1024):
-    """Fine, periodic wax mottle (+-2.6 %), darker flecks a touch warmer. Baked by the export step."""
-    import bpy
+_FIELD = {}
+
+
+def _mottle_field(seed, px):
+    """Periodic +-1 sigma wax mottle field, computed once per build and shared by every wax band."""
     import numpy as np
-    name = 'Texture_' + mat.name + '_mottle'
-    img = bpy.data.images.get(name)
-    if img is None:
+    if (seed, px) not in _FIELD:
         rng = np.random.default_rng(seed)
         v, u = np.mgrid[:px, :px].astype(np.float32) / px
         field = np.zeros((px, px), np.float32)
@@ -290,8 +347,21 @@ def _mottle(mat, tint, seed=357, px=1024):
             if kx == 0 and ky == 0:
                 continue
             field += np.float32(math.hypot(kx, ky) ** -.75) * np.cos(2 * math.pi * (kx * u + ky * v) + rng.uniform(0, 2 * math.pi)).astype(np.float32)
-        field = (field - field.mean()) / max(float(field.std()), 1e-6)
-        shade = 1 + .026 * field
+        _FIELD[(seed, px)] = (field - field.mean()) / max(float(field.std()), 1e-6)
+    return _FIELD[(seed, px)]
+
+
+def _mottle(mat, tint, seed=357, px=1024):
+    """Fine, periodic wax mottle (+-2.6 %), darker flecks a touch warmer. Baked by the export step."""
+    import bpy
+    import numpy as np
+    p = _principled(mat)
+    if p.inputs['Base Color'].is_linked:
+        return
+    name = 'Texture_' + mat.name + '_mottle'
+    img = bpy.data.images.get(name)
+    if img is None:
+        shade = 1 + .026 * _mottle_field(seed, px)
         srgb = np.array([_srgb(c) for c in tint], np.float32)
         tex = np.ones((px, px, 4), np.float32)
         tex[:, :, :3] = srgb[None, None, :] * shade[:, :, None]
@@ -299,10 +369,14 @@ def _mottle(mat, tint, seed=357, px=1024):
         img = bpy.data.images.new(name, width=px, height=px, alpha=False)
         img.pixels.foreach_set(np.clip(tex, 0, 1).ravel())
         img.pack()
-    p = _principled(mat)
     node = mat.node_tree.nodes.new('ShaderNodeTexImage')
     node.image = img
     mat.node_tree.links.new(node.outputs['Color'], p.inputs['Base Color'])
+
+
+def _warm(tint, share):
+    """Wax tint warmed towards the flame: a little less blue and green as the share grows."""
+    return (tint[0], tint[1] * (1 - .032 * share), tint[2] * (1 - .10 * share))
 
 
 def build(n, b):
@@ -322,18 +396,25 @@ def build(n, b):
     g = layout(w, d, h, light)
     key = b.params.get('primary_material_ref') or b.layout['material']['proposed_default']
 
-    # Wax: the contract finish, satin, with a fine mottle; inner wall and pool derived from its colour.
+    # Wax: the contract finish, satin, with a fine mottle; glow bands, lip, inner wall and pool derived
+    # from its colour.
     wax = b.material(key)
     p = _principled(wax)
     tint = tuple(p.inputs['Base Color'].default_value[:3])
     _set(p, 'Roughness', .38)
     glow = (tint[0], tint[1] * .66, tint[2] * .34)
-    inner = _tune(b, key + '_inner_wall', tint, .36, glow, .06)
-    lip = _tune(b, key + '_lip', tint, .38, glow, .03)
-    liquid = (tint[0] * .95, tint[1] * .88, tint[2] * .74)
-    pool = _tune(b, key + '_melt_pool', liquid, .08, (tint[0], tint[1] * .62, tint[2] * .28), .09)
-    if not p.inputs['Base Color'].is_linked:
-        _mottle(wax, tint)
+    bands = []
+    for i in range(GLOW_BANDS):
+        share = glow_share(i)
+        band_tint = _warm(tint, share)
+        bands.append(_tune(b, f'{key}_glow_{i + 1}', band_tint, .38, glow, GLOW_TOP * share))
+        _mottle(b.material(bands[-1]), band_tint)
+    top = _warm(tint, 1.0)
+    inner = _tune(b, key + '_inner_wall', top, .34, glow, .11)
+    lip = _tune(b, key + '_lip', top, .36, glow, .06)
+    liquid = (tint[0] * .94, tint[1] * .86, tint[2] * .70)
+    pool = _tune(b, key + '_melt_pool', liquid, .05, (tint[0], tint[1] * .62, tint[2] * .28), .11)
+    _mottle(wax, tint)
 
     mantle = _tune(b, 'candle_flame_mantle', (.90, .45, .12), 1.0, (1.0, .46, .10), 13.2, .12, 0.0)
     root = _tune(b, 'candle_flame_root', (.08, .12, .40), 1.0, (.12, .24, 1.0), 3.6, .10, 0.0)
@@ -351,19 +432,25 @@ def build(n, b):
             poly.material_index = slot
         return ob
 
-    profile = wax_profile(g)
-    pillar = revolve(profile, SEGMENTS, g['sy'])
-    ob = emit('poured_wax_pillar', pillar, [key, inner, pool, lip])
-    # The export uses a layer of this name (metres, divided by the material tile) instead of its box
-    # projection, so the mottle wraps the pillar without seams.
-    corners = wrap_uv(profile, SEGMENTS, pillar[0], pillar[1])
+    m = pillar(g)
+    ob = emit('poured_wax_pillar', (m.verts, m.faces, m.slots), [key, inner, pool, lip, *bands])
     me = ob.data
+    # Faces keyed by their vertex set (normal recalculation may reverse a face's corner order).
+    by_set = {frozenset(f): k for k, f in enumerate(m.faces)}
+    assert len(by_set) == len(m.faces) == len(me.polygons)
+    # The export uses a layer of this name (metres, divided by the material tile) instead of its box
+    # projection: cylindrical on the turned side so the mottle wraps without seams, a plane on the
+    # standing face and the pool.
     layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
-    by_set = {frozenset(c): c for c in corners}
     for poly in me.polygons:
-        corner = by_set[frozenset(poly.vertices)]
+        k = by_set[frozenset(poly.vertices)]
+        poly.material_index = m.slots[k]
+        # Flat discs carry the face normal on every corner: no interpolated wedges.
+        poly.use_smooth = not m.flat[k]
+        corner = m.uvs[k]
         for li in poly.loop_indices:
             layer.data[li].uv = corner[me.loops[li].vertex_index]
+    me.update()
     emit('cotton_wick', tube(wick_path(g)), [char, ember])
     shell, heart = flame_profiles(g)
     emit('flame_mantle', revolve(shell, FLAME_SEG), [mantle, root])
