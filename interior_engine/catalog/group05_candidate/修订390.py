@@ -1,58 +1,68 @@
-"""顶角石膏线（空心背）：经典反曲线（cyma recta）冠顶线，背面两处贴合面，面层厚度 = finish_thickness_cm。
+"""顶角石膏线（空心背）：冠顶直角挂边 + 凹槽压珠 + 反曲线主面 + 退台凹弧收口；背面墙、顶两处贴合面成直角。
 
 A sprung, hollow-backed crown cornice as cast in plaster / PU, 220 x 8 x 10 cm by default: a 220 cm
 run along the wall-ceiling junction, projecting 8 cm from the wall at the ceiling and dropping 10 cm
 down the wall.  Contract frame: X along the run, front = local -Y (the room), the wall plane is
 y = +D/2 and the ceiling plane z = 0, the cornice hangs down to z = -H.
 
-Cross-section (u = distance from the wall, v = distance below the ceiling):
-  * ceiling land   a flat strip on the ceiling plane at the front (about 2 cm wide);
-  * top fillet     a square vertical fillet against the ceiling, then a quirked half-round bead;
-  * cyma recta     the main decorative face, a deep S-curve: a cove (concave) under the bead that
-                   turns into an ovolo (convex) lower down, about 0.9 cm off the chord either way;
-  * bottom         a small fillet, a quirked quarter-round and a short square fillet down to the
-                   wall, ending in a 1 cm wide flat underside against the wall;
-  * wall land      a flat strip on the wall plane (about 2.7 cm high);
+Cross-section (u = distance from the wall, v = distance below the ceiling), top to bottom:
+  * ceiling land   a flat strip lying in the ceiling plane (v = 0) at the front;
+  * top fillet     a square vertical fillet 1 cm deep against the ceiling, with a 3.5 mm soffit
+                   under it that throws a crisp shadow line;
+  * quirked bead   a 1 cm half-round bead set 2.5 mm back from the fillet face, under a 1.6 mm
+                   quirk, so a dark groove separates it from the fillet;
+  * neck           a short soffit and a 3 mm square neck;
+  * cyma recta     the main face, a deep S-curve: a cove (concave) that turns into an ovolo
+                   (convex), about 0.95 cm off the chord either way;
+  * bed mould      a 3.5 mm fillet, a 2.5 mm soffit (second shadow line) and a 5.5 mm cove that
+                   runs into a square foot, ending in a flat underside of about 1.2 cm;
+  * wall land      a flat strip lying in the wall plane (u = 0);
   * hollow back    a flat back face at the spring angle joining the two lands, so the cornice is a
                    cast shell: its thinnest point (behind the deepest part of the cove) is exactly
-                   finish_thickness_cm (1.4 cm), and the corner between wall and ceiling is an open
+                   finish_thickness_cm (1.4 cm), and the wall-ceiling corner behind it is an open
                    triangular void, as on a real hollow-backed plaster or PU crown.
+The wall land and the ceiling land are the two back contact faces.  They are exact planes on
+y = +D/2 and z = 0, so they meet the host at a true right angle (their normals are +Y and +Z).
 Every exposed arris of the profile is rounded with a real 1 mm radius (inside corners 0.6 mm) and
 both saw-cut ends carry a 0.6 mm chamfer, so no edge renders knife-sharp.  The long faces are
 smooth-shaded; only true corners are marked sharp.
 
 Construction: two closed manifold solids.  The cornice shell is one extrusion of the outline above
-with flat, ear-clipped end caps (the ends are clean square cuts that show the hollow section; a
-corner is cut from the length on site).  The bead under the top fillet is run separately and glued
-on, as an applied bead on a built-up cornice: its flat back sits exactly on the flat seat cut for it
-in the shell (opposite-facing contact, no overlap, no gap), and its round face flows tangentially
-into the quirk below, so it reads as one cast profile.  Nothing interpenetrates.
+with flat, ear-clipped end caps (the ends are clean square cuts that show the full profile and the
+hollow back; a corner mitre is cut from the length on site).  The bead is run separately and glued
+on, as an applied bead on a built-up cornice: its back is bedded 0.3 mm into the flat seat left for
+it in the shell (a glue bed, with the back corners chamfered so no bead face is coplanar with a shell
+face), its round face flows tangentially into the soffit below, and the quirk above it stays open.
+Apart from that glue bed nothing interpenetrates.
 
-Material: the contract slot 装饰线条 (proposed default ivory_plaster), the same warm-white matte
-paint as before.  Geometry is authored in final centimetres and mapped back through the contract
-calibration, so both the default fit and the calibrated fit used for edited parameters land exactly
-on the contract box [-W/2, -D/2, -H] .. [W/2, D/2, 0].  width_cm / surface_length_cm set the run
-length (the cornice and the outline share both ends), depth_cm the projection, height_cm the drop,
-finish_thickness_cm the shell thickness (it moves the hollow back and so the land widths); fillets,
-beads and bevels keep their real size.
+Material: the contract slot 装饰线条 (proposed default ivory_plaster), a warm-white matte paint.
+Geometry is authored in final centimetres and mapped back through the contract calibration, so both
+the default fit and the calibrated fit used for edited parameters land exactly on the contract box
+[-W/2, -D/2, -H] .. [W/2, D/2, 0].  width_cm / surface_length_cm set the run length (the cornice and
+the outline share both ends), depth_cm the projection, height_cm the drop, finish_thickness_cm the
+shell thickness (it moves the hollow back and so the land widths); fillets, beads and bevels keep
+their real size.
 """
 import json
 import math
 from pathlib import Path
 
 # ---------------------------------------------------------------------------- profile constants (cm)
-TOP_FILLET = 0.80        # square fillet against the ceiling
-BEAD_SET = 0.45          # bead seat set back behind the fillet face
-BEAD_R = 0.38            # applied half-round bead
-QUIRK = 0.30             # quirk step under the bead
-NECK = 0.35              # short fillet above the cove
-OGEE_SHARE = 0.10        # cyma amplitude as a share of its chord
-OGEE_STEPS = 40
-BOTTOM_REACH = 0.22      # where the cyma ends, as a share of the projection D
-LOW_FILLET = 0.30        # fillet under the cyma
-LOW_QUIRK = 0.25
-LOW_OVOLO = 0.50         # quarter-round above the wall
-FOOT = 0.50              # square fillet down to the wall
+TOP_FILLET = 1.00        # square fillet against the ceiling
+BEAD_SET = 0.25          # bead face set back behind the fillet face
+BEAD_R = 0.50            # applied half-round bead
+QUIRK = 0.16             # open quirk between the fillet soffit and the bead
+BEAD_SOFFIT = 0.25       # short soffit under the bead
+NECK = 0.30              # square neck above the cyma
+OGEE_SHARE = 0.12        # cyma amplitude as a share of its chord
+OGEE_STEPS = 48
+BOTTOM_REACH = 0.25      # where the cyma ends, as a share of the projection D
+LOW_FILLET = 0.35        # fillet under the cyma
+LOW_SOFFIT = 0.25        # soffit under that fillet
+COVE_R = 0.55            # cove of the bed mould
+FOOT = 0.45              # square foot down to the underside
+BEAD_BED = 0.03          # applied bead bedded 0.3 mm into its seat (no coincident faces)
+BEAD_BACK_CUT = 0.15     # bevelled back corners of the bead (buried in the seat)
 ROUND_CONVEX = 0.10      # arris radius
 ROUND_CONCAVE = 0.06     # inside-corner radius
 END_CHAMFER = 0.06       # saw-cut ends
@@ -171,21 +181,23 @@ def ear_clip(poly):
 
 # ---------------------------------------------------------------------------- the section
 def section(D, H, t):
-    """Shell outline (CCW, u from wall, v below ceiling), the bead outline, and the back geometry."""
-    f1, q, r = TOP_FILLET, BEAD_SET, BEAD_R
+    """Shell outline (u from wall, v below ceiling), the bead outline, and the back geometry."""
+    cb = D - BEAD_SET - BEAD_R             # seat plane = flat back of the bead
+    vt = TOP_FILLET + QUIRK                # bead top
+    vb = vt + 2 * BEAD_R                   # bead bottom
     A0 = (D, 0.0)
-    A1 = (D, f1)
-    A2 = (D - q, f1)                       # bead seat top (covered by the bead)
-    A3 = (D - q, f1 + 2 * r)               # bead seat bottom
-    A4 = (D - q - QUIRK, f1 + 2 * r)
-    S = (D - q - QUIRK, f1 + 2 * r + NECK)
+    A1 = (D, TOP_FILLET)
+    Q = (cb, TOP_FILLET)                   # fillet soffit ends at the seat plane
+    T = (cb, vt)                           # seat (covered by the bead) from here ...
+    Bb = (cb, vb)                          # ... to here
+    S0 = (cb - BEAD_SOFFIT, vb)
+    S = (S0[0], vb + NECK)
     ue = BOTTOM_REACH * D
-    ve = H - FOOT - LOW_OVOLO - LOW_FILLET
+    ve = H - FOOT - COVE_R - LOW_FILLET
     E = (ue, ve)
     chord = _sub(E, S)
     L = math.hypot(*chord)
-    dch = (chord[0] / L, chord[1] / L)
-    n_out = (dch[1], -dch[0])              # right normal: toward the room (+u, +v)
+    n_out = (chord[1] / L, -chord[0] / L)  # normal toward the room (+u, +v)
     if n_out[0] < 0:
         n_out = (-n_out[0], -n_out[1])
     A = OGEE_SHARE * L
@@ -195,21 +207,19 @@ def section(D, H, t):
         off = -A * math.sin(2 * math.pi * s)          # cove (into the shell) above, ovolo below
         ogee.append((S[0] + chord[0] * s + n_out[0] * off, S[1] + chord[1] * s + n_out[1] * off))
     B1 = (ue, ve + LOW_FILLET)
-    B2 = (ue - LOW_QUIRK, ve + LOW_FILLET)
-    oc = (ue - LOW_QUIRK - LOW_OVOLO, ve + LOW_FILLET)
-    ovolo = arc(oc, LOW_OVOLO, 0.0, math.pi / 2, 8)[1:-1]
-    B3 = (oc[0], oc[1] + LOW_OVOLO)
-    B4 = (oc[0], H)
+    C0 = (ue - LOW_SOFFIT, ve + LOW_FILLET)           # cove starts (tangent to the soffit)
+    cc = (C0[0], C0[1] + COVE_R)
+    cove = arc(cc, COVE_R, -math.pi / 2, -math.pi, 8)[1:-1]
+    C1 = (cc[0] - COVE_R, cc[1])                      # cove ends (tangent to the foot)
+    B4 = (C1[0], H)
     B5 = (0.0, H)
     # Hollow back: a flat at the spring angle (parallel to the cyma chord), placed so the thinnest
     # point of the shell is exactly t.
-    front = [A0, A1, A2, A3, A4, S] + ogee + [E, B1, B2] + ovolo + [B3, B4]
+    front = [A0, A1, Q, T, Bb, S0, S] + ogee + [E, B1, C0] + cove + [C1, B4]
     reach = min(p[0] * n_out[0] + p[1] * n_out[1] for p in front)
     back = reach - t
-    uc = back / n_out[0]                   # back flat meets the ceiling
-    vw = back / n_out[1]                   # back flat meets the wall
-    uc = min(uc, D - MIN_LAND)
-    vw = min(vw, H - MIN_LAND)
+    uc = min(back / n_out[0], D - MIN_LAND)          # back flat meets the ceiling plane
+    vw = min(back / n_out[1], H - MIN_LAND)          # back flat meets the wall plane
     BW = (0.0, vw)
     BC = (uc, 0.0)
     pts, rad = [], []
@@ -218,19 +228,27 @@ def section(D, H, t):
         pts.append(p)
         rad.append(rr)
 
-    put(A0, ROUND_CONVEX); put(A1, ROUND_CONVEX); put(A2, 0.0); put(A3, 0.0)
-    put(A4, ROUND_CONCAVE); put(S, ROUND_CONVEX)
+    put(A0, ROUND_CONVEX); put(A1, ROUND_CONVEX); put(Q, ROUND_CONCAVE); put(T, 0.0); put(Bb, 0.0)
+    put(S0, ROUND_CONCAVE); put(S, ROUND_CONVEX)
     for p in ogee:
         put(p, 0.0)
-    put(E, ROUND_CONCAVE); put(B1, ROUND_CONVEX); put(B2, ROUND_CONCAVE)
-    for p in ovolo:
+    put(E, ROUND_CONCAVE); put(B1, ROUND_CONVEX); put(C0, 0.0)
+    for p in cove:
         put(p, 0.0)
-    put(B3, ROUND_CONCAVE); put(B4, ROUND_CONVEX); put(B5, ROUND_CONVEX)
+    put(C1, 0.0); put(B4, ROUND_CONVEX); put(B5, ROUND_CONVEX)
     put(BW, ROUND_CONVEX); put(BC, ROUND_CONVEX)
     shell = rounded(pts, rad)
-    bead = arc((D - q, f1 + r), r, -math.pi / 2, math.pi / 2, 12)
+    # The bead's back is bedded BEAD_BED into the shell (glued into its seat), with its two back
+    # corners chamfered away, so no bead face is coplanar with a shell face: the bead surface leaves
+    # the shell exactly along the seat edges T and Bb.
+    bead = arc((cb, vt + BEAD_R), BEAD_R, -math.pi / 2, math.pi / 2, 16)
+    bead += [(cb - BEAD_BED, vb - BEAD_BACK_CUT), (cb - BEAD_BED, vt + BEAD_BACK_CUT)]
+    # distance of every front point from the back flat (the thinnest is the shell thickness)
+    bx, by = BC[0] - BW[0], BC[1] - BW[1]
+    bl = math.hypot(bx, by)
+    gap = min(abs(_cross((bx / bl, by / bl), _sub(p, BW))) for p in front)
     info = dict(uc=uc, vw=vw, ceiling_land=D - uc, wall_land=H - vw, amplitude=A, chord=L,
-                min_thickness=min(p[0] * n_out[0] + p[1] * n_out[1] for p in front) - (uc * n_out[0]))
+                min_thickness=gap, underside=C1[0])
     return shell, bead, info
 
 

@@ -8,14 +8,20 @@ along the row and grow up into one continuous hedge, so the short growth zone be
 and the foliage is full of branching wood rather than a few posts.
 
 The hedge is clipped to a flat-topped block: vertical faces with a slight batter (a little
-narrower at the top, as hedges are trimmed), square ends and rounded clipped edges. Inside it is
-a dark, shadowed foliage mass (a slightly lumpy rounded block with a dark leaf texture), the depth
-seen through gaps; over it lies a shell of individual leaves, about two leaf layers deep. Every
-leaf is a thin, closed blade (1-2 mm at the midrib, the two faces meet at the margin) with an
-ovate outline, a gentle lengthwise arch, a soft midrib fold and smooth shading. One leaf texture
-carries eight leaf drawings (four greens, two vein patterns) with midrib, curved lateral veins, a
-lighter margin and a slight mottle, plus a matching vein relief; each leaf's UVs are authored so it
-shows exactly one whole drawing. A few longer new shoots stand out of the clipped surface.
+narrower at the top, as hedges are trimmed), square ends and rounded clipped edges. A clipped
+living hedge is never a perfect box, so the clipped surface carries a slow, uneven swell (a few
+centimetres in and out along the row, a top line that rises and dips, a ragged underside), and
+the leaves vary in size per plant and leaf by leaf. Inside it is a dark, shadowed foliage mass
+(a lumpy block with a dark leaf texture) clothed in a layer of shaded inner leaves, so what shows
+through gaps reads as leaves in shade rather than a solid body; over it lies a shell of individual
+leaves, about two leaf layers deep, denser on the clipped top, the ends and the clipped edges.
+Every leaf is a thin, closed blade (1-2 mm at the midrib, the two faces meet at the margin) with
+an ovate outline drawn through nine outline points per side (pointed tip, wedge-shaped base), a
+gentle lengthwise arch, a soft midrib fold and smooth shading. One leaf texture carries eight leaf
+drawings (four greens, two vein patterns) with midrib, curved lateral veins, a lighter margin and
+a slight mottle, plus a matching vein relief; each leaf's UVs are authored so it shows exactly one
+whole drawing. A few longer new shoots stand out of the clipped surface. All foliage stays inside
+the trough's inner rim line in plan.
 
 Textures are generated here (numpy, nothing downloaded). The export bakes every material to one
 1024 px tile and cross-fades it with itself rolled by half a tile; every pattern here repeats
@@ -42,18 +48,26 @@ CORNER_CM = 1.5          # outer corner radius of the trough
 GRID_CM = 4.5            # vertex spacing along the trough (mulch relief resolution)
 
 # clipped hedge (outer leaf surface) and the dark foliage mass inside it
-HEDGE_END_CM = 4.5       # hedge ends stand this far inside the trough ends
+HEDGE_END_CM = 5.5       # hedge ends stand this far inside the trough ends
+FOLIAGE_IN_CM = 1.6      # no leaf reaches nearer than this to the trough's outer outline in plan
+FIELD_MAX, FIELD_MIN = 2.2, 2.4  # outward / inward limits of the canopy swell (cm)
 HEDGE_SIDE_CM = 6.5      # long faces stand this far inside the trough faces
 HEDGE_BASE_CM = 3.5      # clipped underside above the rim top (the visible growth zone)
-HEDGE_TOP_GAP_CM = 3.0   # outer surface below the contract top before the final fit
+HEDGE_TOP_GAP_CM = 4.5   # clipped top below the contract top before the final fit (room for shoots)
 HEDGE_EDGE_R_CM = 6.5    # clipped edge radius
 BATTER = .06             # the hedge narrows by this share of its depth towards the top
 SHELL_CM = 3.2           # leaf shell depth: the dark mass sits this far inside the clipped surface
-CLIP_TOL_CM = 1.8       # leaves may stand this far out of the clipped surface
-LEAF_COVER = 2.1         # leaf area / clipped surface area
-LEAF_LEN_CM = (9.5, 13.5)
+CLIP_TOL_CM = 1.8        # leaves may stand this far out of the clipped surface
+LOOSE_CM = 1.5           # ... and a few loose leaves this much further
+LOOSE_SHARE = .1
+LEAF_COVER = 2.05        # leaf area / clipped surface area
+LEAF_LEN_CM = (8.5, 15.0)  # log-uniform, times a per-plant factor
 LEAF_ASPECT = (.38, .46)
-LEAF_SPACING_CM = 2.3    # minimum distance between leaf bases (on the inner mass)
+LEAF_SPACING_CM = 2.2    # minimum distance between leaf bases (on the inner mass)
+INNER_COVER = 1.5        # shaded inner leaves: leaf area / dark mass area
+INNER_LEN_CM = (9.0, 14.0)
+INNER_SPACING_CM = 3.0
+INNER_DEPTH_CM = -1.3     # inner leaves stay at least this far inside the clipped surface (negative)
 
 # leaf texture: one 512 px cell (half the 1024 px export tile) holds 2 x 4 leaf drawings
 TEX_PX = 1024
@@ -61,7 +75,7 @@ CELL_PX = 512
 SUB_W, SUB_H = 256, 128  # one leaf drawing
 DRAW_X0, DRAW_LEN = 8, 240
 DRAW_ASPECT = .42
-LEAF_STATIONS = (.04, .13, .28, .48, .68, .86)  # outline stations along the blade (mesh and drawing)
+LEAF_STATIONS = (.09, .17, .26, .35, .45, .56, .72)  # outline stations along the blade (mesh and drawing)
 LEAF_ROWS = ('deep', 'mid', 'fresh', 'new')  # texture row per green
 LEAF_SRGB = {'deep': '2f4c27', 'mid': '3c5e2f', 'fresh': '4d7336', 'new': '72974a'}
 LEAF_SHARE = (('deep', .36), ('mid', .31), ('fresh', .25), ('new', .08))
@@ -294,9 +308,27 @@ def close_cap(part, base, pts, nx, ny2, c, z, up):
     part.f += faces
 
 
-def block(hx, hy, zb, zt, rr, rng, step=4.0):
+def canopy_field(rng):
+    """Slow outward swell (cm) of the clipped surface: long waves along the row, a top line that
+    rises and dips, front and back faces that differ. Shared by the dark mass and the clip test, so
+    the leaf shell keeps its depth while the whole hedge outline is uneven."""
+    ph = [rng.uniform(0, 2 * math.pi) for _ in range(6)]
+    tau = 2 * math.pi
+
+    def field(x, y, z):
+        f = (1.5 * math.sin(tau * x / 97 + ph[0] + .04 * y) * (.7 + .3 * math.sin(tau * z / 61 + ph[1]))
+             + .9 * math.sin(tau * x / 43 + ph[2] + .9 * math.sin(tau * z / 77 + ph[3]) + .06 * y)
+             + .6 * math.sin(tau * z / 37 + tau * x / 150 + ph[4] + .1 * y)
+             + .3 * math.sin(tau * (x + z) / 29 + ph[5] + .12 * y))
+        # soft limits: never deeper than the mass's clipped edge radius, never past the rim line
+        return FIELD_MAX * math.tanh(f / FIELD_MAX) if f > 0 else -FIELD_MIN * math.tanh(-f / FIELD_MIN)
+    return field
+
+
+def block(hx, hy, zb, zt, rr, rng, step=4.0, field=None):
     """Closed rounded block (flat top and underside, square ends, edges of radius rr) centred on
-    x = y = 0, narrowed towards the top by BATTER and gently lumpy, as a clipped hedge mass."""
+    x = y = 0, narrowed towards the top by BATTER, swollen by field and gently lumpy, as a clipped
+    hedge mass."""
     nx = max(12, round(2 * (hx - rr) / step))
     ny2 = max(2, round((hy - rr) / step))
     c, arcs = 4, 4
@@ -329,8 +361,10 @@ def block(hx, hy, zb, zt, rr, rng, step=4.0):
     ph = [rng.uniform(0, 2 * math.pi) for _ in range(6)]
     for i, p in enumerate(part.v):
         x, y, z = p
-        h = (.55 * math.sin(.07 * x + ph[0]) * math.sin(.11 * z + ph[1]) + .4 * math.sin(.16 * x + .2 * y + ph[2])
-             + .3 * math.sin(.27 * z - .19 * x + ph[3]) + .25 * math.sin(.41 * x + .37 * z + ph[4]) * math.sin(.5 * y + ph[5]))
+        h = (.35 * math.sin(.07 * x + ph[0]) * math.sin(.11 * z + ph[1]) + .3 * math.sin(.16 * x + .2 * y + ph[2])
+             + .25 * math.sin(.27 * z - .19 * x + ph[3]) + .2 * math.sin(.41 * x + .37 * z + ph[4]) * math.sin(.5 * y + ph[5]))
+        if field is not None:
+            h += field(x, y, z)
         part.v[i] = add(p, mul(normals[i], h))
     return part
 
@@ -353,7 +387,9 @@ def face_normal(v, f):
 
 # ----------------------------------------------------------------------------- leaves
 def _shape(t):
-    return math.sin(math.pi * t ** .8) ** .75
+    # ovate: widest a little below the middle, a pointed tip and a wedge-shaped base (finite slopes
+    # at both ends, so the outline polygon turns by at most about 15 degrees at any point)
+    return math.sin(math.pi * t ** .85)
 
 
 LEAF_PROFILE = [(0., 0.)] + [(t, _shape(t)) for t in LEAF_STATIONS] + [(1., 0.)]
@@ -440,6 +476,24 @@ def leaf(part, base, d, up, length, width, rng, cell=None, mirror=1, index=0):
 
 
 # ----------------------------------------------------------------------------- whole model
+def inner_leaf(part, base, d, up, length, width):
+    """Low-detail closed leaf for the shaded interior: an eight-point ovate outline (base, three
+    points per side, tip) with a raised midrib point on top; fourteen triangles."""
+    s = cross(up, d)
+    stations = (.2, .48, .76)
+    left = [add(add(base, mul(d, t * length)), mul(s, -.5 * width * _shape(t))) for t in stations]
+    right = [add(add(base, mul(d, t * length)), mul(s, .5 * width * _shape(t))) for t in stations]
+    i0 = len(part.v)
+    part.v += [base] + left + [add(base, mul(d, length))] + right[::-1]
+    c = len(part.v)
+    part.v.append(add(add(base, mul(d, .45 * length)), mul(up, .18)))
+    B, L1, L2, L3, T, R3, R2, R1 = range(i0, i0 + 8)
+    ring8 = [B, R1, R2, R3, T, L3, L2, L1]
+    part.f += [(c, ring8[k], ring8[(k + 1) % 8]) for k in range(8)]
+    part.f += [(B, L1, R1), (L1, L2, R2), (L1, R2, R1), (L2, L3, R3), (L2, R3, R2), (L3, T, R3)]
+    part.sharp += list(zip(ring8, ring8[1:] + ring8[:1]))
+
+
 def geometry(W, D, H, spacing):
     rng = random.Random(386)
     P = PLANTER_CM
@@ -451,13 +505,19 @@ def geometry(W, D, H, spacing):
         x = -W / 2 + (j + .5) * pitch + rng.uniform(-.06, .06) * pitch
         plants.append((x, rng.uniform(-2.0, 2.0)))
     trough, zs = planter(W, D, rng, plants)
+    # each plant has its own vigour: a slightly different leaf size and a lighter or darker cast
+    vigour = [(rng.uniform(.9, 1.1), rng.uniform(-.08, .08)) for _ in plants]
 
-    # clipped outer surface and the dark mass one leaf shell inside it
+    def plant_of(x):
+        return min(range(n), key=lambda j: abs(plants[j][0] - x))
+
+    # clipped outer surface and the dark mass one leaf shell inside it, both swollen by one field
+    field = canopy_field(rng)
     hx_o, hy_o = W / 2 - HEDGE_END_CM, D / 2 - HEDGE_SIDE_CM
     zb_o, zt_o = P + HEDGE_BASE_CM, H - HEDGE_TOP_GAP_CM
     hx_c, hy_c = hx_o - SHELL_CM, hy_o - SHELL_CM
     zb_c, zt_c = zb_o + SHELL_CM, zt_o - SHELL_CM
-    core = block(hx_c, hy_c, zb_c, zt_c, max(2.0, HEDGE_EDGE_R_CM - SHELL_CM), rng, step=5.0)
+    core = block(hx_c, hy_c, zb_c, zt_c, max(2.0, HEDGE_EDGE_R_CM - SHELL_CM), rng, step=5.0, field=field)
     in_x, in_y = W / 2 - RIM_W_CM - .6, D / 2 - RIM_W_CM - .6
 
     # root crowns splitting low into four to six stems with side branches (bark)
@@ -484,7 +544,7 @@ def geometry(W, D, H, spacing):
                 q0 = add(q0, mul(norm(sub(q1, q0)), -.3))
                 tube(bark, [(p, rr * .5 * (1 - .45 * i / 3)) for i, p in enumerate(curve(q0, q1, (0, 0, -1.0), 3))], 6)
 
-    # leaf placement over the dark mass (area weighted, minimum spacing between leaf bases)
+    # triangles of the dark mass with their outward normals and region
     tris = []
     cx_lim = max(0., hx_c - hy_c)
     for f in core.f:
@@ -499,23 +559,47 @@ def geometry(W, D, H, spacing):
             axis = (clamp(m[0], -cx_lim, cx_lim), 0., clamp(m[2], zb_c + hy_c, zt_c - hy_c))
             if dot(nn, sub(m, axis)) < 0:
                 nn = mul(nn, -1)
-            # the clipped top, the square ends and the clipped edges get as many leaves per area as
-            # the long faces (the mass is smaller there than the clipped surface, and edge leaves are
-            # often rejected by the clip test); the underside fewer
-            weight = area * (.3 if nn[2] < -.6 else 2.6 if abs(nn[0]) > .5 else 1.6 if nn[2] > .5 else 1.0)
-            tris.append((a, b, c, nn, weight))
-    total = sum(t[4] for t in tris)
-    cum, acc = [], 0.
-    for t in tris:
-        acc += t[4]
-        cum.append(acc)
-    outer = 2 * (2 * hx_o) * (zt_o - zb_o) + 2 * (2 * hy_o) * (zt_o - zb_o) + (2 * hx_o) * (2 * hy_o)
-    mean_len, mean_asp = sum(LEAF_LEN_CM) / 2, sum(LEAF_ASPECT) / 2
-    target = int(LEAF_COVER * outer / leaf_area(mean_len, mean_len * mean_asp))
-    cell = LEAF_SPACING_CM
-    grid = {}
-    leaves = Part(LEAF_MAT)
-    xlim, ylim = W / 2 - .4, D / 2 - .4
+            # leaves per area: the clipped top, the square ends and the clipped edges get more than
+            # the long faces (the mass is smaller there than the clipped surface, and leaves there are
+            # more often rejected by the clip test); the underside fewer
+            if nn[2] < -.6:
+                region = 'under'
+            elif abs(nn[0]) > .5:
+                region = 'end'
+            elif nn[2] > .8:
+                region = 'top'
+            elif nn[2] > .2 or nn[2] < -.2:
+                region = 'edge'
+            else:
+                region = 'face'
+            tris.append((a, b, c, nn, area, region))
+    WEIGHT = {'under': .55, 'end': 3.4, 'top': 2.3, 'edge': 3.0, 'face': 1.0}
+
+    def sampler(weights):
+        cum, acc = [], 0.
+        for t in tris:
+            acc += t[4] * weights[t[5]]
+            cum.append(acc)
+
+        def pick():
+            return min(bisect.bisect_left(cum, rng.random() * acc), len(tris) - 1)
+        return pick
+
+    def point_in(t):
+        a, b, c = t[0], t[1], t[2]
+        r1, r2 = rng.random(), rng.random()
+        if r1 + r2 > 1:
+            r1, r2 = 1 - r1, 1 - r2
+        return add(a, add(mul(sub(b, a), r1), mul(sub(c, a), r2)))
+
+    def spaced(grid, p, cell):
+        key = (int(p[0] // cell), int(p[1] // cell), int(p[2] // cell))
+        ok = not any(dot(sub(p, q), sub(p, q)) < cell * cell
+                     for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+                     for q in grid.get((key[0] + dx, key[1] + dy, key[2] + dz), ()))
+        return ok, key
+
+    xlim, ylim = W / 2 - FOLIAGE_IN_CM, D / 2 - FOLIAGE_IN_CM
 
     def fits(pts):
         for p in pts:
@@ -527,35 +611,91 @@ def geometry(W, D, H, spacing):
                 return False
         return True
 
-    def tone(z):
-        roll = rng.random()
-        if z > zt_o - 12 and roll < .25:
+    count = [0]
+    zm, hz_o = (zb_o + zt_o) / 2, (zt_o - zb_o) / 2
+    rr_o = HEDGE_EDGE_R_CM
+
+    def clipped(p):
+        """Signed distance (cm) outside the clipped hedge surface (swollen rounded block with batter)."""
+        frac = clamp((p[2] - zb_o) / (zt_o - zb_o), 0., 1.)
+        q = (abs(p[0]) - (hx_o - rr_o), abs(p[1]) / (1 - BATTER * frac) - (hy_o - rr_o), abs(p[2] - zm) - (hz_o - rr_o))
+        out = math.sqrt(sum(max(c, 0.) ** 2 for c in q))
+        return out + min(max(q), 0.) - rr_o - field(p[0], p[1], p[2])
+
+    # shaded inner leaves lying on the dark mass (seen through gaps between the outer leaves)
+    inner = Part('leaf_dark')
+    core_area = sum(t[4] * (.4 if t[5] == 'under' else 1.) for t in tris)
+    inner_mean = math.exp(sum(math.log(v) for v in INNER_LEN_CM) / 2)
+    inner_target = int(INNER_COVER * core_area / (.65 * inner_mean * inner_mean * .42))
+    pick = sampler({'under': .4, 'end': 1., 'top': 1., 'edge': 1., 'face': 1.})
+    grid_in = {}
+    inner_made = 0
+    for _ in range(inner_target * 4):
+        if inner_made >= inner_target:
+            break
+        t = tris[pick()]
+        nn = t[3]
+        p = point_in(t)
+        ok, key = spaced(grid_in, p, INNER_SPACING_CM)
+        if not ok:
+            continue
+        rv = norm((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+        tv = sub(rv, mul(nn, dot(rv, nn)))
+        if dot(tv, tv) < 1e-4:
+            continue
+        tv = norm(tv)
+        mags = sorted(range(3), key=lambda i: abs(nn[i]))
+        if abs(nn[mags[1]]) > .25:  # rounded edges: along the edge
+            ax = [0., 0., 0.]
+            ax[mags[0]] = 1. if tv[mags[0]] >= 0 else -1.
+            tv = norm(add(mul(tv, .35), tuple(ax)))
+        elif abs(nn[2]) < .6:  # sides: leaves point upwards
+            upt = sub((0., 0., 1.), mul(nn, dot((0., 0., 1.), nn)))
+            tv = norm(add(tv, mul(upt, .8)))
+        length = math.exp(rng.uniform(*(math.log(v) for v in INNER_LEN_CM)))
+        phi = math.radians(rng.uniform(2, 6))
+        d = norm(add(mul(tv, math.cos(phi)), mul(nn, math.sin(phi))))
+        up = norm(sub(nn, mul(d, dot(nn, d))))
+        trial = Part('tmp')
+        inner_leaf(trial, add(p, mul(nn, .2)), d, up, length, length * rng.uniform(.38, .46))
+        # they stay in the inner half of the leaf shell, under the outer leaves
+        if not fits(trial.v) or max(clipped(q) for q in trial.v) > INNER_DEPTH_CM:
+            continue
+        off = len(inner.v)
+        inner.v += trial.v
+        inner.f += [tuple(i + off for i in f) for f in trial.f]
+        inner.sharp += [(a + off, b + off) for a, b in trial.sharp]
+        grid_in.setdefault(key, []).append(p)
+        inner_made += 1
+
+    # outer leaves over the dark mass (area weighted, minimum spacing between leaf bases)
+    pick = sampler(WEIGHT)
+    outer = 2 * (2 * hx_o) * (zt_o - zb_o) + 2 * (2 * hy_o) * (zt_o - zb_o) + (2 * hx_o) * (2 * hy_o)
+    lo_len, hi_len = (math.log(v) for v in LEAF_LEN_CM)
+    mean_area = sum(leaf_area(math.exp(lo_len + (hi_len - lo_len) * (k + .5) / 20), 1.) for k in range(20)) / 20
+    mean_area *= sum(LEAF_ASPECT) / 2 * math.exp(lo_len + (hi_len - lo_len) / 2)
+    target = int(LEAF_COVER * outer / mean_area)
+    grid = {}
+    leaves = Part(LEAF_MAT)
+
+    def tone(z, j):
+        roll = clamp(rng.random() + vigour[j][1], 0., .999)
+        if z > zt_o - 12 and rng.random() < .25:
             return 'new'
         acc2 = 0.
         for name, share in LEAF_SHARE:
             acc2 += share
             if roll < acc2:
                 return name
-        return LEAF_SHARE[0][0]
+        return LEAF_SHARE[-1][0]
 
-    count = [0]
-    zm, hz_o = (zb_o + zt_o) / 2, (zt_o - zb_o) / 2
-    rr_o = HEDGE_EDGE_R_CM
-
-    def clipped(p):
-        """Signed distance (cm) outside the clipped hedge surface (rounded block with batter)."""
-        frac = clamp((p[2] - zb_o) / (zt_o - zb_o), 0., 1.)
-        q = (abs(p[0]) - (hx_o - rr_o), abs(p[1]) / (1 - BATTER * frac) - (hy_o - rr_o), abs(p[2] - zm) - (hz_o - rr_o))
-        out = math.sqrt(sum(max(c, 0.) ** 2 for c in q))
-        return out + min(max(q), 0.) - rr_o
-
-    def place_leaf(base, d, up, length, width, shade, clip=True):
+    def place_leaf(base, d, up, length, width, shade, clip=CLIP_TOL_CM):
         tmp = Part('tmp')
         cellpos = (rng.randrange(2), LEAF_ROWS.index(shade))
         leaf(tmp, base, d, up, length, width, rng, cellpos, rng.choice((-1, 1)), count[0])
         if not fits(tmp.v):
             return False
-        if clip and max(clipped(q) for q in tmp.v) > CLIP_TOL_CM:
+        if clip is not None and max(clipped(q) for q in tmp.v) > clip:
             return False
         off = len(leaves.v)
         leaves.v += tmp.v
@@ -568,53 +708,61 @@ def geometry(W, D, H, spacing):
 
     up_axis = (0., 0., 1.)
     placed, tries = 0, 0
-    while placed < target and tries < target * 8:
+    while placed < target and tries < target * 10:
         tries += 1
-        pick = min(bisect.bisect_left(cum, rng.random() * total), len(tris) - 1)
-        a, b, c, nn, _ = tris[pick]
-        r1, r2 = rng.random(), rng.random()
-        if r1 + r2 > 1:
-            r1, r2 = 1 - r1, 1 - r2
-        p = add(a, add(mul(sub(b, a), r1), mul(sub(c, a), r2)))
-        key = (int(p[0] // cell), int(p[1] // cell), int(p[2] // cell))
-        if any(dot(sub(p, q), sub(p, q)) < cell * cell
-               for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
-               for q in grid.get((key[0] + dx, key[1] + dy, key[2] + dz), ())):
+        t = tris[pick()]
+        nn, region = t[3], t[5]
+        p = point_in(t)
+        ok, key = spaced(grid, p, LEAF_SPACING_CM)
+        if not ok:
             continue
-        for attempt in range(4):  # near the clipped edges a leaf may need another heading
+        j = plant_of(p[0])
+        loose = rng.random() < LOOSE_SHARE
+        for attempt in range(4 if region == 'face' else 8):  # near the clipped edges a leaf may need another heading
             rv = norm((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
-            t = norm(sub(rv, mul(nn, dot(rv, nn))))
-            if abs(nn[2]) < .6 and attempt < 2:  # sides: shoots grow upwards before they are clipped
+            tv = sub(rv, mul(nn, dot(rv, nn)))
+            if dot(tv, tv) < 1e-4:
+                continue
+            tv = norm(tv)
+            mags = sorted(range(3), key=lambda i: abs(nn[i]))
+            if abs(nn[mags[1]]) > .25 and attempt % 2 == 0:
+                # on a rounded clipped edge a leaf lies along the edge, where the surface is straight
+                ax = [0., 0., 0.]
+                ax[mags[0]] = 1. if tv[mags[0]] >= 0 else -1.
+                tv = norm(add(mul(tv, .35), tuple(ax)))
+            elif abs(nn[2]) < .6 and attempt < 2:  # sides: shoots grow upwards before they are clipped
                 upt = sub(up_axis, mul(nn, dot(up_axis, nn)))
-                t = norm(add(t, mul(upt, .7)))
-            length = rng.uniform(*LEAF_LEN_CM)
+                tv = norm(add(tv, mul(upt, .7)))
+            length = math.exp(rng.uniform(lo_len, hi_len)) * vigour[j][0]
             off_n = rng.uniform(.5, 2.4)
-            reach = (SHELL_CM + CLIP_TOL_CM - off_n) / length
-            phi = math.radians(rng.uniform(6, max(7., min(32., math.degrees(math.asin(clamp(reach, .1, 1.)))))))
-            d = norm(add(mul(t, math.cos(phi)), mul(nn, math.sin(phi))))
+            tol = CLIP_TOL_CM + (LOOSE_CM if loose else 0.)
+            reach = (SHELL_CM + tol - off_n) / length
+            phi = math.radians(rng.uniform(6, max(7., min(34., math.degrees(math.asin(clamp(reach, .1, 1.)))))))
+            d = norm(add(mul(tv, math.cos(phi)), mul(nn, math.sin(phi))))
             up0 = norm(sub(nn, mul(d, dot(nn, d))))
             roll = math.radians(rng.uniform(-18, 18))
             up = norm(add(mul(up0, math.cos(roll)), mul(cross(d, up0), math.sin(roll))))
             base = add(p, mul(nn, off_n))
-            if place_leaf(base, d, up, length, length * rng.uniform(*LEAF_ASPECT), tone(base[2])):
+            if place_leaf(base, d, up, length, length * rng.uniform(*LEAF_ASPECT), tone(base[2], j), tol):
                 grid.setdefault(key, []).append(p)
                 placed += 1
                 break
 
     # a few longer new shoots standing out of the clipped top and upper faces
-    shoots = max(6, round(W * .06))
+    shoots = max(6, round(W * .045))
     made = 0
     used = set()  # one shoot per triangle of the mass
-    for _ in range(shoots * 10):
+    pick = sampler({'under': 0., 'end': .5, 'top': 3., 'edge': 2., 'face': .6})
+    for _ in range(shoots * 40):
         if made >= shoots:
             break
-        pick = min(bisect.bisect_left(cum, rng.random() * total), len(tris) - 1)
-        a, b, c, nn, _ = tris[pick]
-        if pick in used or nn[2] < -.1 or a[2] < (zb_c + zt_c) / 2:
+        ti = pick()
+        a, b, c, nn = tris[ti][:4]
+        if ti in used or nn[2] < -.1 or a[2] < zb_c + .6 * (zt_c - zb_c):
             continue
         p = add(a, mul(add(sub(b, a), sub(c, a)), .33))
-        reach = rng.uniform(5, 9)
-        dirn = norm(add(nn, (rng.uniform(-.4, .4), rng.uniform(-.25, .25), rng.uniform(.4, .9))))
+        reach = rng.uniform(6, 10)
+        dirn = norm(add(mul(nn, .6), (rng.uniform(-.45, .45), rng.uniform(-.2, .2), rng.uniform(.6, 1.0))))
         tip = add(p, mul(dirn, reach))
         start = sub(p, mul(nn, 2.0))
         if not fits([tip, add(tip, (0, 0, 3))]):
@@ -638,18 +786,18 @@ def geometry(W, D, H, spacing):
         trial = Part('tmp')
         for args in specs:
             leaf(trial, *args, rng)
-        if not fits(trial.v) or max(q[2] for q in trial.v + twig.v) > zt_o + HEDGE_TOP_GAP_CM:
+        if not fits(trial.v + twig.v) or max(q[2] for q in trial.v + twig.v) > zt_o + HEDGE_TOP_GAP_CM:
             continue
         off = len(bark.v)
         bark.v += twig.v
         bark.f += [tuple(i + off for i in f) for f in twig.f]
         for args in specs:
-            place_leaf(*args, 'new' if rng.random() < .6 else 'fresh', clip=False)
-        used.add(pick)
+            place_leaf(*args, 'new' if rng.random() < .6 else 'fresh', clip=None)
+        used.add(ti)
         made += 1
 
     # the hedge top touches the contract height exactly
-    foliage = [core, leaves]
+    foliage = [core, inner, leaves]
     top = max(p[2] for part in foliage + [bark] for p in part.v)
     k = (H - zb_o) / (top - zb_o)
 
@@ -657,8 +805,9 @@ def geometry(W, D, H, spacing):
         return p if p[2] <= zb_o else (p[0], p[1], zb_o + (p[2] - zb_o) * k)
     for part in foliage + [bark]:
         part.v = [zmap(p) for p in part.v]
-    return {'trough': trough, 'core': core, 'bark': bark, 'leaves': leaves, 'plants': plants, 'zs': zs,
-            'placed': placed, 'target': target, 'shoots': made, 'k': k}
+    return {'trough': trough, 'core': core, 'inner': inner, 'bark': bark, 'leaves': leaves, 'plants': plants, 'zs': zs,
+            'placed': placed, 'target': target, 'inner_made': inner_made, 'inner_target': inner_target,
+            'shoots': made, 'k': k}
 
 
 # ----------------------------------------------------------------------------- textures (numpy)
@@ -797,8 +946,9 @@ def shadow_foliage_map():
             lit = lit * (1 + .25 * np.exp(-(w / 1.1) ** 2) * (np.abs(u) < .45 * length))[..., None]
             return region + (lit - region) * ins[..., None]
         _stamp(c, cy, cx, lambda yy, xx: (yy, xx), size, draw)
-    # deep inside a clipped hedge little light arrives: the gaps read as shade, not as a green body
-    return np.tile(_to_srgb(c * .55), (2, 2, 1))
+    # deep inside a clipped hedge little light arrives, but the leaves there are still green: dark
+    # enough to read as shade, light enough not to read as holes
+    return np.tile(_to_srgb(c * .95), (2, 2, 1))
 
 
 def mulch_map():
@@ -979,6 +1129,7 @@ def build(n, b):
         return ob
     emit('planter.trough.mulch', g['trough'], True, False, ('soil',))
     emit('hedge.inner.canopy', g['core'], True, True)
+    emit('hedge.inner.leaves', g['inner'], True, True)
     emit('hedge.trunks.stems', g['bark'], True, True)
     emit('hedge.leaves', g['leaves'], False, True)
 

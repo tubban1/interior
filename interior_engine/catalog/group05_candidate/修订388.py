@@ -25,11 +25,15 @@ Construction, from the room side up:
   lining's inner face. The barrel is let into the lid and lining corners (mortise), the leaves
   0.3 mm into the surfaces they are screwed to.
 * Pole-operated latch at the back (+Y) edge: on the room side a round rose, boss and a pole eye
-  (the ring a hatch pole hooks into); on the attic side the cam it turns, whose tongue rests over
-  the stop bead and holds the lid shut. A hex nut caps the cam spindle.
-* Stop bead: a mitred oiled-ash bead ring round the inside of the lining just above the closed
-  lid (1 mm draught gap), let 0.5 mm into the lining. It is what the lid closes against and what
-  the cam tongue bears on.
+  (the ring a hatch pole hooks into); on the attic side the cam it turns. Its round-ended tongue
+  reaches into a black steel keeper (a U-channel striker screwed to the lining face with two dome
+  screws, its bottom ledge let 0.3 mm into the stop bead top) and rests 0.6 mm over the ledge, so
+  the lid cannot drop until the cam is turned; it stays 1.2 mm clear of the keeper's back plate
+  and 0.6 mm under its lip. A hex nut caps the cam spindle.
+* Stop bead: a mitred warm-white painted bead ring (16 x 14 mm, rounded top arris) round the
+  inside of the lining just above the closed lid (1 mm draught gap), let 0.5 mm into the lining.
+  The lid overlaps it by 11 mm all round; it is what the lid closes up against and what the
+  keeper sits on. Painted like the trim so it reads clearly against the ash lining.
 
 Every length is centimetres in the finished frame and mapped back through the contract calibration,
 so the default fit and the calibrated fit used for edited parameters both land exactly on the
@@ -54,15 +58,18 @@ LT = 1.8          # lining board thickness
 EMB = 0.05        # let-in of the lining into the trim and of the bead into the lining
 LIFT = 0.15       # lid room face above the ceiling plane (trim back)
 GAP = 0.5         # shadow gap between lid edge and lining
-BEAD_W = 1.2      # stop bead width (into the opening)
-BEAD_H = 1.2      # stop bead height
+BEAD_W = 1.6      # stop bead width (into the opening); the lid overlaps it by BEAD_W - GAP
+BEAD_H = 1.4      # stop bead height
 BEAD_CLEAR = 0.1  # draught gap between lid top and bead
 MIN_BORDER = QUIRK + LT + 0.8   # least trim width from the opening edge to the outer edge
 LID_EASE = 0.15   # lid arris
 LEAF_EASE = 0.04
-TRIM_RC = 0.25    # eased vertical (mitre) corners of the trim ring
-LINING_RC = 0.15  # ... of the lining boards
-BEAD_RC = 0.10    # ... of the stop bead
+TRIM_RC = 0.35    # eased vertical (mitre) corners of the trim ring
+LINING_RC = 0.25  # ... of the lining boards
+BEAD_RC = 0.15    # ... of the stop bead
+KEEP_T = 0.25     # keeper (striker) steel thickness
+KEEP_HW = 2.4     # keeper half width along the latch edge
+KEEP_LET = 0.03   # keeper let into the lining face and into the bead top
 LEAF_RC = 0.45    # rounded corners of the hinge leaves
 
 WOOD = 'hatch_oiled_ash'
@@ -134,6 +141,19 @@ def plate(lo, hi, r, axis='z', steps=4):
     n = len(loop)
     faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
     faces += [(j, (j + 1) % n, n + (j + 1) % n, n + j) for j in range(n)]
+    faces, _ = outward(verts, faces)
+    return verts, faces
+
+
+def extrude_x(prof, caps, x0, x1):
+    """Closed prism of a (y, z) profile between x0 and x1. prof: counter-clockwise loop seen from
+    +x; caps: convex pieces (index tuples into prof, same winding) that tile the profile without
+    adding vertices, so the solid stays manifold with no T-junctions."""
+    n = len(prof)
+    verts = [(x, y, z) for x in (x0, x1) for y, z in prof]
+    faces = [tuple(n + i for i in c) for c in caps]                 # +x cap
+    faces += [tuple(reversed(c)) for c in caps]                     # -x cap
+    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
     faces, _ = outward(verts, faces)
     return verts, faces
 
@@ -307,7 +327,7 @@ def lining_ring(p):
 
     def at(off, z):
         return (hx + off, hy + off, z)
-    rb, rt = .15, .20
+    rb, rt = .15, .30
     pts = [at(0, z0 + rb)]
     pts += [at(u, v) for u, v in arc(rb, z0 + rb, rb, 180, 270, 2)]
     pts += [at(LT, z0), at(LT, z1 - rt)]
@@ -326,11 +346,11 @@ def bead_ring(p):
 
     def at(off, z):
         return (hx + off, hy + off, z)
-    r = .15
+    r, rt = .15, .40      # eased bottom arris, rounded (ovolo-like) top arris that catches light
     pts = [at(EMB, z0), at(-BEAD_W + r, z0)]
     pts += [at(u, v) for u, v in arc(-BEAD_W + r, z0 + r, r, 270, 180, 2)]
-    pts += [at(-BEAD_W, z1 - r)]
-    pts += [at(u, v) for u, v in arc(-BEAD_W + r, z1 - r, r, 180, 90, 2)]
+    pts += [at(-BEAD_W, z1 - rt)]
+    pts += [at(u, v) for u, v in arc(-BEAD_W + rt, z1 - rt, rt, 180, 90, 4)]
     pts += [at(EMB, z1)]
     phases = [(0.53, 0.21), (0.08, 0.17), (0.29, 0.24), (0.86, 0.19)]
     return ring_sweep(with_arclength(pts), phases, rc=BEAD_RC)
@@ -387,13 +407,31 @@ def hardware(p):
     ze = zlf - (.24 + R + r)
     v, f = torus((0.0, yc, ze), 'y', R, r, 32, 12)      # ring faces the room's front
     out.append(('latch.pole.eye', v, f, 0, True))
-    # Attic side: cam over the stop bead, tongue resting above the bead, hex nut on the spindle.
-    hc = zb1 + .05 + .42 + .10 - zlt
+    # Attic side: a black steel keeper (striker) screwed to the lining over the stop bead, a
+    # U-channel whose bottom ledge lies on the bead top; the cam tongue reaches into the channel
+    # and rests over that ledge, so the lid cannot drop until the cam is turned. Hex nut on top.
+    yl = -OH / 2                        # lining face on the latch side (before the mirror)
+    z0 = zb1 - KEEP_LET                 # ledge underside, let into the bead top
+    tz0 = z0 + KEEP_T + .06             # tongue underside, 0.6 mm over the ledge
+    tz1 = tz0 + .40                     # tongue top
+    z2 = tz1 + .06 + KEEP_T             # lip top
+    z3 = z2 + 1.7                       # back plate top (two screws above the lip)
+    prof = [(yl - KEEP_LET, z0), (yl + BEAD_W - .15, z0), (yl + BEAD_W - .15, z0 + KEEP_T),
+            (yl + KEEP_T, z0 + KEEP_T), (yl + KEEP_T, z2 - KEEP_T), (yl + 1.05, z2 - KEEP_T),
+            (yl + 1.05, z2), (yl + KEEP_T, z2), (yl + KEEP_T, z3), (yl - KEEP_LET, z3)]
+    caps = [(0, 1, 2, 3), (9, 0, 3), (9, 3, 4), (9, 4, 7), (9, 7, 8), (4, 5, 6, 7)]
+    v, f = extrude_x(prof, caps, -KEEP_HW, KEEP_HW)
+    out.append(('latch.keeper', v, f, .04, True))
+    screw_y = [(0.0, -.03), (.30, -.03), (.30, 0.0), (.26, .032), (.15, .055), (0.0, .062)]
+    for k, xs in enumerate((-1.45, 1.45)):
+        v, f = lathe((xs, yl + KEEP_T, (z2 + z3) / 2), 'y', screw_y, 16)
+        out.append((f'latch.keeper.screw.{k}', v, f, 0, True))
+    hc = tz1 + .10 - zlt
     cam = [(0.0, -.03), (1.25, -.03), (1.25, hc - .12), (1.13, hc), (0.0, hc)]
     v, f = lathe((0.0, yc, zlt), 'z', cam, 32)
     out.append(('latch.cam.body', v, f, 0, True))
-    v, f = cuboid((-1.0, -OH / 2 + .25, zb1 + .05), (1.0, yc, zb1 + .47))
-    out.append(('latch.cam.tongue', v, f, .05, False))
+    v, f = plate((-1.0, yl + KEEP_T + .12, tz0), (1.0, yc, tz1), .5, 'z')
+    out.append(('latch.cam.tongue', v, f, LEAF_EASE, True))
     nut = [(0.0, -.03), (.55, -.03), (.55, .22), (.48, .27), (0.0, .27)]
     v, f = lathe((0.0, yc, zlt + hc), 'z', nut, 6)
     out.append(('latch.cam.nut', v, f, 0, False))
@@ -409,7 +447,7 @@ def parts(dims, params):
     v, f, uv = lining_ring(p)
     out.append(('hatch.lining.boards', v, f, WOOD, 0, True, uv))
     v, f, uv = bead_ring(p)
-    out.append(('hatch.stop.bead', v, f, WOOD, 0, True, uv))
+    out.append(('hatch.stop.bead', v, f, PAINT, 0, True, None))
     hx, hy = p['OW'] / 2 - GAP, p['OH'] / 2 - GAP
     v, f = cuboid((-hx, -hy, p['zlf']), (hx, hy, p['zlt']))
     out.append(('hatch.lid.panel', v, f, WOOD, LID_EASE, False, None))
