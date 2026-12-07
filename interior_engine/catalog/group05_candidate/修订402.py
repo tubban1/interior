@@ -1,6 +1,6 @@
 """直跑楼梯（白蜡木）：两根按踏步实际坡度开齿的斜梁、带圆润踏步鼻的踏板与踢面板、嵌入式防滑条。
 
-A straight-run stair, width W (X) x run D (Y) x rise H (Z), standing on the floor, foot of the flight
+A straight-run stair with a balustrade on both sides, width W (X) x run D (Y) x rise H (Z), standing on the floor, foot of the flight
 at the front (local -Y), top tread at the back (+Y) with its walking surface at the full height H.
 It replaces the shared recipe, whose two sloping stringer boards did not follow the pitch of the steps
 and showed through the treads as triangular wedges on the lower steps.
@@ -22,15 +22,31 @@ Layout, all real-scale centimetres:
   floor behind the first riser and ends in a plumb cut under the back of the top tread.
 * Parts never share a face: supports stop 0.3 mm short of the parts they carry, tread backs stop
   2 mm in front of the riser back faces, inserts are 0.2 mm below the tread surface.
-* The flight has no balustrade: a guard or handrail would rise above the top tread and so above the
-  contract height H. It is a stair flight to be combined with a separate guard.
+* Balustrade on both open sides, cut-string style (newels and balusters stand on the tread ends,
+  1 cm inside them, outboard of the stringers): a 7 cm square newel on the first tread and one on
+  tread k, 2 cm square balusters (3 or 4 per tread, every gap under 10 cm, all clear of the
+  anti-slip groove and the next riser) with raked tops 0.3 mm under the rail, and a 5.4 x 4.4 cm
+  ash handrail (flat underside with 6 mm rounded arrises, elliptical grip) whose top runs 90 cm plumb
+  above the nosing line, cut plumb 0.3 mm short of both newels; the newel tops stand 3 cm above the
+  rail. Newels, balusters: warm-white satin paint; handrail: the tread ash, grain along the rail.
+  CONTRACT LIMIT: the rail and the top newel must stay under the contract height H (the top tread's
+  walking surface is H itself), so the rail ends on the highest tread whose newel still fits (the top newel stands just behind
+  that tread's anti-slip groove): tread k = 4 of 11 at the default 184 cm (newel top 179.8 cm), i.e.
+  the lower five treads are railed (3 or 4 of 10 at the lowest height, 6 of 12 at the highest). A
+  rail at a 90 cm guard height over the top tread would reach H + 90 = 274 cm, above the contract
+  maximum height of 206.08 cm; the upper treads need the guard of the floor they arrive at.
+* Step check: every rise is the same, H / n (16.73 cm at the default, first one included: the first
+  tread top is at H / n above the floor, the floor-standing first riser is the same board as the
+  others), and the last rise lands on the top tread at H.
 
-Material: one original procedural light oiled ash for treads, risers and stringers (so risers match
-the treads), straight rift-sawn grain with ring-porous earlywood pore bands, latewood, pore streaks and
+Material: one original procedural light white-oiled ash (mean about sRGB 216/199/162, a light
+straw tone instead of the earlier peach) for treads, risers, stringers and handrails (so risers match
+the treads), only faint board-scale tone variation, straight rift-sawn grain with ring-porous earlywood pore bands, latewood, pore streaks and
 fibre, generated here as a 512 px period tiled 2 x 2 into one 1024 px image (the export's seamless
 pass leaves a half-tile-periodic image unchanged) plus a matching normal map. One period is 16 cm:
 32 texels per cm. Every part has its own grain coordinates in the glTF step's AUTHORED_UV layer
-(grain along the treads and risers, along the pitch on the stringers, folded over the edges) and its
+(grain along the treads and risers, along the pitch on the stringers, folded over the edges; on the
+handrails along the pitch and wrapped round the section by arc length, seam on the underside) and its
 own offset into the image. The inserts are a plain matte graphite.
 
 All sizes are centimetres in the finished frame and are mapped back through the contract calibration,
@@ -66,9 +82,29 @@ RISER_BEVEL = 0.20
 STRINGER_BEVEL = 0.30
 INSERT_BEVEL = 0.05
 
+# Balustrade on both open sides (cut-string style: newels and balusters stand on the tread ends).
+RAIL_H = 90.0          # handrail top, measured plumb above the nosing line
+RAIL_W = 5.4           # handrail section (square to the pitch): width
+RAIL_T = 4.4           # handrail section: height
+RAIL_SIDE = 2.2        # straight flank height of the handrail section above its underside
+RAIL_RC = 0.6          # radius of the underside arrises
+NEWEL = 7.0            # square newel post
+NEWEL_OUT = 1.0        # newel outer face inside the tread end
+NEWEL_ABOVE = 3.0      # newel top above the handrail top where the rail meets it
+TOP_NEWEL_GAP = 1.0    # top newel front face behind the anti-slip groove
+TOP_CLEAR = 0.2        # the top newel stays at least this far under the contract height
+BAL = 2.0              # square baluster
+BAL_FIRST = 6.2        # first baluster centre behind the nosing front (clear of the anti-slip groove)
+BAL_PITCH = 9.8        # largest baluster spacing along a tread (gaps stay under 10 cm)
+NEWEL_BEVEL = 0.40
+BAL_BEVEL = 0.15
+
 ASH = 'stair_oiled_ash_board'
-ASH_SRGB = 'cbae86'
+ASH_SRGB = 'd8c7a2'    # light white-oiled ash; the earlier cbae86 rendered peach
 ASH_ROUGH = .50
+PAINT = 'stair_warm_white_paint'
+PAINT_SRGB = 'ece6da'
+PAINT_ROUGH = .45
 INSERT = 'stair_graphite_antislip_insert'
 INSERT_SRGB = '595b5a'
 INSERT_ROUGH = .88
@@ -136,11 +172,114 @@ def plan(w, d, h, t):
         parts.append(dict(name=f'ash.cut.stringer.{side}', kind='stringer', x0=x0, x1=x1, profile=prof,
                           mat=ASH, bevel=STRINGER_BEVEL, segments=2, weights=None,
                           grain=('pitch', theta, -xo if side == 'left' else xo, -1 if side == 'left' else 1)))
+    parts += balustrade(w, d, h, n, R, G)
+    return parts
+
+
+def balustrade_layout(w, d, h, n, R, G):
+    """Newel and baluster stations of one side (cm). Rail top = nosing line + RAIL_H."""
+    y0 = -d / 2.0
+    yf = lambda j: y0 + j * G
+    theta = math.atan2(R, G)
+    nose = lambda y: R + (y - y0) * R / G               # nosing line through every nosing top edge
+    rail_top = lambda y: nose(y) + RAIL_H
+    nb = max(2, int(math.ceil(G / BAL_PITCH)))          # balusters per tread
+    s = G / nb
+    post = lambda j: (yf(j) + BAL_FIRST + .5 * s - NEWEL / 2, yf(j) + BAL_FIRST + .5 * s + NEWEL / 2)
+    # The top newel stands just behind the anti-slip groove, as far forward as it can, so that it
+    # (and the rail) fit under the contract height H on the highest possible tread: a rail at full
+    # guard height over the upper treads would rise above H.
+    top_post = lambda j: (yf(j) + GROOVE_AT + GROOVE_W + TOP_NEWEL_GAP,
+                          yf(j) + GROOVE_AT + GROOVE_W + TOP_NEWEL_GAP + NEWEL)
+    k = None
+    for j in range(2, n - 1):
+        if rail_top(top_post(j)[0]) + NEWEL_ABOVE <= h - TOP_CLEAR:
+            k = j
+    assert k is not None, (w, d, h)
+    p0, pk = post(0), top_post(k)
+    bal = [yf(0) + BAL_FIRST + i * s for i in range(2, nb)]
+    for j in range(1, k):
+        bal += [yf(j) + BAL_FIRST + i * s for i in range(nb)]
+    tread_top = lambda y: (int(math.floor((y - y0) / G)) + 1) * R
+    return dict(theta=theta, rail_top=rail_top, k=k, s=s, nb=nb, posts=(p0, pk), balusters=bal,
+                tread_top=tread_top, rail=(p0[1] + AIR, pk[0] - AIR),
+                post_tops=(rail_top(p0[1]) + NEWEL_ABOVE, rail_top(pk[0]) + NEWEL_ABOVE))
+
+
+def rail_section():
+    """Handrail section square to the pitch: (x, n), n = 0 at the top of the rail, n < 0 below."""
+    a, rc, top = RAIL_W / 2.0, RAIL_RC, RAIL_T - RAIL_SIDE
+    pts = []
+    for i in range(4):                                  # right underside arris
+        t = math.radians(-90 + 30 * i)
+        pts.append((a - rc + rc * math.cos(t), -RAIL_T + rc + rc * math.sin(t)))
+    for i in range(13):                                 # elliptical grip, right flank over the top
+        t = math.radians(15 * i)
+        pts.append((a * math.cos(t), -top + top * math.sin(t)))
+    for i in range(4):                                  # left underside arris
+        t = math.radians(180 + 30 * i)
+        pts.append((-a + rc + rc * math.cos(t), -RAIL_T + rc + rc * math.sin(t)))
+    out = []
+    for p in pts:
+        if not out or math.dist(p, out[-1]) > 1e-6:
+            out.append(p)
+    if math.dist(out[0], out[-1]) < 1e-6:
+        out.pop()
+    return out
+
+
+def box_prism(x0, x1, profile):
+    m = len(profile)
+    verts = [(x, y, z) for x in (x0, x1) for y, z in profile]
+    faces = [tuple(reversed(range(m))), tuple(range(m, 2 * m))]
+    faces += [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]
+    return verts, faces
+
+
+def balustrade(w, d, h, n, R, G):
+    L = balustrade_layout(w, d, h, n, R, G)
+    theta, rail_top = L['theta'], L['rail_top']
+    sec = rail_section()
+    kc = 1.0 / math.cos(theta)                           # plumb distance per unit distance square to the pitch
+    under = lambda y: rail_top(y) - RAIL_T * kc        # flat underside of the rail
+    parts = []
+    for side, sx in (('left', -1.0), ('right', 1.0)):
+        xc = sx * (w / 2.0 - NEWEL_OUT - NEWEL / 2.0)
+        # newels: bottom on tread 0, top on tread k, each a separate square post standing on its tread
+        for tag, (ya, yb), ztop in (('bottom', L['posts'][0], L['post_tops'][0]),
+                                    ('top', L['posts'][1], L['post_tops'][1])):
+            zb = L['tread_top'](.5 * (ya + yb)) + AIR
+            parts.append(dict(name=f'paint.newel.{tag}.{side}', kind='newel', x0=xc - NEWEL / 2, x1=xc + NEWEL / 2,
+                              profile=[(ya, zb), (yb, zb), (yb, ztop), (ya, ztop)], mat=PAINT,
+                              bevel=NEWEL_BEVEL, segments=3, weights=None, grain=None))
+        # balusters: one mesh per side, raked tops 0.3 mm under the rail
+        verts, faces = [], []
+        for yc in L['balusters']:
+            ya, yb = yc - BAL / 2, yc + BAL / 2
+            zb = L['tread_top'](yc) + AIR
+            v, f = box_prism(xc - BAL / 2, xc + BAL / 2,
+                             [(ya, zb), (yb, zb), (yb, under(yb) - AIR), (ya, under(ya) - AIR)])
+            base = len(verts)
+            verts += v
+            faces += [tuple(base + i for i in face) for face in f]
+        parts.append(dict(name=f'paint.balusters.{side}', kind='baluster', verts=verts, faces=faces,
+                          mat=PAINT, bevel=BAL_BEVEL, segments=2, weights=None, grain=None))
+        # handrail: the section swept along the pitch, cut plumb against the two newels
+        ys = L['rail']
+        verts = [(xc + px, y, rail_top(y) + pn * kc) for y in ys for px, pn in sec]
+        m = len(sec)
+        faces = [tuple(reversed(range(m))), tuple(range(m, 2 * m))]
+        faces += [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]
+        parts.append(dict(name=f'ash.handrail.{side}', kind='rail', verts=verts, faces=faces, mat=ASH,
+                          bevel=None, segments=0, weights=None,
+                          grain=('rail', theta, xc, rail_top(0.0), math.tan(theta))))
     return parts
 
 
 def prism(part):
     """Closed prism: the (y, z) profile extruded along X. verts (cm), faces."""
+    if 'verts' in part:
+        return part['verts'], part['faces']
     prof = part['profile']
     n = len(prof)
     verts = [(x, y, z) for x in (part['x0'], part['x1']) for y, z in prof]
@@ -186,6 +325,16 @@ def grain_uv(part, x, y, z, normal):
             return (x, z1 + (y - a)) if normal[2] > 0 else (x, z0 - (y - a))
         sx = 1 if normal[0] > 0 else -1
         return x + sx * (y - a), z
+    if g[0] == 'rail':                                 # handrail end caps only (see rail_uv)
+        theta, xc = g[1], g[2]
+        c, s = math.cos(theta), math.sin(theta)
+        u = y * c + z * s
+        v = -y * s + z * c
+        if ax == 0:
+            return u, v + (x - xc)
+        if ax == 1:                                    # plumb end cuts (hidden against the newels)
+            return x, v
+        return u, (x - xc) + (v if normal[2] > 0 else -v)
     _, theta, xo, so = g                               # stringer: grain along the pitch
     c, s = math.cos(theta), math.sin(theta)
     u = y * c + z * s
@@ -193,6 +342,45 @@ def grain_uv(part, x, y, z, normal):
     if ax == 0:
         return u, v
     return u, v + so * (x - xo)
+
+
+def rail_perimeter():
+    """Cumulative arc length (cm) round the handrail section at each section point, and the total."""
+    sec = rail_section()
+    acc = [0.0]
+    for i in range(1, len(sec)):
+        acc.append(acc[-1] + math.dist(sec[i - 1], sec[i]))
+    return sec, acc, acc[-1] + math.dist(sec[-1], sec[0])
+
+
+def rail_uv_cm(part, cos, polys):
+    """Handrail grain coordinates (cm) per polygon loop: U along the pitch, V the arc length round
+    the section, so the grain wraps the rounded grip at one constant scale without folds (folding
+    the flank and top projections into each other squeezed V to almost nothing on the 45 degree
+    shoulders, which stretched single pore texels into visible blocks). The seam lies on the
+    flat underside; the plumb end caps (hidden against the newels) keep a planar projection.
+
+    cos: vertex coordinates (cm); polys: [(normal, [vertex index, ...]), ...]."""
+    _, theta, xc, za, ta = part['grain']
+    c, s = math.cos(theta), math.sin(theta)
+    sec, acc, total = rail_perimeter()
+    m = len(sec)
+
+    def station(x, y, z):
+        px, pn = x - xc, (z - (za + y * ta)) * c       # back to the section frame (pn square to the pitch)
+        return min(range(m), key=lambda k: (sec[k][0] - px) ** 2 + (sec[k][1] - pn) ** 2)
+    ks = [station(*p) for p in cos]
+    out = []
+    for normal, vids in polys:
+        along = abs(normal[1] * c + normal[2] * s) / (math.sqrt(sum(q * q for q in normal)) or 1.0)
+        if along > .5:                                 # plumb end cut
+            out.append([grain_uv(part, *cos[i], normal) for i in vids])
+            continue
+        kk = [ks[i] for i in vids]
+        wrap = (m - 1) in kk and 0 in kk
+        out.append([(cos[i][1] * c + cos[i][2] * s,
+                     total if (wrap and k == 0) else acc[k]) for i, k in zip(vids, kk)])
+    return out
 
 
 def part_offset(name):
@@ -256,13 +444,14 @@ def ash_block(seed=402, n=TEX_PX // 2, rings=40):
     fibre = np.repeat(coarse, m, axis=1)
     fibre = fibre + (np.repeat(np.roll(coarse, -1, axis=1), m, axis=1) - fibre) * np.tile(tt, n // m)[None, :]
     fibre = (fibre + np.roll(fibre, 1, axis=0)) * .5
-    tone = (.060 * np.sin(tau * V + ph[5]) + .018 * np.sin(tau * 2 * V + ph[6])
-            + .012 * np.sin(tau * U + ph[7]) + .008 * np.sin(tau * (U + 2 * V) + ph[8]))
+    # gentle board-to-board tone only: stronger low-frequency terms read as blotchy bands from afar
+    tone = (.016 * np.sin(tau * V + ph[5]) + .007 * np.sin(tau * 2 * V + ph[6])
+            + .005 * np.sin(tau * U + ph[7]) + .004 * np.sin(tau * (U + 2 * V) + ph[8]))
     shade = 1 - .28 * early - .14 * late - .22 * pores + .020 * fibre + tone
     shade = shade / shade.mean()
     tint = np.array(_lin(ASH_SRGB))
     dark = np.clip(1 - shade, -.3, 1)[:, :, None]
-    col = tint[None, None, :] * shade[:, :, None] * (1 + dark * np.array([.05, -.03, -.38])[None, None, :])
+    col = tint[None, None, :] * shade[:, :, None] * (1 + dark * np.array([.02, -.01, -.20])[None, None, :])
     relief = -(10e-6 * np.minimum(early, 1) + 28e-6 * np.minimum(pores, 1))
     return np.clip(col, 0, 1), relief
 
@@ -340,6 +529,16 @@ def author_uv(mesh, part, to_cm, tile, shift):
     layer = mesh.uv_layers.get(AUTHORED_UV) or mesh.uv_layers.new(name=AUTHORED_UV)
     ou, ov = part_offset(part['name'])
     cos = [to_cm(v.co) for v in mesh.vertices]
+    if part['kind'] == 'rail':
+        polys = list(mesh.polygons)
+        uvs = rail_uv_cm(part, cos, [(tuple(p.normal), [mesh.loops[li].vertex_index for li in p.loop_indices])
+                                     for p in polys])
+        for poly, puv in zip(polys, uvs):
+            for li, (u, v) in zip(poly.loop_indices, puv):
+                U = .5 * u / BLOCK_CM + ou
+                V = .5 * v / BLOCK_CM + ov
+                layer.data[li].uv = ((U - shift[0]) * tile, (V - shift[1]) * tile)
+        return
     for poly in mesh.polygons:
         nrm = tuple(poly.normal)
         for li in poly.loop_indices:
@@ -371,10 +570,32 @@ def build(n, b):
     to_cm = lambda co: tuple((co[k] * scale[k] + shift[k]) * 100 for k in range(3))
     ash = ash_material()
     plain_material(INSERT, INSERT_SRGB, INSERT_ROUGH)
+    plain_material(PAINT, PAINT_SRGB, PAINT_ROUGH)
     for part in plan(w, d, h, t):
         verts, faces = prism(part)
         ob = b.create(part['name'], [to_m(v) for v in verts], faces, part['mat'], recalc=True)
         me = ob.data
+        if part['kind'] == 'rail':
+            # The rounded section is modelled in the profile; smooth along it, flat plumb end cuts
+            # (an edge next to a flat face is split, so the end caps keep their own flat normal).
+            tri = ob.modifiers.new('ngon_triangles', 'TRIANGULATE')
+            tri.min_vertices = 5
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(graph), depsgraph=graph,
+                                                   preserve_all_data_layers=True)
+            ob.modifiers.clear()
+            ob.data = mesh
+            g = part['grain']
+            along = (0.0, math.cos(g[1]), math.sin(g[1]))
+            for poly in mesh.polygons:
+                nn = [poly.normal[k] / scale[k] for k in range(3)]
+                ln = math.sqrt(sum(c * c for c in nn)) or 1.0
+                poly.use_smooth = abs(sum(nn[k] * along[k] for k in range(3))) / ln < .5
+            mesh.update()
+            tile, frame = export_frame(ash, ob.name)
+            author_uv(mesh, part, to_cm, tile, frame)
+            continue
         mod = ob.modifiers.new('eased_arris', 'BEVEL')
         mod.width = part['bevel'] / 100 / max(scale)
         mod.segments = part['segments']
