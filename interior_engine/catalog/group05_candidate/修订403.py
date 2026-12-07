@@ -1,49 +1,53 @@
-"""齐平门槛：浅色实木橡木门槛板（两侧 2 cm 斜坡过渡、三道铣削防滑槽、倒圆棱边）+ 隐藏式透明阳极氧化铝卡扣底轨。
+"""齐平门槛：浅色实木橡木门槛板（两侧 2 cm 斜坡过渡、三道铣削防滑槽、倒圆棱边、端面真实端纹）+ 底面止槽内隐藏的拉丝透明阳极氧化铝卡扣底轨。
 
 INT-B-403 threshold / flush. One solid light-oak threshold board, 90 x 15 x 1.4 cm by default, laid
 in a door opening level with the finished floor on both sides. Width along X (across the opening),
 depth along Y (through the door), height Z; the underside stands on the floor screed at z = 0 and
 the contract box is [-W/2, -D/2, 0] .. [W/2, D/2, H].
 
-Profile (one closed extruded section, no stacked or overlapping parts):
+Profile (one closed solid, no stacked or overlapping parts):
   - top: a flat tread, full height H, with three routed anti-slip grooves along the length (about
-    3.8 mm wide and 2.2 mm deep, U-shaped with a rounded bottom). They are cut into the oak, so they
-    read as real grooves with depth, not painted lines (the earlier recipe laid thin brushed-steel
-    strips on the top, whose teal tint read as paint);
+    3.8 mm wide and 2.2 mm deep, U-shaped with a rounded bottom), cut into the oak;
   - long edges: the contract's 2 cm edge transition band (layout detail 边部过渡带宽) is a straight
     ramp on each side, from the tread down to a 2.5 mm toe, so the board meets the floor finishes on
     both sides without a trip edge;
-  - underside: flat on the floor, with one 2.4 cm x 4 mm channel along the length that takes the
-    concealed base rail.
+  - underside: flat on the floor, with one 2.4 cm x 4 mm STOPPED channel for the concealed base
+    rail. The channel is routed from below and stops 3 cm short of each board end, so both end
+    faces show the full, solid oak section (no slot and no metal at the ends; the reviewers read the
+    through-channel as a grey placeholder slot in the hero view). The channel ends are square
+    router stops whose walls show end grain.
 Every exposed convex arris carries a small real-scale eased bevel: 1.2 mm on the tread/ramp
-transitions, the toe nose and the square-cut end arrises (the reviewers asked for softened ends and
-top arrises), 0.6 mm on the groove lips and on the end arrises inside the grooves, 0.36 mm on the
-floor-side arrises (so the toe meets the floor cleanly instead of with a hard black line). Inner
-corners stay sharp, as on a machined profile.
+transitions, the toe nose and the square-cut end arrises, 0.6 mm on the groove lips, 0.36 mm on the
+floor-side arrises and the channel lips. Inner corners stay sharp, as on a machined profile.
 
 Fixing: a concealed clear-anodised aluminium click rail (the contract's material slot 过门压条,
-clear_anodized_aluminum) runs in the underside channel. Its underside stands on the floor; it keeps
-0.3 mm running clearance to the channel walls and ceiling, so rail and board never share or cross a
-face, and it stops 0.5 mm short of each board end. It shows only from below and as a small metal
-section in the end faces.
+clear_anodized_aluminum) sits in the stopped channel. It is a small extrusion with a screw-locating
+groove along its underside and a fine lengthwise brushed finish (its own generated texture), so from
+below it reads as a real machined rail, not a flat grey strip. It stands on the floor, keeps 0.3 mm
+clearance to the channel walls and ceiling and 0.5 mm to the channel stops, so rail and board never
+share or cross a face. It is visible only from below.
 
-Timber: one generated, original light oak image (rift-sawn, nearly straight grain) plus its pore
-relief as a tangent normal map, warm and pale (Nordic oiled oak) to fit the warm-white / light-wood
-brief. Oak figure: ring-porous earlywood bands with open pore dashes, darker latewood edges, faint
-ray flecks, fibre and a slow tone drift; ring widths and ring prominence vary so it does not read
-as a printed stripe. The export bakes each material to one 1024 px tile with one roughness; an
-unconnected noise-scale probe sets a 0.46 m tile, i.e. about 22 px per cm. The image repeats every
+Timber: generated, original light oak (rift-sawn, nearly straight grain) with pore relief as a
+tangent normal map, warm and pale (Nordic oiled oak). The export bakes each material to one 1024 px
+tile with one roughness; an unconnected noise-scale probe sets a 0.30 m tile for the face grain,
+i.e. about 34 px per cm (crisper at 45 cm than the earlier 0.46 m tile). The image repeats every
 half tile (so the export's half-tile crossfade leaves it unchanged) and the grain runs along the
-block diagonal, so along the board it repeats only every 32.5 cm and across every 16.3 cm (the whole
-tread and both ramps). Grain coordinates are authored (authored_m) as one continuous wrap round the
-profile: U along the board (grain continuous along the 90 cm length), V the true arc length round
-the section, so the ramps, nose and grooves get grain at their real width. End faces get the same
-ring lines continued from the tread.
+(1, 2) direction of the periodic block, so along the board it repeats only every 33.5 cm. Across the
+grain it repeats every 6.7 cm; every tread band between two grooves (with its ramp) is narrower than
+that and gets its own grain offset, switched at a sharp inner corner of a groove bottom, where no
+bevel strip can stretch it. Lines run parallel to the grooves, so the switch is invisible. The
+rings wander only slowly and slightly along the board (one cycle per 33.5 cm, about 0.35 mm), so
+the grain stays straight, as on rift-sawn oak, even in near end-on views where the board is
+strongly foreshortened.
+End faces (and the router stops of the channel) carry a separate end-grain finish: growth rings
+crossing the section at about 36 degrees with slight curvature, earlywood pore rows, oak rays as fine
+pale radial lines, a little darker than the face grain as oiled end grain is; 0.16 m tile, 64 px/cm.
 
 All lengths are centimetres in the finished frame and are mapped back through the contract
 calibration, so the default fit and the calibrated fit used for edited parameters both land exactly
 on the contract box. width_cm sets the length, depth_cm the board depth (the groove spacing follows
-it), height_cm the thickness; the ramp band, toe, grooves, channel and bevels keep real size.
+it), height_cm the thickness; the ramp band, toe, grooves, channel, channel stops and bevels keep
+real size.
 """
 import json
 import math
@@ -53,15 +57,21 @@ TAU = 2 * math.pi
 AUTHORED_UV = 'authored_m'
 
 OAK = 'threshold_light_oak'
+OAK_END = 'threshold_light_oak_endgrain'
 RAIL = 'threshold_clear_anodized_rail'
 OAK_SRGB = (0.785, 0.655, 0.468)     # light, warm oiled oak (golden, not bleached)
-RAIL_SRGB = 'c3c6c1'
+END_SRGB = (0.700, 0.560, 0.380)     # oiled end grain soaks up more finish: a little darker/warmer
+RAIL_SRGB = (0.765, 0.776, 0.757)    # clear anodised aluminium (c3c6c1)
 OAK_ROUGHNESS = .52
+END_ROUGHNESS = .62
 RAIL_ROUGHNESS = .36
-WOOD_TILE_M = 0.46                   # export bake tile of the oak finish (noise-scale probe)
-WOOD_PX = 512                        # one period of the grain image = half a tile
-RINGS = 46                           # growth rings per grain strand (16.3 cm across -> 3.5 mm mean)
-GRAIN_ANGLE = math.pi / 4            # grain runs along the (1, 1) diagonal of the periodic block
+WOOD_TILE_M = 0.30                   # export bake tile of the face grain (noise-scale probe)
+END_TILE_M = 0.16                    # end grain
+RAIL_TILE_M = 0.12                   # brushed rail
+WOOD_PX = 512                        # one period of every image = half a tile
+RINGS = 19                           # growth rings per across period (6.7 cm -> 3.5 mm mean)
+GRAIN_DIR = (1, 2)                   # grain direction in the periodic block (integer lattice)
+GRAIN_ANGLE = math.atan2(GRAIN_DIR[1], GRAIN_DIR[0])
 
 EDGE_BAND_CM = 2.0                   # contract detail 边部过渡带宽 (default)
 TOE_CM = 0.25                        # height of the toe at the outer edge of each ramp
@@ -70,13 +80,22 @@ GROOVE_DEPTH = .22
 GROOVE_PITCH = .17                   # groove spacing as a fraction of the depth (as the old recipe)
 CHANNEL_W = 2.4
 CHANNEL_D = .4
+CHANNEL_STOP = 3.0                   # solid oak between the channel stop and each board end
 RAIL_CLEAR = .03
 RAIL_END = .05
+RAIL_SLOT_HALF = .08                 # screw-locating groove under the rail (1.6 mm wide at the face)
+RAIL_SLOT_DEPTH = .06
 
 BEVEL_CM = 0.12                      # eased arris
 LIP_WEIGHT = .5                      # groove lips: 0.6 mm
 FINE_WEIGHT = .3                     # floor-side arrises: 0.36 mm
 RAIL_BEVEL_CM = 0.04
+
+# Grain offsets (m) per tread band (left ramp + band 0 ... band 3 + right ramp) and for the
+# underside: (along, across). The across period is 6.7 cm, the along period 33.5 cm.
+BAND_OFFSET = {0: (.137, .061), 1: (.229, .083), 2: (.071, .109), 3: (.311, .047),
+               'under': (.173, .029)}
+END_OFFSET = {-1: (.031, .017), 1: (.057, .043)}
 
 
 # --------------------------------------------------------------------------- dimensions
@@ -89,25 +108,28 @@ def edge_band(layout, d):
     return max(1.0, min(e, .2 * d))
 
 
-def profile(d, h, e):
-    """Closed cross-section (y, z) in cm, counter-clockwise seen from +X.
+def channel_size(h):
+    return CHANNEL_W / 2, min(CHANNEL_D, .4 * h)
 
-    Returns the points, a role per point (for the long edges through it) and a kind per segment
-    i -> i + 1 (for the end-face arrises along it)."""
+
+def profile(d, h, e):
+    """Closed outer cross-section (y, z) in cm, counter-clockwise seen from +X.
+
+    Returns the points, a role per point (for the long edges through it), a kind per segment
+    i -> i + 1 (for the end-face arrises along it) and a grain band per segment."""
     a = d / 2
     toe = min(TOE_CM, .25 * h)
-    cw, cd = CHANNEL_W / 2, min(CHANNEL_D, .4 * h)
+    cw, _ = channel_size(h)
     g = GROOVE_PITCH * d
     gh, gd = GROOVE_HALF, min(GROOVE_DEPTH, .18 * h)
     pts = [((-a, 0.0), 'fine', 'bottom'),
-           ((-cw, 0.0), 'fine', 'channel'),
-           ((-cw, cd), 'inner', 'channel'),
-           ((cw, cd), 'inner', 'channel'),
+           ((-cw, 0.0), 'fine', 'bottom'),
            ((cw, 0.0), 'fine', 'bottom'),
            ((a, 0.0), 'fine', 'toe'),
            ((a, toe), 'arris', 'ramp'),
            ((a - e, h), 'arris', 'top')]
-    for yc in (g, 0.0, -g):              # right to left along the tread
+    centres = (g, 0.0, -g)
+    for yc in centres:                   # right to left along the tread
         pts += [((yc + gh, h), 'lip', 'groove'),
                 ((yc + .75 * gh, h - .78 * gd), 'inner', 'groove'),
                 ((yc + .38 * gh, h - gd), 'inner', 'groove'),
@@ -117,37 +139,81 @@ def profile(d, h, e):
     pts += [((-a + e, h), 'arris', 'ramp'),
             ((-a, toe), 'arris', 'toe')]
     poly = [p for p, _, _ in pts]
+    kinds = [k for _, _, k in pts]
+    n = len(poly)
     area = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, poly[1:] + poly[:1])) / 2
     assert area > 0, area
-    return poly, [r for _, r, _ in pts], [k for _, _, k in pts]
+    bands = []
+    for i in range(n):
+        p, q = poly[i], poly[(i + 1) % n]
+        if kinds[i] == 'bottom':
+            bands.append('under')
+            continue
+        ym = (p[0] + q[0]) / 2
+        # A band switches at the sharp inner corner (yc - .38 gh) of a groove bottom.
+        bands.append(sum(1 for yc in centres if ym > yc - .38 * gh))
+    return poly, [r for _, r, _ in pts], kinds, bands
 
 
-def extrude(poly, x0, x1):
-    """Closed prism along X: verts (x, y, z) cm, faces outward."""
+def stations(w):
+    s = min(CHANNEL_STOP, .1 * w)
+    return [-w / 2, -w / 2 + s, w / 2 - s, w / 2]
+
+
+def board_mesh(w, d, h, e):
+    """Board with a stopped underside channel: verts (cm), faces (outward), per-face tags.
+
+    The outer profile is laid at four stations along X (both ends and both channel stops); the
+    middle underside strip between the stops is replaced by the channel pocket."""
+    poly, roles, kinds, bands = profile(d, h, e)
+    n = len(poly)
+    xs = stations(w)
+    cw, cd = channel_size(h)
+    verts = [(x, y, z) for x in xs for (y, z) in poly]
+    vid = lambda s, i: s * n + i
+    faces, tags = [], []
+    for s in range(3):
+        for i in range(n):
+            j = (i + 1) % n
+            if s == 1 and i == 1:
+                continue                 # channel mouth: replaced by the pocket below
+            faces.append((vid(s, i), vid(s, j), vid(s + 1, j), vid(s + 1, i)))
+            tags.append(('long', i))
+    faces.append(tuple(vid(0, i) for i in reversed(range(n))))
+    tags.append(('end', -1))
+    faces.append(tuple(vid(3, i) for i in range(n)))
+    tags.append(('end', 1))
+    base = len(verts)
+    verts += [(xs[1], -cw, cd), (xs[1], cw, cd), (xs[2], -cw, cd), (xs[2], cw, cd)]
+    pa, pb, pc, pd = base, base + 1, base + 2, base + 3
+    v11, v12, v21, v22 = vid(1, 1), vid(1, 2), vid(2, 1), vid(2, 2)
+    faces += [(v11, v12, pb, pa), (v22, v21, pc, pd),       # channel stops (end grain)
+              (v21, v11, pa, pc), (v12, v22, pd, pb),       # channel side walls
+              (pa, pb, pd, pc)]                             # channel ceiling
+    tags += [('stop', 1), ('stop', -1), ('wall', -1), ('wall', 1), ('ceiling', 0)]
+    return dict(verts=verts, faces=faces, tags=tags, poly=poly, roles=roles, kinds=kinds,
+                bands=bands, n=n)
+
+
+def rail_mesh(w, h):
+    """Click rail: an extrusion with a screw-locating groove along its underside."""
+    cw, cd = channel_size(h)
+    xs = stations(w)
+    x0, x1 = xs[1] + RAIL_END, xs[2] - RAIL_END
+    rw, rh = cw - RAIL_CLEAR, cd - RAIL_CLEAR
+    sh, sd = RAIL_SLOT_HALF, RAIL_SLOT_DEPTH
+    poly = [(-rw, 0.0), (-sh, 0.0), (-.45 * sh, sd), (.45 * sh, sd), (sh, 0.0), (rw, 0.0),
+            (rw, rh), (-rw, rh)]
+    slot = {1, 2, 3, 4}
     n = len(poly)
     verts = [(x0, y, z) for y, z in poly] + [(x1, y, z) for y, z in poly]
     faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
-    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
-    return verts, faces
-
-
-def box(lo, hi):
-    verts = [(x, y, z) for z in (lo[2], hi[2]) for y in (lo[1], hi[1]) for x in (lo[0], hi[0])]
-    faces = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
-    return verts, faces
-
-
-def parts(w, d, h, e):
-    """[(name, verts cm, faces, material, kind)] for the board and the rail."""
-    poly, roles, kinds = profile(d, h, e)
-    verts, faces = extrude(poly, -w / 2, w / 2)
-    out = [('threshold.board.light_oak', verts, faces, OAK, ('board', (poly, roles, kinds)))]
-    cw, cd = CHANNEL_W / 2, min(CHANNEL_D, .4 * h)
-    lo = (-w / 2 + RAIL_END, -cw + RAIL_CLEAR, 0.0)
-    hi = (w / 2 - RAIL_END, cw - RAIL_CLEAR, cd - RAIL_CLEAR)
-    rv, rf = box(lo, hi)
-    out.append(('threshold.concealed.click_rail', rv, rf, RAIL, ('rail', None)))
-    return out
+    tags = [('end', -1), ('end', 1)]
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((i, j, n + j, n + i))
+        tags.append(('long', i))
+    return dict(verts=verts, faces=faces, tags=tags, poly=poly, slot=slot, n=n)
 
 
 # --------------------------------------------------------------------------- mesh helpers
@@ -207,78 +273,101 @@ def signed_volume(verts, faces):
 
 
 ROLE_WEIGHT = {'arris': 1.0, 'lip': LIP_WEIGHT, 'inner': LIP_WEIGHT, 'fine': FINE_WEIGHT}
-KIND_WEIGHT = {'top': 1.0, 'ramp': 1.0, 'toe': .5, 'groove': LIP_WEIGHT, 'bottom': FINE_WEIGHT,
-               'channel': FINE_WEIGHT}
+KIND_WEIGHT = {'top': 1.0, 'ramp': 1.0, 'toe': .5, 'groove': LIP_WEIGHT, 'bottom': FINE_WEIGHT}
 
 
-def board_weights(verts, faces, roles, kinds):
+def board_weights(part):
     """Bevel weight per convex edge: long edges by the profile vertex they pass through, end-face
-    arrises by the profile segment they run along."""
-    n = len(roles)
+    arrises by the profile segment they run along, channel lips fine."""
+    verts, faces, n = part['verts'], part['faces'], part['n']
+    roles, kinds = part['roles'], part['kinds']
+    outer = 4 * n
     weights = {}
     for edge in convex_edges(verts, faces):
         a, b = sorted(edge)
-        if b == a + n:                       # long edge along the board
-            weights[edge] = ROLE_WEIGHT[roles[a]]
-        else:                                # end-face arris along segment i -> i + 1
-            i, j = a % n, b % n
-            seg = i if (i + 1) % n == j else j
+        if b >= outer:
+            weights[edge] = FINE_WEIGHT
+            continue
+        sa, ia, sb, ib = a // n, a % n, b // n, b % n
+        if ia == ib:                         # long edge along the board
+            weights[edge] = ROLE_WEIGHT[roles[ia]]
+        elif sa == sb and sa in (0, 3):      # end-face arris along a profile segment
+            seg = ia if (ia + 1) % n == ib else ib
             weights[edge] = KIND_WEIGHT[kinds[seg]]
+        else:                                # channel mouth at a stop
+            weights[edge] = FINE_WEIGHT
     return weights
 
 
-# --------------------------------------------------------------------------- timber image
+def rail_weights(part):
+    verts, faces, n, slot = part['verts'], part['faces'], part['n'], part['slot']
+    weights = {}
+    for edge in convex_edges(verts, faces):
+        a, b = edge
+        weights[edge] = .5 if (a % n in slot or b % n in slot) else 1.0
+    return weights
+
+
+# --------------------------------------------------------------------------- generated images
+def _streak(np, field, length, step):
+    """Periodic box filter of `field` along the integer pixel step (dV, dU)."""
+    acc = np.zeros_like(field)
+    for j in range(length):
+        acc += np.roll(field, (j * step[0], j * step[1]), axis=(0, 1))
+    return acc
+
+
 def oak_maps(seed=403, n=WOOD_PX, ss=2):
     """One periodic block of pale rift-sawn oak: shade colour (n, n, 3) sRGB and relief (m).
 
-    Rows are V, columns U. Grain runs along the (1, 1) diagonal; every term is periodic on the
-    block, so the tiled image has no seams and survives the export's half-tile crossfade. The block
-    is computed at ss x ss supersampling and box-filtered (anti-aliased diagonal lines)."""
+    Rows are V, columns U. The grain runs along GRAIN_DIR = (1, 2); every term is periodic on the
+    block, so the tiled image has no seams and survives the export's half-tile crossfade. Computed
+    at ss x ss supersampling and box-filtered (anti-aliased oblique lines)."""
     import numpy as np
     rng = np.random.default_rng(seed)
     N = n * ss
     c = (np.arange(N, dtype=np.float64) + .5) / N
     U, V = np.meshgrid(c, c)
-    s = V - U            # across the grain (one strand per unit)
-    t = U + V            # along the grain
-    ph = rng.uniform(0, TAU, 16)
-    phase = (RINGS * s + 1.20 * np.sin(TAU * s + ph[0]) + .40 * np.sin(TAU * 2 * s + ph[1])
-             + .16 * np.sin(TAU * t + ph[2]) + .10 * np.sin(TAU * (U + 2 * V) + ph[10])
-             + .08 * np.sin(TAU * (2 * U + V) + ph[14]) + .06 * np.sin(TAU * V + ph[3])
-             + .04 * np.sin(TAU * (3 * V - U) + ph[4]) + .04 * np.sin(TAU * (3 * U - V) + ph[9]))
+    p, q = GRAIN_DIR
+    s = q * U - p * V                    # across the grain: one ring set per unit (6.7 cm)
+    ph = rng.uniform(0, TAU, 24)
+    # Rift-sawn oak runs nearly straight. The rings wander only slowly along the board: every
+    # harmonic here has ONE cycle per 33.5 cm along the grain (m + 2 l = +-1), with different
+    # across frequencies and random phases, and the total wander is about 0.1 ring (0.35 mm).
+    # Shorter along-grain harmonics were dropped: in near end-on views the board is foreshortened
+    # many times and they turned into regular sine-like wiggles (review c10b, view_side).
+    waves = [(1, 0, .036), (-1, 1, .028), (1, -1, .018), (-3, 2, .014), (3, -1, .010)]
+    phase = RINGS * s + 1.05 * np.sin(TAU * s + ph[0]) + .38 * np.sin(TAU * 2 * s + ph[1])
+    for k, (m, l, amp) in enumerate(waves):
+        phase += amp * np.sin(TAU * (m * U + l * V) + ph[2 + k])
     k = np.arange(RINGS)
-    zones = np.exp(.50 * np.sin(TAU * 2 * k / RINGS + ph[11]) + .28 * np.sin(TAU * 5 * k / RINGS + ph[12]))
-    widths = zones * rng.lognormal(0, .5, RINGS)
+    zones = np.exp(.45 * np.sin(TAU * k / RINGS + ph[12]) + .25 * np.sin(TAU * 3 * k / RINGS + ph[13]))
+    widths = zones * rng.lognormal(0, .45, RINGS)
     widths *= RINGS / widths.sum()
     starts = np.concatenate([[0.0], np.cumsum(widths)[:-1]])
-    q = np.mod(phase, RINGS)
-    ring = np.clip(np.searchsorted(starts, q.ravel(), side='right') - 1, 0, RINGS - 1).reshape(q.shape)
-    into = q - starts[ring]
+    qr = np.mod(phase, RINGS)
+    ring = np.clip(np.searchsorted(starts, qr.ravel(), side='right') - 1, 0, RINGS - 1).reshape(qr.shape)
+    into = qr - starts[ring]
     left = widths[ring] - into
     amp = (rng.uniform(.25, 1.0, RINGS) ** 1.2)[ring]
     # Oak is ring-porous: a distinct earlywood pore band, then pale latewood that darkens slightly
     # towards the next ring.
     early = np.exp(-into / .20) * amp
     late = np.exp(-np.maximum(left, 0) / .10) * (.4 + .6 * amp)
-
-    def streak(field, length):
-        acc = np.zeros_like(field)
-        for j in range(length):
-            acc += np.roll(field, (j, j), axis=(0, 1))
-        return acc
+    step = (q, p)                        # one pixel step along the grain is (dV, dU) = (2, 1)
 
     def widen(field):
-        return np.maximum(field, np.roll(field, (1, -1), axis=(0, 1)))
+        return np.maximum(field, np.roll(field, 1, axis=1))
 
     hits = (rng.random((N, N)) < (.0010 + .020 * np.minimum(early, 1))).astype(np.float64)
-    pores = (np.minimum(widen(streak(hits, 10 * ss)), 1.0)
-             + .5 * np.minimum(widen(streak((rng.random((N, N)) < .0004).astype(np.float64), 30 * ss)), 1.0))
+    pores = (np.minimum(widen(_streak(np, hits, 8 * ss, step)), 1.0)
+             + .5 * np.minimum(widen(_streak(np, (rng.random((N, N)) < .0004).astype(np.float64), 28 * ss, step)), 1.0))
     # Ray flecks: sparse short pale flakes along the grain (rift-sawn oak shows a few).
-    rays = np.minimum(widen(widen(streak((rng.random((N, N)) < .00012).astype(np.float64), 16 * ss))), 1.0)
-    fibre = streak(rng.standard_normal((N, N)), 24 * ss) / math.sqrt(24 * ss)
+    rays = np.minimum(widen(widen(_streak(np, (rng.random((N, N)) < .00012).astype(np.float64), 15 * ss, step))), 1.0)
+    fibre = _streak(np, rng.standard_normal((N, N)), 22 * ss, step) / math.sqrt(22 * ss)
     fibre = (fibre + np.roll(fibre, 1, axis=1)) * .5
-    drift = (.014 * np.sin(TAU * t + ph[5]) + .018 * np.sin(TAU * s + ph[6])
-             + .010 * np.sin(TAU * 2 * s + ph[13]) + .006 * np.sin(TAU * (2 * U + V) + ph[7]))
+    drift = (.014 * np.sin(TAU * (U + V) + ph[14]) + .018 * np.sin(TAU * s + ph[15])
+             + .010 * np.sin(TAU * 2 * s + ph[16]) + .006 * np.sin(TAU * (2 * U + V) + ph[17]))
     shade = (1 - .34 * early - .10 * late - .13 * np.minimum(pores, 1.2) + .04 * rays
              + .024 * fibre + drift)
 
@@ -292,8 +381,111 @@ def oak_maps(seed=403, n=WOOD_PX, ss=2):
     return col.astype(np.float32), relief
 
 
+def end_maps(seed=4031, n=WOOD_PX, ss=2):
+    """Periodic block (8 cm) of oak END grain, U along the board depth, V up the thickness.
+
+    Growth rings cross the section at about 36 degrees (rift-sawn) with a gentle curvature; each
+    ring opens with a row of large earlywood pores (dark dots, 0.2-0.4 mm) and closes with denser,
+    slightly darker latewood; oak rays show as fine pale radial lines across the rings."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    N = n * ss
+    c = (np.arange(N, dtype=np.float64) + .5) / N
+    U, V = np.meshgrid(c, c)
+    ph = rng.uniform(0, TAU, 12)
+    A, B = 16, 22                        # rings per block along U and V -> 2.9 mm spacing
+    phase = (A * U + B * V + .85 * np.sin(TAU * U + ph[0]) + .30 * np.sin(TAU * (U + V) + ph[1])
+             + .20 * np.sin(TAU * V + ph[3]) + .06 * np.sin(TAU * (2 * U - V) + ph[2]))
+    frac = np.mod(phase, 1.0)
+    prom = .55 + .45 * (.5 + .5 * np.sin(TAU * (U - V) + ph[5])) * (.6 + .4 * np.sin(TAU * 2 * U + ph[6]))
+    early = np.exp(-frac / .14)
+    late = np.exp(-(1 - frac) / .22) * prom
+    hits = (rng.random((N, N)) < (.002 + .11 * early * prom)).astype(np.float64)
+
+    def dilate(f):
+        return np.maximum.reduce([f, np.roll(f, 1, 0), np.roll(f, -1, 0), np.roll(f, 1, 1), np.roll(f, -1, 1)])
+    pores = dilate(dilate(hits))
+    fine_pores = dilate((rng.random((N, N)) < .0035 * (1 - early)).astype(np.float64))
+    radial = (B / math.hypot(A, B), A / math.hypot(A, B))     # (dV, dU) across the rings
+    seeds = (rng.random((N, N)) < .0016).astype(np.float64)
+    acc = np.zeros_like(seeds)
+    for j in range(36 * ss):
+        acc += np.roll(seeds, (int(round(j * radial[0])), int(round(j * radial[1]))), axis=(0, 1))
+    rays = np.minimum(acc, 1.0)
+    rays = np.maximum(rays, .5 * np.roll(rays, 1, axis=1))
+    noise = rng.standard_normal((N, N))
+    noise = (noise + np.roll(noise, 1, 0) + np.roll(noise, 1, 1) + np.roll(noise, (1, 1), (0, 1))) / 4
+    shade = (1 - .30 * np.minimum(pores, 1) - .10 * fine_pores - .07 * early - .13 * late
+             + .07 * rays + .03 * noise + .02 * np.sin(TAU * (U + 2 * V) + ph[7]))
+    shade = shade.reshape(n, ss, n, ss).mean(axis=(1, 3))
+    shade = shade / shade.mean()
+    warm = (1 - shade)[:, :, None] * np.array([-.08, 0.0, .06])[None, None, :]
+    col = np.clip(np.array(END_SRGB)[None, None, :] * shade[:, :, None] - warm, 0, 1)
+    return col.astype(np.float32)
+
+
+def rail_maps(seed=4032, n=WOOD_PX):
+    """Periodic block (6 cm) of fine lengthwise-brushed clear anodised aluminium, U along the rail."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    rows = rng.standard_normal(n)
+    rows = (rows + .6 * np.roll(rows, 1) + .6 * np.roll(rows, -1)) / 2.2
+    field = rng.standard_normal((n, n))
+    streaks = _streak(np, field, 96, (0, 1)) / math.sqrt(96)
+    fine = _streak(np, rng.standard_normal((n, n)), 12, (0, 1)) / math.sqrt(12)
+    shade = 1 + .040 * rows[:, None] + .022 * streaks + .012 * fine
+    shade = shade / shade.mean()
+    col = np.clip(np.array(RAIL_SRGB)[None, None, :] * shade[:, :, None], 0, 1)
+    return col.astype(np.float32)
+
+
 def _lin(v):
     return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+
+
+def _image(name, block, data=False):
+    import bpy
+    import numpy as np
+    n = block.shape[0]
+    S = 2 * n
+    tex = np.ones((S, S, 4), np.float32)
+    tex[:, :, :3] = np.tile(block, (2, 2, 1))
+    img = bpy.data.images.new(name, width=S, height=S, alpha=False, is_data=data)
+    if data:
+        img.colorspace_settings.name = 'Non-Color'
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
+    return img
+
+
+def _material(name, tile, img, srgb, roughness, metallic, normal_img=None):
+    import bpy
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    tree = mat.node_tree
+    shader = next(nd for nd in tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+    # The export sizes its bake tile from the first noise node (tile = 300 / scale m); this
+    # unconnected probe sets the tile. It feeds nothing and is dropped when the material is rebuilt.
+    probe = tree.nodes.new('ShaderNodeTexNoise')
+    probe.inputs['Scale'].default_value = 300.0 / tile
+    colour = tree.nodes.new('ShaderNodeTexImage')
+    colour.image = img
+    colour.extension = 'REPEAT'
+    tree.links.new(colour.outputs['Color'], shader.inputs['Base Color'])
+    if normal_img is not None:
+        relief_node = tree.nodes.new('ShaderNodeTexImage')
+        relief_node.image = normal_img
+        relief_node.extension = 'REPEAT'
+        nmap = tree.nodes.new('ShaderNodeNormalMap')
+        nmap.inputs['Strength'].default_value = 1.0
+        tree.links.new(relief_node.outputs['Color'], nmap.inputs['Color'])
+        tree.links.new(nmap.outputs['Normal'], shader.inputs['Normal'])
+    shader.inputs['Metallic'].default_value = metallic
+    shader.inputs['Roughness'].default_value = roughness
+    lin = [_lin(v) for v in srgb]
+    mat.diffuse_color = (*lin, 1)
+    mat.roughness = roughness
+    return mat
 
 
 def oak_material():
@@ -303,62 +495,29 @@ def oak_material():
         return OAK
     col, relief = oak_maps()
     n = col.shape[0]
-    S = 2 * n
-    tex = np.ones((S, S, 4), np.float32)
-    tex[:, :, :3] = np.tile(col, (2, 2, 1))
-    img = bpy.data.images.new('Texture_' + OAK, width=S, height=S, alpha=False)
-    img.pixels.foreach_set(tex.ravel())
-    img.pack()
     du = (WOOD_TILE_M / 2) / n
     su = (np.roll(relief, -1, axis=1) - np.roll(relief, 1, axis=1)) / (2 * du)
     sv = (np.roll(relief, -1, axis=0) - np.roll(relief, 1, axis=0)) / (2 * du)
     nrm = np.stack([-su, -sv, np.ones_like(su)], axis=2)
     nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
-    tex[:, :, :3] = np.tile((nrm * .5 + .5).astype(np.float32), (2, 2, 1))
-    bump = bpy.data.images.new('Relief_' + OAK, width=S, height=S, alpha=False, is_data=True)
-    bump.colorspace_settings.name = 'Non-Color'
-    bump.pixels.foreach_set(tex.ravel())
-    bump.pack()
-    mat = bpy.data.materials.new(OAK)
-    mat.use_nodes = True
-    tree = mat.node_tree
-    shader = next(nd for nd in tree.nodes if nd.type == 'BSDF_PRINCIPLED')
-    # The export sizes its bake tile from the first noise node (tile = 300 / scale m); this
-    # unconnected probe sets 0.46 m. It feeds nothing and is dropped when the material is rebuilt.
-    probe = tree.nodes.new('ShaderNodeTexNoise')
-    probe.inputs['Scale'].default_value = 300.0 / WOOD_TILE_M
-    colour = tree.nodes.new('ShaderNodeTexImage')
-    colour.image = img
-    colour.extension = 'REPEAT'
-    tree.links.new(colour.outputs['Color'], shader.inputs['Base Color'])
-    relief_node = tree.nodes.new('ShaderNodeTexImage')
-    relief_node.image = bump
-    relief_node.extension = 'REPEAT'
-    nmap = tree.nodes.new('ShaderNodeNormalMap')
-    nmap.inputs['Strength'].default_value = 1.0
-    tree.links.new(relief_node.outputs['Color'], nmap.inputs['Color'])
-    tree.links.new(nmap.outputs['Normal'], shader.inputs['Normal'])
-    shader.inputs['Metallic'].default_value = 0.0
-    shader.inputs['Roughness'].default_value = OAK_ROUGHNESS
-    lin = [_lin(v) for v in OAK_SRGB]
-    mat.diffuse_color = (*lin, 1)
-    mat.roughness = OAK_ROUGHNESS
+    _material(OAK, WOOD_TILE_M, _image('Texture_' + OAK, col), OAK_SRGB, OAK_ROUGHNESS, 0.0,
+              _image('Relief_' + OAK, (nrm * .5 + .5).astype(np.float32), data=True))
     return OAK
+
+
+def end_material():
+    import bpy
+    if bpy.data.materials.get(OAK_END):
+        return OAK_END
+    _material(OAK_END, END_TILE_M, _image('Texture_' + OAK_END, end_maps()), END_SRGB, END_ROUGHNESS, 0.0)
+    return OAK_END
 
 
 def rail_material():
     import bpy
     if bpy.data.materials.get(RAIL):
         return RAIL
-    mat = bpy.data.materials.new(RAIL)
-    mat.use_nodes = True
-    p = next(nd for nd in mat.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED')
-    lin = [_lin(int(RAIL_SRGB[i:i + 2], 16) / 255) for i in (0, 2, 4)]
-    p.inputs['Base Color'].default_value = (*lin, 1)
-    p.inputs['Metallic'].default_value = 1.0
-    p.inputs['Roughness'].default_value = RAIL_ROUGHNESS
-    mat.diffuse_color = (*lin, 1)
-    mat.roughness = RAIL_ROUGHNESS
+    _material(RAIL, RAIL_TILE_M, _image('Texture_' + RAIL, rail_maps()), RAIL_SRGB, RAIL_ROUGHNESS, 1.0)
     return RAIL
 
 
@@ -368,11 +527,9 @@ def _uv(along_m, across_m):
     return (along_m * ca - across_m * sa, along_m * sa + across_m * ca)
 
 
-def profile_arc(poly):
-    """Arc length (cm) round the closed profile, starting at the channel's left ceiling corner
-    (hidden under the board), so the wrap seam is never seen."""
+def profile_arc(poly, seam):
+    """Arc length (cm) round the closed profile, starting at vertex `seam`."""
     n = len(poly)
-    seam = 2
     seg = [math.hypot(poly[(i + 1) % n][0] - poly[i][0], poly[(i + 1) % n][1] - poly[i][1])
            for i in range(n)]
     start = [0.0] * n
@@ -384,30 +541,52 @@ def profile_arc(poly):
     return start, seg
 
 
-def grain_uv(me, verts_cm, poly):
-    """U along the board, V = true arc length round the profile; end faces continue the tread's
-    ring lines (across = position along Y as on the tread) with the pores compressed over Z."""
-    layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
-    n = len(poly)
-    start, seg = profile_arc(poly)
-    # On the tread the arc runs right to left (decreasing y); find its value at y = 0, z = top.
-    top_ref = start[7] + (poly[7][0] - 0.0)
-    for mp in me.polygons:
-        loop_verts = [me.loops[li].vertex_index for li in mp.loop_indices]
-        nrm = face_normal(verts_cm, loop_verts)
-        nl = math.sqrt(_dot(nrm, nrm)) or 1.0
-        if abs(nrm[0]) / nl > .5:
-            for li, vi in zip(mp.loop_indices, loop_verts):
-                x, y, z = verts_cm[vi]
-                along = .137 + (x / 100) + z / 100 * 2.5 * (1 if nrm[0] > 0 else -1)
-                layer.data[li].uv = _uv(along, (top_ref - y) / 100 + .061)
-            continue
-        ids = {vi % n for vi in loop_verts}
-        assert len(ids) == 2, ids
-        i = next(j for j in ids if (j + 1) % n in ids)
-        for li, vi in zip(mp.loop_indices, loop_verts):
-            across = start[i] + (seg[i] if vi % n != i else 0.0)
-            layer.data[li].uv = _uv(verts_cm[vi][0] / 100 + .137, across / 100 + .061)
+def board_uv(part):
+    """Authored grain coordinates (m) per face corner, in face order.
+
+    Long faces: U along the board (grain continuous along the length), V the true arc length round
+    the section (seam at the right toe's floor arris), each tread band with its own offset; the
+    whole underside is one continuous band.
+    Ends and channel stops: end-grain coordinates (y across, z up). Channel ceiling/walls: face grain."""
+    verts, faces, tags, n = part['verts'], part['faces'], part['tags'], part['n']
+    start, seg = profile_arc(part['poly'], 3)
+    out = []
+    for f, (kind, key) in zip(faces, tags):
+        corners = []
+        for vi in f:
+            x, y, z = verts[vi]
+            if kind == 'long':
+                ao, co = BAND_OFFSET[part['bands'][key]]
+                across = start[key] + (seg[key] if vi % n != key else 0.0)
+                corners.append(_uv(x / 100 + ao, across / 100 + co))
+            elif kind in ('end', 'stop'):
+                ou, ov = END_OFFSET[key]
+                corners.append((key * y / 100 + ou + (.021 if kind == 'stop' else 0.0), z / 100 + ov))
+            elif kind == 'ceiling':
+                ao, co = BAND_OFFSET['under']
+                corners.append(_uv(x / 100 + ao, y / 100 + co))
+            else:
+                ao, co = BAND_OFFSET['under']
+                corners.append(_uv(x / 100 + ao, z / 100 + co + .013 * key))
+        out.append(corners)
+    return out
+
+
+def rail_uv(part):
+    verts, faces, tags, n = part['verts'], part['faces'], part['tags'], part['n']
+    start, seg = profile_arc(part['poly'], 6)
+    out = []
+    for f, (kind, key) in zip(faces, tags):
+        corners = []
+        for vi in f:
+            x, y, z = verts[vi]
+            if kind == 'long':
+                across = start[key] + (seg[key] if vi % n != key else 0.0)
+                corners.append((x / 100 + .019, across / 100 + .007))
+            else:
+                corners.append((y / 100 + .011, z / 100 + .005))
+        out.append(corners)
+    return out
 
 
 # --------------------------------------------------------------------------- build
@@ -417,49 +596,62 @@ def fit_of(n, dims):
     return list(ref['fit_scale']), [r * v / 100 for r, v in zip(ref['fit_offset_relative'], dims)]
 
 
+def parts(w, d, h, e):
+    board = board_mesh(w, d, h, e)
+    board.update(name='threshold.board.light_oak', mat=OAK,
+                 mat_index=[1 if t[0] in ('end', 'stop') else 0 for t in board['tags']],
+                 weights=board_weights(board), uv=board_uv(board), bevel=BEVEL_CM)
+    rail = rail_mesh(w, h)
+    rail.update(name='threshold.concealed.click_rail', mat=RAIL, mat_index=None,
+                weights=rail_weights(rail), uv=rail_uv(rail), bevel=RAIL_BEVEL_CM)
+    return [board, rail]
+
+
 def _edge_attr(me, name, kind, values):
     attr = me.attributes.get(name) or me.attributes.new(name, kind, 'EDGE')
     attr.data.foreach_set('value', values)
     me.update()
 
 
-def _triangulate_ngons(ob):
-    tri = ob.modifiers.new('ngon_triangles', 'TRIANGULATE')
-    tri.min_vertices = 5
-    for attr, value in (('quad_method', 'BEAUTY'), ('ngon_method', 'BEAUTY')):
-        if hasattr(tri, attr):
-            setattr(tri, attr, value)
-
-
 def build(n, b):
+    import bpy
     W, D, H = [float(v) for v in b.dims]
     e = edge_band(getattr(b, 'layout', None) or {}, D)
     scale, shift = fit_of(n, (W, D, H))
     raw = lambda q: tuple((q[k] / 100 - shift[k]) / scale[k] for k in range(3))
     oak_material()
+    end_material()
     rail_material()
-    for name, verts, faces, mat, (kind, extra) in parts(W, D, H, e):
-        assert signed_volume(verts, faces) > 0, name
-        ob = b.create(name, [raw(v) for v in verts], faces, mat, False, recalc=False)
+    for part in parts(W, D, H, e):
+        verts, faces = part['verts'], part['faces']
+        assert signed_volume(verts, faces) > 0, part['name']
+        ob = b.create(part['name'], [raw(v) for v in verts], faces, part['mat'], False, recalc=False)
         me = ob.data
+        if part['mat_index'] is not None:
+            me.materials.append(bpy.data.materials[OAK_END])
+            me.polygons.foreach_set('material_index', part['mat_index'])
+        layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
+        k = 0
+        for mp, corners in zip(me.polygons, part['uv']):
+            assert mp.loop_total == len(corners)
+            for li, uv in zip(mp.loop_indices, corners):
+                layer.data[li].uv = uv
+                k += 1
+        weights = part['weights']
+        _edge_attr(me, 'bevel_weight_edge', 'FLOAT',
+                   [weights.get(frozenset((ed.vertices[0], ed.vertices[1])), 0.0) for ed in me.edges])
         mod = ob.modifiers.new('eased_arris', 'BEVEL')
         mod.segments = 2
         mod.profile = .7
         mod.use_clamp_overlap = True
-        if kind == 'board':
-            poly, roles, kinds = extra
-            grain_uv(me, verts, poly)
-            weights = board_weights(verts, faces, roles, kinds)
-            mod.width = BEVEL_CM / 100 / max(scale)
-            _edge_attr(me, 'bevel_weight_edge', 'FLOAT',
-                       [weights.get(frozenset((ed.vertices[0], ed.vertices[1])), 0.0) for ed in me.edges])
-            mod.limit_method = 'WEIGHT'
-            if hasattr(mod, 'edge_weight'):
-                mod.edge_weight = 'bevel_weight_edge'
-            # The end faces are concave n-gons; the glTF exporter cannot compute normal-map
-            # tangents on n-gons, so they leave the build as triangles (quads stay quads).
-            _triangulate_ngons(ob)
-        else:
-            mod.width = RAIL_BEVEL_CM / 100 / max(scale)
-            mod.limit_method = 'ANGLE'
-            mod.angle_limit = math.radians(30)
+        mod.width = part['bevel'] / 100 / max(scale)
+        mod.limit_method = 'WEIGHT'
+        if hasattr(mod, 'edge_weight'):
+            mod.edge_weight = 'bevel_weight_edge'
+        # The end faces are concave n-gons; the glTF exporter cannot compute normal-map tangents
+        # on n-gons, so they leave the build as triangles (quads stay quads).
+        tri = ob.modifiers.new('ngon_triangles', 'TRIANGULATE')
+        tri.min_vertices = 5
+        for attr, value in (('quad_method', 'BEAUTY'), ('ngon_method', 'BEAUTY')):
+            if hasattr(tri, attr):
+                setattr(tri, attr, value)

@@ -14,8 +14,12 @@ Profile (one closed extruded section, a single solid):
     bands (the review's faceting finding);
   - long edges: each ramp ends in a 0.7 mm toe whose nose is rounded (0.35 mm) and whose floor-side
     arris is rounded (0.3 mm), so the strip meets both floor finishes without a new step;
-  - underside: flat on the floor, with two shallow 3.5 x 1 mm adhesive/keying grooves along the
-    length (the reviewers accepted the underside groove).
+  - underside: flat bearing lands on the floor, with a central 14 x 2.5 mm screw channel along the
+    whole length (its mouth arrises chamfered 0.3 mm) and two shallow 3.5 x 1 mm adhesive/keying
+    grooves either side. The screw holes come out in the channel roof, so the screw shanks stand
+    in the open channel on their way into the subfloor (the review's 'plain flat slab' and
+    'screw tips poking through the underside' findings): seen from below the strip reads as an
+    extruded profile with a fixing channel, not as a slab with stray tips.
 Ends: the section is rounded off over 0.2 mm all round each sawn end (a lofted quarter round, not a
 bevel modifier), with flat end faces; supporting rings keep the long smooth faces' normals exact.
 
@@ -23,8 +27,10 @@ Fixing: three countersunk cross-recess screws on the centre line (at 0 and +-0.3
 90-degree countersunk through holes. The heads (7.1 mm, with a 0.2 mm cylindrical margin and a
 0.06 mm top chamfer) sit about 0.1 mm BELOW the crown, so nothing stands proud of the strip (the
 review's placeholder-disc / trip-edge finding), and carry a tapered cross drive recess. Head and
-countersink keep a 0.1 mm gap (no shared or crossing faces); the shank keeps 0.2 mm to the hole and
-stops 0.3 mm above the floor plane. The holes and recesses are built directly into the meshes
+countersink keep a 0.1 mm gap (no shared or crossing faces); the shank keeps 0.2 mm to the hole,
+runs down through the channel and ends in a blunted gimlet point 0.15 mm above the floor plane
+(the model cannot go below the contract box, so the part of the screw in the subfloor is not
+modelled). The holes and recesses are built directly into the meshes
 (stitched patches, no boolean), so every mesh is closed, consistently oriented and has no
 coincident or coplanar faces.
 
@@ -59,6 +65,9 @@ FOOT_R = 0.03         # rounding of the floor-side long arris
 END_R = 0.02          # quarter-round on every sawn end arris
 SUPPORT = 0.05        # supporting ring distance behind the end rounding
 CROWN_A, CROWN_B = 2.2, -1.2   # crown fall g(s) = A s^3 + B s^4, g(1) = 1
+CHAN_HW = 0.70        # underside screw channel half width (14 mm channel)
+CHAN_D = 0.25         # screw channel depth (2.5 mm)
+CHAN_CH = 0.03        # 0.3 mm chamfer on the channel mouth arrises
 GROOVE_Y = 1.40       # underside groove centre lines
 GROOVE_HW = 0.175     # groove half width
 GROOVE_D = 0.10       # groove depth
@@ -71,7 +80,9 @@ HEAD_R = 0.357        # head margin radius
 HEAD_DROP = 0.012     # head top below the crown
 HEAD_GAP_R = 0.011    # radial clearance head cone / countersink cone (45 degrees)
 SHANK_R = 0.19
-SHANK_END = 0.03      # shank stops this far above the floor plane
+SHANK_END = 0.015     # gimlet point stops this far above the floor plane
+TIP_R = 0.045         # radius of the blunted gimlet point
+TIP_L = 0.10          # length of the gimlet taper
 HEAD_SEG = 32
 RECESS_L, RECESS_W = 0.17, 0.055   # cross recess arm half length / half width at the head top
 RECESS_D = 0.17
@@ -111,7 +122,9 @@ def profile(a, h, top_steps=28):
     t = NOSE_R / math.tan(alpha / 2)
     cy, cz = a - NOSE_R, TOE - t
     theta_e = math.atan2(1.0, m)
-    half = [(gy - gw, 0.0), (gy - gw, gd), (gy + gw, gd), (gy + gw, 0.0), (a - FOOT_R, 0.0)]
+    c, cd = CHAN_HW, CHAN_D
+    half = [(c, cd), (c, CHAN_CH), (c + CHAN_CH, 0.0),
+            (gy - gw, 0.0), (gy - gw, gd), (gy + gw, gd), (gy + gw, 0.0), (a - FOOT_R, 0.0)]
     for deg in (-60.0, -30.0):
         f = math.radians(deg)
         half.append((a - FOOT_R + FOOT_R * math.cos(f), FOOT_R + FOOT_R * math.sin(f)))
@@ -271,7 +284,7 @@ def strip(w, d, h):
         for k in range(HOLE_SEG):
             f = TAU * k / HOLE_SEG
             low.append(len(verts))
-            verts.append((xc + HOLE_R * math.cos(f), HOLE_R * math.sin(f), 0.0))
+            verts.append((xc + HOLE_R * math.cos(f), HOLE_R * math.sin(f), CHAN_D))
         for tri in stitch(outer, rim, (xc, 0.0), verts):
             faces.append(tri)
             uvs.append([planar_top(k) for k in tri])
@@ -302,7 +315,7 @@ def screw(xc, h, turn_deg):
     zt = h - HEAD_DROP
     cone_c = CS_R - HEAD_GAP_R                       # head cone: r = cone_c - (h - z)
     lathe = [(HEAD_TOP_R, zt), (HEAD_R, zt - .006), (HEAD_R, zt - .020),
-             (SHANK_R, h - (cone_c - SHANK_R)), (SHANK_R, SHANK_END + .015), (SHANK_R - .015, SHANK_END)]
+             (SHANK_R, h - (cone_c - SHANK_R)), (SHANK_R, SHANK_END + TIP_L), (TIP_R, SHANK_END)]
     assert abs(HEAD_R - (cone_c - (h - (zt - .020)))) < 1e-9
     verts, faces = [], []
     rings = []
@@ -317,7 +330,8 @@ def screw(xc, h, turn_deg):
         for k in range(HEAD_SEG):
             k1 = (k + 1) % HEAD_SEG
             faces.append((up[k], dn[k], dn[k1], up[k1]))
-    faces.append(tuple(reversed(rings[-1])))         # shank end, facing down
+    cap = len(faces)
+    faces.append(tuple(reversed(rings[-1])))         # blunted point, facing down (flat shaded)
     turn = math.radians(turn_deg)
     top = []
     for x, y in cross(RECESS_L, RECESS_W, turn):
@@ -333,7 +347,7 @@ def screw(xc, h, turn_deg):
         faces.append((top[k], top[k1], bot[k1], bot[k]))
     for q in ((0, 1, 2, 11), (2, 3, 4, 5), (5, 6, 7, 8), (8, 9, 10, 11), (11, 2, 5, 8)):
         faces.append(tuple(bot[i] for i in q))
-    return verts, faces
+    return verts, faces, [cap]
 
 
 # --------------------------------------------------------------------------- mesh checks
@@ -574,7 +588,7 @@ def build(n, b):
             layer.data[li].uv = uv
     _finish_mesh(ob, verts, faces, flat)
     for k, (xc, turn) in enumerate(zip(holes, SCREW_TURN)):
-        sv, sf = screw(xc, H, turn)
+        sv, sf, sflat = screw(xc, H, turn)
         assert signed_volume(sv, sf) > 0
         so = b.create(f'countersunk_cross_screw.{k}', [raw(v) for v in sv], sf, steel, True, recalc=False)
-        _finish_mesh(so, sv, sf)
+        _finish_mesh(so, sv, sf, sflat)

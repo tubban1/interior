@@ -7,28 +7,35 @@ are built:
 
 * Base: ONE stepped cast-concrete mass (a closed prism of the stepped section, extruded across the
   width), so the supports read as a single stepped plinth with no slits between blocks.  Its sides
-  and back stand 6 mm behind the slab ends (a crisp shadow line, never a coplanar face).
+  are flush with the slab ends and its back is flush with the top slab (c11: the 6 mm set-back
+  read as slabs sticking out sideways in the rear view).  Slab ends and base sides only meet
+  along the bevelled arrises, so the joint is a small V line and no faces overlap.
 * Treads: three natural granite slabs of thickness_cm, each bedded on its seat of the base.  Every
   slab has a deliberate 2.5 cm front nosing over the riser below and runs back to the next riser
   (the slab back meets the riser face, the slab underside meets the seat: opposite-facing contact,
   no overlap); the top slab runs to the back of the box.  Rise = H / 3, going = D / 3.
 * Anti-slip: two sawn grooves (7 mm wide, 4 mm deep) cut into each slab top behind the nosing,
   running the full width, in the stone itself (no inset strips).
-* Real-scale eased arrises: 4 mm on the slab edges, 1 mm on the groove lips, 3 mm on the convex
-  edges of the base; concave edges are not bevelled (bevel weights), so nothing grows into a
-  neighbouring part.  Shading is flat; n-gon caps are triangulated by Blender's polyfill; the bevel is
+* Real-scale eased arrises: 4 mm on the slab edges, 1 mm on the groove lips, 6 mm on the convex
+  edges of the cast base (2 mm on its ground edges); concave edges are not bevelled (bevel
+  weights), so nothing grows into a neighbouring part.  Shading is flat; n-gon caps are triangulated by Blender's polyfill; the bevel is
   frozen in this module so UVs can be authored on the final faces.
 
 Finishes (generated here from seeded numpy noise; nothing downloaded):
-* Stone (primary_material_ref): a flamed granite - a non-directional mosaic of feldspar, quartz and
-  dark mica crystals of 1-4 mm (two periodic Worley layers), faint tonal clouds and a crystal-scale
-  micro-relief normal map.  gray_stone is a soft mid grey with a slight warm cast, warm_stone a
-  buff granite.  One period is 20 cm over 512 px (about 26 px/cm), laid 2 x 2 in the exporter's
-  1024 px tile so its half-tile cross-fade changes nothing.  UVs are authored per face in physical
+* Stone (primary_material_ref): a flamed granite (c11 rewrite; the c10 warped-cell mosaic read
+  as blurry camouflage at 45 cm).  Crystals are a two-size periodic Voronoi mosaic (4.4 and
+  2.2 mm) of white and grey feldspar and translucent grey quartz with anti-aliased, straight-ish
+  walls and a thin darker seam, overlaid with small black biotite flakes (1.3-1.6 mm, mildly
+  clustered) and a few hornblende grains.  The normal map gives every crystal its own facet tilt
+  (flamed faces catch the light crystal by crystal), quartz sits lower and mica is a pit.
+  gray_stone is a light grey granite, warm_stone a buff granite.  One period is 16 cm over
+  512 px (32 px/cm), laid 2 x 2 in the exporter's 1024 px tile so its half-tile cross-fade
+  changes nothing.  UVs are authored per face in physical
   units (layer AUTHORED_UV) on the final, bevelled faces, the same scale on every face; every slab
   gets its own rotation and offset.  Roughness 0.78.
-* Base: a warm light-grey fine cast concrete (soft mottle, sand grain, pinholes) with relief, one
-  period 32 cm over 512 px.  Roughness 0.86.
+* Base: a light warm-grey fine cast concrete / floated render (c11: stronger, visible cement
+  clouds and mottle, sand grain, pale and dark aggregate specks, sparse blow holes) with relief,
+  one period 32 cm over 512 px (16 px/cm).  Roughness 0.86.
 
 All lengths are centimetres in the finished frame and are mapped back through the stored contract
 calibration, so the default fit and the calibrated fit used for edited parameters both land exactly
@@ -42,26 +49,27 @@ from pathlib import Path
 
 STEPS = 3
 NOSE = 2.5            # front overhang of each slab over the riser below
-SIDE_SET = 0.6        # base sides stand behind the slab ends
-REAR_SET = 0.6        # base back stands behind the top slab back
+SIDE_SET = 0.0        # base sides flush with the slab ends (one clean side plane, joint = arris V)
+REAR_SET = 0.0        # base back flush with the top slab back (sits tight against a terrace)
 GROOVES = ((3.5, 0.7), (6.0, 0.7))   # (distance of the groove front from the slab front, width)
 GROOVE_DEPTH = 0.4
 TREAD_EASE = 0.40
 GROOVE_WEIGHT = 0.25  # groove lips get 1 mm
-BASE_EASE = 0.30
+BASE_EASE = 0.60      # 6 mm arris on the cast base
+FOOT_WEIGHT = 0.35    # ground edges of the base only 2 mm
 SEGMENTS = 3
 
 AUTHORED_UV = 'authored_m'
 TEX_PX = 1024
-STONE_IMG_M = 0.40    # one 1024 px image (2 x 2 periods of 20 cm)
-BASE_IMG_M = 0.64     # one 1024 px image (2 x 2 periods of 32 cm)
-VERSION = 'int-b-420-c10'
+STONE_IMG_M = 0.32    # one 1024 px image = 2 x 2 periods of 16 cm: 32 px/cm
+BASE_IMG_M = 0.64     # one 1024 px image = 2 x 2 periods of 32 cm: 16 px/cm
+VERSION = 'int-b-420-c11'
 
 STONE_ROUGH = .78
 BASE_NAME = 'stepped_base_cast_concrete'
-BASE_SRGB = 'bfb9ac'
+BASE_SRGB = 'bcb9b1'
 BASE_ROUGH = .86
-STONE_TINT = {'gray_stone': '7a7770', 'warm_stone': 'a08e71'}
+STONE_TINT = {'gray_stone': '7f7c75', 'warm_stone': 'a08e71'}
 
 
 # ------------------------------------------------------------------------------ calibration
@@ -132,7 +140,8 @@ def layout(w, d, h, t):
 
 
 def edge_weights(verts, faces, zone):
-    """Bevel weight per undirected edge: 1 convex, GROOVE_WEIGHT on groove lips, 0 concave."""
+    """Bevel weight per undirected edge: 1 convex, GROOVE_WEIGHT on groove lips, FOOT_WEIGHT on the
+    ground edges, 0 concave."""
     def normal(f):
         p = [verts[i] for i in f]
         nx = ny = nz = 0.0
@@ -170,7 +179,8 @@ def edge_weights(verts, faces, zone):
             continue
         a, b = (verts[i] for i in key)
         lip = any(all(g0 - 1e-6 <= p[1] <= g1 + 1e-6 and p[2] >= zl - 1e-6 for p in (a, b)) for g0, g1, zl in zone)
-        out[key] = GROOVE_WEIGHT if lip else 1.0
+        foot = all(abs(p[2]) < 1e-6 for p in (a, b))
+        out[key] = GROOVE_WEIGHT if lip else FOOT_WEIGHT if foot else 1.0
     return out
 
 
@@ -218,90 +228,157 @@ def _blur(a, sigma):
     return np.fft.ifft2(np.fft.fft2(a) * g).real
 
 
-def _worley(rng, n, cell, warp=0.0):
-    """Periodic jittered-grid Voronoi: (cell id, F1, F2) per pixel; warp (px) roughens the cell walls."""
+def _voronoi(rng, n, m, warp=0.0, warp_c=5.0):
+    """Periodic jittered-grid Voronoi with m x m cells over n px.
+
+    Returns (nearest id, second id, F1, F2) per pixel.  A smooth low-amplitude warp (correlation
+    warp_c px) bends the cell walls slightly so the crystals are irregular polygons with clean,
+    straight-ish edges (no pixel-scale raggedness)."""
     import numpy as np
-    m = n // cell
-    jit = rng.uniform(.08, .92, (m, m, 2))
+    cell = n / m
+    jit = rng.uniform(.10, .90, (m, m, 2))
     y, x = np.mgrid[:n, :n].astype(np.float64) + .5
     if warp:
-        y = y + warp * _noise(rng, 1.6, n)
-        x = x + warp * _noise(rng, 1.6, n)
-    ci, cj = (y // cell).astype(int), (x // cell).astype(int)
-    best = np.full((n, n), np.inf)
-    second = np.full((n, n), np.inf)
-    ident = np.zeros((n, n), int)
+        y = y + warp * cell * _noise(rng, warp_c, n)
+        x = x + warp * cell * _noise(rng, warp_c, n)
+    ci, cj = np.floor(y / cell).astype(int), np.floor(x / cell).astype(int)
+    f1 = np.full((n, n), np.inf)
+    f2 = np.full((n, n), np.inf)
+    id1 = np.zeros((n, n), int)
+    id2 = np.zeros((n, n), int)
     for di in (-1, 0, 1):
         for dj in (-1, 0, 1):
             ii, jj = ci + di, cj + dj
             wi, wj = ii % m, jj % m
-            py = (ii + jit[wi, wj, 0]) * cell
-            px = (jj + jit[wi, wj, 1]) * cell
-            dist = np.hypot(y - py, x - px)
-            closer = dist < best
-            second = np.where(closer, best, np.minimum(second, dist))
-            ident = np.where(closer, wi * m + wj, ident)
-            best = np.where(closer, dist, best)
-    return ident, best, second
+            dist = np.hypot(y - (ii + jit[wi, wj, 0]) * cell, x - (jj + jit[wi, wj, 1]) * cell)
+            ident = wi * m + wj
+            c1 = dist < f1
+            c2 = ~c1 & (dist < f2)
+            f2 = np.where(c1, f1, np.where(c2, dist, f2))
+            id2 = np.where(c1, id1, np.where(c2, ident, id2))
+            f1 = np.where(c1, dist, f1)
+            id1 = np.where(c1, ident, id1)
+    return id1, id2, f1, f2
+
+
+def _edge_mix(v, id1, id2, f1, f2, width=.7):
+    """Per-cell value v[id] with anti-aliased walls (half-and-half exactly on a wall)."""
+    import numpy as np
+    t = np.clip((f2 - f1) / width, 0, 1)
+    wgt = .5 + .5 * t
+    if v.ndim == 1:
+        return wgt * v[id1] + (1 - wgt) * v[id2]
+    return wgt[..., None] * v[id1] + (1 - wgt[..., None]) * v[id2]
 
 
 GRANITE = {
-    # class: (probability, linear multiplier, spread, rgb hue, relief)
-    'gray_stone': [(.50, 1.46, .08, (1.012, 1.0, .975), .55), (.16, 1.00, .07, (1.0, 1.0, .99), .45),
-                   (.24, .58, .07, (.985, 1.0, 1.02), .85), (.10, .13, .05, (1.0, 1.0, 1.03), .15)],
-    'warm_stone': [(.50, 1.30, .07, (1.03, 1.0, .93), .55), (.15, 1.08, .06, (1.07, .98, .90), .50),
-                   (.27, .68, .06, (.99, 1.0, 1.01), .85), (.08, .26, .06, (1.02, 1.0, .97), .15)],
+    # mineral: (fraction, linear lightness, spread, rgb hue)
+    'gray_stone': {'feldspar': (.64, 1.26, .045, (1.008, 1.0, .985)),
+                   'feldspar_grey': (.15, 1.10, .045, (1.0, 1.0, .995)),
+                   'quartz': (.21, .60, .08, (.985, 1.0, 1.025)),
+                   'mica': (.075, .085, .25, (1.0, 1.0, 1.04)),
+                   'hornblende': (.025, .30, .12, (.99, 1.0, 1.0))},
+    'warm_stone': {'feldspar': (.62, 1.22, .05, (1.05, .995, .90)),
+                   'feldspar_grey': (.16, 1.08, .06, (1.10, .97, .86)),
+                   'quartz': (.22, .70, .08, (1.0, 1.0, 1.0)),
+                   'mica': (.06, .12, .25, (1.04, 1.0, .95)),
+                   'hornblende': (.02, .34, .12, (1.02, 1.0, .96))},
 }
 
 
 def granite_maps(key, seed, n=TEX_PX // 2):
-    """Flamed granite: linear rgb multiplier (n, n, 3) with mean 1, and slopes (sx, sy)."""
+    """Flamed granite, one periodic n x n block: linear rgb multiplier (mean 1) and slopes (sx, sy).
+
+    Crystals are a two-size Voronoi mosaic (about 4.4 mm and 2.2 mm at 32 px/cm) of white and
+    grey feldspar and translucent grey quartz, with anti-aliased walls and a thin darker seam
+    between crystals; small black biotite flakes (about 1.3 mm) and a few hornblende grains are
+    laid over it.  The relief is that of a flamed face: every crystal is a small facet with its own
+    tilt (crystal faces catch the light one by one), quartz sits slightly lower, mica is a pit."""
     import numpy as np
     rng = np.random.default_rng(seed)
-    classes = GRANITE.get(key, GRANITE['gray_stone'])
-    prob = np.array([c[0] for c in classes])
-    prob = prob / prob.sum()
+    mins = GRANITE.get(key, GRANITE['gray_stone'])
 
-    def layer(cell):
-        ident, f1, f2 = _worley(rng, n, cell, .22 * cell)
-        count = (n // cell) ** 2
-        cls = rng.choice(len(classes), size=count, p=prob)
-        mult = np.array([classes[c][1] for c in cls]) * (1 + rng.standard_normal(count) * np.array([classes[c][2] for c in cls]))
-        hue = np.array([classes[c][3] for c in cls])
-        rel = np.array([classes[c][4] for c in cls]) + .25 * rng.standard_normal(count)
-        return mult[ident], hue[ident], rel[ident], f2 - f1, ident
-    m1, h1, r1, e1, _ = layer(4)       # fine crystals ~1.9 mm
-    m2, h2, r2, e2, ident8 = layer(8)  # larger crystals ~3.8 mm, on 42 % of the coarse cells
-    big = rng.random((n // 8) ** 2) < .42
-    mask = big[ident8]
-    mult = np.where(mask, m2, m1)
-    hue = np.where(mask[:, :, None], h2, h1)
-    rel = np.where(mask, r2, r1)
-    edge = np.where(mask, e2, e1)
-    boundary = np.exp(-(edge / .9) ** 2)            # thin darker seams between crystals
-    fine = _noise(rng, .8, n)
-    inner = _noise(rng, 2.2, n)
-    cloud = _noise(rng, 45, n)
-    drift = _noise(rng, 14, n)
-    shade = mult * (1 - .10 * boundary) * (1 + .045 * fine + .06 * inner) * (1 + .025 * cloud + .018 * drift)
-    shade = _blur(shade, .45)
-    shade = shade / shade.mean()
-    rgb = shade[:, :, None] * _blur_stack(hue, .45)
+    def crystals(m, kinds):
+        id1, id2, f1, f2 = _voronoi(rng, n, m, .16, 6.0)
+        count = m * m
+        p = np.array([mins[k][0] for k in kinds])
+        cls = rng.choice(len(kinds), size=count, p=p / p.sum())
+        lum = np.array([mins[kinds[c]][1] for c in cls]) * (1 + rng.standard_normal(count) * np.array([mins[kinds[c]][2] for c in cls]))
+        hue = np.array([mins[kinds[c]][3] for c in cls])
+        quartz = np.array([kinds[c] == 'quartz' for c in cls], float)
+        tilt = rng.standard_normal((count, 2)) * .10
+        return dict(lum=_edge_mix(lum, id1, id2, f1, f2), hue=_edge_mix(hue, id1, id2, f1, f2),
+                    quartz=_edge_mix(quartz, id1, id2, f1, f2),
+                    sx=tilt[id1, 0], sy=tilt[id1, 1], seam=np.exp(-((f2 - f1) / .8) ** 2), id=id1)
+    kinds = ('feldspar', 'feldspar_grey', 'quartz')
+    coarse = crystals(36, kinds)                     # ~14 px = 4.4 mm
+    fine = crystals(72, kinds)                       # ~7 px = 2.2 mm
+    patch = _noise(rng, 22, n) + .9 * rng.standard_normal(36 * 36)[coarse['id']]
+    mask = (patch > .55).astype(float)               # ~30 % of the area in finer grains
+    mask = _blur(mask, .5)
+
+    def mix(k):
+        a, b = coarse[k], fine[k]
+        if a.ndim == 3:
+            return a * (1 - mask[..., None]) + b * mask[..., None]
+        return a * (1 - mask) + b * mask
+    lum, hue, quartz = mix('lum'), mix('hue'), mix('quartz')
+    sx, sy, seam = mix('sx'), mix('sy'), mix('seam')
+    # inside the crystals: milky cleavage in feldspar, a soft translucent gradient in quartz
+    fine_n = _noise(rng, .9, n)
+    soft_n = _noise(rng, 3.5, n)
+    lum = lum * (1 + (1 - quartz) * (.030 * fine_n + .025 * soft_n) + quartz * (.07 * soft_n + .015 * fine_n))
+    lum = lum * (1 - .085 * seam)
+    # dark minerals: biotite flakes (anti-aliased Voronoi cells, slightly clustered) and hornblende
+    id1, id2, f1, f2 = _voronoi(rng, n, 100, .22, 3.0)   # ~5 px = 1.6 mm cells
+    cnt = 100 * 100
+    cluster = _noise(rng, 18, n)
+    cl_cell = np.zeros(cnt)
+    np.add.at(cl_cell, id1.ravel(), cluster.ravel())
+    cl_cell /= np.maximum(np.bincount(id1.ravel(), minlength=cnt), 1)
+    u = rng.random(cnt)
+    pm, ph = mins['mica'][0], mins['hornblende'][0]
+    thr = 1 / (1 + np.exp(-1.4 * cl_cell))            # mild clustering, same overall fraction
+    thr = thr / thr.mean()
+    is_mica = (u < pm * thr).astype(float)
+    is_horn = ((u >= pm * thr) & (u < (pm + ph) * thr)).astype(float)
+    # flakes are a little smaller than their cells: shrink by an inner distance threshold
+    shrink = np.clip((f2 - f1 - .6) / .9, 0, 1)
+    a_m = _edge_mix(is_mica, id1, id2, f1, f2) * (.35 + .65 * shrink)
+    a_h = _edge_mix(is_horn, id1, id2, f1, f2) * (.35 + .65 * shrink)
+    dm = mins['mica'][1] * (1 + mins['mica'][2] * _noise(rng, 1.2, n))
+    dh = mins['hornblende'][1] * (1 + mins['hornblende'][2] * _noise(rng, 2.0, n))
+    lum = lum * (1 - a_m - a_h) + dm * a_m + dh * a_h
+    hue = hue * (1 - (a_m + a_h)[..., None]) + np.array(mins['mica'][3])[None, None, :] * (a_m + a_h)[..., None]
+    # flamed face: the flame spalls tiny flakes off the crystals, leaving 0.2-0.4 mm pits whose
+    # little shadows give the top its matt, gritty read at arm's length
+    pit = np.zeros((n, n))
+    idx = rng.integers(0, n, (int(n * n * .045), 2))
+    np.add.at(pit, (idx[:, 0], idx[:, 1]), rng.uniform(.5, 1.0, len(idx)))
+    pit = np.clip(_blur(pit, .55) * 2 * math.pi * .55 ** 2, 0, 1)
+    lum = lum * (1 - .36 * pit * (1 - a_m))
+    # a whisper of large-scale tone, periodic with the block so the wrap stays seamless
+    lum = lum * (1 + .018 * _noise(rng, 60, n))
+    lum = _blur(lum, .32)
+    lum = lum / lum.mean()
+    rgb = lum[..., None] * hue
     rgb = rgb / rgb.reshape(-1, 3).mean(0)[None, None, :]
-    height = _blur(rel - .35 * boundary + .25 * fine, .7)
+    # relief: per-crystal facets, quartz lower, mica pits, seams as fine grooves, plus grit
+    height = -.9 * quartz - 1.4 * (a_m + .5 * a_h) - .8 * seam + .35 * fine_n - 1.2 * pit
     gx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * .5
     gy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * .5
     k = math.sqrt(float((gx ** 2 + gy ** 2).mean())) or 1.0
-    return np.clip(rgb, .05, 2.0), .09 * gx / k, .09 * gy / k
-
-
-def _blur_stack(a, sigma):
-    import numpy as np
-    return np.stack([_blur(a[:, :, c], sigma) for c in range(a.shape[2])], axis=2)
+    facet = 1 - .7 * (a_m + a_h)
+    sxx = .11 * gx / k + sx * facet
+    syy = .11 * gy / k + sy * facet
+    return np.clip(rgb, .03, 2.2), sxx, syy
 
 
 def concrete_maps(seed, n=TEX_PX // 2, period_cm=BASE_IMG_M * 50):
-    """Fine cast concrete: linear rgb multiplier (mean 1) and slopes (sx, sy)."""
+    """Fine cast concrete / floated render: linear rgb multiplier (mean 1) and slopes (sx, sy).
+
+    Soft cloudy mottle of the cement (a few cm), a finer patchiness, visible sand grain and small
+    pale and dark aggregate specks (0.5-2 mm), and sparse pinholes (blow holes, 1-3 mm)."""
     import numpy as np
     rng = np.random.default_rng(seed)
     f = np.fft.fftfreq(n)
@@ -323,26 +400,27 @@ def concrete_maps(seed, n=TEX_PX // 2, period_cm=BASE_IMG_M * 50):
         idx = rng.integers(0, n, (count, 2))
         amp = rng.uniform(.45, 1.0, count)
         if signed:
-            amp = amp * np.where(rng.uniform(0, 1, count) < .62, -1.0, 1.0)
+            amp = amp * np.where(rng.uniform(0, 1, count) < .55, -1.0, 1.0)
         np.add.at(img, (idx[:, 0], idx[:, 1]), amp)
         g = np.exp(-2 * (math.pi * sigma_px) ** 2 * (kx ** 2 + ky ** 2))
         return np.real(np.fft.ifft2(np.fft.fft2(img) * g)) * (2 * math.pi * sigma_px ** 2)
 
     px_cm = n / period_cm
-    mottle = field(period_cm / 9.0)
-    mid = field(period_cm / 1.1, period_cm / 3.0)
-    grain = field(n / 2.5)
-    sand = spots(5.0, .045 * px_cm, True) + .6 * spots(2.0, .09 * px_cm, True)
-    pits = np.clip(spots(.21, .05 * px_cm, False) + spots(.09, .10 * px_cm, False), 0, 1)
+    cloud = field(period_cm / 5.0)            # ~5 cm clouds of cement tone
+    mottle = field(period_cm / 1.6, period_cm / 4.0)
+    grain = field(n / 2.2)
+    sand = spots(9.0, .035 * px_cm, True) + .7 * spots(3.0, .07 * px_cm, True)
+    pale = np.clip(spots(.9, .06 * px_cm, False), 0, 1)
+    pits = np.clip(spots(.16, .055 * px_cm, False) + .8 * spots(.05, .10 * px_cm, False), 0, 1)
     hue = field(period_cm / 4.0)
-    shade = 1 + .018 * mottle + .014 * mid + .022 * grain + .050 * sand - .20 * pits
-    shade = np.clip(shade / shade.mean(), .55, 1.3)
-    rgb = shade[:, :, None] * (1 + .012 * hue[:, :, None] * np.array([1.0, 0.0, -1.0])[None, None, :])
-    height = .10 * mid + .14 * grain + .18 * sand - .55 * pits
+    shade = 1 + .060 * cloud + .034 * mottle + .040 * grain + .085 * sand + .10 * pale - .34 * pits
+    shade = np.clip(shade / shade.mean(), .45, 1.35)
+    rgb = shade[:, :, None] * (1 + .008 * hue[:, :, None] * np.array([1.0, 0.0, -1.0])[None, None, :])
+    height = .25 * mottle + .30 * grain + .35 * sand + .2 * pale - 1.1 * pits
     gx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * .5
     gy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * .5
     k = math.sqrt(float((gx ** 2 + gy ** 2).mean())) or 1.0
-    return rgb, .10 * gx / k, .10 * gy / k
+    return rgb, .13 * gx / k, .13 * gy / k
 
 
 def texture_arrays(srgb, maps):

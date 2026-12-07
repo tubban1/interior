@@ -8,17 +8,21 @@ Front = local -Y; the roll stands on the floor at z = 0 and the contract box is
 Construction, as a wound roll actually is:
 * Kraft core: a 5 cm spiral-wound cardboard tube (the contract's 内卷芯直径 detail), 3 mm wall,
   its ends set 1 mm back from the paper ends with 0.4 mm rounded arrises.
-* Wound body: one closed lathe solid from the core (0.2 mm clearance) to the roll radius, about
-  0.44 x the smaller plan side (larger in an elongated box, so the loose layer never has to stand
-  more than about 3 cm off the roll; always 5 mm inside the short side). Its two end faces are flat and flush (no terraces); they carry a
+* Wound body: one closed lathe solid from the core (0.2 mm clearance) to the roll radius,
+  0.35 x the smaller plan side: a 12.6 cm double roll in the default 18 cm box (a single 10 m
+  roll is 10-12 cm; the box cannot hold a thinner roll without the tail springing out more than
+  6 cm). It is larger in an elongated box, so the loose tail never has to stand more than about
+  6.5 cm off the roll, and always 5 mm inside the short side. Its two end faces are flat and flush (no terraces); they carry a
   separate "wound edge" finish whose texture coordinates are polar, so the layer lines are a true
   continuous Archimedean spiral of 0.6 mm pitch (radius grows one layer per turn) with slightly
-  darker hairline gaps, a faint ink line on the face side of every layer and soft tonal rings. The
+  darker hairline gaps, the sage printed face as a line on the outer side of every layer and
+  crisp-edged winding-tension bands of 3-10 layers (2-6 mm), alternately a shade tighter and
+  looser, strong enough to read as rings under the top light of a catalogue shot. The
   outer arrises of the ends are rounded 0.6 mm, the bore arrises 0.3 mm.
 * Outer layer and tail (纸头): one continuous 0.35 mm sheet of the same paper. It starts with its
   cut end lying on the body at the lift-off line (front right), makes one full turn round the roll
   0.15 mm above the body, climbs over its own cut end and then springs away from the roll as a
-  loose curl that follows the winding direction (the set of a wound sheet), so it stays within a
+  loose tail that springs up to about 6 cm off the roll and curls in the winding direction (the set of a wound sheet), so it stays within a
   few centimetres of the roll. It is a ruled surface that flares slightly more at the top than at
   the bottom edge, so it is neither planar nor rigid. The free end and the sheet edges are its
   real 0.35 mm thickness. The tail's sweep is solved so the outermost points of the roll and the
@@ -31,8 +35,10 @@ Construction, as a wound roll actually is:
 Finishes (all generated here as periodic 512 px blocks laid 2 x 2 into the 1024 px export tile,
 so the export's half-tile seamless pass leaves them unchanged, each with a matching relief normal
 map; nothing is downloaded):
-* printed face: warm-white non-woven ground with a fine fibre mottle and a delicate sage
-  seigaiha (wave-fan) print, slightly embossed; 16 cm per block (32 px per cm). The sheet's face
+* printed face: warm-white non-woven ground with a fine fibre mottle and a bold sage seigaiha
+  (wave-fan) print of 5.3 cm fans (filled centre, four rings, ink and ground in about equal
+  measure, so it reads as a printed wallpaper at catalogue and Viewer distance), slightly
+  embossed; 16 cm per block (32 px per cm). The sheet's face
   coordinates run along its length (arc length), so the print follows the curl without seams.
 * backing (inside of the sheet, its cut edges, the bore): plain warm-white non-woven fibre.
 * wound edge (roll ends): the spiral layer lines described above.
@@ -56,13 +62,13 @@ CORE_WALL = 0.30
 CORE_RECESS = 0.10
 CORE_ROUND = 0.04
 CORE_GAP = 0.02
-ROLL_FRAC = 0.44          # roll outside radius / smaller plan side
+ROLL_FRAC = 0.35          # roll outside radius / smaller plan side (12.6 cm roll in an 18 cm box)
 SHEET_T = 0.035           # wallpaper thickness
 SHEET_GAP = 0.015         # outer layer above the wound body
 END_ROUND_OUT = 0.06
 END_ROUND_IN = 0.03
 LIFT_CHOICES = (-60, -50, -70, -40, -80, -30, -90, -20, -100, -10, 0, 10, 20, 30)   # lift-off line, preferred first
-MAX_SPRING = 3.2          # most the loose layer has to stand off the roll at its widest
+MAX_SPRING = 6.5          # most the loose tail has to stand off the roll at its widest
 RAMP_DEG = 25.0           # the sheet starts to rise this far before its own cut end
 FLARE = 0.12              # tail springs 12 % further at the top edge than at the bottom edge
 BODY_SEGS = 144
@@ -74,8 +80,8 @@ LAYERS_PER_BLOCK = 80
 
 # ------------------------------------------------------------------ finishes
 PRINT = 'wallpaper408_seigaiha_print'
-PRINT_SRGB = 'ebe5d8'
-PRINT_INK = '7d8e77'
+PRINT_SRGB = 'eee8dc'
+PRINT_INK = '7a9283'
 PRINT_ROUGH = 0.72
 PRINT_BLOCK = 16.0        # cm per 512 px block
 BACK = 'wallpaper408_nonwoven_backing'
@@ -83,10 +89,10 @@ BACK_SRGB = 'efebe1'
 BACK_ROUGH = 0.82
 BACK_BLOCK = 10.0
 EDGE = 'wallpaper408_wound_edge'
-EDGE_SRGB = 'e7e0d1'
+EDGE_SRGB = 'd3c9b7'
 EDGE_ROUGH = 0.86
 KRAFT = 'wallpaper408_kraft_core'
-KRAFT_SRGB = 'b8956a'
+KRAFT_SRGB = 'a08059'
 KRAFT_ROUGH = 0.80
 KRAFT_BLOCK = 10.0
 TILE_DEFAULT = 0.25
@@ -171,11 +177,12 @@ class Roll:
     def __init__(self, w, d, h, core_od=CORE_OD_DEFAULT):
         self.w, self.d, self.h = float(w), float(d), float(h)
         short, long_ = min(self.w, self.d), max(self.w, self.d)
-        # Outside radius of the roll: 0.44 of the short side, larger in a long box so the loose
-        # layer never has to spring more than about 3 cm, and always 5 mm inside the short side.
+        # Outside radius of the roll: 0.35 of the short side (a 12.6 cm double roll in the default
+        # 18 cm box), larger in a long box so the loose tail never has to spring more than about
+        # 6 cm, and always 5 mm inside the short side.
         self.rs = min(.5 * short - .5, max(ROLL_FRAC * short, (long_ - MAX_SPRING) / 2))
         self.rb = self.rs - SHEET_GAP - SHEET_T                # wound body radius
-        self.rco = min(core_od / 2, .42 * self.rb)
+        self.rco = min(core_od / 2, .46 * self.rb)
         self.ri = self.rco + CORE_GAP
         self.cx = -self.w / 2 + self.rs
         self.cy = -self.d / 2 + self.rs
@@ -493,24 +500,30 @@ def print_maps(n=TEX_HALF, seed=408):
     P = PRINT_BLOCK
     px = P / n
     yy, xx = (np.mgrid[:n, :n].astype(np.float64) + .5) * px
-    rf = P / 8.0
+    # Fans of 5.3 cm (three across and twelve rows per block, alternate rows offset half a fan):
+    # a filled centre and four bold concentric rings, ink and ground in about equal measure, so
+    # the print still reads as a pattern at catalogue and Viewer distance.
+    rf = P / 6.0
+    rows = int(round(2 * P / rf))
+    cols = int(round(P / (2 * rf)))
     best = np.full((n, n), np.inf)
     dist = np.zeros((n, n))
-    for j in range(-3, 19):
+    for j in range(-3, rows + 4):
         cy = j * rf / 2
         off = (j % 2) * rf
-        for i in range(-1, 6):
+        for i in range(-1, cols + 2):
             cx = i * 2 * rf + off
             d = np.hypot(xx - cx, yy - cy)
             take = (d < rf) & (cy < best)
             best = np.where(take, cy, best)
             dist = np.where(take, d, dist)
-    hw = .040
-    ink = np.zeros((n, n))
-    for k in (.25, .45, .64, .82, .975):
-        ink = np.maximum(ink, np.clip(1 - (np.abs(dist - k * rf) - hw) / px, 0, 1))
-    band = np.clip((dist - .84 * rf) / px, 0, 1) * np.clip((.955 * rf - dist) / px, 0, 1)
-    cover = np.clip(.78 * ink + .12 * band, 0, 1)
+    t = dist / rf
+    hw = .052                               # ring half width, fraction of the fan radius
+    ink = np.clip(1 - (t - .13) * rf / px, 0, 1)          # filled centre
+    for k in (.31, .50, .69, .875):
+        ink = np.maximum(ink, np.clip(1 - (np.abs(t - k) - hw) * rf / px, 0, 1))
+    rim = np.clip(1 - (np.abs(t - .975) - .012) * rf / px, 0, 1)   # fine outline of each fan
+    cover = np.clip(.92 * ink + .55 * rim, 0, 1)
     mottle = 1 + .012 * _band(rng, n, px, .05) + .010 * _band(rng, n, px, .35) + .006 * _band(rng, n, px, 1.6)
     ground = np.array(_lin(PRINT_SRGB))[None, None, :] * mottle[:, :, None]
     inkc = np.array(_lin(PRINT_INK))[None, None, :] * (1 + .03 * _band(rng, n, px, .08))[:, :, None]
@@ -542,18 +555,34 @@ def edge_maps(n=TEX_HALF, seed=2408):
     lay_px = n / m
     dgap = np.minimum(frac, 1 - frac) * lay_px
     gap = np.clip(1 - (dgap - .45) / .9, 0, 1)
-    inkline = np.exp(-(((frac - .86) * lay_px) / .7) ** 2)
-    ring = np.zeros_like(X)
-    for f in range(2, 14):
-        ring += rng.normal(0, 1) / f ** .7 * np.sin(TAU * (f * X + rng.random()))
-    ring /= ring.std() or 1
+    # printed face of every wrap: a sage line about a fifth of the layer thick on its outer side
+    inkline = np.clip(1 - (np.abs(frac - .82) * lay_px - .70) / .8, 0, 1)
+    # winding-tension bands: groups of 3-10 layers wound alternately a shade tighter and looser read as
+    # concentric rings with crisp edges (a function of radius only, so the turn wraps seamlessly)
+    edges, pos = [], 0
+    while pos < m:
+        edges.append(pos)
+        pos += int(rng.integers(3, 11))
+    edges = np.array(edges + [m], dtype=np.float64)
+    nb = len(edges) - 1
+    tones = np.where(np.arange(nb) % 2 == 0, 1.0, -1.0) * (.55 + .9 * rng.random(nb))
+    tones[-1] = tones[0] = .5 * (tones[0] + tones[-1])
+    tones /= tones.std() or 1
+    L = X * m
+    idx = np.clip(np.searchsorted(edges, L, side='right') - 1, 0, len(tones) - 1)
+    ring = tones[idx]
+    soft = np.zeros_like(X)
+    for f in range(2, 9):
+        soft += rng.normal(0, 1) / f * np.sin(TAU * (f * X + rng.random()))
+    soft /= soft.std() or 1
     turn = .5 * np.sin(TAU * (Y + rng.random())) + .3 * np.sin(TAU * (2 * Y + rng.random()))
-    shade = (1 + .035 * ring + .012 * turn) * (1 - .30 * gap)
+    ring = np.clip(ring, -2.2, 2.2)
+    shade = (1 + .19 * ring + .03 * soft + .012 * turn) * (1 - .52 * gap)
     base = np.array(_lin(EDGE_SRGB))[None, None, :]
     ink = np.array(_lin(PRINT_INK))[None, None, :]
     col = base * shade[:, :, None]
-    col = col * (1 - .22 * inkline[:, :, None]) + ink * shade[:, :, None] * (.22 * inkline[:, :, None])
-    hgt = -.0012 * gap + .0003 * np.sin(math.pi * frac) + .0002 * ring
+    col = col * (1 - .72 * inkline[:, :, None]) + ink * shade[:, :, None] * (.72 * inkline[:, :, None])
+    hgt = -.0014 * gap + .0003 * np.sin(math.pi * frac) + .00025 * ring
     px_r = m * LAYER_PITCH / n
     return np.clip(col, 0, 1), _normal_from_height(hgt, px_r, 60 * px_r)
 

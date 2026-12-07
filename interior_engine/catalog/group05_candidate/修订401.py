@@ -1,42 +1,53 @@
-"""玻璃楼梯栏板（立柱式夹具）：三块顺坡斜切钢化玻璃、浅色橡木压顶扶手（开槽嵌玻璃）、缎面不锈钢玻璃夹座与斜垫底板、黑色 EPDM 胶条。
+"""玻璃楼梯栏板（立柱式夹具）：短梯段顺坡斜切钢化玻璃 + 平台段直玻璃、浅色橡木压顶扶手（开槽嵌玻璃，斜接转折，圆头收口）、缎面不锈钢玻璃夹座与方底板、黑色 EPDM 胶条。
 
 A frameless glass stair balustrade, width W (X) x depth D (Y) x height H (Z), front = local -Y.
-It is host-mounted: the base plates bolt to the stair's edge beam (stringer top), which rises
-along X; the lowest base-plate corner is z = 0 and the top of the handrail at the high (+X) end is
-z = H. Built the way such balustrades are built:
+It is host-mounted on a short flight that arrives on a landing (a raised floor, mezzanine or
+platform edge): the flight rises along +X from the lower floor (z = 0, the lowest base plate) and
+the landing runs level to the +X end, where the top of the handrail is z = H.
 
-* Three raked (parallelogram) toughened glass panels, panel_thickness_cm thick, with plumb
-  vertical edges, 1.2 cm open joints between panels, a bottom edge parallel to the stair line
-  (8 cm clear above it) and a top edge parallel to the handrail, so the glass-to-rail line is
-  constant along the whole run.  Glass: clear low-iron body with a clear coat and soft diagonal
-  reflection streaks that run on across the coplanar panels (mapped once across the run,
-  AUTHORED_UV, so the studio render and the web viewer both show a glazed sheet), and polished
-  0.8 mm arrises / edges in the green of float-glass edges (a second material on the edge faces).
-* Two round glass spigots per panel (5 cm satin stainless): a turned body welded to a raked
-  (tapered) base plate that sits on the sloping stair line, and two D-shaped clamp jaws that grip
-  BOTH faces of the glass through black EPDM gasket strips; the glass rests on a rubber setting
-  block in the slot.  Each 9 x D cm base plate carries four domed fixing screws.
+Why a flight + landing and not one long rake: the contract box is 210 x 12 x 131 cm (H at most
+146.72 cm). A real stair pitch of 30-35 degrees over the full 204 cm glass run would need a rise of
+about 118-143 cm plus a guard of at least 86-90 cm, i.e. H of about 205-233 cm. Within the box a
+single rake can only be about 10-12 degrees (a ramp). So the guard follows a real stair where the
+stair actually is: n risers (2 at the default) on a Blondel tread (2r + g = 63 cm; default
+r = 17.35 cm, g = 28.3 cm, pitch 31.5 degrees), then the landing.
+
+Built the way such balustrades are built:
+
+* Toughened glass panels, panel_thickness_cm thick, plumb vertical edges, 1.2 cm open joints.
+  The flight panel is a raked parallelogram whose bottom edge runs 3 cm above the nosing line and
+  whose top edge is parallel to the rail; the landing panels are rectangles 8.6 cm above the
+  landing (bottom clearance under 10 cm). Glass: clear low-iron body with a clear coat and soft
+  diagonal reflection streaks mapped once across the run (AUTHORED_UV), and polished 0.8 mm
+  arrises in the green of float-glass edges (a second material on the edge faces).
+* Identical round glass spigots (5 cm satin stainless): one per tread on the flight, each the
+  same distance (0.32 g) behind its nosing so every spigot holds the glass at the same height, and
+  two per landing panel. Each has a flat 9 x D cm, 1 cm base plate with four domed fixing screws,
+  a turned body, two D-shaped clamp jaws gripping both glass faces through black EPDM strips, and
+  a rubber setting block under the glass.
 * A light-oak cap handrail (5.6 x 4.4 cm, flat sides under a half-oval grip, chamfered underside)
-  routed with a slot that takes the glass top in a U-shaped EPDM glazing gasket, so the rail is
-  carried by the glass along its whole length (no sparse standoffs).  The rail is cut plumb at
-  both ends and closed with satin-stainless end caps that follow its profile.  Grain runs along the
-  rail and folds round the profile (AUTHORED_UV), from an original procedural rift-oak image (one
-  20 cm period per 512 px, 2 x 2 in the 1024 px export tile = about 26 px/cm) and a faint pore
-  normal map.
+  routed with a slot that takes the glass top in a U-shaped EPDM glazing gasket, carried by the
+  glass along its whole length. It is swept as one true-section profile along the stair line and
+  the landing, with a mitred knee over the landing nosing (the knee sits in a glass joint). The
+  slot runs out before each end and both ends are rounded over (pillow ends, about 1.8 cm), so
+  there is no open channel or bare cut. Grain runs along the rail, folds round the profile and
+  breaks at the mitre like a real joint (AUTHORED_UV), from an original procedural rift-oak image
+  (one 30 cm period per 1024 px export tile = 34 px/cm) and a matching pore normal map.
 
 Parts never share a face: every resting contact keeps a 0.04 mm air joint, and nothing passes
-through anything else.  Hard arrises carry real-scale bevels (glass 0.8 mm, plates 1.5 mm, rail
-end and slot 1 mm, caps 0.6 mm, jaw tops 2 mm chamfer).
+through anything else. Hard arrises carry real-scale bevels (glass 0.8 mm, plates 1.5 mm, rail
+slot and chamfers 0.8 mm, jaw tops 2 mm chamfer).
 
-Parameters: width_cm sets the run (panel widths, spigot spacing and the stair slope); depth_cm sets
-the base-plate depth (the plates are the full depth envelope); height_cm sets the guard height
-(73.5 % of H, measured from the stair line to the rail top) and, with it, the rise; the glass
-thickness follows panel_thickness_cm, and the spigot slot and the rail slot follow it.
+Parameters: width_cm sets the run (the landing length and the number of landing panels; the
+flight keeps its real tread); depth_cm sets the base-plate depth (the plates are the full depth
+envelope); height_cm sets the rise of the flight (2 or 3 risers of 13.5-19 cm) and the guard
+height (H minus the rise, about 88-102 cm); the glass thickness follows panel_thickness_cm, and
+the spigot slot and the rail slot follow it.
 
 All lengths are centimetres in the finished frame and are mapped back through the contract
-calibration; a last per-axis fit (a few hundredths of a millimetre, for bevel trimming of the
-extreme corners) makes both the default fit and the calibrated fit used for edited parameters land
-exactly on the contract box [-W/2, -D/2, 0] .. [W/2, D/2, H].
+calibration; a last per-axis fit (hundredths of a millimetre, for bevel trimming of the extreme
+corners) makes both the default fit and the calibrated fit used for edited parameters land exactly
+on the contract box [-W/2, -D/2, 0] .. [W/2, D/2, H].
 """
 import hashlib
 import json
@@ -47,11 +58,15 @@ AUTHORED_UV = 'authored_m'
 AIR = 0.004            # resting contacts: 0.04 mm air joint, never a shared plane
 
 # ------------------------------------------------------------------ real-scale sizes (cm)
-END_GAP = 3.0          # glass run stops this far inside each end of the box
+END_GAP = 3.5          # glass run stops this far inside each end of the box
 PANEL_GAP = 1.2        # open joint between panels
-SPIGOT_IN = 0.2        # spigot centre from each panel end, fraction of the panel width
-CLEAR = 8.0            # glass bottom above the stair line
-GUARD_FRAC = 96.3 / 131.0   # rail top above the stair line, fraction of H
+PANEL_NOM = 55.0       # nominal landing panel width
+MIN_PANEL = 24.0       # narrowest landing panel allowed before the centre joint
+GUARD_NOM = 96.3       # rail top above the nosing line / landing at the default
+RISER_NOM, RISER_MIN, RISER_MAX = 17.5, 13.5, 19.0
+GOING_MIN, GOING_MAX, BLONDEL = 26.5, 32.0, 63.0
+F_SPIG = 0.32          # spigot centre behind its tread nosing, fraction of the going
+C_RAKE = 3.0           # flight glass bottom above the nosing line
 SPIGOT_R = 2.5         # 50 mm spigot
 JAW_H = 8.5            # clamp jaws above the slot floor
 JAW_CH = 0.2           # chamfer on the jaw tops
@@ -59,22 +74,27 @@ BLOCK_T = 0.6          # setting block under the glass
 BLOCK_X = 1.5          # half length of the setting block
 GASKET = 0.2           # EPDM gasket thickness
 PLATE_X = 9.0          # base plate length along the run
-PLATE_T = 1.0          # base plate thickness at its high end (tapered to the slope)
+PLATE_T = 1.0          # base plate thickness
 PLATE_BEVEL = 0.15
+SPIGOT_INSET = (7.0, 14.0)   # spigot centre from a landing panel end (min, max)
 SCREW_R = 0.62
 SCREW_H = 0.32
 SCREW_IN = 1.5         # screw centre from the plate edges
 RAIL_W = 5.6
 RAIL_H = 4.4
 RAIL_SIDE = 2.0        # flat side height under the half-oval grip
-RAIL_CH = 0.2          # underside chamfer
+RAIL_CH = 0.3          # underside chamfer
 SLOT_D = 2.2           # routed slot depth
-CAP_T = 0.4            # stainless end cap
+SLOT_RELIEF = 0.15     # shallow relief where the slot has run out (keeps the end n-gon clean)
+REND = 1.8             # rounded-over rail ends
+DOME_STEPS = 6
+DOME_PHI = math.radians(72.0)
+DOME_NC = 2.1          # rounding centre height in the rail section
 
 OAK = 'stair_rail_light_oak'
-OAK_SRGB = 'c9a574'
+OAK_SRGB = 'bc9561'
 OAK_ROUGH = .46
-OAK_TILE_CM = 40.0     # one 1024 px export tile (2 x 2 periods of 512 px)
+OAK_TILE_CM = 30.0     # one 1024 px export tile = one texture period (34 px/cm)
 STEEL = 'stair_rail_satin_stainless'
 STEEL_SRGB = 'bdbbb4'
 STEEL_ROUGH = .27
@@ -121,15 +141,6 @@ def prism_xz(profile, y0, y1):
     """Closed prism: (x, z) profile extruded along Y from y0 to y1."""
     n = len(profile)
     verts = [(x, y, z) for y in (y0, y1) for x, z in profile]
-    faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
-    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
-    return verts, faces
-
-
-def sheared_rail(profile, xa, xb, zline):
-    """(y, z') profile extruded along X between plumb end cuts; z' is added to zline(x)."""
-    n = len(profile)
-    verts = [(x, y, zline(x) + zp) for x in (xa, xb) for y, zp in profile]
     faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
     faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
     return verts, faces
@@ -189,85 +200,177 @@ def stack(rings_xy, zs, cx):
     return verts, faces
 
 
+def _crown():
+    a = RAIL_W / 2
+    ry = RAIL_H - RAIL_SIDE
+    return [(a * math.cos(math.pi * i / 16), RAIL_SIDE + ry * math.sin(math.pi * i / 16)) for i in range(17)]
+
+
 def rail_profile(t):
-    """Cap-rail section (y, z' above the rail underside), with the routed glazing slot."""
+    """Cap-rail section (y, n = normal offset above the rail underside), with the glazing slot."""
     a = RAIL_W / 2
     g = t / 2 + GASKET + 2 * AIR
-    ry = RAIL_H - RAIL_SIDE
-    top = [(a * math.cos(math.pi * i / 16), RAIL_SIDE + ry * math.sin(math.pi * i / 16)) for i in range(17)]
     p = [(-a + RAIL_CH, 0.0), (-g, 0.0), (-g, SLOT_D), (g, SLOT_D), (g, 0.0), (a - RAIL_CH, 0.0), (a, RAIL_CH)]
-    p += top                                   # (a, RAIL_SIDE) .. over the crown .. (-a, RAIL_SIDE)
+    p += _crown()                              # (a, RAIL_SIDE) .. over the crown .. (-a, RAIL_SIDE)
     p.append((-a, RAIL_CH))
     return p
 
 
-def cap_profile():
+def solid_profile(t):
+    """Same point count as rail_profile, slot run out (a shallow relief keeps the points distinct)."""
     a = RAIL_W / 2
-    ry = RAIL_H - RAIL_SIDE
-    p = [(-a + RAIL_CH, 0.0), (a - RAIL_CH, 0.0), (a, RAIL_CH)]
-    p += [(a * math.cos(math.pi * i / 16), RAIL_SIDE + ry * math.sin(math.pi * i / 16)) for i in range(17)]
+    g = t / 2 + GASKET + 2 * AIR
+    p = [(-a + RAIL_CH, 0.0), (-g, 0.0), (-g / 3, SLOT_RELIEF), (g / 3, SLOT_RELIEF), (g, 0.0), (a - RAIL_CH, 0.0),
+         (a, RAIL_CH)]
+    p += _crown()
     p.append((-a, RAIL_CH))
     return p
 
 
 # ------------------------------------------------------------------ layout (cm)
 def layout(w, d, h, t):
-    G = h * GUARD_FRAC
+    raw = h - GUARD_NOM
+    nr = max(2, int(math.floor(raw / RISER_NOM + .5)))
+    r = min(RISER_MAX, max(RISER_MIN, raw / nr))
+    G = h - nr * r
+    g = min(GOING_MAX, max(GOING_MIN, BLONDEL - 2 * r))
+    s = r / g
+    th = math.atan(s)
+    c = math.cos(th)
     x0g, x1g = -w / 2 + END_GAP, w / 2 - END_GAP
-    pw = (x1g - x0g - 2 * PANEL_GAP) / 3
-    panels = [(x0g + i * (pw + PANEL_GAP), x0g + i * (pw + PANEL_GAP) + pw) for i in range(3)]
-    spigots = []
-    for a, b in panels:
-        spigots += [a + SPIGOT_IN * pw, b - SPIGOT_IN * pw]
-    xL = spigots[0] - PLATE_X / 2
-    s = (h - G) / (w / 2 - xL)
-    L = dict(w=w, d=d, h=h, t=t, G=G, s=s, xL=xL, x0g=x0g, x1g=x1g, pw=pw, panels=panels, spigots=spigots)
-    L['zs'] = lambda x: s * (x - xL)                         # stair line (base plate seat)
-    L['zrt'] = lambda x: s * (x - xL) + G                    # rail top
-    L['zb'] = lambda x: s * (x - xL) + G - RAIL_H            # rail underside
-    L['zgt'] = lambda x: s * (x - xL) + G - RAIL_H + SLOT_D - GASKET - 2 * AIR   # glass top
-    L['zgb'] = lambda x: s * (x - xL) + CLEAR                # glass bottom
+    xp0 = x0g                                  # nosing line meets the lower floor here
+    zl = nr * r                                # landing level
+    xn = xp0 + nr * g                          # landing nosing
+    zp = lambda x: (x - xp0) * s               # nosing (pitch) line
+    zur = lambda x: zp(x) + G - RAIL_H / c     # rail underside over the flight
+    zul = zl + G - RAIL_H                      # rail underside over the landing
+    knee = lambda nn: xn + (RAIL_H - nn) * (1 / c - 1) / s   # knee x of the offset-nn line
+    ngt = SLOT_D - GASKET - 2 * AIR            # glass top, as a normal offset in the rail
+    xkg = knee(ngt)
+    hg = PANEL_GAP / 2
+
+    def split(a, b):
+        k = max(1, int(math.floor((b - a) / PANEL_NOM + .5)))
+        pw = (b - a - (k - 1) * PANEL_GAP) / k
+        return [(a + i * (pw + PANEL_GAP), a + i * (pw + PANEL_GAP) + pw, 'landing') for i in range(k)]
+
+    panels = [(x0g, xkg - hg, 'flight')]
+    ls = xkg + hg
+    if -hg - ls >= MIN_PANEL:                  # a joint on the centre line
+        panels += [(ls, -hg, 'landing')] + split(hg, x1g)
+    else:
+        panels += split(ls, x1g)
+    c_land = C_RAKE + F_SPIG * r
+
+    def zgb(x, kind):
+        return zp(x) + C_RAKE if kind == 'flight' else zl + c_land
+
+    def zgt(x, kind):
+        return zur(x) + ngt / c if kind == 'flight' else zul + ngt
+
+    spigots = [(xp0 + (k + F_SPIG) * g, k * r, 'flight') for k in range(nr)]
+    for a, b, kind in panels[1:]:
+        inset = min(SPIGOT_INSET[1], max(SPIGOT_INSET[0], .2 * (b - a)))
+        spigots += [(a + inset, zl, kind), (b - inset, zl, kind)]
+    L = dict(w=w, d=d, h=h, t=t, G=G, nr=nr, r=r, g=g, s=s, th=th, c=c, tq=math.tan(th / 2), x0g=x0g, x1g=x1g,
+             xp0=xp0, zl=zl, xn=xn, xku=knee(0.0), xkg=xkg, zul=zul, panels=panels, spigots=spigots)
+    L['zp'], L['zur'], L['zgb'], L['zgt'] = zp, zur, zgb, zgt
+    L['kind_at'] = lambda x: 'flight' if x < xkg else 'landing'
     return L
+
+
+def rail_point(L, x, seg, y, nn, knee=False):
+    """A profile point (y, nn) at a station on the swept rail path (seg 0 = flight, 1 = landing)."""
+    if knee:
+        return (L['xku'] - nn * L['tq'], y, L['zul'] + nn)
+    if seg == 0:
+        return (x, y, L['zur'](x) + nn / L['c'])
+    return (x, y, L['zul'] + nn)
+
+
+def sweep(L, stations):
+    """Closed solid swept through stations; each station = dict(x, seg, prof, knee, sc, ex, out).
+    Returns verts, faces and, per face, the segment its grain belongs to (None for end faces)."""
+    verts, rows = [], []
+    c, sn = L['c'], math.sin(L['th'])
+    for st in stations:
+        sc, ex = st.get('sc', 1.0), st.get('ex', 0.0)
+        if st.get('out') == 'left':
+            dx, dz = -c * ex, -sn * ex
+        elif st.get('out') == 'right':
+            dx, dz = ex, 0.0
+        else:
+            dx = dz = 0.0
+        row = []
+        for y, nn in st['prof']:
+            px, py, pz = rail_point(L, st['x'], st['seg'], y * sc, DOME_NC + (nn - DOME_NC) * sc, st.get('knee', False))
+            row.append(len(verts))
+            verts.append((px + dx, py, pz + dz))
+        rows.append(row)
+    n = len(stations[0]['prof'])
+    faces, fseg = [], []
+    for i in range(len(rows) - 1):
+        seg = stations[i]['seg'] if not stations[i].get('knee') else stations[i + 1]['seg']
+        for j in range(n):
+            k = (j + 1) % n
+            faces.append((rows[i][j], rows[i][k], rows[i + 1][k], rows[i + 1][j]))
+            fseg.append((seg, j))
+    faces.append(tuple(reversed(rows[0])))
+    fseg.append(None)
+    faces.append(tuple(rows[-1]))
+    fseg.append(None)
+    return verts, faces, fseg
 
 
 def parts(w, d, h, t):
     """Every part: dict(name, verts (cm), faces, mats, kind, bevel spec ...)."""
     L = layout(w, d, h, t)
-    zs, zb, zgt, zgb = L['zs'], L['zb'], L['zgt'], L['zgb']
+    zgb, zgt = L['zgb'], L['zgt']
     out = []
 
     # glass panels
-    for i, (a, b) in enumerate(L['panels']):
-        prof = [(a, zgb(a)), (b, zgb(b)), (b, zgt(b)), (a, zgt(a))]
+    for i, (a, b, kind) in enumerate(L['panels']):
+        prof = [(a, zgb(a, kind)), (b, zgb(b, kind)), (b, zgt(b, kind)), (a, zgt(a, kind))]
         v, f = prism_xz(prof, -t / 2, t / 2)
         out.append(dict(name=f'toughened_glass_panel.{i}', verts=v, faces=f, mats=[GLASS, GLASS_EDGE],
                         kind='glass', bevel=(0.08, 1, 30, 1)))
 
-    # oak cap rail, its glazing gasket and the stainless end caps
-    xa, xb = -w / 2 + CAP_T + AIR, w / 2 - CAP_T - AIR
-    v, f = sheared_rail(rail_profile(t), xa, xb, zb)
-    out.append(dict(name='oak_cap_handrail', verts=v, faces=f, mats=[OAK], kind='rail', bevel=(0.10, 2, 60, -1),
-                    profile=rail_profile(t), xa=xa))
+    # oak cap rail: slot from just outside the glass run, run out and rounded over at both ends
+    slot, solid = rail_profile(t), solid_profile(t)
+    x0g, x1g = L['x0g'], L['x1g']
+    xcl = -w / 2 + REND * math.sin(DOME_PHI) * L['c']
+    xcr = w / 2 - REND * math.sin(DOME_PHI)
+    st = []
+    for k in range(DOME_STEPS, 0, -1):
+        ph = DOME_PHI * k / DOME_STEPS
+        st.append(dict(x=xcl, seg=0, prof=solid, sc=math.cos(ph), ex=REND * math.sin(ph), out='left'))
+    st += [dict(x=xcl, seg=0, prof=solid), dict(x=x0g - 1.0, seg=0, prof=solid), dict(x=x0g - .5, seg=0, prof=slot),
+           dict(x=L['xku'], seg=None, prof=slot, knee=True),
+           dict(x=x1g + .5, seg=1, prof=slot), dict(x=x1g + 1.0, seg=1, prof=solid), dict(x=xcr, seg=1, prof=solid)]
+    for k in range(1, DOME_STEPS + 1):
+        ph = DOME_PHI * k / DOME_STEPS
+        st.append(dict(x=xcr, seg=1, prof=solid, sc=math.cos(ph), ex=REND * math.sin(ph), out='right'))
+    v, f, fseg = sweep(L, st)
+    out.append(dict(name='oak_cap_handrail', verts=v, faces=f, mats=[OAK], kind='rail', bevel=(0.08, 2, 40, -1),
+                    profile=slot, fseg=fseg, shade=16.0))
+
+    # glazing gasket in the slot, swept the same way
     ao, ai = t / 2 + GASKET + AIR, t / 2 + AIR
     ztop, zin, zbot = SLOT_D - AIR, SLOT_D - AIR - GASKET, SLOT_D - 1.8
-    # outer top corners chamfered, clear of the 1 mm rounding in the slot's inner corners
     u = [(-ao, zbot), (-ai, zbot), (-ai, zin), (ai, zin), (ai, zbot), (ao, zbot), (ao, ztop - .15), (ao - .15, ztop),
          (-ao + .15, ztop), (-ao, ztop - .15)]
-    v, f = sheared_rail(u, xa + .5, xb - .5, zb)
+    v, f, _ = sweep(L, [dict(x=x0g - .4, seg=0, prof=u), dict(x=L['xku'], seg=None, prof=u, knee=True),
+                        dict(x=x1g + .4, seg=1, prof=u)])
     out.append(dict(name='rail_glazing_gasket', verts=v, faces=f, mats=[EPDM], kind='plain', bevel=None))
-    for side, (c0, c1) in (('low', (-w / 2, -w / 2 + CAP_T)), ('high', (w / 2 - CAP_T, w / 2))):
-        v, f = sheared_rail(cap_profile(), c0, c1, zb)
-        out.append(dict(name=f'handrail_end_cap.{side}', verts=v, faces=f, mats=[STEEL], kind='plain',
-                        bevel=(0.06, 2, 60, -1)))
 
-    # spigots: tapered base plate, screws, turned body, two jaws, gaskets, setting block
+    # spigots: flat base plate, screws, turned body, two jaws, gaskets, setting block
     g = t / 2 + GASKET + 2 * AIR
     R = SPIGOT_R
-    for k, xc in enumerate(L['spigots']):
+    for k, (xc, seat, kind) in enumerate(L['spigots']):
         lo_x, hi_x = xc - PLATE_X / 2, xc + PLATE_X / 2
-        ptop = zs(hi_x) + PLATE_T
-        v, f = prism_xz([(lo_x, zs(lo_x)), (hi_x, zs(hi_x)), (hi_x, ptop), (lo_x, ptop)], -d / 2, d / 2)
-        out.append(dict(name=f'raked_base_plate.{k}', verts=v, faces=f, mats=[STEEL], kind='plain',
+        ptop = seat + PLATE_T
+        v, f = prism_xz([(lo_x, seat), (hi_x, seat), (hi_x, ptop), (lo_x, ptop)], -d / 2, d / 2)
+        out.append(dict(name=f'base_plate.{k}', verts=v, faces=f, mats=[STEEL], kind='plain',
                         bevel=(PLATE_BEVEL, 2, 30, -1)))
         for sx in (-1, 1):
             for sy in (-1, 1):
@@ -280,7 +383,7 @@ def parts(w, d, h, t):
                 v, f = lathe(prof, cx, cy, 16)
                 out.append(dict(name=f'domed_fixing_screw.{k}.{sx:+d}{sy:+d}', verts=v, faces=f, mats=[STEEL],
                                 kind='plain', bevel=None))
-        zf = zgb(xc - BLOCK_X) - BLOCK_T                   # slot floor
+        zf = zgb(xc - BLOCK_X, kind) - BLOCK_T             # slot floor
         z0 = ptop + AIR
         prof = [(0.0, z0), (R - .15, z0), (R, z0 + .15), (R, zf), (0.0, zf)]
         v, f = lathe(prof, xc, 0.0, 32)
@@ -297,14 +400,14 @@ def parts(w, d, h, t):
                              (xc - half, zj - .25)], y0, y1)
             out.append(dict(name=f'spigot_gasket.{k}.{tag}', verts=v, faces=f, mats=[EPDM], kind='plain', bevel=None))
         a, b = xc - BLOCK_X, xc + BLOCK_X
-        v, f = prism_xz([(a, zf + 2 * AIR), (b, zf + 2 * AIR), (b, zgb(b) - AIR), (a, zgb(a) - AIR)],
+        v, f = prism_xz([(a, zf + 2 * AIR), (b, zf + 2 * AIR), (b, zgb(b, kind) - AIR), (a, zgb(a, kind) - AIR)],
                         -(t / 2 - .1), t / 2 - .1)
         out.append(dict(name=f'setting_block.{k}', verts=v, faces=f, mats=[EPDM], kind='plain', bevel=None))
     return out, L
 
 
 # ------------------------------------------------------------------ textures
-def oak_block(seed=401, n=TEX_PX // 2, rings=46):
+def oak_block(seed=401, n=TEX_PX, rings=64):
     """One periodic n x n period of rift-sawn light oak: linear colour and relief (m).
     Columns run along the grain (U), rows across it (V)."""
     import numpy as np
@@ -313,8 +416,8 @@ def oak_block(seed=401, n=TEX_PX // 2, rings=46):
     c = (np.arange(n, dtype=np.float64) + .5) / n
     U, V = np.meshgrid(c, c)
     ph = rng.uniform(0, tau, 12)
-    wander = (.0080 * np.sin(tau * (U + .25 * np.sin(tau * V + ph[0])) + ph[1])
-              + .0030 * np.sin(tau * (2 * U + V) + ph[2]) + .0012 * np.sin(tau * (5 * U - 3 * V) + ph[3]))
+    wander = (.0060 * np.sin(tau * (U + .25 * np.sin(tau * V + ph[0])) + ph[1])
+              + .0025 * np.sin(tau * (2 * U + V) + ph[2]) + .0010 * np.sin(tau * (5 * U - 3 * V) + ph[3]))
     width = rng.lognormal(0, .38, rings)
     width /= width.sum()
     start = np.concatenate([[0], np.cumsum(width)[:-1]])
@@ -331,8 +434,8 @@ def oak_block(seed=401, n=TEX_PX // 2, rings=46):
         for k in range(length):
             run += np.roll(hit, k, axis=1)
         return np.minimum(run, 1.0)
-    pores = np.minimum(streaks(.0012 + .020 * np.minimum(early, 1), 10)
-                       + .6 * streaks(.0003 + .005 * np.minimum(early, 1), 26), 1.3)
+    pores = np.minimum(streaks(.0010 + .018 * np.minimum(early, 1), 14)
+                       + .6 * streaks(.0003 + .004 * np.minimum(early, 1), 36), 1.3)
     m = 16
     coarse = rng.standard_normal((n, n // m))
     tt = np.arange(m) / m
@@ -341,14 +444,17 @@ def oak_block(seed=401, n=TEX_PX // 2, rings=46):
     fibre = fibre + (np.repeat(np.roll(coarse, -1, axis=1), m, axis=1) - fibre) * np.tile(tt, n // m)[None, :]
     fibre = (fibre + np.roll(fibre, 1, axis=0)) * .5
     # medullary rays of rift oak: short, slightly lighter flecks across the grain
-    rays = streaks(.00035, 5) * (rng.random((n, n)) < .5)
-    tone = .050 * np.sin(tau * V + ph[4]) + .018 * np.sin(tau * 2 * V + ph[5]) + .010 * np.sin(tau * U + ph[6])
-    shade = 1 - .38 * early - .10 * late - .30 * pores + .020 * fibre + .05 * rays + tone
-    shade = shade / shade.mean()
+    rays = streaks(.00030, 7) * (rng.random((n, n)) < .5)
+    # broader colour bands that follow the rings (heartwood streaks), so the grain still reads
+    # at catalogue distance and not only at 45 cm
+    tone = (.070 * np.sin(tau * q + ph[4]) + .055 * np.sin(tau * 4 * q + ph[5]) + .035 * np.sin(tau * 9 * q + ph[7])
+            + .012 * np.sin(tau * U + ph[6]))
+    shade = 1 - .62 * early - .24 * late - .42 * pores + .03 * fibre + .06 * rays + tone
+    shade = np.maximum(shade / shade.mean(), .42)     # deepest pores stay brown, never black
     tint = np.array(_lin(OAK_SRGB))
     dark = np.clip(1 - shade, -.3, 1)[:, :, None]
-    col = tint[None, None, :] * shade[:, :, None] * (1 + dark * np.array([.04, -.02, -.36])[None, None, :])
-    relief = -(12e-6 * np.minimum(early, 1) + 26e-6 * pores)
+    col = tint[None, None, :] * shade[:, :, None] * (1 + dark * np.array([.05, -.03, -.40])[None, None, :])
+    relief = -(14e-6 * np.minimum(early, 1) + 30e-6 * pores)
     return np.clip(col, 0, 1), relief
 
 
@@ -362,9 +468,6 @@ def sheen_image(px=TEX_PX):
     t = np.clip((c - .25) / .5, 0, 1)[:, None]
     X, Z = s * 204.0, t * 85.0
     q = .62 * X + .78 * Z
-    # Three crisp window-glint pairs over a faint broad wash: sharp, sparse glints read as clear
-    # polished glass (a broad milky band reads as frosted acrylic). The mid pair crosses the middle
-    # pane at about two-thirds height, so a close look at the pane still shows a glint.
     g = lambda c, wd: np.exp(-((q - c) / wd) ** 2)
     sheen = (.14 * g(96, 22) + .10 * g(40, 14) + .05 * t
              + .80 * g(113, 2.4) + .45 * g(104.5, 1.2)
@@ -430,16 +533,16 @@ def make_materials():
         nt = mat.node_tree
         p = _principled(mat)
         node = nt.nodes.new('ShaderNodeTexImage')
-        node.image = _image('Texture_' + OAK, np.tile(_to_srgb(col), (2, 2, 1)))
+        node.image = _image('Texture_' + OAK, _to_srgb(col))
         node.extension = 'REPEAT'
         nt.links.new(node.outputs['Color'], p.inputs['Base Color'])
-        dx = OAK_TILE_CM / 2 / 100 / n
+        dx = OAK_TILE_CM / 100 / n
         su = (np.roll(relief, -1, axis=1) - np.roll(relief, 1, axis=1)) / (2 * dx)
         sv = (np.roll(relief, -1, axis=0) - np.roll(relief, 1, axis=0)) / (2 * dx)
         nrm = np.stack([-su, -sv, np.ones_like(su)], axis=2)
         nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
         nnode = nt.nodes.new('ShaderNodeTexImage')
-        nnode.image = _image('Relief_' + OAK, np.tile(nrm * .5 + .5, (2, 2, 1)), data=True)
+        nnode.image = _image('Relief_' + OAK, nrm * .5 + .5, data=True)
         nnode.extension = 'REPEAT'
         nmap = nt.nodes.new('ShaderNodeNormalMap')
         nt.links.new(nnode.outputs['Color'], nmap.inputs['Color'])
@@ -488,18 +591,25 @@ def glass_uv(me, to_cm, L, tile, shift):
     layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
     run = L['x1g'] - L['x0g']
     for poly in me.polygons:
+        kind = L['kind_at'](_poly_x(me, poly, to_cm))
         for li in poly.loop_indices:
             x, y, z = to_cm(me.vertices[me.loops[li].vertex_index].co)
-            lo, hi = L['zgb'](x), L['zgt'](x)
+            lo, hi = L['zgb'](x, kind), L['zgt'](x, kind)
             s = min(1., max(0., (x - L['x0g']) / run))
             t = min(1., max(0., (z - lo) / (hi - lo)))
             U, V = .25 + .5 * s, .25 + .5 * t
             layer.data[li].uv = ((U - shift[0]) * tile, (V - shift[1]) * tile)
 
 
+def _poly_x(me, poly, to_cm):
+    """Mean x (cm) of a polygon: decides which panel (flight or landing) it belongs to."""
+    xs = [to_cm(me.vertices[i].co)[0] for i in poly.vertices]
+    return sum(xs) / len(xs)
+
+
 def rail_uv(me, part, L, tile):
-    """Grain along the rail (true length on the slope), folded round the section perimeter.
-    Authored before any bevel, on the extruded prism (two stations x profile)."""
+    """Grain along the rail (true length along the stair line, then the landing), folded round the
+    section perimeter; it breaks at the mitre like a real joint. Authored before any bevel."""
     layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
     prof = part['profile']
     n = len(prof)
@@ -508,26 +618,25 @@ def rail_uv(me, part, L, tile):
         a, b = prof[i], prof[(i + 1) % n]
         per.append(per[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
     k = tile / (OAK_TILE_CM / 100)
-    cosine = 1 / math.sqrt(1 + L['s'] ** 2)
-    xa = part['xa']
+    c = L['c']
+    x_ref = -L['w'] / 2
+    u_knee = (L['xku'] - x_ref) / c
     verts = part['verts']
     for fi, poly in enumerate(me.polygons):
+        tag = part['fseg'][fi]
         f = part['faces'][fi]
-        if len(f) == 4 and not (f[0] < n) == (f[2] < n) and max(f) < 2 * n and poly.loop_total == 4:
-            i = min(v % n for v in f)
-            j = max(v % n for v in f)
-            wrap = (i == 0 and j == n - 1)
+        if tag is None:
             for li in poly.loop_indices:
-                vi = me.loops[li].vertex_index
-                x = verts[vi][0]
-                pi = vi % n
-                pv = per[n] if (wrap and pi == 0) else per[pi]
-                layer.data[li].uv = ((x - xa) / cosine / 100 * k, pv / 100 * k)
-        else:
-            for li in poly.loop_indices:
-                vi = me.loops[li].vertex_index
-                _, y, z = verts[vi]
+                _, y, z = verts[me.loops[li].vertex_index]
                 layer.data[li].uv = (y / 100 * k, z / 100 * k)
+            continue
+        seg, j = tag
+        pos = {f[0]: j, f[1]: j + 1, f[2]: j + 1, f[3]: j}
+        for li in poly.loop_indices:
+            vi = me.loops[li].vertex_index
+            x = verts[vi][0]
+            u = (x - x_ref) / c if seg == 0 else u_knee + (x - L['xku'])
+            layer.data[li].uv = (u / 100 * k, per[pos[vi]] / 100 * k)
 
 
 # ------------------------------------------------------------------ build
@@ -585,7 +694,7 @@ def build(n, b):
             glass_uv(me, to_cm, L, export_tile(bpy.data.materials[GLASS]), export_offset(ob.name))
         elif part['kind'] == 'rail':
             rail_uv(me, part, L, export_tile(bpy.data.materials[OAK]))
-        _bevel_and_shade(ob, part['bevel'], scale)
+        _bevel_and_shade(ob, part['bevel'], scale, part.get('shade', 35.0))
     # Final per-axis fit onto the contract box (bevels trim the extreme corners by < 0.1 mm).
     box_lo, box_hi = (-w / 2, -d / 2, 0.0), (w / 2, d / 2, h)
     lo, hi = [math.inf] * 3, [-math.inf] * 3

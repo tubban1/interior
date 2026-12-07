@@ -7,13 +7,15 @@ box in front of a box body, with seven rib boxes pushed into the back) with a ti
 pressed, glazed wall tile is:
 
 * Tile body: ONE closed solid, finish_thickness_cm thick (the contract's 单砖厚度), with
-  - slightly rounded plan corners (3 mm radius on the outline),
-  - a soft cushion edge round the face: an elliptical round 2.0 mm across the face and 0.8 mm
-    deep, so the face rolls over into the edge instead of meeting it at a hard 90 degree arris,
+  - slightly rounded plan corners (4.5 mm radius on the outline),
+  - a soft cushion edge round the face: an elliptical round 3.5 mm across the face and 2.0 mm
+    deep, so the face rolls over into the edge instead of meeting it at a hard 90 degree arris
+    and the glossy roll catches a thin highlight line, as on a real soft-edge wall tile,
   - straight unglazed sides and a 0.35 mm eased back arris.
   The glaze is a surface finish of that same solid, not a separate slab: the face and the whole
-  cushion carry the glaze material, and the glaze runs 0.1 mm further down the edge, so on the
-  side the glaze reads as a thin (about 0.9 mm) skin over the biscuit body.  Nothing sits in front
+  cushion carry the glaze material, and the glaze rolls 0.45 mm further down the edge, so on the
+  side a crisp glaze/biscuit break shows a white rolled-over glaze (about 2.5 mm) over the buff
+  biscuit body.  Nothing sits in front
   of the face and there are no internal faces anywhere in the body.
 * Rear key ribs: seven parallel ribs (1.2 cm wide at the root, sides drafted about 30 degrees as
   on a pressed tile back, 0.25 mm chamfered top arrises) running vertically, stopping 9 mm short
@@ -31,13 +33,14 @@ lit face itself, and nothing behind the face faces the camera except rib flanks.
 
 Materials (each one 1024 px export tile covering 25 cm, about 41 px per cm, single roughness):
 * ivory_glaze (contract slot 砖面, proposed default ivory_glaze): a glossy warm ivory glaze,
-  roughness .14, with faint glaze-thickness clouding (1-6 cm, about 1.5 % in tone, slightly warmer
+  roughness .12, with faint glaze-thickness clouding (1-6 cm, about 2.4 % in tone, slightly warmer
   where thicker), a fine grain, sparse small iron specks with a soft halo (a natural fired-glaze
-  detail), and a fine orange-peel relief in the normal map that breaks up reflections the way a
-  real glaze does.
+  detail), and a fine orange-peel relief in the normal map, stronger where the glaze is thin, that
+  breaks up reflections the way a real glaze does.
 * fired_buff_biscuit: the unglazed body on the edges and the back, a warm buff fired clay (not a
-  saturated terracotta), roughness .86, with tonal mottle, fine grain and dense small dark and light
-  grog specks, plus a granular relief in the normal map.
+  saturated terracotta), roughness .86, with tonal mottle (about 6 %), fine and coarse grain, dense 0.4 -
+  1.2 mm dark and light grog specks and a few larger iron specks, plus a granular relief in the
+  normal map.
 Both are generated here as a 512 px block periodic over 12.5 cm and laid 2 x 2 into the 1024 px
 tile, so the exporter's half-tile offset-and-crossfade (make_seamless) maps the image onto itself
 and blurs or doubles nothing; the exporter box-projects them with a per-part offset.  Nothing is
@@ -56,11 +59,11 @@ import json
 import math
 from pathlib import Path
 
-RC = 0.30             # plan corner radius of the outline (must exceed CUSH_W)
-CUSH_W = 0.20         # cushion width on the face
-CUSH_D = 0.08         # cushion depth
-CUSH_SEG = 5
-GLAZE_RUN = 0.010     # glaze runs this far down the edge below the cushion
+RC = 0.45             # plan corner radius of the outline (must exceed CUSH_W, stay below RIB_END)
+CUSH_W = 0.35         # cushion width on the face
+CUSH_D = 0.20         # cushion depth
+CUSH_SEG = 8
+GLAZE_RUN = 0.045     # glaze rolls this far down the edge below the cushion
 BACK_E = 0.035        # eased back arris
 BACK_SEG = 2
 ARC_SEG = 6           # segments per plan corner
@@ -71,9 +74,9 @@ RIB_END = 0.9         # rib ends to the top and bottom edges
 
 GLAZE = 'ivory_glaze'
 GLAZE_SRGB = 'e9e2d1'
-GLAZE_ROUGH = .14
+GLAZE_ROUGH = .12
 BODY = 'fired_buff_biscuit'
-BODY_SRGB = 'c2a284'
+BODY_SRGB = 'b8936f'
 BODY_ROUGH = .86
 SPECK_SRGB = '6f4e35'
 TEX_PX = 1024
@@ -325,14 +328,18 @@ def glaze_tile(n=HALF_PX):
     cloud = _band(rng, n, 1.0, 6.0, .8)
     fine = _band(rng, n, .05, .3, 0.0)
     warm = _band(rng, n, 1.5, 8.0, .5)
-    shade = 1 + .016 * cloud + .0035 * fine
+    shade = 1 + .024 * cloud + .005 * fine
     tint = np.array(_lin(GLAZE_SRGB))
-    col = tint[None, None, :] * shade[:, :, None] * (1 + .008 * warm[:, :, None] * np.array([1.0, .2, -1.2])[None, None, :])
-    core, halo = _specks(rng, n, 12, .012, .040, halo=3.0)
-    a = np.clip(.60 * core + .10 * halo, 0, .72)[:, :, None]
+    col = tint[None, None, :] * shade[:, :, None] * (1 + .011 * warm[:, :, None] * np.array([1.0, .2, -1.2])[None, None, :])
+    core, halo = _specks(rng, n, 20, .015, .050, halo=3.0)
+    a = np.clip(.62 * core + .10 * halo, 0, .75)[:, :, None]
     col = col * (1 - a) + np.array(_lin(SPECK_SRGB))[None, None, :] * a
+    # Orange-peel relief whose strength follows the glaze-thickness clouding: thin glaze keeps more
+    # of the pressed body's texture, thick glaze flows out smoother (a faint gloss variation, since
+    # the exporter allows one roughness value per material).
     peel = _band(rng, n, .10, .45, .3)
-    relief = _slope_scaled(peel, .022)
+    gate = 1 + .45 * np.tanh(-.8 * cloud)
+    relief = _slope_scaled(peel * gate, .024)
     return np.clip(col, 0, 1), relief
 
 
@@ -342,17 +349,22 @@ def body_tile(n=HALF_PX):
     rng = np.random.default_rng(4072)
     mottle = _band(rng, n, 1.0, 5.0, .6)
     grain = _band(rng, n, .03, .12, 0.0)
+    coarse = _band(rng, n, .15, .50, 0.0)
     warm = _band(rng, n, 1.0, 6.0, .4)
-    shade = 1 + .025 * mottle + .030 * grain
+    shade = 1 + .060 * mottle + .040 * grain + .025 * coarse
     tint = np.array(_lin(BODY_SRGB))
-    col = tint[None, None, :] * shade[:, :, None] * (1 + .015 * warm[:, :, None] * np.array([1.0, 0.0, -1.0])[None, None, :])
-    dark, _ = _specks(rng, n, 600, .006, .022)
-    light, _ = _specks(rng, n, 360, .006, .018)
-    a = np.clip(.45 * dark, 0, .5)[:, :, None]
+    col = tint[None, None, :] * shade[:, :, None] * (1 + .022 * warm[:, :, None] * np.array([1.0, 0.0, -1.0])[None, None, :])
+    # Fired-clay grog: dense small dark and light grains (0.4 - 1.2 mm) and a few larger iron specks.
+    dark, _ = _specks(rng, n, 420, .022, .060)
+    light, _ = _specks(rng, n, 260, .018, .045)
+    iron, _ = _specks(rng, n, 40, .050, .090)
+    a = np.clip(.62 * dark, 0, .65)[:, :, None]
     col = col * (1 - a) + np.array(_lin('6e5240'))[None, None, :] * a
-    b = np.clip(.40 * light, 0, .45)[:, :, None]
+    b = np.clip(.45 * light, 0, .5)[:, :, None]
     col = col * (1 - b) + np.array(_lin('eadfcb'))[None, None, :] * b
-    rough = _band(rng, n, .02, .10, 0.0) - .8 * dark + .4 * light
+    c = np.clip(.70 * iron, 0, .75)[:, :, None]
+    col = col * (1 - c) + np.array(_lin('5a3a26'))[None, None, :] * c
+    rough = _band(rng, n, .02, .10, 0.0) - .8 * dark + .4 * light - .6 * iron
     relief = _slope_scaled(rough, .09)
     return np.clip(col, 0, 1), relief
 

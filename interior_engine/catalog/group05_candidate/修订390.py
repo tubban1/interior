@@ -1,26 +1,29 @@
-"""顶角石膏线（空心背）：冠顶直角挂边 + 凹槽压珠 + 反曲线主面 + 退台凹弧收口；背面墙、顶两处贴合面成直角。
+"""顶角石膏线（空心背）：冠顶直角挂边 + 凹槽压珠 + 反曲线主面 + 直角腰线 + 馒头线/凹弧床线 + 方脚；背面墙、顶两处贴合面成直角。
 
 A sprung, hollow-backed crown cornice as cast in plaster / PU, 220 x 8 x 10 cm by default: a 220 cm
 run along the wall-ceiling junction, projecting 8 cm from the wall at the ceiling and dropping 10 cm
 down the wall.  Contract frame: X along the run, front = local -Y (the room), the wall plane is
 y = +D/2 and the ceiling plane z = 0, the cornice hangs down to z = -H.
 
-Cross-section (u = distance from the wall, v = distance below the ceiling), top to bottom:
+Cross-section (u = distance from the wall, v = distance below the ceiling), top to bottom, a full
+classical crown order so the face reads as a sequence of lit bands and shadow lines rather than one
+soft cove:
   * ceiling land   a flat strip lying in the ceiling plane (v = 0) at the front;
-  * top fillet     a square vertical fillet 1 cm deep against the ceiling, with a 3.5 mm soffit
-                   under it that throws a crisp shadow line;
-  * quirked bead   a 1 cm half-round bead set 2.5 mm back from the fillet face, under a 1.6 mm
-                   quirk, so a dark groove separates it from the fillet;
-  * neck           a short soffit and a 3 mm square neck;
-  * cyma recta     the main face, a deep S-curve: a cove (concave) that turns into an ovolo
-                   (convex), about 0.95 cm off the chord either way;
-  * bed mould      a 3.5 mm fillet, a 2.5 mm soffit (second shadow line) and a 5.5 mm cove that
-                   runs into a square foot, ending in a flat underside of about 1.2 cm;
+  * crown fillet   a square vertical fillet 1 cm deep against the ceiling, with a soffit under it
+                   (first shadow line);
+  * quirked bead   a 1.2 cm half-round bead set 3 mm back from the fillet face under a 3 mm quirk,
+                   then a 4.5 mm soffit (second shadow line) and a 3 mm square neck;
+  * cyma recta     the main face, an S-curve at about 55 deg: a cove (concave, in shadow) turning
+                   into an ovolo (convex, catching the light), 20 % of its chord off the chord;
+  * waist fillet   a 1.3 cm square, front-facing fillet (corona) under the cyma and a 7 mm deep soffit
+                   (third, strongest shadow line);
+  * bed mould      a 1.3 cm quarter-round ovolo, a 2 mm soffit and a 0.9 cm cove running into a
+                   4.5 mm square foot, ending in a flat underside of 0.16 D (1.28 cm);
   * wall land      a flat strip lying in the wall plane (u = 0);
   * hollow back    a flat back face at the spring angle joining the two lands, so the cornice is a
-                   cast shell: its thinnest point (behind the deepest part of the cove) is exactly
-                   finish_thickness_cm (1.4 cm), and the wall-ceiling corner behind it is an open
-                   triangular void, as on a real hollow-backed plaster or PU crown.
+                   cast shell: its thinnest point is exactly finish_thickness_cm (1.4 cm), and the
+                   wall-ceiling corner behind it is an open triangular void, as on a real
+                   hollow-backed plaster or PU crown.
 The wall land and the ceiling land are the two back contact faces.  They are exact planes on
 y = +D/2 and z = 0, so they meet the host at a true right angle (their normals are +Y and +Z).
 Every exposed arris of the profile is rounded with a real 1 mm radius (inside corners 0.6 mm) and
@@ -32,42 +35,48 @@ with flat, ear-clipped end caps (the ends are clean square cuts that show the fu
 hollow back; a corner mitre is cut from the length on site).  The bead is run separately and glued
 on, as an applied bead on a built-up cornice: its back is bedded 0.3 mm into the flat seat left for
 it in the shell (a glue bed, with the back corners chamfered so no bead face is coplanar with a shell
-face), its round face flows tangentially into the soffit below, and the quirk above it stays open.
-Apart from that glue bed nothing interpenetrates.
+face), and the quirk above it stays open.  Apart from that glue bed nothing interpenetrates.
 
-Material: the contract slot 装饰线条 (proposed default ivory_plaster), a warm-white matte paint.
+Material: the contract slot 装饰线条 (proposed default ivory_plaster), a warm-ivory matte-eggshell
+paint over plaster: a faint cloudy tone and stipple in the colour image and a shallow orange-peel
+relief as a normal image (see paint_finish), on authored UVs that run along the length and round the
+profile, so the finish has no seams along the mouldings.
+
 Geometry is authored in final centimetres and mapped back through the contract calibration, so both
 the default fit and the calibrated fit used for edited parameters land exactly on the contract box
 [-W/2, -D/2, -H] .. [W/2, D/2, 0].  width_cm / surface_length_cm set the run length (the cornice and
-the outline share both ends), depth_cm the projection, height_cm the drop, finish_thickness_cm the
-shell thickness (it moves the hollow back and so the land widths); fillets, beads and bevels keep
-their real size.
+the outline share both ends), depth_cm the projection, height_cm the drop (the cyma takes up the
+change), finish_thickness_cm the shell thickness (it moves the hollow back and so the land widths);
+fillets, beads and bevels keep their real size.
 """
 import json
 import math
 from pathlib import Path
 
 # ---------------------------------------------------------------------------- profile constants (cm)
-TOP_FILLET = 1.00        # square fillet against the ceiling
-BEAD_SET = 0.25          # bead face set back behind the fillet face
-BEAD_R = 0.50            # applied half-round bead
-QUIRK = 0.16             # open quirk between the fillet soffit and the bead
-BEAD_SOFFIT = 0.25       # short soffit under the bead
+TOP_FILLET = 1.00        # square crown fillet against the ceiling
+BEAD_SET = 0.30          # bead face set back behind the fillet face
+BEAD_R = 0.60            # applied half-round bead
+QUIRK = 0.30             # open quirk between the fillet soffit and the bead
+BEAD_SOFFIT = 0.45       # soffit under the bead (second shadow line)
 NECK = 0.30              # square neck above the cyma
-OGEE_SHARE = 0.12        # cyma amplitude as a share of its chord
+OGEE_SHARE = 0.20        # cyma amplitude as a share of its chord
 OGEE_STEPS = 48
-BOTTOM_REACH = 0.25      # where the cyma ends, as a share of the projection D
-LOW_FILLET = 0.35        # fillet under the cyma
-LOW_SOFFIT = 0.25        # soffit under that fillet
-COVE_R = 0.55            # cove of the bed mould
+OGEE_LEAD = 0.035         # first cyma sample, as a share of the chord
+MID_FILLET = 1.30        # square fillet under the cyma (front-facing band)
+MID_SOFFIT = 0.70        # deep soffit under that fillet (third shadow line)
+OVOLO_R = 1.30           # quarter-round ovolo of the bed mould
+LOW_SOFFIT = 0.20        # short soffit between ovolo and cove
+COVE_R = 0.90            # cove of the bed mould
 FOOT = 0.45              # square foot down to the underside
+UNDERSIDE = 0.16         # flat underside, as a share of the projection D
 BEAD_BED = 0.03          # applied bead bedded 0.3 mm into its seat (no coincident faces)
 BEAD_BACK_CUT = 0.15     # bevelled back corners of the bead (buried in the seat)
 ROUND_CONVEX = 0.10      # arris radius
 ROUND_CONCAVE = 0.06     # inside-corner radius
 END_CHAMFER = 0.06       # saw-cut ends
 SHARP_DEG = 30.0         # longitudinal edges sharper than this stay sharp
-MIN_LAND = 1.0           # lands never narrower than this
+MIN_LAND = 0.7           # lands never narrower than this
 
 
 # ---------------------------------------------------------------------------- 2D helpers
@@ -191,10 +200,16 @@ def section(D, H, t):
     T = (cb, vt)                           # seat (covered by the bead) from here ...
     Bb = (cb, vb)                          # ... to here
     S0 = (cb - BEAD_SOFFIT, vb)
-    S = (S0[0], vb + NECK)
-    ue = BOTTOM_REACH * D
-    ve = H - FOOT - COVE_R - LOW_FILLET
-    E = (ue, ve)
+    S = (S0[0], vb + NECK)                 # cyma starts under the neck
+    # Bed mould, worked up from the underside: foot, cove, soffit, ovolo, soffit, fillet.
+    C1 = (UNDERSIDE * D, H - FOOT)         # cove meets the foot (tangent)
+    cc = (C1[0] + COVE_R, C1[1])           # cove centre
+    C0 = (cc[0], C1[1] - COVE_R)           # cove meets the low soffit (tangent)
+    O1 = (C0[0] + LOW_SOFFIT, C0[1])       # ovolo meets the low soffit (tangent)
+    oc = (O1[0], O1[1] - OVOLO_R)          # ovolo centre
+    O0 = (oc[0] + OVOLO_R, oc[1])          # ovolo meets the mid soffit (tangent, vertical)
+    F1 = (O0[0] + MID_SOFFIT, O0[1])       # mid fillet foot
+    E = (F1[0], F1[1] - MID_FILLET)        # cyma ends on top of the mid fillet
     chord = _sub(E, S)
     L = math.hypot(*chord)
     n_out = (chord[1] / L, -chord[0] / L)  # normal toward the room (+u, +v)
@@ -202,20 +217,19 @@ def section(D, H, t):
         n_out = (-n_out[0], -n_out[1])
     A = OGEE_SHARE * L
     ogee = []
-    for k in range(1, OGEE_STEPS):
-        s = k / OGEE_STEPS
+    # The first sample sits OGEE_LEAD along the chord, so the 1 mm arris round at S has room (an
+    # ogee sample closer than that would shrink the round below the 0.6 mm end chamfer).
+    for k in range(OGEE_STEPS - 1):
+        s = OGEE_LEAD + (1 - OGEE_LEAD) * k / (OGEE_STEPS - 1)
         off = -A * math.sin(2 * math.pi * s)          # cove (into the shell) above, ovolo below
         ogee.append((S[0] + chord[0] * s + n_out[0] * off, S[1] + chord[1] * s + n_out[1] * off))
-    B1 = (ue, ve + LOW_FILLET)
-    C0 = (ue - LOW_SOFFIT, ve + LOW_FILLET)           # cove starts (tangent to the soffit)
-    cc = (C0[0], C0[1] + COVE_R)
-    cove = arc(cc, COVE_R, -math.pi / 2, -math.pi, 8)[1:-1]
-    C1 = (cc[0] - COVE_R, cc[1])                      # cove ends (tangent to the foot)
+    ovolo = arc(oc, OVOLO_R, 0.0, math.pi / 2, 10)[1:-1]          # convex, front -> down
+    cove = arc(cc, COVE_R, -math.pi / 2, -math.pi, 8)[1:-1]        # concave, down -> front
     B4 = (C1[0], H)
     B5 = (0.0, H)
     # Hollow back: a flat at the spring angle (parallel to the cyma chord), placed so the thinnest
     # point of the shell is exactly t.
-    front = [A0, A1, Q, T, Bb, S0, S] + ogee + [E, B1, C0] + cove + [C1, B4]
+    front = [A0, A1, Q, T, Bb, S0, S] + ogee + [E, F1, O0] + ovolo + [O1, C0] + cove + [C1, B4]
     reach = min(p[0] * n_out[0] + p[1] * n_out[1] for p in front)
     back = reach - t
     uc = min(back / n_out[0], D - MIN_LAND)          # back flat meets the ceiling plane
@@ -232,7 +246,10 @@ def section(D, H, t):
     put(S0, ROUND_CONCAVE); put(S, ROUND_CONVEX)
     for p in ogee:
         put(p, 0.0)
-    put(E, ROUND_CONCAVE); put(B1, ROUND_CONVEX); put(C0, 0.0)
+    put(E, ROUND_CONCAVE); put(F1, ROUND_CONVEX); put(O0, ROUND_CONCAVE)
+    for p in ovolo:
+        put(p, 0.0)
+    put(O1, 0.0); put(C0, 0.0)
     for p in cove:
         put(p, 0.0)
     put(C1, 0.0); put(B4, ROUND_CONVEX); put(B5, ROUND_CONVEX)
@@ -248,7 +265,8 @@ def section(D, H, t):
     bl = math.hypot(bx, by)
     gap = min(abs(_cross((bx / bl, by / bl), _sub(p, BW))) for p in front)
     info = dict(uc=uc, vw=vw, ceiling_land=D - uc, wall_land=H - vw, amplitude=A, chord=L,
-                min_thickness=gap, underside=C1[0])
+                chord_deg=math.degrees(math.atan2(chord[1], -chord[0])), min_thickness=gap,
+                underside=C1[0], cyma=(S, E))
     return shell, bead, info
 
 
@@ -301,8 +319,31 @@ def thickness_of(params, layout):
     return float(t)
 
 
+def profile_uv(outline, faces, verts):
+    """Per-corner UVs in metres for an extrude() prism: U runs along the length (X), V is the
+    arc length round the profile, so paint texture flows unbroken over every moulding (no
+    box-projection seams along the curves).  The V seam sits on outline vertex 0, which parts()
+    puts on a hidden back face.  End caps take their own (Y, Z)."""
+    n = len(outline)
+    acc = [0.0]
+    for i in range(1, n + 1):
+        acc.append(acc[-1] + math.dist(outline[i - 1], outline[i % n]))
+    out = []
+    for f in faces:
+        if len(f) == 3:
+            out.append([(verts[k][1] / 100, verts[k][2] / 100) for k in f])
+            continue
+        ks = [k % n for k in f]
+        lo = min(ks)
+        wrap = max(ks) - lo > 1                         # the quad that closes the loop
+        out.append([(verts[k][0] / 100, (acc[n] if wrap and k % n == lo else acc[k % n]) / 100)
+                    for k in f])
+    return out
+
+
 def parts(w, d, h, t):
-    """[(name, verts cm in the contract frame, faces, flat faces, sharp edges)], section info."""
+    """[(name, verts cm in the contract frame, faces, flat faces, sharp edges, corner UVs m)],
+    section info."""
     t = max(.6, min(t, .3 * min(d, h)))
     shell, bead, info = section(d, h, t)
     out = []
@@ -310,9 +351,83 @@ def parts(w, d, h, t):
         yz = [(d / 2 - u, -v) for u, v in outline]       # 180 deg turn of (u, v): stays CCW
         if _area(yz) < 0:
             yz.reverse()
+        # Start the loop on the hidden back (wall land top / bead back), where the UV seam is.
+        k0 = max(range(len(yz)), key=lambda i: (round(yz[i][0], 6), yz[i][1]))
+        yz = yz[k0:] + yz[:k0]
         verts, faces, flat, sharp = extrude(yz, -w / 2, w / 2, END_CHAMFER)
-        out.append((name, verts, faces, flat, sharp))
+        out.append((name, verts, faces, flat, sharp, profile_uv(yz, faces, verts)))
     return out, info
+
+
+# ---------------------------------------------------------------------------- paint finish
+PAINT_SRGB = 'eae6d6'    # warm ivory (PALETTE ivory)
+PAINT_ROUGH = .60        # matte-eggshell paint over plaster
+HALF = 512               # texels per half export tile (the image is 2 x 2 periods, 1024 px)
+
+
+def _noise(rng, cu, cv, n=HALF):
+    """Periodic smooth noise (n x n, unit std); cu / cv = correlation lengths in texels along
+    U (the run) and V (round the profile)."""
+    import numpy as np
+    k = np.fft.fftfreq(n)
+    filt = np.exp(-.5 * ((2 * math.pi * k[None, :] * cu) ** 2 + (2 * math.pi * k[:, None] * cv) ** 2))
+    f = np.fft.ifft2(np.fft.fft2(rng.standard_normal((n, n))) * filt).real
+    return (f - f.mean()) / (f.std() + 1e-9)
+
+
+def _image(name, rgb, data):
+    import bpy
+    import numpy as np
+    old = bpy.data.images.get(name)
+    if old:
+        bpy.data.images.remove(old)
+    s = 2 * rgb.shape[0]
+    tex = np.ones((s, s, 4), np.float32)
+    tex[:, :, :3] = np.tile(np.clip(rgb, 0, 1), (2, 2, 1))
+    img = bpy.data.images.new(name, width=s, height=s, alpha=False, is_data=data)
+    if data:
+        img.colorspace_settings.name = 'Non-Color'
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
+    return img
+
+
+def paint_finish(mat):
+    """Painted plaster instead of a flat colour: a faint cloudy tone (+-1 %), a fine stipple in the
+    colour and a shallow orange-peel relief with a few soft lengthwise drag marks from the running
+    template, as a tangent normal image.  At the exporter's 0.25 m tile the 1024 px image gives
+    about 41 texels per cm, so the stipple is still crisp in the 45 cm shot."""
+    import numpy as np
+    if mat is None:
+        return
+    mat.use_nodes = True
+    if any(nd.type == 'TEX_IMAGE' for nd in mat.node_tree.nodes):
+        return                                    # already finished (second part, same paint)
+    nt = mat.node_tree
+    p = next(nd for nd in nt.nodes if nd.type == 'BSDF_PRINCIPLED')
+    rng = np.random.default_rng(390)
+    tone = _noise(rng, 70, 70)                    # ~17 mm clouds
+    stipple = _noise(rng, 1.2, 1.2)
+    shade = 1 + .010 * tone + .006 * _noise(rng, 6, 6) + .005 * stipple
+    tint = np.array([int(PAINT_SRGB[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
+    col = nt.nodes.new('ShaderNodeTexImage')
+    col.image = _image('Texture_int_b_390_plaster', tint[None, None, :] * shade[:, :, None], False)
+    col.extension = 'REPEAT'
+    nt.links.new(col.outputs['Color'], p.inputs['Base Color'])
+    height = _noise(rng, 2.2, 2.2) + .35 * _noise(rng, 9, 9) + .45 * _noise(rng, 60, 1.4)
+    su = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * .5
+    sv = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * .5
+    k = .045 / max(float(np.sqrt((su * su + sv * sv).mean())), 1e-9)   # rms slope 0.045
+    nrm = np.stack([-su * k, -sv * k, np.ones_like(su)], axis=2)
+    nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    rel = nt.nodes.new('ShaderNodeTexImage')
+    rel.image = _image('Relief_int_b_390_plaster', nrm * .5 + .5, True)
+    rel.extension = 'REPEAT'
+    nm = nt.nodes.new('ShaderNodeNormalMap')
+    nt.links.new(rel.outputs['Color'], nm.inputs['Color'])
+    nt.links.new(nm.outputs['Normal'], p.inputs['Normal'])
+    p.inputs['Roughness'].default_value = PAINT_ROUGH
+    p.inputs['Metallic'].default_value = 0.0
 
 
 # ---------------------------------------------------------------------------- build
@@ -329,11 +444,16 @@ def build(n, b):
     to_m = lambda q: tuple((c / 100 - shift[k]) / scale[k] for k, c in enumerate(q))
     paint = b.layout['material']['proposed_default']
     built, _ = parts(w, d, h, t)
-    for name, verts, faces, flat, sharp in built:
+    for name, verts, faces, flat, sharp, uvs in built:
         ob = b.create(name, [to_m(v) for v in verts], faces, paint, True, recalc=False)
         me = ob.data
         for poly in me.polygons:
             poly.use_smooth = poly.index not in flat
         attr = me.attributes.get('sharp_edge') or me.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
         attr.data.foreach_set('value', [frozenset((ed.vertices[0], ed.vertices[1])) in sharp for ed in me.edges])
+        # Authored metre UVs (the exporter scales them by its material tile and adds the per-part
+        # offset), so the paint relief runs along the length and round the profile.
+        layer = me.uv_layers.new(name='authored_m')
+        layer.data.foreach_set('uv', [c for corners in uvs for uv in corners for c in uv])
         me.update()
+        paint_finish(me.materials[0] if me.materials else None)
