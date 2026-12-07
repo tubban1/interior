@@ -1,0 +1,35 @@
+## 唯一现行执行约束 V3（不提供旧版兼容模式）
+
+这个 ZIP 是唯一现行任务定义。不同版本的旧任务书、参数表、审核模板、旧版本任务索引均已从包内删除；建模 Agent 只使用本包的模型描述和当前 Interior Registry。禁止回退到旧的仅产出 GLB 或旧版目录式审核流程。
+
+### 阶段 0：先接收发布目标，不能先做几何
+
+新商业 Family 必须先在生产库通过合法类别审批与身份注册；所有目标 Form 必须先在当前 Registry 中真实注册，不能把 JSON 中的 Form 提案或旧 Form 的认可视为当前 Form 已准许。参数合同必须有真实合法的类型、单位、具体默认值、上下限/枚举、材料与部件对应关系、功能/人体工学使用尺寸、与挂载面的相对锚点、真实 bbox 及 clearance。JSON 中的 null 是尚待履行的生产前置项，并非最终参数值。所有参数必须可通过 MCP 更改，并作用于 GLB 几何、材质或正确运动部件。
+
+提交与当前 Family/Form 绑定的 item.json、parameter_resolution.json、form_preflight_approval.json，先运行本包的 tools/validate_model_submission.py --phase preflight。只要 BLOCKED（非零退出码）就停止建模，先解决每项错误；不得先构建再宣称已签收。属于安全、儿童、医疗等高风险类需要适用场景、物理用途边界及风险证据，不得根据美观或 GLB 闭合宣称获得安全认证。
+
+### 阶段 1：原生 Blender 建模
+
+使用现有 Interior 参数化 Blender 5.2.3 LTS、后台单线程、共享 Blender 锁及独立工作树，禁止引入 Sand3D、未经授权的外部模型与版权材料。实际制作结构件而非盒子占位，所有部件需有稳定命名、合理厚度、法线、支撑、连接、开合机构和外观细节；贴图完全嵌入 GLB，PBR/UV 导出与 Blender 视觉一致。总单个 item.glb 自包含 glTF 2.0；文件体积一般不超过 25 MiB，三角面参考小件 15k、常规家具 40k、复杂商用 100k，超限仅凭实测设备性能和正式例外批准通过。
+
+### 阶段 2：真实机器与参数证据
+
+每个 Form 必须测试默认、最小/最大、至少四个中间值、两项联动、参数非法输入、四朝向及同种子确定性，尺寸参数必须真实影响 Mesh BBox，尺寸误差通常不能超过 max(1 cm,2%)。重导入 Blender 后检查 UV/PBR、法线、曲面/软包、面数、安装与宿主距离、所有材料槽。必须提供等距、正、后、侧、俯视与材质近景，以及真实 parameter_effect_tests.json、inspection.json、import_check.json。运行 handoff 门禁；HANDOFF_OK_NOT_PUBLISHED 只允许进入独立视觉审查。
+
+### 阶段 3：独立审查与优化
+
+生产 Agent 不得签署自己的视觉审核。四项 proportions/material_fidelity/style_fit/visible_geometry 各 >=4/5，置信度 >=0.85 且没有未修复严重问题。绑定真实 GLB 的 SHA 和截图 SHA。退回按结构、尺寸、UV、材质、安装、性能分类，必须修复源生成器和参数合同，以固定相机对照修复前后；两次无效则升级独立复审。
+
+### 阶段 4：发布与线上证据
+
+生产发布要求 geometry/visual/rights/studio/devices/staging/rollback 七项均有真实签名与证据。对象存储采用不可变按 SHA 命名的 GLB；远端 HTTPS GET 原字节 SHA 必须与本地一致；真实桌面+移动 Studio/Viewer 浏览器测试；真实 MCP 发现、add/refine/get_scene 参数编辑及负面输入测试；运行 production_release_guard 并部署 Manifest，再验证远端回读/可回滚。仅在全流程通过后把任务标为 Published。不得把只交 GLB、口头报告、截图或 PR 合并说成已上线。
+
+### 每件最终出厂件（缺一不结项）
+
+item.glb、item.json、parameter_form.json、material_slots.json、preview.png、qa/*.png、build.json、inspection.json、import_check.json、parameter_effect_tests.json、visual_review.json、rights_evidence.json、studio_desktop.png、studio_mobile.png、release_receipt.json、remote_sha_get.json、live_mcp_smoke.json、rollback_receipt.json、manifest_entry.json。所有记录与确切 SHA、Family/Form、独立审核人与生产版本关联。源码不进入 GLB，但必须可复现和版本化。
+
+### 不可规避门禁（状态机）
+
+AWAITING_FORM_PREFLIGHT -> PREFLIGHT_OK -> CANDIDATE_GLB -> HANDOFF_OK_NOT_PUBLISHED -> INDEPENDENT_VISUAL_READY -> RELEASE_GATES_7_OF_7 -> PUBLISHED。
+
+任一阶段证据缺失则 BLOCKED，禁止跳过状态或依赖先前版本的通过结果。工具可进行结构与文件预检，但不能代替真实材质视觉判定、物理设备认证和线上发布审查。
