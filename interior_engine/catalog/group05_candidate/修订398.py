@@ -451,38 +451,88 @@ def export_frame(material, name):
 
 
 def authored(ob, verts_cm, uv_of):
-    """Write AUTHORED_UV (export-tile metres) from uv_of(point_cm, normal_axis) -> final tile coords.
-    The glTF step maps it back as authored / tile + island offset, so the final coordinates are exact."""
+    """Write AUTHORED_UV (export-tile metres) on every loop of the FINAL mesh (bevel already applied).
+
+    uv_of(point_cm, normal_axis, polygon) -> (u, v, final) gives either final tile coordinates
+    (final=True; the glTF step maps authored / tile + island offset back onto them exactly) or plain
+    metres (final=False, used for flat-colour faces). Every loop is written from its own vertex
+    position, so nothing here depends on how the bevel interpolated face data."""
     mesh = ob.data
     tile, (ou, ov) = export_frame(mesh.materials[0] if mesh.materials else None, ob.name)
     layer = mesh.uv_layers.get(AUTHORED_UV) or mesh.uv_layers.new(name=AUTHORED_UV)
     for poly in mesh.polygons:
         axis = max(range(3), key=lambda k: abs(poly.normal[k]))
         for li in poly.loop_indices:
-            uu, vv = uv_of(verts_cm[mesh.loops[li].vertex_index], axis)
-            layer.data[li].uv = ((uu - ou) * tile, (vv - ov) * tile)
+            uu, vv, final = uv_of(verts_cm[mesh.loops[li].vertex_index], axis, poly)
+            layer.data[li].uv = ((uu - ou) * tile, (vv - ov) * tile) if final else (uu, vv)
 
 
 def board_uv(long_axis, shift):
     """Grain along the board's long axis on every face; isotropic WOOD_TILE_M tile, own offset."""
-    def uv_of(p, axis):
+    def uv_of(p, axis, poly=None):
         others = [k for k in range(3) if k != long_axis]
         if axis != long_axis:
             a, c = long_axis, next(k for k in others if k != axis)
         else:
             a, c = others[0], others[1]
-        return p[a] / 100 / WOOD_TILE_M + shift[0], p[c] / 100 / WOOD_TILE_M + shift[1]
+        return p[a] / 100 / WOOD_TILE_M + shift[0], p[c] / 100 / WOOD_TILE_M + shift[1], True
     return uv_of
 
 
 def pane_uv(lo, hi):
-    """The pane once across the central half of its tile (see sheen_image)."""
-    def uv_of(p, axis):
-        return (.25 + .5 * (p[0] - lo[0]) / (hi[0] - lo[0]), .25 + .5 * (p[1] - lo[1]) / (hi[1] - lo[1]))
+    """Glass faces (top and bottom): the pane once across the central half of its tile (see
+    sheen_image). Edge faces (sawn edges, arrises, corner facets; flat green colour): a plain metre
+    projection onto the two axes the face does not look along, so no edge face has a zero-area UV
+    triangle and its tangent frame is well defined."""
+    def uv_of(p, axis, poly):
+        if poly.material_index == 0:
+            return (.25 + .5 * (p[0] - lo[0]) / (hi[0] - lo[0]), .25 + .5 * (p[1] - lo[1]) / (hi[1] - lo[1]), True)
+        a, c = [k for k in range(3) if k != axis]
+        return p[a] / 100, p[c] / 100, False
     return uv_of
 
 
 # ---------------------------------------------------------------- build
+def freeze(held, scale, shift):
+    """Apply the bevel of the boards and panes here, then write their face data from the final mesh.
+
+    Byte-reproducibility: the bevel modifier interpolates face data (UVs, material index) of its new
+    faces from a representative face that it does not always pick the same way, so the same source
+    could export a pane corner UV as 0.75 or 0.74999994 (and with it a different tangent on the
+    zero-area sawn-edge UV faces). Here every face that carries data the exporter keeps is written
+    from final positions only: material index from the face normal, AUTHORED_UV from the vertex
+    position (non-degenerate on every face). The other parts take box-projected UVs from positions
+    in the exporter, and their bevel positions and normals do not depend on that choice."""
+    import bpy
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    meshes = [bpy.data.meshes.new_from_object(ob.evaluated_get(graph), depsgraph=graph,
+                                              preserve_all_data_layers=True) for ob, *_ in held]
+    for (ob, name, mat, verts), mesh in zip(held, meshes):
+        old = ob.data
+        ob.modifiers.clear()
+        ob.data = mesh
+        bpy.data.meshes.remove(old)
+        mesh.name = name
+        mesh.materials.clear()
+        mesh.materials.append(bpy.data.materials[mat])
+        cm = [tuple((v.co[k] * scale[k] + shift[k]) * 100 for k in range(3)) for v in mesh.vertices]
+        if mat == WOOD:
+            authored(ob, cm, board_uv(1 if '.long.' in name else 0, WOOD_UV_SHIFT.get(name, (0, 0))))
+            continue
+        # Panes: the two broad faces are glass, everything round the edge takes the green edge finish.
+        mesh.materials.append(bpy.data.materials[GLASS_EDGE])
+        for poly in mesh.polygons:
+            poly.material_index = 0 if abs(poly.normal.z) > .9 else 1
+        if mat == GLASS:
+            xs = [v[0] for v in verts]
+            ys = [v[1] for v in verts]
+            authored(ob, cm, pane_uv((min(xs), min(ys)), (max(xs), max(ys))))
+        elif mesh.uv_layers.get(AUTHORED_UV) is not None:
+            mesh.uv_layers.remove(mesh.uv_layers[AUTHORED_UV])
+        mesh.update()
+
+
 def build(n, b):
     import bpy
     w, d, h = [float(v) for v in b.dims]
@@ -492,21 +542,9 @@ def build(n, b):
     scale, shift = fit_of(b.dims)
     to_m = lambda q: tuple((c / 100 - shift[k]) / scale[k] for k, c in enumerate(q))
     make_materials()
+    held = []
     for name, verts, faces, mat, bevel, smooth in parts:
         ob = b.create(name, [to_m(v) for v in verts], faces, mat, smooth, recalc=True)
-        if mat == WOOD:
-            # Final coordinates in WOOD_TILE_M units: one baked image tile spans WOOD_TILE_M.
-            authored(ob, verts, board_uv(1 if '.long.' in name else 0, WOOD_UV_SHIFT.get(name, (0, 0))))
-        if mat == GLASS:
-            xs = [v[0] for v in verts]
-            ys = [v[1] for v in verts]
-            authored(ob, verts, pane_uv((min(xs), min(ys)), (max(xs), max(ys))))
-        if mat in (GLASS, GLASS_INNER):
-            # The sawn edges of each pane take the green edge finish.
-            mesh = ob.data
-            mesh.materials.append(bpy.data.materials[GLASS_EDGE])
-            for poly in mesh.polygons:
-                poly.material_index = 1 if abs(poly.normal.z) < .5 else 0
         if bevel:
             mod = ob.modifiers.new('eased_arris', 'BEVEL')
             mod.width = bevel / 100 / max(scale)
@@ -515,3 +553,6 @@ def build(n, b):
             mod.angle_limit = math.radians(30)
             mod.use_clamp_overlap = True
             mod.harden_normals = bool(smooth)
+        if mat in (WOOD, GLASS, GLASS_INNER):
+            held.append((ob, name, mat, verts))
+    freeze(held, scale, shift)

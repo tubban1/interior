@@ -428,6 +428,93 @@ def grain_uv(me, verts_cm, poly, d, h):
             layer.data[li].uv = _uv(verts_cm[vi][0] / 100 + .137, across / 100 + .061)
 
 
+def arc_at(poly, start, seg, y, z):
+    """Arc length (cm) of the point of the closed profile nearest to (y, z): the grain V of a
+    point on (or, inside a bevel, just within) the board's long surface. Ties keep the first
+    segment in profile order, so the answer is a pure function of the coordinates."""
+    n = len(poly)
+    best = None
+    for i in range(n):
+        (y0, z0), (y1, z1) = poly[i], poly[(i + 1) % n]
+        dy, dz = y1 - y0, z1 - z0
+        ll = dy * dy + dz * dz
+        t = 0.0 if ll <= 0 else max(0.0, min(1.0, ((y - y0) * dy + (z - z0) * dz) / ll))
+        dist = (y0 + t * dy - y) ** 2 + (z0 + t * dz - z) ** 2
+        if best is None or dist < best[0] - 1e-12:
+            best = (dist, start[i] + t * seg[i])
+    total = sum(seg)
+    return 0.0 if best[1] >= total - 1e-9 else best[1]     # the seam itself is arc 0
+
+
+def regrain_frozen(me, to_cm, poly, d, h):
+    """Re-author the grain coordinates on the bevelled (frozen) board from vertex positions only.
+
+    Reproducibility: the bevel modifier interpolates and averages the corner UVs of its vertex
+    patches, and that average can come out one float bit different from build to build (two
+    builds of the same source differed in 4 TEXCOORD_0 floats, 1.19e-7, on this board). The
+    bevelled positions themselves are bit-stable, so every grain coordinate is recomputed here as
+    a pure function of its vertex position and its face's orientation; nothing interpolated by
+    the bevel is kept. The mapping is the same as before the bevel: square-cut end faces (and the
+    half of each end-arris bevel that faces the end) keep the end mapping, every other face gets
+    U along the board and V = arc length of the nearest point of the profile, i.e. the same
+    continuous wrap, now also exact across the eased arrises. Returns, as a look check, the
+    largest change from the bevel's interpolated coordinates (m) on long faces and on end faces,
+    and how many face corners moved by more than 0.1 mm."""
+    layer = me.uv_layers[AUTHORED_UV]
+    start, seg = profile_arc(poly, h)
+    total = sum(seg)
+    co = [to_cm(v.co) for v in me.vertices]
+    arc_cache = {}
+    drift = [0.0, 0.0]
+    moved = 0
+    for mp in me.polygons:
+        lis = list(mp.loop_indices)
+        vids = [me.loops[li].vertex_index for li in lis]
+        nrm = face_normal(co, vids)
+        nl = math.sqrt(_dot(nrm, nrm)) or 1.0
+        end = abs(nrm[0]) / nl > .5
+        if end:
+            uvs = [_uv(*end_coords(co[vi], nrm[0], d, h)) for vi in vids]
+        else:
+            arcs = []
+            for vi in vids:
+                if vi not in arc_cache:
+                    arc_cache[vi] = arc_at(poly, start, seg, co[vi][1], co[vi][2])
+                arcs.append(arc_cache[vi])
+            if max(arcs) - min(arcs) > total / 2:      # face straddles the hidden wrap seam
+                # Unwrap towards the side most of its corners lie on (ties: the back face's).
+                low = sum(a < total / 2 for a in arcs)
+                if 2 * low > len(arcs):
+                    arcs = [a - total if a >= total / 2 else a for a in arcs]
+                else:
+                    arcs = [a + total if a < total / 2 else a for a in arcs]
+            uvs = [_uv(co[vi][0] / 100 + .137, a / 100 + .061) for vi, a in zip(vids, arcs)]
+        for li, uv in zip(lis, uvs):
+            old = layer.data[li].uv
+            change = max(abs(old[0] - uv[0]), abs(old[1] - uv[1]))
+            drift[end] = max(drift[end], change)
+            moved += change > 1e-4
+            layer.data[li].uv = uv
+    me.update()
+    return drift[0], drift[1], moved
+
+
+def freeze(ob):
+    """Apply the object's modifiers into a plain mesh that keeps the original mesh name."""
+    import bpy
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(graph), depsgraph=graph,
+                                           preserve_all_data_layers=True)
+    old = ob.data
+    keep = old.name
+    ob.modifiers.clear()
+    ob.data = mesh
+    bpy.data.meshes.remove(old)
+    mesh.name = keep
+    return mesh
+
+
 # --------------------------------------------------------------------------- build
 def fit_of(n, dims):
     """Scale and shift (metres) the runtime applies to this item when a parameter is edited."""
@@ -476,6 +563,14 @@ def build(n, b):
             # The end faces are concave n-gons; the glTF exporter cannot compute normal-map
             # tangents on n-gons, so they leave the build as triangles (quads stay quads).
             _triangulate_ngons(ob)
+            # Freeze the bevel here and re-author the grain from the bevelled positions, so
+            # the exported coordinates are identical on every build (see regrain_frozen).
+            mesh = freeze(ob)
+            to_cm = lambda q: tuple((q[k] * scale[k] + shift[k]) * 100 for k in range(3))
+            long_mm, end_mm, moved = regrain_frozen(mesh, to_cm, profile(D, H, e)[0], D, H)
+            print(f'INT-B-400 grain re-authored after bevel: {len(mesh.vertices)} verts, '
+                  f'{len(mesh.polygons)} faces, {len(mesh.loops)} corners; max change long faces '
+                  f'{long_mm * 1000:.4f} mm, end faces {end_mm * 1000:.4f} mm; {moved} corners moved > 0.1 mm')
         else:
             mod.width = CLIP_BEVEL_CM / 100 / max(scale)
             mod.limit_method = 'ANGLE'

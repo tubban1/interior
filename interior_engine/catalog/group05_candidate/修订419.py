@@ -7,49 +7,65 @@ host path bed (pave mount), the bedding bottoms sit at z = 0 and the contract bo
 Construction, as such paths are laid:
 * Four natural cleft granite stepping stones, each set on its own small bed of fine gravel and
   grit, so every stone is an independent landing point and stone and foundation read as two
-  materials. thickness_cm is the thickness of every stone at its highest point; the bedding takes
-  the rest of the height (height_cm - thickness_cm), so both parameters keep their effect.
+  materials. thickness_cm is the thickness of the thickest stone at its highest point (the others
+  are 90.5-96.5 % of it); the bedding takes the rest of the height (height_cm - stone thickness),
+  so both parameters keep their effect.
 * Walking line: the stones (about 73-83 cm across, 44-50 cm along the path) alternate left and right
   of the centre line at a pitch of about 60 cm along the path; they overlap across the centre by
   about 40 cm, so a straight walking line lands on every stone at a normal stride, and clear gaps of
-  about 14-20 cm separate them. The width and depth parameters stretch the stone outlines a little
+  about 12-18 cm separate them (4-10 cm between the gravel aprons). The width and depth parameters stretch the stone outlines a little
   and move the stones so the outermost bedding or stone edges land exactly on the contract box;
   edge details, bedding and relief keep their real size.
 * Outlines are natural cleft flagstone shapes: an irregular 6-8 sided polygon per stone with
   rounded corners and slightly wavy edges, sampled densely, so there are no long straight facets.
 * Each stone is ONE closed solid with natural, uneven detail rather than a pad:
-  - a split-stone side: each side ring wanders in and out by up to about 3 mm along the edge,
-    differently at each height, over a small batter and a 3 mm chamfer at the foot;
-  - a small, uneven arris: a quarter round whose radius changes along the edge between about 2 and
-    4 mm, with 6-9 short worn chips up to about 8 mm (no large cushion round-over);
-  - an uneven cleft top: a slight crown, a slight tilt and gentle undulations, different on every
-    stone (about 8-12 mm from the highest point down to the lowest edge), so the edge thickness visibly varies along each stone. The
-    highest point of every stone is exactly thickness_cm above its underside;
-  - the stones are set at slightly different depths (0-4 mm) into their beds, so their tops do not
-    all lie in one plane; the bed under a deeper set stone is correspondingly thinner.
-  The top is built from rings that start 3 mm inside the arris (so smooth shading cannot spread
+  - a split-stone side: ONE continuous cleft face from the foot to the arris; it wanders in and
+    out by up to about 3 mm along the edge (a field shared over the whole height plus a part that
+    drifts smoothly from foot to arris, so there is no crease that reads as two stacked layers),
+    with a small batter that eases out to vertical where the arris starts;
+  - a small, uneven arris: a quarter round whose radius changes along the edge between about 2.5
+    and 5 mm (times a per-stone factor of 0.8-1.25), with 6-9 short worn chips up to about 1 cm;
+  - an uneven cleft top: a crown, a tilt, broad undulations (16-34 cm) and finer ripples
+    (7-12 cm, 0.5-0.9 mm), different on every stone (about 1-1.6 cm from the highest point down to the
+    lowest edge), so the edge thickness visibly varies along each stone;
+  - the stones differ in thickness (thickness_cm for the thickest, 90.5-96.5 % for the others)
+    and are set at slightly different depths (0-4 mm), so their tops do not all lie in one plane;
+    the bed under a thinner or deeper set stone is correspondingly thicker or thinner.
+  The foot sits straight on the bed (no chamfer notch, which showed as a dark seam).
+  The top is built from rings that start 3.5 mm inside the arris (so smooth shading cannot spread
   the edge rounding over the top; the wider rings are radial insets, which cannot fold over at a
   tight cleft corner) and close on a smooth crown, so there are no flat triangle-fan
   caps with interpolated normals on visible faces.
-* Each bed is ONE closed solid of fine gravel: a flat bottom on the host, a feathered slope that
-  runs out from the stone's foot to a knife edge on the host (no vertical lip), with an uneven reveal (about 0.5-2 cm
-  past the stone foot, depending on the bed height) so it reads as gravel tucked under the stone,
-  not as an even coaster. Under the stone its top dips by 0.4-0.8 mm, so stone and bed touch only
-  along the stone's foot line: no coplanar contact faces, no overlap, nothing floats.
+* Each bed is ONE closed solid of fine gravel, a setting bed rather than a pad: a flat bottom on
+  the host and a concave apron that rises from a feathered knife edge on the host to the stone
+  foot, at the SAME distance all round the stone (an even offset of the stone outline, 1.7 x the
+  bed height + 0.5 cm, 1.5-5 cm; 3.9 cm at the default 2 cm bed, about 40 deg next to the stone and
+  flattening out to the host), so there are no vertical walls and no uneven ledges. Under the
+  stone its top dips by 0.4-0.8 mm, so stone and bed touch only along the stone's foot line: no
+  coplanar contact faces, no overlap, nothing floats. Neighbouring aprons stay apart (at least
+  about 1 cm at every contract extreme).
+* Review-scene note: the factory QA renders put their floor 2 mm below the model
+  (render_reimport.py), so a thin dark line shows under any edge that rests on the floor; on the
+  host path bed the knife edge meets the ground.
 
 Finishes (generated here as periodic images with matching normal maps; nothing is downloaded):
 * Stone: a medium-grained granite in the primary_material_ref colour (gray_stone = mid grey,
   warm_stone = warm buff): crisp crystal cells of feldspar (light), quartz (grey, slightly cool),
   scattered black mica/hornblende flakes in loose clusters, occasional larger feldspar crystals,
-  thin grain boundaries, a light weathering film and faint iron-warm stains. The normal map gives
+  thin grain boundaries and a light weathering film. The normal map gives
   every crystal its own small facet tilt, recesses the dark flakes and adds a fine cleft relief.
   Three tone variants (the contract colour, a slightly darker warmer one, a slightly lighter
   cooler one, each with its own crystal pattern and roughness) are spread over the four stones, so
-  neighbouring stones differ visibly in tone (about -14 % / +10 %) as natural stones from one batch do. One period is 18 cm over
-  512 px (about 28 px/cm, a 2-5 mm crystal spans 6-14 px), laid 2 x 2 in the exporter's 1024 px
+  neighbouring stones differ visibly in tone (about -14 % / +10 %) as natural stones from one batch do. One period is 12 cm over
+  512 px (about 43 px/cm, a 2-5 mm crystal spans 9-21 px), laid 2 x 2 in the exporter's 1024 px
   tile so its half-tile cross-fade changes nothing; every stone gets its own UV rotation and offset.
-* Bedding: rounded fine gravel of 3-8 mm in a grit-and-sand matrix (grey, buff, dark and pale
-  pebbles with shaded gaps) with a pebble relief normal map; 20 cm over 512 px. The slope is mapped
+  The relief map holds only crystal-scale detail (facet tilts, recessed flakes, 3-8 mm grain);
+  everything coarser than about 1 cm is left to the geometry (crown, undulations, ripples), because
+  a centimetre-scale bump in a 12 cm periodic map shows as a regular grid of dimples. With a
+  roughness of 0.62-0.71 the top keeps a crisp crystalline relief instead of a soft, felt-like
+  matt surface.
+* Bedding: rounded fine gravel of 3-8 mm in a grit-and-sand matrix (mostly cool grey, some buff,
+  dark and pale pebbles with shaded gaps) with a pebble relief normal map; 20 cm over 512 px. The slope is mapped
   along the outline and down the slope (not projected from above), so the pebbles stay round on
   the steep part next to the stone. Side and slope mappings wrap onto a whole number of periods.
 
@@ -77,36 +93,38 @@ STONES = [
 ]
 Y_JITTER = [0.0, 1.6, -1.4, 0.0]     # cm, middle stones only
 SET_DEPTH = [0.0, 0.30, 0.15, 0.40]  # cm the stone sits lower (at a 2 cm bed; scaled for thinner beds)
+STONE_T = [1.0, 0.93, 0.965, 0.905]  # stone thickness as a fraction of thickness_cm (stone 0 = thickness_cm)
 TONE = [0, 1, 2, 0]                  # stone tone variant per stone
 N = 128                              # outline points per ring
 
 # ------------------------------------------------------------------ real-scale details (cm)
-FOOT_CHAMFER = 0.3   # chamfer at the stone foot
-BATTER = 0.35        # side inset at the foot (the cleft sides lean in slightly)
-SIDE_WANDER = 0.32   # split-face in/out wander of each side ring
-ARRIS_MIN, ARRIS_VAR = 0.20, 0.18   # arris radius range along the edge
-CHIP = 0.40          # extra arris radius in a worn chip
-ARRIS_MAX = 0.80     # cap where chips overlap
-ARRIS_STEPS = 3
-TOP_INSETS = (0.3, 1.0, 2.6)        # top rings inside the arris
-TOP_SCALES = (0.76, 0.58, 0.40, 0.23, 0.09)
-LIP = 0.0            # bedding edge height on the host (a feathered knife edge)
-BED_F = (0.86, 0.68, 0.49, 0.31, 0.14)   # slope rings as fraction of the reveal (outer -> inner)
-BED_P = 1.7          # slope profile exponent (steeper at the stone, feathered at the edge)
+BATTER = 0.18        # side inset at the foot (the cleft sides lean in slightly, no undercut notch)
+SIDE_S = (0.12, 0.36, 0.62, 0.84)   # side rings as fraction of the side height (one smooth profile)
+SIDE_WANDER = 0.30   # split-face in/out wander, correlated over the side height (no crease)
+ARRIS_MIN, ARRIS_VAR = 0.26, 0.22   # arris radius range along the edge (times a per-stone factor)
+CHIP = 0.45          # extra arris radius in a worn chip
+ARRIS_MAX = 0.95     # cap where chips overlap
+ARRIS_STEPS = 4
+TOP_INSETS = (0.35, 1.1, 2.6)       # top rings inside the arris
+TOP_SCALES = (0.84, 0.72, 0.60, 0.48, 0.37, 0.27, 0.18, 0.09)
+BED_F = (0.93, 0.84, 0.73, 0.60, 0.46, 0.32, 0.18, 0.07)   # slope rings, fraction of the apron (outer -> inner)
+BED_P = 1.8          # apron profile exponent (concave: about 40 deg at the stone, feathered to the host)
+BED_SLOPE = 1.7      # apron width per cm of bed height (+ BED_W0), clamped to BED_WMIN..BED_WMAX
+BED_W0, BED_WMIN, BED_WMAX = 0.5, 1.5, 5.0
 UNDER = 1.5          # bedding ring this far under the stone foot
 DIP = (0.04, 0.08)   # bedding top dip under the stone (ring, centre)
 
 # ------------------------------------------------------------------ finishes
 BED_NAME = 'fine_gravel_bedding'
-BED_SRGB = '5b5449'
+BED_SRGB = '5c5a55'
 BED_ROUGH = 0.92
-STONE_PERIOD = 0.18  # m per 512 px period (about 28 px/cm)
+STONE_PERIOD = 0.12  # m per 512 px period (about 43 px/cm)
 BED_PERIOD = 0.20
 HALF = 512
 # Base stone colours chosen so the stones read mid grey / warm buff under the catalogue lighting;
 # the enum keeps its grey / warm meaning. Tone variants: (name suffix, rgb factor, roughness).
 STONE_SRGB = {'gray_stone': '605f59', 'warm_stone': '7b6d55'}
-TONES = [('', (1.0, 1.0, 1.0), 0.76), ('_tone_b', (0.86, 0.845, 0.81), 0.81), ('_tone_c', (1.10, 1.11, 1.13), 0.72)]
+TONES = [('', (1.0, 1.0, 1.0), 0.66), ('_tone_b', (0.86, 0.845, 0.81), 0.71), ('_tone_c', (1.10, 1.11, 1.13), 0.62)]
 MARK = 'int_b_419_finish'
 
 
@@ -337,9 +355,10 @@ def sharp_edges(verts, faces, limit_deg=35.0):
 
 
 # ------------------------------------------------------------------ parts
-def stone_part(o, top_z, t, seed, hb_ref):
+def stone_part(o, top_z, t, seed):
     """One stepping stone about (0, 0) whose highest point is at top_z and underside at top_z - t.
-    Returns stone verts, faces, meta, the outline arc table and the foot ring (for the bed)."""
+    Returns stone verts, faces, meta, the outline arc table, the foot ring (for the bed), the
+    outline normals and the foot inset from the outline per point."""
     rng = Random(seed * 7 + 3)
     m = len(o)
     arc = _cum(o)
@@ -349,29 +368,34 @@ def stone_part(o, top_z, t, seed, hb_ref):
     ys = [p[1] for p in o]
     ax, ay = max(abs(v) for v in xs), max(abs(v) for v in ys)
 
-    # Top relief: crown, tilt and gentle undulations, different per stone.
-    crown = rng.uniform(.26, .40)
-    tilt_ang, tilt = rng.uniform(0, TAU), rng.uniform(.0035, .0065)
+    # Top relief: crown, tilt, broad undulations and finer cleft ripples, different per stone.
+    crown = rng.uniform(.45, .70)
+    tilt_ang, tilt = rng.uniform(0, TAU), rng.uniform(.004, .008)
     tgx, tgy = tilt * math.cos(tilt_ang), tilt * math.sin(tilt_ang)
     waves = []
-    for _ in range(3):
+    for lo, hi, alo, ahi in ((16.0, 34.0, .10, .20), (16.0, 34.0, .10, .20), (16.0, 34.0, .10, .20),
+                             (7.0, 12.0, .05, .09), (7.0, 12.0, .05, .09)):
         ang = rng.uniform(0, TAU)
-        lam = rng.uniform(14.0, 32.0)
-        waves.append((math.cos(ang) * TAU / lam, math.sin(ang) * TAU / lam, rng.uniform(0, TAU), rng.uniform(.09, .18)))
+        lam = rng.uniform(lo, hi)
+        waves.append((math.cos(ang) * TAU / lam, math.sin(ang) * TAU / lam, rng.uniform(0, TAU), rng.uniform(alo, ahi)))
 
     def relief(x, y):
         r2 = (x / ax) ** 2 + (y / ay) ** 2
         return (crown * (1 - r2) + tgx * x + tgy * y
                 + sum(am * math.sin(kx * x + ky * y + ph) for kx, ky, ph, am in waves))
 
-    # Split-face side wander per ring, arris radius with worn chips.
+    # Split-face side wander: one field shared by the whole side plus a part that drifts smoothly
+    # from the foot to the arris, so the side is one continuous cleft face without a crease.
     common = _edge_field(rng, u, [(4, 8), (9, 15), (17, 26)], SIDE_WANDER)
-    wander = []
-    for _ in range(4):
-        own = _edge_field(rng, u, [(6, 11), (13, 22), (25, 40)], SIDE_WANDER)
-        wander.append([.55 * c + .45 * w for c, w in zip(common, own)])
+    low_f = _edge_field(rng, u, [(6, 11), (13, 22), (25, 40)], SIDE_WANDER)
+    high_f = _edge_field(rng, u, [(6, 11), (13, 22), (25, 40)], SIDE_WANDER)
+
+    def wv(s):
+        return [.62 * c + .38 * ((1 - s) * a_ + s * b_) for c, a_, b_ in zip(common, low_f, high_f)]
+
     base_c = _edge_field(rng, u, [(3, 6), (8, 14)], 1.0)
-    arris = [ARRIS_MIN + ARRIS_VAR * (.5 + .5 * v) for v in base_c]
+    a_scale = rng.uniform(.8, 1.25)        # every stone has its own arris size
+    arris = [(ARRIS_MIN + ARRIS_VAR * (.5 + .5 * v)) * a_scale for v in base_c]
     for _ in range(rng.randint(6, 9)):
         uc, wc = rng.random(), rng.uniform(.8, 2.4) / arc[-1]
         amp = CHIP * rng.uniform(.6, 1.0)
@@ -382,7 +406,8 @@ def stone_part(o, top_z, t, seed, hb_ref):
     arris = [min(a_, ARRIS_MAX) for a_ in arris]
 
     # Top rings (all at relief height).
-    edge_in = [wander[3][j] + arris[j] for j in range(m)]
+    w_top = wv(1.0)
+    edge_in = [w_top[j] + arris[j] for j in range(m)]
     edge0 = offset(o, nrm, edge_in)
     cx, cy = area_centroid(edge0)
     # The first ring just inside the arris follows the edge normals (it fixes the shading of the
@@ -399,40 +424,41 @@ def stone_part(o, top_z, t, seed, hb_ref):
     z_edge = [zt + z for z in top_z_rel[0]]
 
     rings = [([(0.0, 0.0)], zb)]
-    foot = offset(o, nrm, [BATTER + FOOT_CHAMFER + w for w in wander[0]])
+    # The foot sits straight on the bed (no chamfer notch that would read as a dark seam); the
+    # side leans in by a small batter that eases out towards the arris (vertical where it starts).
+    foot_in = [BATTER + w for w in wv(0.0)]
+    foot = offset(o, nrm, foot_in)
     rings.append((foot, zb))
-    rings.append((offset(o, nrm, [BATTER + w for w in wander[0]]), zb + FOOT_CHAMFER))
-    for frac, ins, wv in ((.36, .62 * BATTER, wander[1]), (.70, .28 * BATTER, wander[2])):
-        zs = [zb + FOOT_CHAMFER + frac * (z_edge[j] - arris[j] - zb - FOOT_CHAMFER) for j in range(m)]
-        rings.append((offset(o, nrm, [ins + w for w in wv]), zs))
+    for s in SIDE_S:
+        zs = [zb + s * (z_edge[j] - arris[j] - zb) for j in range(m)]
+        rings.append((offset(o, nrm, [BATTER * (1 - s) ** 2 + w for w in wv(s)]), zs))
     for k in range(ARRIS_STEPS):
         ang = math.pi / 2 * k / ARRIS_STEPS
-        ins = [wander[3][j] + arris[j] * (1 - math.cos(ang)) for j in range(m)]
+        ins = [w_top[j] + arris[j] * (1 - math.cos(ang)) for j in range(m)]
         zs = [z_edge[j] - arris[j] + arris[j] * math.sin(ang) for j in range(m)]
         rings.append((offset(o, nrm, ins), zs))
     for ring, zs in zip(top_rings, top_z_rel):
         rings.append((ring, [zt + z for z in zs]))
     rings.append(([(cx, cy)], zt + pole_rel))
     verts, faces, meta = sweep(rings)
-    return verts, faces, meta, arc, foot, nrm
+    return verts, faces, meta, arc, foot, nrm, foot_in
 
 
-def bed_part(foot, nrm, hb, seed):
-    """Fine-gravel bed under one stone: flat bottom at z = 0, feathered uneven slope from the stone
-    foot (z = hb) out to a thin lip, a slight dip under the stone."""
-    rng = Random(seed * 13 + 5)
+def apron_width(hb):
+    return min(BED_WMAX, max(BED_WMIN, BED_SLOPE * hb + BED_W0))
+
+
+def bed_part(o, nrm, foot, foot_in, hb):
+    """Fine-gravel setting bed under one stone: flat bottom at z = 0, a concave apron that rises
+    from a feathered knife edge on the host to the stone foot (z = hb) at the SAME distance all
+    round the stone (an even offset of the stone outline), and a slight dip under the stone."""
     m = len(foot)
-    arc = _cum(foot)
-    u = [arc[j] / arc[-1] for j in range(m)]
-    field = _edge_field(rng, u, [(2, 4), (5, 9), (11, 17)], 1.0)
-    span = .45 + .72 * hb
-    reveal = [span * (.62 + .38 * v) for v in field]
-    outer = offset(foot, nrm, [-r for r in reveal])
-    # The slope feathers out to a knife edge on the host (no vertical lip that would show as a hard
-    # dark line where the bed meets the ground).
-    rings = [([(0.0, 0.0)], 0.0), (outer, 0.0)]
+    rw = apron_width(hb)
+    # Ring at fraction f of the apron (0 = stone foot, 1 = outer edge): an offset of the smooth
+    # stone outline; the small split-face wander of the foot fades out within the first rings.
+    rings = [([(0.0, 0.0)], 0.0), (offset(o, nrm, [-rw] * m), 0.0)]
     for f in BED_F:
-        rings.append((offset(foot, nrm, [-r * f for r in reveal]), LIP + (hb - LIP) * (1 - f) ** BED_P))
+        rings.append((offset(o, nrm, [fi * (1 - f) ** 2 - f * rw for fi in foot_in]), hb * (1 - f) ** BED_P))
     rings.append((foot, hb))
     rings.append((radial_inset(foot, area_centroid(foot), UNDER), hb - DIP[0]))
     rings.append(([(0.0, 0.0)], hb - DIP[1]))
@@ -446,7 +472,10 @@ def bed_part(foot, nrm, hb, seed):
         prof.append([prof[-1][j] + math.sqrt((pb[j][0] - pa[j][0]) ** 2 + (pb[j][1] - pa[j][1]) ** 2 + (zb[j] - za[j]) ** 2)
                      for j in range(m)])
     verts, faces, meta = sweep(rings)
-    return verts, faces, meta, prof, len(rings) - 3   # last slope ring = the stone foot
+    # Along-the-outline coordinate taken on the middle of the apron, so the pebbles are stretched
+    # at most a few per cent at the inner and outer rings.
+    mid = _cum(offset(o, nrm, [-.5 * rw] * m))
+    return verts, faces, meta, prof, len(rings) - 3, mid   # last slope ring = the stone foot
 
 
 def _extent(pts):
@@ -484,9 +513,10 @@ def layout(w, d, h, t):
     for k, spec in enumerate(STONES):
         o = outline(spec, sx, sy)
         dk = SET_DEPTH[k] * depth_scale
-        sv, sf, sm, arc, foot, nrm = stone_part(o, h - dk, t, spec[4], hb)
-        bv, bf, bm, prof, last = bed_part(foot, nrm, hb - dk, spec[4])
-        local.append((sv, sf, sm, arc, bv, bf, (bm, prof, last, _cum(foot))))
+        tk = t * STONE_T[k]
+        sv, sf, sm, arc, foot, nrm, foot_in = stone_part(o, h - dk, tk, spec[4])
+        bv, bf, bm, prof, last, mid = bed_part(o, nrm, foot, foot_in, h - dk - tk)
+        local.append((sv, sf, sm, arc, bv, bf, (bm, prof, last, mid)))
     ext = [_extent(lc[0] + lc[4]) for lc in local]
     xs = _fit_centres([spec[5] * sx for spec in STONES], [e[0] for e in ext], [e[1] for e in ext], -w / 2, w / 2)
     # Even pitch along the path, front stone on the front edge and rear stone on the rear edge.
@@ -606,56 +636,69 @@ def stone_maps(seed):
     import numpy as np
     rng = np.random.default_rng(seed)
     n = HALF
-    clus = _noise(rng, 18)
+    pc = HALF / (100 * STONE_PERIOD)            # px per cm (about 43)
+    cells = lambda size_cm: max(8, round(100 * STONE_PERIOD / size_cm))
+    clus = _noise(rng, .64 * pc)
     # Matrix crystals about 2.5 mm: feldspar, quartz and dark mica/hornblende.
-    m1 = 72
+    m1 = cells(.25)
     f1, f2, idm = _voronoi(rng, m1, .22, 4.0)
     r = rng.random(m1 * m1)[idm]
     jit = rng.standard_normal(m1 * m1)[idm]
-    dark_t = .925 - .035 * clus
+    dark_t = .955 - .012 * clus
     feld = r < .50
     dark = r >= dark_t
-    mult = np.where(feld, 1.15 + .05 * jit, np.where(dark, .40 + .06 * jit, .92 + .05 * jit))
+    mult = np.where(feld, 1.17 + .05 * jit, np.where(dark, .40 + .05 * jit, .90 + .05 * jit))
     hue = np.where(feld[:, :, None], np.array([1.0, .985, .955]), np.where(dark[:, :, None], np.array([1.0, 1.0, 1.0]),
                                                                             np.array([.975, .99, 1.02])))
     # Occasional larger feldspar crystals (5-7 mm).
-    m2 = 28
+    m2 = cells(.64)
     b1, _, idb = _voronoi(rng, m2, .2, 5.0)
     rb = rng.random(m2 * m2)[idb]
     pheno = (rb > .84) & (b1 < .30 + .16 * rng.random(m2 * m2)[idb])
     pj = rng.standard_normal(m2 * m2)[idb]
-    mult = np.where(pheno, 1.22 + .04 * pj, mult)
+    mult = np.where(pheno, 1.24 + .04 * pj, mult)
     hue = np.where(pheno[:, :, None], np.array([1.0, .98, .95]), hue)
-    # Fine dark flakes (1-1.5 mm), loosely clustered.
-    m3 = 140
+    # Fine dark flakes (1-1.5 mm), loosely clustered: salt-and-pepper rather than large chips.
+    m3 = cells(.13)
     g1, _, idf = _voronoi(rng, m3, .3, 4.0)
     rf = rng.random(m3 * m3)[idf]
-    flake = (rf > .95 - .03 * clus) & (g1 < .55)
-    mult = np.where(flake, .36 + .05 * rng.standard_normal(m3 * m3)[idf], mult)
+    flake = (rf > .93 - .015 * clus) & (g1 < .55)
+    mult = np.where(flake, .33 + .05 * rng.standard_normal(m3 * m3)[idf], mult)
     dark_all = (dark & ~pheno) | flake
     # Thin grain boundaries.
     edge = f2 - f1
     bd = 1 - _ramp(edge, .03, .14)
-    mult = mult * (1 - .09 * bd)
+    mult = mult * (1 - .10 * bd)
     # Weathering film, tonal clouds and fine grain.
     mean = float(mult.mean())
-    mult = .78 * mult + .22 * mean
-    mult = mult * (1 + .035 * _noise(rng, 60) + .03 * _noise(rng, 14) + .035 * _noise(rng, .8))
-    stain = _ramp(_noise(rng, 40), 1.0, 2.2)
-    hue = hue * (1 + .10 * stain[:, :, None] * np.array([.0, -.07, -.2]))
+    mult = .87 * mult + .13 * mean
+    # Nothing coarser than a few millimetres and nothing rare (no isolated stains or clouds): in a
+    # 12 cm periodic tile any such feature repeats on a visible grid (it read as rows of dimples).
+    # The noise fields are still drawn so the crystal pattern below stays the reviewed one.
+    _noise(rng, 2.1 * pc)
+    mult = mult * (1 + .02 * _noise(rng, .5 * pc) + .035 * _noise(rng, .8))
+    _noise(rng, 1.4 * pc)
+    # High-pass: take out what is left of the tone variation coarser than about 1 cm (chance
+    # clusters of light or dark crystals), so the 12 cm tile is even at mid distance and shows no
+    # repeating blotches; the crystal-scale contrast is untouched.
     mult = mult / mult.mean()
+    mult = mult - .9 * (_blur(mult, .45 * pc) - 1.0)
     rgb = mult[:, :, None] * hue
-    # Relief: a facet tilt per crystal, recessed dark flakes, fine cleft relief.
-    tx = .085 * rng.standard_normal(m1 * m1)[idm]
-    ty = .085 * rng.standard_normal(m1 * m1)[idm]
+    # Relief: a facet tilt per crystal, recessed dark flakes, a fine 3-8 mm grain and pixel-scale
+    # micro-roughness, so the surface keeps a crisp, slightly sparkling relief at any distance. No
+    # centimetre-scale bumps: in a 12 cm periodic map they read as a regular grid of dimples.
+    tx = .10 * rng.standard_normal(m1 * m1)[idm]
+    ty = .10 * rng.standard_normal(m1 * m1)[idm]
     tx = np.where(pheno, .06 * rng.standard_normal(m2 * m2)[idb], tx)
     ty = np.where(pheno, .06 * rng.standard_normal(m2 * m2)[idb], ty)
-    gx1, gy1 = _grad(_blur(-dark_all.astype(float), .9))
-    gx2, gy2 = _grad(_noise(rng, 26))
+    gx1, gy1 = _grad(_blur(-dark_all.astype(float), 1.2))
+    gx2, gy2 = _grad(_noise(rng, .18 * pc))
     gx3, gy3 = _grad(_noise(rng, 1.0))
-    gx4, gy4 = _grad(_blur(-bd, .6))
-    sx = tx + .05 * gx1 + .05 * gx2 + .035 * gx3 + .02 * gx4
-    sy = ty + .05 * gy1 + .05 * gy2 + .035 * gy3 + .02 * gy4
+    gx4, gy4 = _grad(_blur(-bd, .8))
+    sx = tx + .06 * gx1 + .035 * gx2 + .05 * gx3 + .025 * gx4
+    sy = ty + .06 * gy1 + .035 * gy2 + .05 * gy3 + .025 * gy4
+    sx = sx - .9 * _blur(sx, .45 * pc)      # same high-pass for the relief: no broad dents
+    sy = sy - .9 * _blur(sy, .45 * pc)
     return np.clip(rgb, .2, 1.7), sx, sy
 
 
@@ -676,8 +719,8 @@ def bed_maps(seed):
         rv = rng.random(count)[ids]
         val = np.select([rv < .38, rv < .66, rv < .82, rv < .94], [1.02, 1.14, .66, 1.38], .96)
         val = val * (1 + .07 * rng.standard_normal(count)[ids])
-        hue = np.where((rv >= .38)[:, :, None] & (rv < .66)[:, :, None], np.array([1.0, .93, .80]),
-                       np.where((rv >= .94)[:, :, None], np.array([1.0, .84, .68]), np.array([.99, 1.0, 1.0])))
+        hue = np.where((rv >= .38)[:, :, None] & (rv < .66)[:, :, None], np.array([1.0, .965, .90]),
+                       np.where((rv >= .94)[:, :, None], np.array([1.0, .92, .82]), np.array([.985, 1.0, 1.01])))
         return val, hue
 
     vb, hb_ = tint(idp, 1600)
@@ -687,7 +730,7 @@ def bed_maps(seed):
     covered = hgt > 0
     sand = .62 * (1 + .12 * _noise(rng, .8) + .05 * _noise(rng, 3))
     shade = np.where(covered, val * (.70 + .30 * np.sqrt(hgt)), sand)
-    hue = np.where(covered[:, :, None], hue, np.array([1.0, .95, .86]))
+    hue = np.where(covered[:, :, None], hue, np.array([1.0, .975, .93]))
     shade = shade * (1 + .04 * _noise(rng, 40))
     shade = shade / shade.mean()
     rgb = shade[:, :, None] * hue
