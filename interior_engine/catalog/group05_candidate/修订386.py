@@ -385,6 +385,66 @@ def face_normal(v, f):
     return n
 
 
+def shading_normals(v, faces):
+    """Smooth vertex normals as Blender shades them: polygon normals weighted by corner angle."""
+    acc = [(0., 0., 0.)] * len(v)
+    for f in faces:
+        pn = norm(face_normal(v, f))
+        n = len(f)
+        for i in range(n):
+            e1, e2 = sub(v[f[i - 1]], v[f[i]]), sub(v[f[(i + 1) % n]], v[f[i]])
+            l1, l2 = math.sqrt(dot(e1, e1)), math.sqrt(dot(e2, e2))
+            if l1 < 1e-12 or l2 < 1e-12:
+                continue
+            acc[f[i]] = add(acc[f[i]], mul(pn, math.acos(clamp(dot(e1, e2) / (l1 * l2), -1., 1.))))
+    return [norm(a) for a in acc]
+
+
+def folded_vertices(v, faces, margin=.05):
+    """Vertices of faces where some export triangle (either diagonal of a quad) is turned against
+    the shading normal of one of its corners, or nearly edge-on to it."""
+    vn = shading_normals(v, faces)
+    out = set()
+    for f in faces:
+        splits = [(0, 1, 2), (0, 2, 3), (0, 1, 3), (1, 2, 3)] if len(f) == 4 else \
+            [(0, i, i + 1) for i in range(1, len(f) - 1)]
+        for i, j, k in splits:
+            a, b, c = f[i], f[j], f[k]
+            tn = cross(sub(v[b], v[a]), sub(v[c], v[a]))
+            ln = math.sqrt(dot(tn, tn))
+            if ln < 1e-9 or min(dot(vn[q], tn) for q in (a, b, c)) < margin * ln:
+                out.update(f)
+                break
+    return out
+
+
+def unfold(part, rounds=60):
+    """Relax only the vertices of folded faces towards their neighbours until no export triangle
+    faces against its shading normals (each round widens the moved patch by one ring if needed)."""
+    nb = [set() for _ in part.v]
+    for f in part.f:
+        for i in range(len(f)):
+            nb[f[i]].update((f[i - 1], f[(i + 1) % len(f)]))
+    moving = set()
+    for r in range(rounds):
+        bad = folded_vertices(part.v, part.f)
+        if not bad:
+            return r
+        moving |= bad
+        if r and r % 15 == 0:
+            moving |= {q for p in moving for q in nb[p]}
+        v = part.v
+        new = list(v)
+        for p in moving:
+            c = (0., 0., 0.)
+            for q in nb[p]:
+                c = add(c, v[q])
+            c = mul(c, 1. / len(nb[p]))
+            new[p] = add(v[p], mul(sub(c, v[p]), .5))
+        part.v = new
+    return -1
+
+
 # ----------------------------------------------------------------------------- leaves
 def _shape(t):
     # ovate: widest a little below the middle, a pointed tip and a wedge-shaped base (finite slopes
@@ -805,6 +865,10 @@ def geometry(W, D, H, spacing):
         return p if p[2] <= zb_o else (p[0], p[1], zb_o + (p[2] - zb_o) * k)
     for part in foliage + [bark]:
         part.v = [zmap(p) for p in part.v]
+    # Last, once every leaf stands where it belongs: smooth out the few folded corners of the dark
+    # mass (the tight cap corners, where neighbouring vertices were pushed apart by the swell), so
+    # no exported triangle faces against its own shading normals. Only those vertices move.
+    unfold(core)
     return {'trough': trough, 'core': core, 'inner': inner, 'bark': bark, 'leaves': leaves, 'plants': plants, 'zs': zs,
             'placed': placed, 'target': target, 'inner_made': inner_made, 'inner_target': inner_target,
             'shoots': made, 'k': k}

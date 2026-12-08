@@ -1,47 +1,52 @@
-"""直墙构件（成品墙段）：暖白抹灰墙身 + 凸出墙面的浅色橡木踢脚底座，两端为面层板/墙芯分层的接缝企口。
+"""直墙构件（成品墙段）：暖白抹灰墙身 + 居中、凸出两侧墙面的浅色橡木踢脚（上方留影缝），两端为封闭的止口接缝凹槽。
 
 A finished, free-standing straight wall segment, W (X) x D (Y) x H (Z), front = local -Y, standing
 on the floor.  It replaces the shared recipe's open drywall cut (two thin plaster skins over a
 visible galvanised track and studs) with a finished catalogue piece in the house style (warm white
 + light wood base):
 
-* Wall body: ONE closed solid of warm-white matte plaster, from the top of the skirting to the full
-  height H, the full length W and D - 2 x 1.0 cm deep (the skirting stands 1.0 cm proud of both
-  plaster faces).  Both long top arrises carry a real rounded corner bead (up to 1.0 cm radius,
-  never more than the face-board thickness allows, 4 segments); every other arris is eased with a
-  4 mm round (bevel, hardened normals).
-* End joints: each end shows how the segment is built and joins its neighbour.  The two face
-  boards (panel_thickness_cm thick, plastered) run to the end of the segment, while the core
-  between them stops 1.2 cm short, leaving a full-height joint channel (for the connecting spline
-  or the neighbouring segment's sealant joint).  The channel is part of the same plaster solid
-  (hand-built closed mesh, no boolean), so nothing interpenetrates.
-* Base: a solid light-oak skirting, 8 cm high, the full depth D and full length W, 1.0 cm proud of
-  both wall faces and flush with both ends (segments butt end to end).  Its exposed top arrises
-  are rounded (5 mm) in the profile, the rest eased 2.5 mm.  The plaster body rests on its flat
-  top (opposite-facing contact only; no two parts share a same-facing plane over any area).
+* Base: a solid light-oak skirting, 9 cm high, the full depth D and full length W, centred on the
+  wall centreline and standing 1.6 cm proud of BOTH plaster faces (the section is mirror
+  symmetric front/back, so both faces finish identically), flush with both ends so segments butt
+  end to end.  Its exposed top arrises are rounded (6 mm) in the profile, the rest eased 2.5 mm.
+* Shadow-gap reveal: the plaster body is stepped back 0.8 cm for its lowest 1.0 cm on both faces,
+  so a dark 1 cm shadow line separates the plaster from the top of the skirting and the base reads
+  as a fitted skirting, not as framing showing below the boards.
+* Wall body: ONE closed solid of warm-white matte plaster from the top of the skirting to the full
+  height H, the full length W and D - 2 x 1.6 cm deep.  Both long top arrises carry a rounded
+  corner bead (up to 1.0 cm radius, never more than the face-board thickness allows); the other
+  outside arrises are rounded 6 mm, the reveal lip 4 mm, inside corners 1 mm (bevel by edge
+  weight, hardened normals).  The plaster rests on the flat top of the skirting (opposite-facing
+  contact only; no two parts share a same-facing plane over any area).
+* End joints: each end face is a capped plaster end with a stopped joint recess 1.0 cm deep for
+  the connecting spline / sealant of the neighbouring segment.  The recess spans the core between
+  the two face boards (its side margins are exactly panel_thickness_cm wide, so the face-board
+  edges frame it) and stops 2.0 cm below the top and 2.5 cm above the skirting, so the top and the
+  skirting are closed and nothing behind the faces shows (hand-built closed mesh, no boolean).
 
-There is no hidden internal geometry (no studs, tracks or skins behind the visible faces).  The
-materials are exported single-sided (closed solids, outward normals).
+There is no hidden internal geometry.  The materials are exported single-sided (closed solids,
+outward normals).
 
 Materials (one 1024 px tile each, single roughness):
 * ivory_plaster (contract slot 墙面层, proposed default ivory_plaster): warm-white matte paint on
   plaster, roughness .82, with a very faint fine mottle (<= 3 cm features, about 2 % in tone) and a
   fine roller-stipple micro relief in a normal map.  The tile is periodic, covers 25 cm (about
   41 px per cm) and is box-projected by the exporter.
-* light_oak_plinth: an original procedural plain-sawn light oak (wandering growth rings with a
-  porous earlywood band, a thin latewood line, per-ring tone, 1-4 cm lighter/darker streaks that
-  run along the board, pore streaks, fibre) as a 512 px period tiled 2 x 2 in the 1024 px image
-  (20 px per cm, 25.6 cm period).  The exporter cross-fades every tile with itself rolled by half
-  a tile, so the period must be exactly half the image to stay crisp.  Grain runs along the
-  skirting (X) with a 1.4 degree run-out, so each 25.6 cm repeat samples a different band of the
-  tile and the repeat does not line up along the 2.4 m board; it folds continuously over the
-  rounded top arrises (authored UVs, arc-length mapped).
+* light_oak_plinth: an original procedural light oak with nearly straight grain (growth rings with
+  a porous earlywood band and a crisp latewood line, per-ring tone, 1-4 cm streaks along the board,
+  pore streaks, fibre) as a 512 px period tiled 2 x 2 in the 1024 px image (20 px per cm, 25.6 cm
+  period).  The exporter cross-fades every tile with itself rolled by half a tile, so the period
+  must be exactly half the image to stay crisp.  The same material and the same along-the-board
+  grain direction are used on every face of the skirting (faces, top, ends, underside); a 1.4
+  degree run-out keeps each 25.6 cm repeat on a different band of the tile so the repeat does not
+  line up along the board; it folds continuously over the rounded top arrises (authored UVs,
+  arc-length mapped).
 
 Parameters: width_cm / wall_length_cm (one shared end-to-end length), depth_cm and height_cm set the
 envelope exactly (the skirting spans the full length and depth, the plaster the full length and
-height); panel_thickness_cm is the face-board thickness: it sets the width of the two plastered
-board edges on each end face (either side of the joint channel) and limits the top corner-bead
-radius.  Skirting height and projection, channel depth and edge rounds stay real-scale.
+height); panel_thickness_cm is the face-board thickness: it sets the width of the plastered
+face-board edges that frame the end joint recess on both end faces and limits the top corner-bead
+radius.  Skirting height and projection, reveal, recess and edge rounds stay real-scale.
 
 All sizes are centimetres in the finished frame, mapped back through the contract calibration so
 the default fit and the calibrated fit used for edited parameters both land exactly on the
@@ -52,22 +57,28 @@ import json
 import math
 from pathlib import Path
 
-PLINTH_H = 8.0          # oak skirting height
-PROUD = 1.0             # skirting projection beyond each plaster face
-JOINT_E = 1.2           # depth of the end joint channel (core set back from the face boards)
+PLINTH_H = 9.0          # oak skirting height
+PROUD = 1.6             # skirting projection beyond each plaster face
+GAP_H = 1.0             # shadow-gap reveal height above the skirting
+GAP_D = 0.8             # shadow-gap reveal depth into the plaster face
+JOINT_E = 1.0           # depth of the stopped end joint recess
+JOINT_TOP = 2.0         # plaster cap above the recess
+JOINT_BOT = 2.5         # plaster margin between skirting top and recess
 TOP_R = 1.0             # corner-bead radius on the two long top arrises (max)
 TOP_SEGS = 4
-PLASTER_EASE = 0.40     # remaining plaster arrises (bevel modifier)
-OAK_TOP_R = 0.50        # rounded top arrises of the skirting (in the profile)
+PLASTER_EASE = 0.60     # largest plaster arris round (cm); edge weights scale it per edge
+W_OUTER, W_LIP, W_RIM, W_INNER = 1.0, 4 / 6, 2 / 6, 1 / 6
+OAK_TOP_R = 0.60        # rounded top arrises of the skirting (in the profile)
 OAK_TOP_SEGS = 3
-OAK_EASE = 0.25         # remaining oak arrises (bevel modifier)
+OAK_EASE = 0.25         # remaining oak arrises (bevel)
+SMOOTH_DEG = 35.0       # edges flatter than this are profile facets (no bevel)
 RUN_OUT = 0.025         # grain run-out (rad): breaks the visible tile repeat along the board
 
 PLASTER = 'ivory_plaster'
 PLASTER_SRGB = 'ebe6da'
 PLASTER_ROUGH = .82
 OAK = 'light_oak_plinth'
-OAK_SRGB = 'c9a77a'
+OAK_SRGB = 'c9a676'
 OAK_ROUGH = .55
 AUTHORED_UV = 'authored_m'
 TEX_PX = 1024
@@ -82,43 +93,113 @@ def _arc(cy, cz, r, a0, a1, segs):
             for k in range(1, segs)]
 
 
-def body_chains(d, h, t):
-    """Plaster section as two chains (front board side, back board side), each running from the
-    bottom inner corner round the outer face to the top inner corner; mirrored front/back."""
-    db = d - 2 * PROUD
-    t = max(.5, min(float(t), .3 * db))
+def body_section(d, h, t):
+    """Plaster section (y, z) as the front chain (y < 0) from the bottom field edge round the
+    reveal, up the front face and over the corner bead to the top field edge; the back chain is
+    its mirror image, so both faces are identical about the centreline y = 0."""
+    yh = (d - 2 * PROUD) / 2
+    t = max(.5, min(float(t), .3 * 2 * yh))
     r = max(.2, min(TOP_R, t - .25))
-    yf, zb = -db / 2, PLINTH_H
-    front = [(yf + t, zb), (yf, zb), (yf, h - r)]
-    front += _arc(yf + r, h - r, r, math.pi, math.pi / 2, TOP_SEGS)
-    front += [(yf + r, h), (yf + t, h)]
+    g = min(GAP_D, t - .25)
+    zb = PLINTH_H
+    yl = -yh + t                         # field edge = inner face of the front board
+    front = [(yl, zb), (-yh + g, zb), (-yh + g, zb + GAP_H), (-yh, zb + GAP_H), (-yh, h - r)]
+    front += _arc(-yh + r, h - r, r, math.pi, math.pi / 2, TOP_SEGS)
+    front += [(-yh + r, h), (yl, h)]
     back = [(-y, z) for y, z in reversed(front)]
-    return front, back, t, r
+    return front, back, dict(yh=yh, t=t, r=r, g=g, yl=yl, zb=zb)
+
+
+class _Mesh:
+    def __init__(self):
+        self.verts, self.index, self.faces = [], {}, []
+
+    def v(self, p):
+        key = tuple(round(c, 6) for c in p)
+        if key not in self.index:
+            self.index[key] = len(self.verts)
+            self.verts.append(tuple(float(c) for c in p))
+        return self.index[key]
+
+    def f(self, pts):
+        self.faces.append(tuple(self.v(p) for p in pts))
 
 
 def body_mesh(w, d, h, t):
-    """Closed plaster solid with a joint channel JOINT_E deep at both ends. verts (cm), faces."""
-    front, back, t, r = body_chains(d, h, t)
+    """Closed plaster solid with a stopped joint recess in both end faces.
+    Returns verts (cm), faces (outward), edge weights {frozenset(i, j): weight}."""
+    front, back, k = body_section(d, h, t)
     sect = front + back
     n, m = len(sect), len(front)
-    xe = w / 2
-    xc = xe - JOINT_E
-    verts = [(-xc, y, z) for y, z in sect] + [(xc, y, z) for y, z in sect]
-    cl, cr = list(range(n)), list(range(n, 2 * n))
-    ends = {}
-    for side, x in (('l', -xe), ('r', xe)):
-        for name, chain in (('f', front), ('b', back)):
-            ends[side + name] = list(range(len(verts), len(verts) + m))
-            verts += [(x, y, z) for y, z in chain]
-    faces = [(cl[i], cl[(i + 1) % n], cr[(i + 1) % n], cr[i]) for i in range(n)]
-    for side, core in (('l', cl), ('r', cr)):
-        for name, off in (('f', 0), ('b', m)):
-            e = ends[side + name]
-            faces += [(core[off + j], core[off + j + 1], e[j + 1], e[j]) for j in range(m - 1)]
-            faces.append((core[off + m - 1], core[off], e[0], e[m - 1]))      # board edge facing the channel
-            faces.append(tuple(e))                                            # board end face
-        faces.append((core[0], core[m - 1], core[m], core[2 * m - 1]))        # channel back (core end)
-    return verts, outward(verts, faces)
+    xe, yl, zb = w / 2, k['yl'], k['zb']
+    z0, z1 = zb + JOINT_BOT, h - JOINT_TOP
+    M = _Mesh()
+    for i in range(n):
+        (ya, za), (yb, zb_) = sect[i], sect[(i + 1) % n]
+        M.f([(-xe, ya, za), (-xe, yb, zb_), (xe, yb, zb_), (xe, ya, za)])
+    rims = set()
+    for x, inward in ((-xe, 1.0), (xe, -1.0)):
+        xr = x + inward * JOINT_E
+        hole = [(yl, z0), (yl, z1), (-yl, z1), (-yl, z0)]
+        M.f([(x, y, z) for y, z in front] + [(x, yl, z1), (x, yl, z0)])          # front board end
+        M.f([(x, y, z) for y, z in back] + [(x, -yl, z0), (x, -yl, z1)])         # back board end
+        M.f([(x, yl, h), (x, -yl, h), (x, -yl, z1), (x, yl, z1)])                # cap above recess
+        M.f([(x, yl, z0), (x, -yl, z0), (x, -yl, zb), (x, yl, zb)])              # margin below
+        for a, b in zip(hole, hole[1:] + hole[:1]):
+            M.f([(x, *a), (x, *b), (xr, *b), (xr, *a)])                         # recess walls
+            rims.add(frozenset((M.v((x, *a)), M.v((x, *b)))))
+        M.f([(xr, y, z) for y, z in hole])                                       # recess back
+    faces = outward(M.verts, M.faces)
+    lips = {M.v((x, s * k['yh'], zb + GAP_H)) for x in (-xe, xe) for s in (-1, 1)}
+    weights = {}
+    for key, (ang, convex) in dihedrals(M.verts, faces).items():
+        if ang < math.radians(SMOOTH_DEG):
+            continue
+        if key in rims or all(abs(M.verts[i][2] - zb) < 1e-6 for i in key):
+            weights[key] = W_RIM                       # recess rims and the foot resting on the skirting
+        elif not convex:
+            weights[key] = W_INNER
+        elif key <= lips or (len(key & lips) == 1 and _is_x_edge(M.verts, key)):
+            weights[key] = W_LIP
+        else:
+            weights[key] = W_OUTER
+    return M.verts, faces, weights
+
+
+def _is_x_edge(verts, key):
+    a, b = (verts[i] for i in key)
+    return abs(a[1] - b[1]) < 1e-6 and abs(a[2] - b[2]) < 1e-6
+
+
+def _newell(verts, f):
+    nx = ny = nz = 0.0
+    for i in range(len(f)):
+        (x0, y0, z0), (x1, y1, z1) = verts[f[i]], verts[f[(i + 1) % len(f)]]
+        nx += (y0 - y1) * (z0 + z1)
+        ny += (z0 - z1) * (x0 + x1)
+        nz += (x0 - x1) * (y0 + y1)
+    s = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+    return nx / s, ny / s, nz / s
+
+
+def dihedrals(verts, faces):
+    """{edge: (angle between face normals, convex)} for the manifold edges of outward faces."""
+    first = {}
+    out = {}
+    normals = [_newell(verts, f) for f in faces]
+    for fi, f in enumerate(faces):
+        for a, b in zip(f, f[1:] + f[:1]):
+            key = frozenset((a, b))
+            if key not in first:
+                first[key] = (fi, a, b)
+                continue
+            gi, a0, b0 = first[key]
+            n1, n2 = normals[gi], normals[fi]
+            dot = max(-1.0, min(1.0, sum(p * q for p, q in zip(n1, n2))))
+            e = [verts[b0][c] - verts[a0][c] for c in range(3)]
+            cx = (n1[1] * n2[2] - n1[2] * n2[1], n1[2] * n2[0] - n1[0] * n2[2], n1[0] * n2[1] - n1[1] * n2[0])
+            out[key] = (math.acos(dot), sum(p * q for p, q in zip(cx, e)) > 0)
+    return out
 
 
 def outward(verts, faces):
@@ -128,6 +209,7 @@ def outward(verts, faces):
     for fi, f in enumerate(faces):
         for a, b in zip(f, f[1:] + f[:1]):
             owner.setdefault(frozenset((a, b)), []).append(fi)
+    assert all(len(v) == 2 for v in owner.values()), 'mesh is not closed and manifold'
     done, stack = {0}, [0]
     while stack:
         fi = stack.pop()
@@ -141,6 +223,7 @@ def outward(verts, faces):
                     g.reverse()
                 done.add(gi)
                 stack.append(gi)
+    assert len(done) == len(faces), 'mesh has more than one shell'
     vol = 0.0
     for f in faces:
         for i in range(1, len(f) - 1):
@@ -161,21 +244,25 @@ def plinth_profile(d):
 
 
 def prism(profile, x0, x1):
-    """Closed prism: the (y, z) profile extruded along X. verts (cm), faces."""
+    """Closed prism: the (y, z) profile extruded along X. verts (cm), faces, edge weights."""
     n = len(profile)
     verts = [(x, y, z) for x in (x0, x1) for y, z in profile]
     faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
     faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
-    return verts, outward(verts, faces)
+    faces = outward(verts, faces)
+    weights = {k: 1.0 for k, (ang, convex) in dihedrals(verts, faces).items()
+               if ang >= math.radians(SMOOTH_DEG) and convex}
+    return verts, faces, weights
 
 
 def parts(w, d, h, t):
-    assert PLINTH_H + 20.0 < h and d - 2 * PROUD > 6.0, 'wall too small for skirting and joint'
-    bv, bf = body_mesh(w, d, h, t)
-    pv, pf = prism(plinth_profile(d), -w / 2, w / 2)
+    assert PLINTH_H + GAP_H + JOINT_BOT + JOINT_TOP + 20.0 < h and d - 2 * PROUD > 6.0, \
+        'wall too small for skirting, reveal and joint'
+    bv, bf, bw = body_mesh(w, d, h, t)
+    pv, pf, pw = prism(plinth_profile(d), -w / 2, w / 2)
     return [
-        dict(name='plastered_wall_body', mat='plaster', verts=bv, faces=bf, ease=PLASTER_EASE),
-        dict(name='light_oak_base_plinth', mat='oak', verts=pv, faces=pf, ease=OAK_EASE),
+        dict(name='plastered_wall_body', mat='plaster', verts=bv, faces=bf, weights=bw, ease=PLASTER_EASE),
+        dict(name='light_oak_base_plinth', mat='oak', verts=pv, faces=pf, weights=pw, ease=OAK_EASE),
     ]
 
 
@@ -242,18 +329,19 @@ def _streak_noise(rng, n, tile_cm, across_cm, along_cm):
 
 
 def oak_block(seed=406, n=TEX_PX // 2, rings=22):
-    """One periodic n x n period (BLOCK_CM) of plain-sawn light oak: linear colour (n, n, 3) and
-    relief (m).  Columns run along the grain (U), rows across it (V)."""
+    """One periodic n x n period (BLOCK_CM) of nearly straight-grained light oak: linear colour
+    (n, n, 3) and relief (m).  Columns run along the grain (U), rows across it (V).  The rings
+    drift only about 1 mm along the board, so the grain reads as straight lines along the
+    skirting on every face (no wavy procedural figure)."""
     import numpy as np
     rng = np.random.default_rng(seed)
     tau = 2 * math.pi
     s = (np.arange(n, dtype=np.float64) + .5) / n
     U, V = np.meshgrid(s, s)
     ph = rng.uniform(0, tau, 16)
-    wander = (.0140 * np.sin(tau * (U + .22 * np.sin(tau * V + ph[0])) + ph[1])
-              + .0050 * np.sin(tau * (2 * U + V) + ph[2])
-              + .0015 * np.sin(tau * (5 * U - 2 * V) + ph[3])
-              + .0040 * np.sin(tau * 3 * V + ph[4]))
+    wander = (.0012 * np.sin(tau * (U + .10 * np.sin(tau * V + ph[0])) + ph[1])
+              + .0006 * np.sin(tau * (2 * U + V) + ph[2])
+              + .0030 * np.sin(tau * 2 * V + ph[4]))
     width = rng.lognormal(0, .45, rings)
     width /= width.sum()
     start = np.concatenate([[0], np.cumsum(width)[:-1]])
@@ -262,8 +350,8 @@ def oak_block(seed=406, n=TEX_PX // 2, rings=22):
     q = np.mod(V + wander, 1.0)
     idx = np.clip(np.searchsorted(start, q.ravel(), side='right') - 1, 0, rings - 1).reshape(q.shape)
     into = (q - start[idx]) / width[idx]
-    early = np.exp(-into / .20) * depth[idx]            # porous earlywood: darker band at ring start
-    late = np.exp(-(1 - into) / .08) * .45               # thin dense latewood line
+    early = np.exp(-into / .14) * depth[idx]            # porous earlywood: darker band at ring start
+    late = np.exp(-(1 - into) / .06) * .60               # thin dense latewood line
 
     def streaks(prob, length):
         hit = (rng.random((n, n)) < prob).astype(np.float64)
@@ -280,10 +368,10 @@ def oak_block(seed=406, n=TEX_PX // 2, rings=22):
     fibre = np.repeat(coarse, m, axis=1)
     fibre = fibre + (np.repeat(np.roll(coarse, -1, axis=1), m, axis=1) - fibre) * np.tile(tt, n // m)[None, :]
     fibre = (fibre + np.roll(fibre, 1, axis=0)) * .5
-    band = _streak_noise(rng, n, BLOCK_CM, 2.0, 9.0)     # 1-4 cm lighter / darker streaks along the board
-    broad = _streak_noise(rng, n, BLOCK_CM, 5.0, 25.0)
-    shade = (1 - .30 * early - .12 * late - .24 * pores + .020 * fibre
-             + .050 * ring_tone[idx] + .065 * band + .030 * broad)
+    band = _streak_noise(rng, n, BLOCK_CM, 2.0, 30.0)    # 1-4 cm lighter / darker streaks along the board
+    broad = _streak_noise(rng, n, BLOCK_CM, 5.0, 60.0)
+    shade = (1 - .22 * early - .24 * late - .30 * pores + .022 * fibre
+             + .055 * ring_tone[idx] + .070 * band + .030 * broad)
     shade = shade / shade.mean()
     tint = np.array(_lin(OAK_SRGB))
     dark = np.clip(1 - shade, -.3, 1)[:, :, None]
@@ -423,6 +511,13 @@ def fit_of(n, dims):
     return scale, shift
 
 
+def _set_bevel_weights(mesh, weights):
+    attr = mesh.attributes.get('bevel_weight_edge') or mesh.attributes.new('bevel_weight_edge', 'FLOAT', 'EDGE')
+    vals = [float(weights.get(frozenset(e.vertices), 0.0)) for e in mesh.edges]
+    attr.data.foreach_set('value', vals)
+    return sum(1 for v in vals if v > 0)
+
+
 def build(n, b):
     import bpy
     w, d, h = [float(v) for v in b.dims]
@@ -434,12 +529,13 @@ def build(n, b):
     for part in parts(w, d, h, t):
         mat = mats[part['mat']]
         ob = b.create(part['name'], [to_m(v) for v in part['verts']], part['faces'], mat.name, smooth=True, recalc=True)
+        n_before = len(ob.data.vertices)
+        assert _set_bevel_weights(ob.data, part['weights']) > 0, part['name']
         mod = ob.modifiers.new('eased_arris', 'BEVEL')
         mod.width = part['ease'] / 100 / max(scale)
         mod.segments = 3
         mod.profile = .5
-        mod.limit_method = 'ANGLE'
-        mod.angle_limit = math.radians(30)
+        mod.limit_method = 'WEIGHT'
         mod.use_clamp_overlap = True
         mod.harden_normals = True
         # End-face n-gons leave the build as triangles so the exporter can compute tangents.
@@ -451,6 +547,7 @@ def build(n, b):
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
         mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(graph), depsgraph=graph, preserve_all_data_layers=True)
+        assert len(mesh.vertices) > n_before, f'{part["name"]}: bevel weights were not applied'
         old = ob.data
         ob.modifiers.clear()
         ob.data = mesh
