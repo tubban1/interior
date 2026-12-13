@@ -9,16 +9,26 @@ Profile (a real extruded cross-section, one closed solid, nothing stacked or ove
     detail, 0.4 cm), then a flat top to the wall;
   - front: one routed decorative groove (V-sided with a narrow flat bottom, 2 mm deep) about a
     quarter of the height below the top, as the accepted earlier recipe had;
-  - bottom: a 1.5 mm chamfer on the front floor arris, which reads as a fine shadow line on the floor
+  - bottom: a 2.5 mm chamfer on the front floor arris, which reads as a fine shadow line on the floor
     (it replaces the earlier separate, saturated dark "fillet" strip that overlapped the board);
   - back: a shallow relief kerf high up (stops the board cupping) and, lower down, a square clip
     channel for the concealed fixing clips.
-Every exposed convex arris, including the four end arrises of each cut end, carries a small real
-1.2 mm eased bevel (the groove lips 0.6 mm so the groove stays crisp); inner corners stay sharp, as
-on a machined moulding. The ends are square cuts with eased arrises, which is how a straight run is
-finished where it butts against a door casing or wall return; the grain continues round them.
+Every exposed convex arris, including the end arrises of each cut end, carries a small real eased
+bevel: 2 mm nominal (the bevel modifier's overlap clamp leaves about 1.6 mm), the groove lips half
+that so the groove stays crisp, the two edges of the bottom chamfer 0.6 mm; inner corners stay
+sharp, as on a machined moulding. Each end arris takes the weight of the long face it bounds (c13:
+before, the end arris of the big front face took the fine 0.36 mm weight of its bottom vertex and
+the cut ends read as sharp). The ends are square cuts with eased arrises, which is how a straight
+run is finished where it butts against a door casing or wall return.
 
-Fixing: concealed polymer skirting clips, screwed to the wall in practice. Each clip's back face lies
+c13 review fixes: the clips were plain light-grey blocks that read as bright untextured placeholders
+in the rear view; they are now graphite moulded-nylon clips (generated stipple texture) with a 4 mm
+screw hole through each. The ash is a touch deeper in tone (the palette's oiled ash) with about a
+third more grain contrast (c13-r3: about half again over c12). The end faces show straight 45-degree end-grain lines instead of wavy
+face figure.
+
+Fixing: concealed graphite nylon skirting clips, each with a 4 mm screw hole for its wall screw (the
+screw itself is site hardware and not modelled, it would run into the wall). Each clip's back face lies
 on the wall plane y = 0 and it sits in the board's rear channel with 0.3 mm running clearance on its
 other faces, so clip and board never share or cross a face. They are seen only from behind. Spacing
 is about 50 cm, the end clips 12 cm in from each end; the count follows the length.
@@ -38,7 +48,8 @@ the board, V the true arc length round the section, from the hidden back-bottom 
 over the top, the chamfered nosing and its eased arrises, down the front and along the underside.
 Every face therefore gets grain at its real width (the earlier linear wrap collapsed the 45-degree
 nosing chamfer to a single texel row, which rendered as smeared cross-bands); the end faces keep
-their own mapping.
+their own mapping (the image's along-grain axis stretched across the thickness, so the rings show as
+straight parallel end-grain lines).
 
 All lengths are centimetres in the finished frame and are mapped back through the contract
 calibration, so the default fit and the calibrated fit used for edited parameters both land exactly
@@ -55,22 +66,29 @@ AUTHORED_UV = 'authored_m'
 
 ASH = 'skirting_oiled_ash'
 CLIP = 'skirting_clip_polymer'
-ASH_SRGB = (0.855, 0.778, 0.625)     # pale oiled ash, warm but light
-CLIP_SRGB = 'c9c6bd'
+ASH_SRGB = (0.835, 0.745, 0.590)     # light oiled ash (the palette's oiled_ash, d3bc95), warm
+CLIP_SRGB = '4f5355'                 # graphite moulded nylon, as real skirting clips are
 ASH_ROUGHNESS = .55
-CLIP_ROUGHNESS = .62
+CLIP_ROUGHNESS = .66
+CLIP_TILE_M = 0.10                   # export bake tile of the clip finish (noise-scale probe)
 WOOD_TILE_M = 0.40                   # export bake tile of the ash finish (noise-scale probe)
 WOOD_PX = 512                        # one period of the grain image = half a tile
 RINGS = 34                           # growth rings per grain strand (14.1 cm across -> 4.2 mm mean)
 GRAIN_ANGLE = math.pi / 4            # grain runs along the (1, 1) diagonal of the periodic block
+END_ALONG = 0.4                      # end faces: the grain image's along-grain axis is stretched
+                                     # 2.5x across the board thickness, so the rings read as straight,
+                                     # parallel end-grain lines at 45 degrees (rift-sawn), not as wavy
+                                     # face figure
 
-BEVEL_CM = 0.12                      # eased arris
-GROOVE_LIP_WEIGHT = .5               # groove lips: 0.6 mm
-FINE_WEIGHT = .3                     # bottom chamfer edges: 0.36 mm (the chamfer face is 2.1 mm)
-BOTTOM_CHAMFER_CM = 0.15
+BEVEL_CM = 0.20                      # eased arris (2 mm)
+GROOVE_LIP_WEIGHT = .5               # groove lips: 1 mm
+FINE_WEIGHT = .3                     # bottom chamfer edges: 0.6 mm (the chamfer face is 3.5 mm)
+BOTTOM_CHAMFER_CM = 0.25
 CLIP_LEN_CM = 4.0
 CLIP_CLEAR_CM = 0.03
-CLIP_BEVEL_CM = 0.08
+CLIP_BEVEL_CM = 0.05
+CLIP_HOLE_R_CM = 0.20                # 4 mm screw hole through each clip
+CLIP_HOLE_SEG = 16
 CLIP_PITCH_CM = 50.0
 CLIP_END_CM = 12.0
 
@@ -138,6 +156,62 @@ def box(lo, hi):
     return verts, faces
 
 
+def clip_mesh(lo, hi, r=CLIP_HOLE_R_CM, seg=CLIP_HOLE_SEG):
+    """A moulded skirting clip: a block lo..hi (cm) with a round screw hole through it along Y.
+
+    Closed solid of genus one. Each Y face is a ring of quads/pentagons between the hole polygon
+    and the block outline (the outline carries one point per hole vertex, projected radially, plus
+    the four corners); the outline is joined front to back by a quad strip and the hole by a quad
+    tube. Faces are oriented outward (checked by the caller)."""
+    cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
+    ax, az = (hi[0] - lo[0]) / 2, (hi[2] - lo[2]) / 2
+    assert r < .8 * min(ax, az), (r, ax, az)
+    hole = [TAU * (k + .5) / seg for k in range(seg)]
+    corner = [math.atan2(sz * az, sx * ax) % TAU for sx, sz in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    ring = [(a, 'p', k) for k, a in enumerate(hole)] + [(a, 'c', 0) for a in corner]
+    ring.sort(key=lambda t: t[0])
+    for (a0, _, _), (a1, _, _) in zip(ring, ring[1:]):
+        assert a1 - a0 > 1e-3, 'hole vertex on a corner ray'
+
+    def outline(a):
+        c, s = math.cos(a), math.sin(a)
+        t = min(ax / abs(c) if abs(c) > 1e-12 else 1e9, az / abs(s) if abs(s) > 1e-12 else 1e9)
+        return cx + t * c, cz + t * s
+
+    m = len(ring)
+    verts = []
+    for y in (lo[1], hi[1]):
+        verts += [(cx + r * math.cos(a), y, cz + r * math.sin(a)) for a in hole]
+        verts += [(x, y, z) for x, z in (outline(a) for a, _, _ in ring)]
+    H0, O0 = 0, seg                      # front (room-side) cap
+    H1, O1 = seg + m, 2 * seg + m        # back (wall-side) cap
+    pos = {k: j for j, (_, kind, k) in enumerate(ring) if kind == 'p'}
+    faces = []
+    for k in range(seg):
+        k1 = (k + 1) % seg
+        j0, j1 = pos[k], pos[k1]
+        span = [(j0 + i) % m for i in range(((j1 - j0) % m) + 1)]
+        for H, O, sign in ((H0, O0, -1), (H1, O1, 1)):
+            f = [H + k] + [O + j for j in span] + [H + k1]
+            n = face_normal(verts, f)
+            faces.append(tuple(f) if n[1] * sign > 0 else tuple(reversed(f)))
+    for j in range(m):
+        j1 = (j + 1) % m
+        f = (O0 + j, O0 + j1, O1 + j1, O1 + j)
+        n = face_normal(verts, list(f))
+        mid = verts[O0 + j]
+        out = (mid[0] - cx) * n[0] + (mid[2] - cz) * n[2]
+        faces.append(f if out > 0 else tuple(reversed(f)))
+    for k in range(seg):
+        k1 = (k + 1) % seg
+        f = (H0 + k, H0 + k1, H1 + k1, H1 + k)
+        n = face_normal(verts, list(f))
+        p = verts[H0 + k]
+        inward = (cx - p[0]) * n[0] + (cz - p[2]) * n[2]
+        faces.append(f if inward > 0 else tuple(reversed(f)))
+    return verts, faces
+
+
 def clip_centres(w):
     span = max(0.0, w - 2 * CLIP_END_CM)
     count = max(3, int(round(span / CLIP_PITCH_CM)) + 1)
@@ -153,7 +227,7 @@ def parts(w, d, h, e):
     for k, cx in enumerate(clip_centres(w)):
         lo = (cx - CLIP_LEN_CM / 2, -cd + CLIP_CLEAR_CM, B + c0 + CLIP_CLEAR_CM)
         hi = (cx + CLIP_LEN_CM / 2, 0.0, B + c1 - CLIP_CLEAR_CM)
-        cv, cf = box(lo, hi)
+        cv, cf = clip_mesh(lo, hi)
         out.append((f'skirting.concealed.clip.{k}', cv, cf, CLIP, ('clip', None)))
     return out
 
@@ -217,17 +291,34 @@ def signed_volume(verts, faces):
 ROLE_WEIGHT = {'arris': 1.0, 'lip': GROOVE_LIP_WEIGHT, 'inner': GROOVE_LIP_WEIGHT, 'fine': FINE_WEIGHT}
 
 
+def segment_weight(roles, i):
+    """Bevel weight of the end arris that bounds long face i (profile edge i -> i + 1).
+
+    c13: the end arrises take the weight of the face they bound, not the smaller of their two end
+    vertices' roles. Before, the end arris of the big front face below the groove (between the
+    'fine' bottom-chamfer vertex and the groove 'lip') got the fine 0.36 mm weight and the cut end
+    looked sharp; now every plain face's end arris is the full eased 2 mm arris, the groove, kerf
+    and channel flanks keep the 1 mm lip weight and the narrow bottom chamfer the fine weight."""
+    a, b = roles[i], roles[(i + 1) % len(roles)]
+    if 'inner' in (a, b):
+        return GROOVE_LIP_WEIGHT
+    if a == 'fine' and b == 'fine':
+        return FINE_WEIGHT
+    return 1.0
+
+
 def board_weights(verts, faces, roles):
     """Bevel weight per convex edge: 1 on arrises, less on groove/kerf lips and on the two edges
-    of the narrow bottom chamfer (whose 2 mm face would otherwise be eaten from both sides)."""
+    of the narrow bottom chamfer (whose face would otherwise be eaten from both sides)."""
     n = len(roles)
     weights = {}
     for edge in convex_edges(verts, faces):
         a, b = sorted(edge)
         if b == a + n:                       # long edge along the board
             weights[edge] = ROLE_WEIGHT[roles[a]]
-        else:                                # end-face arris
-            weights[edge] = min(ROLE_WEIGHT[roles[a % n]], ROLE_WEIGHT[roles[b % n]])
+        else:                                # end-face arris along profile edge ia -> ib
+            ia, ib = a % n, b % n
+            weights[edge] = segment_weight(roles, ia if (ia + 1) % n == ib else ib)
     return weights
 
 
@@ -292,7 +383,10 @@ def ash_maps(seed=400, n=WOOD_PX, ss=2):
              + .010 * np.sin(TAU * 2 * s + ph[13]) + .005 * np.sin(TAU * (2 * U + V) + ph[7]))
     # Low-contrast figure: earlywood and pores are a gentle tone step on pale oiled ash, so the
     # board reads as fine natural veneer rather than a printed stripe pattern.
-    shade = 1 - .19 * early - .05 * late - .07 * np.minimum(pores, 1.2) + .022 * fibre + drift
+    # (c13: earlywood, latewood and pore steps raised about a third over the c12 figure, which the
+    # review found so faint that the long shots read close to a painted or vinyl finish; c13-r3 a
+    # further fifth or so, since the bright review lighting still washed the figure out at 2 m.)
+    shade = 1 - .31 * early - .085 * late - .115 * np.minimum(pores, 1.2) + .036 * fibre + 1.35 * drift
 
     def down(x):
         return x.reshape(n, ss, n, ss).mean(axis=(1, 3))
@@ -354,16 +448,52 @@ def ash_material():
     return ASH
 
 
+def clip_maps(seed=4001, n=512):
+    """Periodic moulded-nylon surface for the clips: graphite base with a fine spark-eroded mould
+    stipple and a faint broader flow mottle. Built from FFT-filtered noise, so it tiles exactly."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    f = np.fft.fftfreq(n)
+    r2 = f[:, None] ** 2 + f[None, :] ** 2
+
+    def band(sigma_px):
+        noise = np.fft.fft2(rng.standard_normal((n, n)))
+        out = np.real(np.fft.ifft2(noise * np.exp(-2 * (math.pi * sigma_px) ** 2 * r2)))
+        return out / out.std()
+    stipple = band(1.2)
+    mottle = band(18.0)
+    shade = 1 + .07 * np.tanh(stipple) + .035 * mottle
+    shade = shade / shade.mean()
+    base = np.array([int(CLIP_SRGB[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+    return np.clip(base[None, None, :] * shade[:, :, None], 0, 1).astype(np.float32)
+
+
 def clip_material():
+    """Graphite moulded-nylon clip finish: a generated base-colour image (one export tile of
+    CLIP_TILE_M, set through a noise-scale probe), scalar roughness, no metal."""
     import bpy
+    import numpy as np
     if bpy.data.materials.get(CLIP):
         return CLIP
+    col = clip_maps()
+    n = col.shape[0]
+    tex = np.ones((n, n, 4), np.float32)
+    tex[:, :, :3] = col
+    img = bpy.data.images.new('Texture_' + CLIP, width=n, height=n, alpha=False)
+    img.pixels.foreach_set(tex.ravel())
+    img.pack()
     mat = bpy.data.materials.new(CLIP)
     mat.use_nodes = True
-    p = next(nd for nd in mat.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+    tree = mat.node_tree
+    p = next(nd for nd in tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+    probe = tree.nodes.new('ShaderNodeTexNoise')
+    probe.inputs['Scale'].default_value = 300.0 / CLIP_TILE_M
+    colour = tree.nodes.new('ShaderNodeTexImage')
+    colour.image = img
+    colour.extension = 'REPEAT'
+    tree.links.new(colour.outputs['Color'], p.inputs['Base Color'])
     lin = [int(CLIP_SRGB[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     lin = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in lin]
-    p.inputs['Base Color'].default_value = (*lin, 1)
     p.inputs['Metallic'].default_value = 0.0
     p.inputs['Roughness'].default_value = CLIP_ROUGHNESS
     mat.diffuse_color = (*lin, 1)
@@ -403,7 +533,7 @@ def end_coords(p, normal_x, d, h):
     """(along, across) in metres on a square-cut end face (the accepted earlier end mapping)."""
     x, y, z = p
     across = (z + h / 2) - (y + d)
-    along = .137 + (-y if normal_x > 0 else y) / 100 * 3.1
+    along = .137 + (-y if normal_x > 0 else y) / 100 * END_ALONG
     return along, across / 100 + .061
 
 
@@ -499,6 +629,35 @@ def regrain_frozen(me, to_cm, poly, d, h):
     return drift[0], drift[1], moved
 
 
+def weld_bevel_collisions(me, dist_m=1e-6):
+    """Weld vertices the bevel left at the very same point, then check the frozen board.
+
+    c14: at each cut end the eased end arrises (clamped to about 1.6 mm) and the two 0.6 mm edges
+    of the narrow bottom chamfer meet in one corner of the end face; the overlap clamp lands two
+    distinct bevel vertices exactly on top of each other there, so the triangulated end face held a
+    zero-length edge and two zero-area fan triangles per end (QA: 4 degenerate triangles, and their
+    undefined facet normals gave 6 opposed corner normals). Welding the coincident pair collapses
+    that zero-length edge (nothing moves; the two zero-area triangles fold away and the faces round
+    them keep their shape). Afterwards the board must still be a closed, consistently oriented
+    solid with no zero-area face, or the build stops. Returns the number of vertices welded."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    before = len(bm.verts)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=dist_m)
+    welded = before - len(bm.verts)
+    bad = [f.index for f in bm.faces if f.calc_area() < 1e-12]
+    assert not bad, ('zero-area faces left on the board', bad[:8])
+    for ed in bm.edges:
+        assert len(ed.link_faces) == 2, ('board not closed after weld', ed.index, len(ed.link_faces))
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    co = [tuple(v.co) for v in me.vertices]
+    check_closed(co, [tuple(p.vertices) for p in me.polygons])
+    return welded
+
+
 def freeze(ob):
     """Apply the object's modifiers into a plain mesh that keeps the original mesh name."""
     import bpy
@@ -544,6 +703,7 @@ def build(n, b):
     ash_material()
     clip_material()
     for name, verts, faces, mat, (kind, roles) in parts(W, D, H, e):
+        check_closed(verts, faces)
         assert signed_volume(verts, faces) > 0, name
         ob = b.create(name, [raw(v) for v in verts], faces, mat, False, recalc=False)
         me = ob.data
@@ -566,6 +726,8 @@ def build(n, b):
             # Freeze the bevel here and re-author the grain from the bevelled positions, so
             # the exported coordinates are identical on every build (see regrain_frozen).
             mesh = freeze(ob)
+            welded = weld_bevel_collisions(mesh)
+            print(f'INT-B-400 welded {welded} coincident bevel vertices on the board')
             to_cm = lambda q: tuple((q[k] * scale[k] + shift[k]) * 100 for k in range(3))
             long_mm, end_mm, moved = regrain_frozen(mesh, to_cm, profile(D, H, e)[0], D, H)
             print(f'INT-B-400 grain re-authored after bevel: {len(mesh.vertices)} verts, '
@@ -574,4 +736,8 @@ def build(n, b):
         else:
             mod.width = CLIP_BEVEL_CM / 100 / max(scale)
             mod.limit_method = 'ANGLE'
-            mod.angle_limit = math.radians(30)
+            # 40 degrees: the block's 90-degree arrises and hole rims are eased, the 22.5-degree
+            # facets of the 16-sided screw hole stay one smooth-reading tube.
+            mod.angle_limit = math.radians(40)
+            # Pentagon cap faces next to the block corners leave the build as triangles.
+            _triangulate_ngons(ob)

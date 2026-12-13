@@ -15,14 +15,19 @@ visible galvanised track and studs) with a finished catalogue piece in the house
 * Wall body: ONE closed solid of warm-white matte plaster from the top of the skirting to the full
   height H, the full length W and D - 2 x 1.6 cm deep.  Both long top arrises carry a rounded
   corner bead (up to 1.0 cm radius, never more than the face-board thickness allows); the other
-  outside arrises are rounded 6 mm, the reveal lip 4 mm, inside corners 1 mm (bevel by edge
-  weight, hardened normals).  The plaster rests on the flat top of the skirting (opposite-facing
+  outside arrises are rounded 6 mm, the reveal lip and the end-face arrises round the reveal 4 mm;
+  inside corners (the reveal root, the inside of the joint recess) stay sharp (bevel by edge
+  weight, hardened normals; the bevel's overlap clamp scales these rounds to about 80 % in the
+  default build, i.e. 4.8 / 3.2 / 1.6 mm).  The plaster rests on the flat top of the skirting (opposite-facing
   contact only; no two parts share a same-facing plane over any area).
 * End joints: each end face is a capped plaster end with a stopped joint recess 1.0 cm deep for
   the connecting spline / sealant of the neighbouring segment.  The recess spans the core between
   the two face boards (its side margins are exactly panel_thickness_cm wide, so the face-board
   edges frame it) and stops 2.0 cm below the top and 2.5 cm above the skirting, so the top and the
   skirting are closed and nothing behind the faces shows (hand-built closed mesh, no boolean).
+  Each end face is two n-gons split on the centreline (through the middle of the recess), so no
+  split edge continues a bevelled arris in a straight line and every exported corner normal
+  faces the same way as its triangle.
 
 There is no hidden internal geometry.  The materials are exported single-sided (closed solids,
 outward normals).
@@ -67,7 +72,7 @@ JOINT_BOT = 2.5         # plaster margin between skirting top and recess
 TOP_R = 1.0             # corner-bead radius on the two long top arrises (max)
 TOP_SEGS = 4
 PLASTER_EASE = 0.60     # largest plaster arris round (cm); edge weights scale it per edge
-W_OUTER, W_LIP, W_RIM, W_INNER = 1.0, 4 / 6, 2 / 6, 1 / 6
+W_OUTER, W_LIP, W_RIM = 1.0, 4 / 6, 2 / 6
 OAK_TOP_R = 0.60        # rounded top arrises of the skirting (in the profile)
 OAK_TOP_SEGS = 3
 OAK_EASE = 0.25         # remaining oak arrises (bevel)
@@ -103,10 +108,15 @@ def body_section(d, h, t):
     g = min(GAP_D, t - .25)
     zb = PLINTH_H
     yl = -yh + t                         # field edge = inner face of the front board
-    front = [(yl, zb), (-yh + g, zb), (-yh + g, zb + GAP_H), (-yh, zb + GAP_H), (-yh, h - r)]
+    # The chain starts and ends on the centreline (y = 0): each end face is split into a front and
+    # a back half along the centreline, through the middle of the joint recess.  No split edge
+    # meets a recess corner or runs beside the shadow-gap reveal, so the arris bevel never has to
+    # offset along a split edge that continues a bevelled edge in a straight line (that folded
+    # the end-face corners into triangles facing against their normals).
+    front = [(0.0, zb), (-yh + g, zb), (-yh + g, zb + GAP_H), (-yh, zb + GAP_H), (-yh, h - r)]
     front += _arc(-yh + r, h - r, r, math.pi, math.pi / 2, TOP_SEGS)
-    front += [(-yh + r, h), (yl, h)]
-    back = [(-y, z) for y, z in reversed(front)]
+    front += [(-yh + r, h), (0.0, h)]
+    back = [(-y, z) for y, z in reversed(front[1:-1])]
     return front, back, dict(yh=yh, t=t, r=r, g=g, yl=yl, zb=zb)
 
 
@@ -140,26 +150,38 @@ def body_mesh(w, d, h, t):
     rims = set()
     for x, inward in ((-xe, 1.0), (xe, -1.0)):
         xr = x + inward * JOINT_E
-        hole = [(yl, z0), (yl, z1), (-yl, z1), (-yl, z0)]
-        M.f([(x, y, z) for y, z in front] + [(x, yl, z1), (x, yl, z0)])          # front board end
-        M.f([(x, y, z) for y, z in back] + [(x, -yl, z0), (x, -yl, z1)])         # back board end
-        M.f([(x, yl, h), (x, -yl, h), (x, -yl, z1), (x, yl, z1)])                # cap above recess
-        M.f([(x, yl, z0), (x, -yl, z0), (x, -yl, zb), (x, yl, zb)])              # margin below
+        # Recess outline, split on the centreline like the end face itself.
+        hole = [(yl, z0), (yl, z1), (0.0, z1), (-yl, z1), (-yl, z0), (0.0, z0)]
+        M.f([(x, y, z) for y, z in front]
+            + [(x, 0.0, z1), (x, yl, z1), (x, yl, z0), (x, 0.0, z0)])           # front half of the end
+        M.f([(x, 0.0, h)] + [(x, y, z) for y, z in back]
+            + [(x, 0.0, zb), (x, 0.0, z0), (x, -yl, z0), (x, -yl, z1), (x, 0.0, z1)])  # back half
         for a, b in zip(hole, hole[1:] + hole[:1]):
             M.f([(x, *a), (x, *b), (xr, *b), (xr, *a)])                         # recess walls
             rims.add(frozenset((M.v((x, *a)), M.v((x, *b)))))
-        M.f([(xr, y, z) for y, z in hole])                                       # recess back
+        M.f([(xr, yl, z0), (xr, yl, z1), (xr, 0.0, z1), (xr, 0.0, z0)])          # recess back (2 halves)
+        M.f([(xr, 0.0, z0), (xr, 0.0, z1), (xr, -yl, z1), (xr, -yl, z0)])
     faces = outward(M.verts, M.faces)
     lips = {M.v((x, s * k['yh'], zb + GAP_H)) for x in (-xe, xe) for s in (-1, 1)}
+    # End-face arrises round the shadow-gap reveal (its 1 x 0.8 cm notch) take the lip round.
+    reveal_ends = set()
+    for x in (-xe, xe):
+        for s in (-1, 1):
+            a = M.v((x, s * (k['yh'] - k['g']), zb))
+            b = M.v((x, s * (k['yh'] - k['g']), zb + GAP_H))
+            c = M.v((x, s * k['yh'], zb + GAP_H))
+            reveal_ends |= {frozenset((a, b)), frozenset((b, c))}
     weights = {}
     for key, (ang, convex) in dihedrals(M.verts, faces).items():
         if ang < math.radians(SMOOTH_DEG):
             continue
+        if not convex:
+            # Inside corners (reveal root, inside the joint recess) stay sharp: a concave bevel
+            # meeting two convex ones at a corner folds the corner patch.
+            continue
         if key in rims or all(abs(M.verts[i][2] - zb) < 1e-6 for i in key):
             weights[key] = W_RIM                       # recess rims and the foot resting on the skirting
-        elif not convex:
-            weights[key] = W_INNER
-        elif key <= lips or (len(key & lips) == 1 and _is_x_edge(M.verts, key)):
+        elif key in reveal_ends or key <= lips or (len(key & lips) == 1 and _is_x_edge(M.verts, key)):
             weights[key] = W_LIP
         else:
             weights[key] = W_OUTER
