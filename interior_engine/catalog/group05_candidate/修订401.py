@@ -38,6 +38,11 @@ Parts never share a face: every resting contact keeps a 0.04 mm air joint, and n
 through anything else. Hard arrises carry real-scale bevels (glass 0.8 mm, plates 1.5 mm, rail
 slot and chamfers 0.8 mm, jaw tops 2 mm chamfer).
 
+Reproducible bytes: the bevels are applied in this module and the authored texture coordinates of
+the rail and the panes are then written again from the final (bevelled) vertex positions only,
+never kept from the bevel's interpolation, which can differ by one float bit between builds (see
+regrain_rail / reglaze).
+
 Parameters: width_cm sets the run (the landing length and the number of landing panels; the
 flight keeps its real tread); depth_cm sets the base-plate depth (the plates are the full depth
 envelope); height_cm sets the rise of the flight (2 or 3 risers of 13.5-19 cm) and the guard
@@ -352,7 +357,7 @@ def parts(w, d, h, t):
         st.append(dict(x=xcr, seg=1, prof=solid, sc=math.cos(ph), ex=REND * math.sin(ph), out='right'))
     v, f, fseg = sweep(L, st)
     out.append(dict(name='oak_cap_handrail', verts=v, faces=f, mats=[OAK], kind='rail', bevel=(0.08, 2, 40, -1),
-                    profile=slot, fseg=fseg, shade=16.0))
+                    profile=slot, fseg=fseg, shade=16.0, stations=st))
 
     # glazing gasket in the slot, swept the same way
     ao, ai = t / 2 + GASKET + AIR, t / 2 + AIR
@@ -639,6 +644,184 @@ def rail_uv(me, part, L, tile):
             layer.data[li].uv = (u / 100 * k, per[pos[vi]] / 100 * k)
 
 
+# ------------------------------------------------------------------ face data from final positions
+# Byte-reproducibility (release gate): the BEVEL modifier interpolates the authored UVs at its new
+# vertices and averages them at its corner patches, and that average is not bit-stable: two builds
+# of the same source exported one rail TEXCOORD_0 float 1 ulp apart (mesh oak_cap_handrail, near
+# the slot run-out rows). The bevelled positions themselves are bit-stable. So after the bevel has
+# been applied, every exported texture coordinate of the rail and the panes is written again as a
+# pure function of the final vertex positions (and of the face's own orientation); nothing that the
+# bevel interpolated is kept. The mapping is the same one authored before the bevel (look check:
+# the largest change is printed in build.log), now evaluated exactly on the bevel faces as well.
+
+def _rail_rows(L, stations, seg):
+    """(x of the row, base profile, scale) of every straight/dome station of one rail segment,
+    sorted along x. The knee row is left out: on both sides of it the section is the full slot."""
+    c = L['c']
+    rows = []
+    for st in stations:
+        if st.get('knee') or st['seg'] != seg:
+            continue
+        ex = st.get('ex', 0.0)
+        x = st['x'] - c * ex if st.get('out') == 'left' else st['x'] + ex if st.get('out') == 'right' else st['x']
+        rows.append((x, st['prof'], st.get('sc', 1.0)))
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+def _local_section(rows, x):
+    """Base (unscaled) profile and dome scale of the swept surface at x: rows are joined by straight
+    quads, so between two rows both are linear in x (the dome rows share one profile, the slot
+    run-out rows share one scale)."""
+    if x <= rows[0][0]:
+        return rows[0][1], rows[0][2]
+    if x >= rows[-1][0]:
+        return rows[-1][1], rows[-1][2]
+    i = 0
+    while rows[i + 1][0] < x:
+        i += 1
+    (xa, pa, sa), (xb, pb, sb) = rows[i], rows[i + 1]
+    f = (x - xa) / (xb - xa)
+    if pa is pb:
+        return pa, sa + (sb - sa) * f
+    return [(ya + (yb - ya) * f, na + (nb - na) * f) for (ya, na), (yb, nb) in zip(pa, pb)], sa + (sb - sa) * f
+
+
+def _profile_arc(prof, per, y, nn):
+    """Perimeter coordinate (cm, on the slot profile's perimeter scale, as authored) of the point
+    of the closed section polyline nearest to (y, nn). Ties keep the first segment, so the result
+    is a pure function of the coordinates."""
+    n = len(prof)
+    best = None
+    for j in range(n):
+        (y0, n0), (y1, n1) = prof[j], prof[(j + 1) % n]
+        dy, dn = y1 - y0, n1 - n0
+        ll = dy * dy + dn * dn
+        t = 0.0 if ll <= 0 else max(0.0, min(1.0, ((y - y0) * dy + (nn - n0) * dn) / ll))
+        dist = (y0 + t * dy - y) ** 2 + (n0 + t * dn - nn) ** 2
+        if best is None or dist < best[0]:
+            best = (dist, per[j] + t * (per[j + 1] - per[j]))
+    return best[1]
+
+
+def _uv_report(me, layer, old, tile, keep=None):
+    """Look check and degeneracy check of a re-authored layer: largest change from the bevel's
+    interpolated value (export-texture pixels), corners moved by more than half a pixel, and
+    triangles (as the exporter splits the faces) with zero UV area."""
+    px = TEX_PX / tile
+    drift, moved = 0.0, 0
+    for li, (u0, v0) in enumerate(old):
+        if keep is not None and li not in keep:
+            continue
+        u1, v1 = layer.data[li].uv
+        dd = max(abs(u1 - u0), abs(v1 - v0)) * px
+        drift = max(drift, dd)
+        moved += dd > .5
+    me.calc_loop_triangles()
+    flat = 0
+    for tri in me.loop_triangles:
+        (a, b, c) = [layer.data[li].uv for li in tri.loops]
+        area = abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) * px * px
+        flat += area < 1e-6
+    return drift, moved, flat, len(me.loop_triangles)
+
+
+def regrain_rail(me, to_cm, L, part, tile):
+    """Grain of the bevelled (final) cap rail from vertex positions only; same mapping as rail_uv.
+
+    U: true length along the stair line on the flight side of the mitre, then along the landing
+    (from the vertex x, as authored). V: position round the section, read as the nearest point of
+    the rail's own section at that x (slot, solid run-out, or the scaled pillow-end section) and
+    measured on the slot profile's perimeter, as authored per profile point. End caps: the same
+    flat (y, z) projection as authored. A face across the hidden V seam (underside chamfer corner)
+    is unwrapped to the side most of its corners lie on."""
+    layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
+    old = [tuple(d.uv) for d in layer.data]
+    prof = part['profile']
+    n = len(prof)
+    per = [0.0]
+    for i in range(n):
+        a, b = prof[i], prof[(i + 1) % n]
+        per.append(per[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    total = per[-1]
+    k = tile / (OAK_TILE_CM / 100)
+    c, tq, xku, zul, zur = L['c'], L['tq'], L['xku'], L['zul'], L['zur']
+    x_ref = -L['w'] / 2
+    u_knee = (xku - x_ref) / c
+    rows = {s: _rail_rows(L, part['stations'], s) for s in (0, 1)}
+    co = [to_cm(v.co) for v in me.vertices]
+    half = L['w'] / 2
+    cache = {}
+
+    def coords(vi, seg):
+        key = (vi, seg)
+        if key not in cache:
+            x, y, z = co[vi]
+            if seg == 0:
+                nn, u = (z - zur(x)) * c, (x - x_ref) / c
+            else:
+                nn, u = z - zul, u_knee + (x - xku)
+            base, sc = _local_section(rows[seg], x)
+            v = _profile_arc(base, per, y / sc, DOME_NC + (nn - DOME_NC) / sc)
+            cache[key] = (u, v)
+        return cache[key]
+
+    for poly in me.polygons:
+        lis = list(poly.loop_indices)
+        vids = [me.loops[li].vertex_index for li in lis]
+        xs = [co[vi][0] for vi in vids]
+        if all(abs(x + half) < 1e-3 for x in xs) or all(abs(x - half) < 1e-3 for x in xs):
+            for li, vi in zip(lis, vids):          # rounded-over end: flat cap
+                layer.data[li].uv = (co[vi][1] / 100 * k, co[vi][2] / 100 * k)
+            continue
+        cx = sum(xs) / len(xs)
+        cz = sum(co[vi][2] for vi in vids) / len(vids)
+        seg = 0 if cx + (cz - zul) * tq < xku else 1   # side of the mitre plane
+        uv = [coords(vi, seg) for vi in vids]
+        vs = [q[1] for q in uv]
+        if max(vs) - min(vs) > total / 2:
+            # Corners lying on the seam itself (0 or total) do not vote; with no vote the face takes
+            # the start of the wrap (the underside), as the authored face j = 0 did.
+            votes = [v < total / 2 for v in vs if 1e-6 < v < total - 1e-6]
+            if 2 * sum(votes) >= len(votes):
+                uv = [(u, v - total if v >= total / 2 else v) for u, v in uv]
+            else:
+                uv = [(u, v + total if v < total / 2 else v) for u, v in uv]
+        for li, (u, v) in zip(lis, uv):
+            layer.data[li].uv = (u / 100 * k, v / 100 * k)
+    me.update()
+    return _uv_report(me, layer, old, tile)
+
+
+def reglaze(me, to_cm, L, tile, shift):
+    """Panes after the bevel: material index from the face normal (broad faces glass, the rest the
+    green edge), glass faces the run mapped once (glass_uv, already a function of position), edge
+    faces (flat colour) a plain metre projection on the two axes the face does not look along, so
+    none of them has a zero-area UV triangle."""
+    layer = me.uv_layers.get(AUTHORED_UV) or me.uv_layers.new(name=AUTHORED_UV)
+    old = [tuple(d.uv) for d in layer.data]
+    idx = [0 if abs(p.normal[1]) > .9 else 1 for p in me.polygons]
+    me.polygons.foreach_set('material_index', idx)
+    run = L['x1g'] - L['x0g']
+    for poly, mi in zip(me.polygons, idx):
+        if mi == 0:
+            kind = L['kind_at'](_poly_x(me, poly, to_cm))
+        axis = max(range(3), key=lambda q: abs(poly.normal[q]))
+        a, b = [q for q in range(3) if q != axis]
+        for li in poly.loop_indices:
+            p = to_cm(me.vertices[me.loops[li].vertex_index].co)
+            if mi == 0:
+                lo, hi = L['zgb'](p[0], kind), L['zgt'](p[0], kind)
+                s = min(1., max(0., (p[0] - L['x0g']) / run))
+                t = min(1., max(0., (p[2] - lo) / (hi - lo)))
+                layer.data[li].uv = ((.25 + .5 * s - shift[0]) * tile, (.25 + .5 * t - shift[1]) * tile)
+            else:
+                layer.data[li].uv = (p[a] / 100, p[b] / 100)
+    me.update()
+    keep = {li for poly, mi in zip(me.polygons, idx) if mi == 0 for li in poly.loop_indices}
+    return _uv_report(me, layer, old, tile, keep)
+
+
 # ------------------------------------------------------------------ build
 def _bevel_and_shade(ob, bevel, scale, limit_deg=35.0):
     import bpy
@@ -695,6 +878,15 @@ def build(n, b):
         elif part['kind'] == 'rail':
             rail_uv(me, part, L, export_tile(bpy.data.materials[OAK]))
         _bevel_and_shade(ob, part['bevel'], scale, part.get('shade', 35.0))
+        # Bevel applied: rewrite the exported face data from the final positions (reproducibility).
+        if part['kind'] == 'glass':
+            rep = reglaze(ob.data, to_cm, L, export_tile(bpy.data.materials[GLASS]), export_offset(ob.name))
+        elif part['kind'] == 'rail':
+            rep = regrain_rail(ob.data, to_cm, L, part, export_tile(bpy.data.materials[OAK]))
+        else:
+            continue
+        print(f'INT-B-401 {ob.name}: UVs re-authored after bevel from final positions; max change '
+              f'{rep[0]:.4f} px, {rep[1]} corners > 0.5 px, {rep[2]} zero-area UV triangles of {rep[3]}')
     # Final per-axis fit onto the contract box (bevels trim the extreme corners by < 0.1 mm).
     box_lo, box_hi = (-w / 2, -d / 2, 0.0), (w / 2, d / 2, h)
     lo, hi = [math.inf] * 3, [-math.inf] * 3

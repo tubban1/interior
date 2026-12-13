@@ -1,44 +1,47 @@
-"""齐平门槛：浅色实木橡木门槛板（两侧 2 cm 斜坡过渡、三道铣削防滑槽、倒圆棱边、端面真实端纹）+ 底面止槽内隐藏的拉丝透明阳极氧化铝卡扣底轨。
+"""齐平门槛：浅色实木橡木门槛板（方正垂直侧面、1.5 mm 倒圆棱边、三道铣削防滑槽、端面真实端纹）+ 底面止槽内隐藏的带肋拉丝透明阳极氧化铝卡扣底轨。
 
 INT-B-403 threshold / flush. One solid light-oak threshold board, 90 x 15 x 1.4 cm by default, laid
 in a door opening level with the finished floor on both sides. Width along X (across the opening),
 depth along Y (through the door), height Z; the underside stands on the floor screed at z = 0 and
 the contract box is [-W/2, -D/2, 0] .. [W/2, D/2, H].
 
-Profile (one closed solid, no stacked or overlapping parts):
-  - top: a flat tread, full height H, with three routed anti-slip grooves along the length (about
-    3.8 mm wide and 2.2 mm deep, U-shaped with a rounded bottom), cut into the oak;
-  - long edges: the contract's 2 cm edge transition band (layout detail 边部过渡带宽) is a straight
-    ramp on each side, from the tread down to a 2.5 mm toe, so the board meets the floor finishes on
-    both sides without a trip edge;
+Profile (one closed solid, no stacked or overlapping parts): a true FLUSH threshold, i.e. a square
+board that is let into the floor between the two floor finishes, so its top is level with both of
+them and its long sides butt square against their edges:
+  - top: one flat tread plane at full height H over the whole depth, with three routed anti-slip
+    grooves along the length (about 3.8 mm wide and 2.2 mm deep, U-shaped with a rounded bottom);
+  - long sides: VERTICAL faces, full height, so the board closes against the floor finishes without
+    a V-shaped trough. The earlier revisions sloped the contract's 2 cm edge band (layout detail
+    边部过渡带宽) down to a 2.5 mm toe, which reviewers rightly read as a reducer / saddle; that band
+    is now just the plain flat margin between each side and the groove field (the grooves stay in
+    the middle third of the depth), with no slope;
   - underside: flat on the floor, with one 2.4 cm x 4 mm STOPPED channel for the concealed base
-    rail. The channel is routed from below and stops 3 cm short of each board end, so both end
-    faces show the full, solid oak section (no slot and no metal at the ends; the reviewers read the
-    through-channel as a grey placeholder slot in the hero view). The channel ends are square
-    router stops whose walls show end grain.
-Every exposed convex arris carries a small real-scale eased bevel: 1.2 mm on the tread/ramp
-transitions, the toe nose and the square-cut end arrises, 0.6 mm on the groove lips, 0.36 mm on the
-floor-side arrises and the channel lips. Inner corners stay sharp, as on a machined profile.
+    rail. The channel stops 3 cm short of each board end, so both end faces show the full, solid
+    oak section. The channel ends are square router stops whose walls show end grain.
+Every exposed convex arris carries a small real-scale eased round (2 segments): 1.5 mm on the two
+long top arrises and the end arrises of the tread and sides, 0.75 mm on the groove lips, 0.45 mm on
+the floor-side arrises and the channel lips. Inner corners stay sharp, as on a machined profile.
 
 Fixing: a concealed clear-anodised aluminium click rail (the contract's material slot 过门压条,
-clear_anodized_aluminum) sits in the stopped channel. It is a small extrusion with a screw-locating
-groove along its underside and a fine lengthwise brushed finish (its own generated texture), so from
-below it reads as a real machined rail, not a flat grey strip. It stands on the floor, keeps 0.3 mm
-clearance to the channel walls and ceiling and 0.5 mm to the channel stops, so rail and board never
-share or cross a face. It is visible only from below.
+clear_anodized_aluminum) sits in the stopped channel. It is a small extrusion whose underside
+carries a central screw-locating groove and two fine grip grooves, with a lengthwise brushed finish
+in colour AND relief (a generated tangent normal map), so from below it reads as a machined,
+satin-metal rail and not as a flat grey strip. It stands on the floor, keeps 0.3 mm clearance to
+the channel walls and ceiling and 0.5 mm to the channel stops, so rail and board never share or
+cross a face. It is visible only from below.
 
 Timber: generated, original light oak (rift-sawn, nearly straight grain) with pore relief as a
-tangent normal map, warm and pale (Nordic oiled oak). The export bakes each material to one 1024 px
-tile with one roughness; an unconnected noise-scale probe sets a 0.30 m tile for the face grain,
-i.e. about 34 px per cm (crisper at 45 cm than the earlier 0.46 m tile). The image repeats every
-half tile (so the export's half-tile crossfade leaves it unchanged) and the grain runs along the
-(1, 2) direction of the periodic block, so along the board it repeats only every 33.5 cm. Across the
-grain it repeats every 6.7 cm; every tread band between two grooves (with its ramp) is narrower than
+tangent normal map, warm and pale (Nordic oiled oak). Ring widths vary in zones, single rings are a
+little darker or paler than their neighbours, broad colour streaks run along the board and a few
+ray flecks show, so the face does not read as printed parallel stripes. The export bakes each
+material to one 1024 px tile with one roughness; an unconnected noise-scale probe sets a 0.30 m
+tile for the face grain, i.e. about 34 px per cm at 45 cm. The image repeats every half tile (so
+the export's half-tile crossfade leaves it unchanged) and the grain runs along the (1, 2) direction
+of the periodic block, so along the board it repeats only every 33.5 cm. Across the grain it
+repeats every 6.7 cm; every tread band between two grooves (with its side face) is narrower than
 that and gets its own grain offset, switched at a sharp inner corner of a groove bottom, where no
-bevel strip can stretch it. Lines run parallel to the grooves, so the switch is invisible. The
-rings wander only slowly and slightly along the board (one cycle per 33.5 cm, about 0.35 mm), so
-the grain stays straight, as on rift-sawn oak, even in near end-on views where the board is
-strongly foreshortened.
+bevel strip can stretch it. The rings wander only slowly along the board (one cycle per 33.5 cm),
+so the grain stays straight, as on rift-sawn oak, even in near end-on views.
 End faces (and the router stops of the channel) carry a separate end-grain finish: growth rings
 crossing the section at about 36 degrees with slight curvature, earlywood pore rows, oak rays as fine
 pale radial lines, a little darker than the face grain as oiled end grain is; 0.16 m tile, 64 px/cm.
@@ -46,8 +49,7 @@ pale radial lines, a little darker than the face grain as oiled end grain is; 0.
 All lengths are centimetres in the finished frame and are mapped back through the contract
 calibration, so the default fit and the calibrated fit used for edited parameters both land exactly
 on the contract box. width_cm sets the length, depth_cm the board depth (the groove spacing follows
-it), height_cm the thickness; the ramp band, toe, grooves, channel, channel stops and bevels keep
-real size.
+it), height_cm the thickness; grooves, channel, channel stops, rail and roundings keep real size.
 """
 import json
 import math
@@ -59,12 +61,12 @@ AUTHORED_UV = 'authored_m'
 OAK = 'threshold_light_oak'
 OAK_END = 'threshold_light_oak_endgrain'
 RAIL = 'threshold_clear_anodized_rail'
-OAK_SRGB = (0.785, 0.655, 0.468)     # light, warm oiled oak (golden, not bleached)
-END_SRGB = (0.700, 0.560, 0.380)     # oiled end grain soaks up more finish: a little darker/warmer
-RAIL_SRGB = (0.765, 0.776, 0.757)    # clear anodised aluminium (c3c6c1)
+OAK_SRGB = (0.765, 0.628, 0.440)     # light, warm oiled oak (golden, not bleached or washed out)
+END_SRGB = (0.690, 0.545, 0.365)     # oiled end grain soaks up more finish: a little darker/warmer
+RAIL_SRGB = (0.729, 0.753, 0.737)    # clear anodised aluminium (palette bac0bc)
 OAK_ROUGHNESS = .52
 END_ROUGHNESS = .62
-RAIL_ROUGHNESS = .36
+RAIL_ROUGHNESS = .42                 # satin anodised, brushed
 WOOD_TILE_M = 0.30                   # export bake tile of the face grain (noise-scale probe)
 END_TILE_M = 0.16                    # end grain
 RAIL_TILE_M = 0.12                   # brushed rail
@@ -73,8 +75,6 @@ RINGS = 19                           # growth rings per across period (6.7 cm ->
 GRAIN_DIR = (1, 2)                   # grain direction in the periodic block (integer lattice)
 GRAIN_ANGLE = math.atan2(GRAIN_DIR[1], GRAIN_DIR[0])
 
-EDGE_BAND_CM = 2.0                   # contract detail 边部过渡带宽 (default)
-TOE_CM = 0.25                        # height of the toe at the outer edge of each ramp
 GROOVE_HALF = .19                    # half width of a groove at the top
 GROOVE_DEPTH = .22
 GROOVE_PITCH = .17                   # groove spacing as a fraction of the depth (as the old recipe)
@@ -83,15 +83,16 @@ CHANNEL_D = .4
 CHANNEL_STOP = 3.0                   # solid oak between the channel stop and each board end
 RAIL_CLEAR = .03
 RAIL_END = .05
-RAIL_SLOT_HALF = .08                 # screw-locating groove under the rail (1.6 mm wide at the face)
-RAIL_SLOT_DEPTH = .06
+# Grooves under the rail: (centre as a fraction of the rail half width, half width, depth) in cm.
+# The middle one is the screw-locating groove, the outer two are fine grip grooves.
+RAIL_GROOVES = ((-.55, .06, .045), (0.0, .08, .06), (.55, .06, .045))
 
-BEVEL_CM = 0.12                      # eased arris
-LIP_WEIGHT = .5                      # groove lips: 0.6 mm
-FINE_WEIGHT = .3                     # floor-side arrises: 0.36 mm
+BEVEL_CM = 0.15                      # eased arris: 1.5 mm
+LIP_WEIGHT = .5                      # groove lips: 0.75 mm
+FINE_WEIGHT = .3                     # floor-side arrises: 0.45 mm
 RAIL_BEVEL_CM = 0.04
 
-# Grain offsets (m) per tread band (left ramp + band 0 ... band 3 + right ramp) and for the
+# Grain offsets (m) per tread band (left side + band 0 ... band 3 + right side) and for the
 # underside: (along, across). The across period is 6.7 cm, the along period 33.5 cm.
 BAND_OFFSET = {0: (.137, .061), 1: (.229, .083), 2: (.071, .109), 3: (.311, .047),
                'under': (.173, .029)}
@@ -99,35 +100,25 @@ END_OFFSET = {-1: (.031, .017), 1: (.057, .043)}
 
 
 # --------------------------------------------------------------------------- dimensions
-def edge_band(layout, d):
-    e = EDGE_BAND_CM
-    try:
-        e = float(layout['detail']['default'])
-    except Exception:
-        pass
-    return max(1.0, min(e, .2 * d))
-
-
 def channel_size(h):
     return CHANNEL_W / 2, min(CHANNEL_D, .4 * h)
 
 
-def profile(d, h, e):
+def profile(d, h):
     """Closed outer cross-section (y, z) in cm, counter-clockwise seen from +X.
 
+    Square flush section: flat floor face, vertical long sides, flat tread with three grooves.
     Returns the points, a role per point (for the long edges through it), a kind per segment
     i -> i + 1 (for the end-face arrises along it) and a grain band per segment."""
     a = d / 2
-    toe = min(TOE_CM, .25 * h)
-    cw, _ = channel_size(h)
     g = GROOVE_PITCH * d
     gh, gd = GROOVE_HALF, min(GROOVE_DEPTH, .18 * h)
+    cw, _ = channel_size(h)
     pts = [((-a, 0.0), 'fine', 'bottom'),
            ((-cw, 0.0), 'fine', 'bottom'),
            ((cw, 0.0), 'fine', 'bottom'),
-           ((a, 0.0), 'fine', 'toe'),
-           ((a, toe), 'arris', 'ramp'),
-           ((a - e, h), 'arris', 'top')]
+           ((a, 0.0), 'fine', 'side'),
+           ((a, h), 'arris', 'top')]
     centres = (g, 0.0, -g)
     for yc in centres:                   # right to left along the tread
         pts += [((yc + gh, h), 'lip', 'groove'),
@@ -136,8 +127,7 @@ def profile(d, h, e):
                 ((yc - .38 * gh, h - gd), 'inner', 'groove'),
                 ((yc - .75 * gh, h - .78 * gd), 'inner', 'groove'),
                 ((yc - gh, h), 'lip', 'top')]
-    pts += [((-a + e, h), 'arris', 'ramp'),
-            ((-a, toe), 'arris', 'toe')]
+    pts += [((-a, h), 'arris', 'side')]
     poly = [p for p, _, _ in pts]
     kinds = [k for _, _, k in pts]
     n = len(poly)
@@ -160,12 +150,12 @@ def stations(w):
     return [-w / 2, -w / 2 + s, w / 2 - s, w / 2]
 
 
-def board_mesh(w, d, h, e):
+def board_mesh(w, d, h):
     """Board with a stopped underside channel: verts (cm), faces (outward), per-face tags.
 
     The outer profile is laid at four stations along X (both ends and both channel stops); the
     middle underside strip between the stops is replaced by the channel pocket."""
-    poly, roles, kinds, bands = profile(d, h, e)
+    poly, roles, kinds, bands = profile(d, h)
     n = len(poly)
     xs = stations(w)
     cw, cd = channel_size(h)
@@ -196,15 +186,17 @@ def board_mesh(w, d, h, e):
 
 
 def rail_mesh(w, h):
-    """Click rail: an extrusion with a screw-locating groove along its underside."""
+    """Click rail: an extrusion with a screw-locating groove and two grip grooves underneath."""
     cw, cd = channel_size(h)
     xs = stations(w)
     x0, x1 = xs[1] + RAIL_END, xs[2] - RAIL_END
     rw, rh = cw - RAIL_CLEAR, cd - RAIL_CLEAR
-    sh, sd = RAIL_SLOT_HALF, RAIL_SLOT_DEPTH
-    poly = [(-rw, 0.0), (-sh, 0.0), (-.45 * sh, sd), (.45 * sh, sd), (sh, 0.0), (rw, 0.0),
-            (rw, rh), (-rw, rh)]
-    slot = {1, 2, 3, 4}
+    poly, slot = [(-rw, 0.0)], set()
+    for f, sh, sd in RAIL_GROOVES:
+        yc = f * rw
+        slot.update(range(len(poly), len(poly) + 4))
+        poly += [(yc - sh, 0.0), (yc - .45 * sh, sd), (yc + .45 * sh, sd), (yc + sh, 0.0)]
+    poly += [(rw, 0.0), (rw, rh), (-rw, rh)]
     n = len(poly)
     verts = [(x0, y, z) for y, z in poly] + [(x1, y, z) for y, z in poly]
     faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
@@ -213,7 +205,7 @@ def rail_mesh(w, h):
         j = (i + 1) % n
         faces.append((i, j, n + j, n + i))
         tags.append(('long', i))
-    return dict(verts=verts, faces=faces, tags=tags, poly=poly, slot=slot, n=n)
+    return dict(verts=verts, faces=faces, tags=tags, poly=poly, slot=slot, n=n, seam=n - 2)
 
 
 # --------------------------------------------------------------------------- mesh helpers
@@ -273,7 +265,7 @@ def signed_volume(verts, faces):
 
 
 ROLE_WEIGHT = {'arris': 1.0, 'lip': LIP_WEIGHT, 'inner': LIP_WEIGHT, 'fine': FINE_WEIGHT}
-KIND_WEIGHT = {'top': 1.0, 'ramp': 1.0, 'toe': .5, 'groove': LIP_WEIGHT, 'bottom': FINE_WEIGHT}
+KIND_WEIGHT = {'top': 1.0, 'side': 1.0, 'groove': LIP_WEIGHT, 'bottom': FINE_WEIGHT}
 
 
 def board_weights(part):
@@ -350,6 +342,8 @@ def oak_maps(seed=403, n=WOOD_PX, ss=2):
     into = qr - starts[ring]
     left = widths[ring] - into
     amp = (rng.uniform(.25, 1.0, RINGS) ** 1.2)[ring]
+    # Single rings a little darker or paler than their neighbours (natural, not printed stripes).
+    tone = rng.normal(0, .045, RINGS)[ring]
     # Oak is ring-porous: a distinct earlywood pore band, then pale latewood that darkens slightly
     # towards the next ring.
     early = np.exp(-into / .20) * amp
@@ -366,10 +360,12 @@ def oak_maps(seed=403, n=WOOD_PX, ss=2):
     rays = np.minimum(widen(widen(_streak(np, (rng.random((N, N)) < .00012).astype(np.float64), 15 * ss, step))), 1.0)
     fibre = _streak(np, rng.standard_normal((N, N)), 22 * ss, step) / math.sqrt(22 * ss)
     fibre = (fibre + np.roll(fibre, 1, axis=1)) * .5
-    drift = (.014 * np.sin(TAU * (U + V) + ph[14]) + .018 * np.sin(TAU * s + ph[15])
-             + .010 * np.sin(TAU * 2 * s + ph[16]) + .006 * np.sin(TAU * (2 * U + V) + ph[17]))
-    shade = (1 - .34 * early - .10 * late - .13 * np.minimum(pores, 1.2) + .04 * rays
-             + .024 * fibre + drift)
+    # Broad colour streaks along the board (heartwood / mineral tone) and a slow tone drift.
+    drift = (.020 * np.sin(TAU * (U + V) + ph[14]) + .030 * np.sin(TAU * s + ph[15])
+             + .018 * np.sin(TAU * 2 * s + ph[16]) + .012 * np.sin(TAU * 3 * s + ph[18])
+             + .008 * np.sin(TAU * (2 * U + V) + ph[17]))
+    shade = (1 - .42 * early - .16 * late - .16 * np.minimum(pores, 1.2) + .06 * rays
+             + .030 * fibre + drift + tone)
 
     def down(x):
         return x.reshape(n, ss, n, ss).mean(axis=(1, 3))
@@ -433,10 +429,12 @@ def rail_maps(seed=4032, n=WOOD_PX):
     field = rng.standard_normal((n, n))
     streaks = _streak(np, field, 96, (0, 1)) / math.sqrt(96)
     fine = _streak(np, rng.standard_normal((n, n)), 12, (0, 1)) / math.sqrt(12)
-    shade = 1 + .040 * rows[:, None] + .022 * streaks + .012 * fine
+    shade = 1 + .070 * rows[:, None] + .035 * streaks + .018 * fine
     shade = shade / shade.mean()
     col = np.clip(np.array(RAIL_SRGB)[None, None, :] * shade[:, :, None], 0, 1)
-    return col.astype(np.float32)
+    # Brushing relief (m): fine lengthwise scratches, a few microns deep.
+    relief = -(9e-6 * rows[:, None] + 5e-6 * streaks + 2e-6 * fine)
+    return col.astype(np.float32), relief
 
 
 def _lin(v):
@@ -488,20 +486,25 @@ def _material(name, tile, img, srgb, roughness, metallic, normal_img=None):
     return mat
 
 
-def oak_material():
-    import bpy
+def normal_block(relief, tile_m):
+    """Tangent-space normal map block (0..1) of a periodic relief block (m) spanning tile_m / 2."""
     import numpy as np
-    if bpy.data.materials.get(OAK):
-        return OAK
-    col, relief = oak_maps()
-    n = col.shape[0]
-    du = (WOOD_TILE_M / 2) / n
+    n = relief.shape[0]
+    du = (tile_m / 2) / n
     su = (np.roll(relief, -1, axis=1) - np.roll(relief, 1, axis=1)) / (2 * du)
     sv = (np.roll(relief, -1, axis=0) - np.roll(relief, 1, axis=0)) / (2 * du)
     nrm = np.stack([-su, -sv, np.ones_like(su)], axis=2)
     nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    return (nrm * .5 + .5).astype(np.float32)
+
+
+def oak_material():
+    import bpy
+    if bpy.data.materials.get(OAK):
+        return OAK
+    col, relief = oak_maps()
     _material(OAK, WOOD_TILE_M, _image('Texture_' + OAK, col), OAK_SRGB, OAK_ROUGHNESS, 0.0,
-              _image('Relief_' + OAK, (nrm * .5 + .5).astype(np.float32), data=True))
+              _image('Relief_' + OAK, normal_block(relief, WOOD_TILE_M), data=True))
     return OAK
 
 
@@ -517,7 +520,9 @@ def rail_material():
     import bpy
     if bpy.data.materials.get(RAIL):
         return RAIL
-    _material(RAIL, RAIL_TILE_M, _image('Texture_' + RAIL, rail_maps()), RAIL_SRGB, RAIL_ROUGHNESS, 1.0)
+    col, relief = rail_maps()
+    _material(RAIL, RAIL_TILE_M, _image('Texture_' + RAIL, col), RAIL_SRGB, RAIL_ROUGHNESS, 1.0,
+              _image('Relief_' + RAIL, normal_block(relief, RAIL_TILE_M), data=True))
     return RAIL
 
 
@@ -574,7 +579,7 @@ def board_uv(part):
 
 def rail_uv(part):
     verts, faces, tags, n = part['verts'], part['faces'], part['tags'], part['n']
-    start, seg = profile_arc(part['poly'], 6)
+    start, seg = profile_arc(part['poly'], part['seam'])
     out = []
     for f, (kind, key) in zip(faces, tags):
         corners = []
@@ -596,8 +601,8 @@ def fit_of(n, dims):
     return list(ref['fit_scale']), [r * v / 100 for r, v in zip(ref['fit_offset_relative'], dims)]
 
 
-def parts(w, d, h, e):
-    board = board_mesh(w, d, h, e)
+def parts(w, d, h):
+    board = board_mesh(w, d, h)
     board.update(name='threshold.board.light_oak', mat=OAK,
                  mat_index=[1 if t[0] in ('end', 'stop') else 0 for t in board['tags']],
                  weights=board_weights(board), uv=board_uv(board), bevel=BEVEL_CM)
@@ -616,13 +621,12 @@ def _edge_attr(me, name, kind, values):
 def build(n, b):
     import bpy
     W, D, H = [float(v) for v in b.dims]
-    e = edge_band(getattr(b, 'layout', None) or {}, D)
     scale, shift = fit_of(n, (W, D, H))
     raw = lambda q: tuple((q[k] / 100 - shift[k]) / scale[k] for k in range(3))
     oak_material()
     end_material()
     rail_material()
-    for part in parts(W, D, H, e):
+    for part in parts(W, D, H):
         verts, faces = part['verts'], part['faces']
         assert signed_volume(verts, faces) > 0, part['name']
         ob = b.create(part['name'], [raw(v) for v in verts], faces, part['mat'], False, recalc=False)

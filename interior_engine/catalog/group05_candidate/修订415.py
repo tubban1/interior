@@ -24,8 +24,10 @@ Ends: the section is rounded off over 0.2 mm all round each sawn end (a lofted q
 bevel modifier), with flat end faces; supporting rings keep the long smooth faces' normals exact.
 
 Fixing: three countersunk cross-recess screws on the centre line (at 0 and +-0.39 W) sit in real
-90-degree countersunk through holes. The heads (7.1 mm, with a 0.2 mm cylindrical margin and a
-0.06 mm top chamfer) sit about 0.1 mm BELOW the crown, so nothing stands proud of the strip (the
+90-degree countersunk through holes, sized for a 4 mm (ST4.2-class) flooring screw: 9 mm
+countersink, 4.5 mm through hole, 8.0 mm head (the review asked for a realistic 7-8 mm head; the
+earlier 7.6 mm head read as a 4 mm dot in the 45 cm view). The heads (0.14 mm cylindrical margin,
+0.06 mm top chamfer) sit 0.2 mm BELOW the crown, so nothing stands proud of the strip (the
 review's placeholder-disc / trip-edge finding), and carry a tapered cross drive recess. Head and
 countersink keep a 0.1 mm gap (no shared or crossing faces); the shank keeps 0.2 mm to the hole,
 runs down through the channel and ends in a blunted gimlet point 0.15 mm above the floor plane
@@ -65,28 +67,35 @@ FOOT_R = 0.03         # rounding of the floor-side long arris
 END_R = 0.02          # quarter-round on every sawn end arris
 SUPPORT = 0.05        # supporting ring distance behind the end rounding
 CROWN_A, CROWN_B = 2.2, -1.2   # crown fall g(s) = A s^3 + B s^4, g(1) = 1
-CHAN_HW = 0.70        # underside screw channel half width (14 mm channel)
+CHAN_HW = 0.70        # underside screw channel half width at the floor (14 mm mouth)
+CHAN_ROOF = 0.50      # channel half width at its roof (10 mm): splayed walls, a dovetail-free
+                      # trapezoid that reads as a channel even in a flat-lit view from below
 CHAN_D = 0.25         # screw channel depth (2.5 mm)
 CHAN_CH = 0.03        # 0.3 mm chamfer on the channel mouth arrises
 GROOVE_Y = 1.40       # underside groove centre lines
-GROOVE_HW = 0.175     # groove half width
+GROOVE_HW = 0.175     # groove half width at the mouth
+GROOVE_SPLAY = 0.06   # groove walls lean in by this much over the groove depth
 GROOVE_D = 0.10       # groove depth
-PATCH = 0.50          # half size of the square top patch round each screw hole
-CS_R = 0.40           # countersink radius at the surface
-HOLE_R = 0.21         # through hole radius
+PATCH = 0.60          # half size of the square top patch round each screw hole
+CS_R = 0.45           # countersink radius at the (ideal) sharp rim
+CS_ROUND = 0.08       # radius of the deburred rounding where the crown turns into the countersink
+CS_ROUND_STEPS = 4
+HOLE_R = 0.225        # through hole radius
 HOLE_SEG = 40
-HEAD_TOP_R = 0.351    # head top face radius (after the 0.06 mm chamfer)
-HEAD_R = 0.357        # head margin radius
-HEAD_DROP = 0.012     # head top below the crown
+HEAD_DROP = 0.020     # head top 0.2 mm below the crown
 HEAD_GAP_R = 0.011    # radial clearance head cone / countersink cone (45 degrees)
-SHANK_R = 0.19
+HEAD_CH = 0.006       # 45-degree top chamfer on the head
+HEAD_MARGIN = 0.014   # cylindrical margin under the chamfer
+HEAD_R = CS_R - HEAD_GAP_R - HEAD_DROP - HEAD_CH - HEAD_MARGIN   # 0.399: an 8.0 mm head
+HEAD_TOP_R = HEAD_R - HEAD_CH
+SHANK_R = 0.205
 SHANK_END = 0.015     # gimlet point stops this far above the floor plane
 TIP_R = 0.045         # radius of the blunted gimlet point
 TIP_L = 0.10          # length of the gimlet taper
-HEAD_SEG = 32
-RECESS_L, RECESS_W = 0.17, 0.055   # cross recess arm half length / half width at the head top
-RECESS_D = 0.17
-RECESS_TAPER = 0.35
+HEAD_SEG = 40
+RECESS_L, RECESS_W = 0.245, 0.064  # cross recess arm half length / half width at the head top (4.9 mm cross)
+RECESS_D = 0.20
+RECESS_TAPER = 0.33
 SCREW_X = (-.39, 0.0, .39)          # fraction of the width
 SCREW_TURN = (17.0, 52.0, 81.0)     # recess orientation per screw (degrees)
 
@@ -94,8 +103,10 @@ SCREW_TURN = (17.0, 52.0, 81.0)     # recess orientation per screw (degrees)
 TILE_M = 0.24          # export bake tile (noise-scale probe): 1024 px per 24 cm
 PERIOD_PX = 512        # one period of the brushed image = half a tile
 FINISH = {
-    'clear_anodized_aluminum': dict(srgb='c9cdce', rough=.30, screw='a8adb0', screw_rough=.30),
-    'dark_anodized_aluminum': dict(srgb='4a4e51', rough=.36, screw='2c2f32', screw_rough=.38),
+    # screws: polished stainless (clear) / black oxide (dark): a different tone and a glossier
+    # finish than the brushed strip, so the heads read as screws and not as empty holes
+    'clear_anodized_aluminum': dict(srgb='c9cdce', rough=.30, screw='8f9396', screw_rough=.16),
+    'dark_anodized_aluminum': dict(srgb='4a4e51', rough=.36, screw='1e2022', screw_rough=.24),
 }
 
 
@@ -122,9 +133,11 @@ def profile(a, h, top_steps=28):
     t = NOSE_R / math.tan(alpha / 2)
     cy, cz = a - NOSE_R, TOE - t
     theta_e = math.atan2(1.0, m)
-    c, cd = CHAN_HW, CHAN_D
-    half = [(c, cd), (c, CHAN_CH), (c + CHAN_CH, 0.0),
-            (gy - gw, 0.0), (gy - gw, gd), (gy + gw, gd), (gy + gw, 0.0), (a - FOOT_R, 0.0)]
+    c, cr, cd = CHAN_HW, CHAN_ROOF, CHAN_D
+    k = CHAN_CH / cd                                 # chamfer: 0.3 mm up the splayed wall, 0.3 mm along the floor
+    gs = GROOVE_SPLAY * gd / GROOVE_D
+    half = [(cr, cd), (c - (c - cr) * k, CHAN_CH), (c + CHAN_CH, 0.0),
+            (gy - gw, 0.0), (gy - gw + gs, gd), (gy + gw - gs, gd), (gy + gw, 0.0), (a - FOOT_R, 0.0)]
     for deg in (-60.0, -30.0):
         f = math.radians(deg)
         half.append((a - FOOT_R + FOOT_R * math.cos(f), FOOT_R + FOOT_R * math.sin(f)))
@@ -144,6 +157,20 @@ def profile(a, h, top_steps=28):
     area = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, poly[1:] + poly[:1])) / 2
     assert area > 0, area
     return poly, top
+
+
+def hole_rings(h):
+    """Rings of the countersunk through hole, top to bottom: (radius, depth below h, crown weight).
+    The 90-degree countersink is entered over a CS_ROUND deburred rounding (tangent to the crown and
+    to the 45-degree cone), then runs down to the through hole, which ends in the channel roof."""
+    t = CS_ROUND * math.tan(math.radians(22.5))
+    out = []
+    for k in range(CS_ROUND_STEPS + 1):
+        phi = math.radians(45.0) * k / CS_ROUND_STEPS
+        out.append((CS_R + t - CS_ROUND * math.sin(phi), CS_ROUND - CS_ROUND * math.cos(phi), 1 - k / CS_ROUND_STEPS))
+    out.append((HOLE_R, CS_R - HOLE_R, 0.0))
+    out.append((HOLE_R, h - CHAN_D, 0.0))
+    return out
 
 
 def inset(poly, dist):
@@ -270,27 +297,24 @@ def strip(w, d, h):
         A, B = j * n, (j + 1) * n
         T = top
         outer = [B + i for i in reversed(T)] + [A + i for i in T]
-        rim, cone, low = [], [], []
-        zcb = h - (CS_R - HOLE_R)
-        for k in range(HOLE_SEG):
-            f = TAU * k / HOLE_SEG
-            c, s = math.cos(f), math.sin(f)
-            rim.append(len(verts))
-            verts.append((xc + CS_R * c, CS_R * s, crown_z(CS_R * s, a, h)))
-        for k in range(HOLE_SEG):
-            f = TAU * k / HOLE_SEG
-            cone.append(len(verts))
-            verts.append((xc + HOLE_R * math.cos(f), HOLE_R * math.sin(f), zcb))
-        for k in range(HOLE_SEG):
-            f = TAU * k / HOLE_SEG
-            low.append(len(verts))
-            verts.append((xc + HOLE_R * math.cos(f), HOLE_R * math.sin(f), CHAN_D))
+        rings_h = []
+        for r, dz, w in hole_rings(h):
+            ring = []
+            for k in range(HOLE_SEG):
+                f = TAU * k / HOLE_SEG
+                c, s = math.cos(f), math.sin(f)
+                ring.append(len(verts))
+                # w blends from the local crown (rim) to the ideal 45-degree countersink (cone)
+                z = h - dz - w * (h - crown_z(r * s, a, h))
+                verts.append((xc + r * c, r * s, z))
+            rings_h.append(ring)
+        rim, low = rings_h[0], rings_h[-1]
         for tri in stitch(outer, rim, (xc, 0.0), verts):
             faces.append(tri)
             uvs.append([planar_top(k) for k in tri])
-        for k in range(HOLE_SEG):
-            k1 = (k + 1) % HOLE_SEG
-            for up, dn in ((rim, cone), (cone, low)):
+        for up, dn in zip(rings_h, rings_h[1:]):
+            for k in range(HOLE_SEG):
+                k1 = (k + 1) % HOLE_SEG
                 f = (up[k], up[k1], dn[k1], dn[k])
                 faces.append(f)
                 uvs.append([planar_top(q) for q in f])
@@ -314,9 +338,10 @@ def screw(xc, h, turn_deg):
     """Countersunk cross-recess screw seated in the countersink at (xc, 0): verts (cm), faces."""
     zt = h - HEAD_DROP
     cone_c = CS_R - HEAD_GAP_R                       # head cone: r = cone_c - (h - z)
-    lathe = [(HEAD_TOP_R, zt), (HEAD_R, zt - .006), (HEAD_R, zt - .020),
+    zm = zt - HEAD_CH - HEAD_MARGIN
+    lathe = [(HEAD_TOP_R, zt), (HEAD_R, zt - HEAD_CH), (HEAD_R, zm),
              (SHANK_R, h - (cone_c - SHANK_R)), (SHANK_R, SHANK_END + TIP_L), (TIP_R, SHANK_END)]
-    assert abs(HEAD_R - (cone_c - (h - (zt - .020)))) < 1e-9
+    assert abs(HEAD_R - (cone_c - (h - zm))) < 1e-9
     verts, faces = [], []
     rings = []
     for r, z in lathe:
