@@ -1,0 +1,282 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   0.9999999957425255,
+   0.9999999750905969,
+   1.0003013108446273
+  ]
+ },
+ "contract": {
+  "family": "hotel_luggage_trolley",
+  "form": "bellhop",
+  "generator": "interior_engine/catalog/items/hotel_luggage_trolley.py",
+  "layout_rules": {
+   "acceptance": "4朝向、回转占地、净装卸宽和拱杆内高待实测",
+   "front": "-Y",
+   "resolver": "../trolley_contract.py",
+   "six_wheel_min_width_cm": 105,
+   "wheel_count_allowed": [
+    4,
+    6
+   ],
+   "z0": "wheel-floor contact"
+  },
+  "metadata": {
+   "bbox_basis": "候选设计外框，尚未重建实测。",
+   "bbox_cm": [
+    [
+     -56.0,
+     -33.5,
+     0
+    ],
+    [
+     56.0,
+     33.5,
+     186
+    ]
+   ],
+   "clearance_cm": {
+    "front_loading_proposal": 60,
+    "operational_basis": "设计提案，重建后验证车轮回转、门洞与装卸净空",
+    "rear_push_proposal": 75
+   },
+   "default_design_targets": {
+    "arch_clear_height_cm": 157,
+    "bbox_cm": [
+     [
+      -56.0,
+      -33.5,
+      0
+     ],
+     [
+      56.0,
+      33.5,
+      186
+     ]
+    ],
+    "deck_front_trim_material": "brushed_steel",
+    "deck_top_cm": 23,
+    "frame_tube_outer_diameter_cm": 3.2,
+    "usable_deck_cm": [
+     104,
+     59
+    ],
+    "wheel_centres_cm": [
+     [
+      -45.5,
+      -23.0,
+      7.5
+     ],
+     [
+      -45.5,
+      23.0,
+      7.5
+     ],
+     [
+      45.5,
+      -23.0,
+      7.5
+     ],
+     [
+      45.5,
+      23.0,
+      7.5
+     ]
+    ],
+    "wheel_radius_cm": 7.5
+   },
+   "mount": {
+    "anchor": "wheel contact plane centre",
+    "type": "floor",
+    "up": "+Z"
+   },
+   "role": "storage",
+   "support_surfaces": {
+    "deck": {
+     "usable_cm": [
+      104,
+      59
+     ],
+     "z_cm": 23
+    }
+   },
+   "thumbnail_kind": "原创二维候选设计参考，绘自本版合同默认尺寸；生产图像认可待审核。"
+  },
+  "params": {
+   "depth_cm": {
+    "default": 67,
+    "description": "底盘进深 / overall trolley deck depth",
+    "maximum": 80,
+    "minimum": 56,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "迎宾侧前缘金属饰条 / guest-facing deck trim finish",
+    "enum": [
+     "brushed_steel",
+     "satin_brass",
+     "graphite_coated_steel"
+    ],
+    "slot_targets": [
+     "guest_side_trim"
+    ],
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 186,
+    "description": "吊衣拱杆最高点 / arch crown height above floor",
+    "maximum": 202,
+    "minimum": 161,
+    "type": "number",
+    "unit": "cm"
+   },
+   "wheel_count": {
+    "default": 4,
+    "description": "轮叉与安装板数 / caster assembly count; 4 or 6 only",
+    "maximum": 6,
+    "minimum": 4,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "wheel_diameter_cm": {
+    "default": 15,
+    "description": "承载轮外径 / caster tyre diameter",
+    "maximum": 20,
+    "minimum": 10,
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 112,
+    "description": "防撞边外侧宽 / width across deck bumpers",
+    "maximum": 135,
+    "minimum": 95,
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "STAGE_0_DESIGN_PROPOSAL",
+  "thumbnail": "阶段0设计参考.png",
+  "version": "1.0"
+ },
+ "design_input": null,
+ "layout_rules": [
+  {
+   "description": "wheel contact plane centre",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    56.0,
+    33.5,
+    186
+   ],
+   "min": [
+    -56.0,
+    -33.5,
+    0
+   ],
+   "size": [
+    112.0,
+    67.0,
+    186
+   ]
+  },
+  "clearance_cm": {
+   "front_loading_proposal": 60.0,
+   "rear_push_proposal": 75.0
+  },
+  "description": "wheel contact plane centre",
+  "mount": "floor",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店行李金属推车",
+ "native_params": {
+  "depth_cm": {
+   "default": 67,
+   "description": "底盘进深 / overall trolley deck depth",
+   "maximum": 80,
+   "minimum": 56,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "brushed_steel",
+   "description": "迎宾侧前缘金属饰条 / guest-facing deck trim finish",
+   "enum": [
+    "brushed_steel",
+    "satin_brass",
+    "graphite_coated_steel"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 186,
+   "description": "吊衣拱杆最高点 / arch crown height above floor",
+   "maximum": 202,
+   "minimum": 161,
+   "type": "number",
+   "unit": "cm"
+  },
+  "wheel_count": {
+   "default": 4,
+   "description": "轮叉与安装板数 / caster assembly count; 4 or 6 only",
+   "maximum": 6,
+   "minimum": 4,
+   "type": "integer",
+   "unit": "unitless",
+   "enum": [
+    4,
+    6
+   ]
+  },
+  "wheel_diameter_cm": {
+   "default": 15,
+   "description": "承载轮外径 / caster tyre diameter",
+   "maximum": 20,
+   "minimum": 10,
+   "type": "number",
+   "unit": "cm"
+  },
+  "width_cm": {
+   "default": 112,
+   "description": "防撞边外侧宽 / width across deck bumpers",
+   "maximum": 135,
+   "minimum": 95,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "f77a1107e3ec153212ce60172f8eb834ecfd232aed67da8e145dcf55fa9740da",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "e2beb4a4ae55ae7027ef920256e81cc0406c56ea1fe72992033bc5df3339f1ec",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-101"
+}

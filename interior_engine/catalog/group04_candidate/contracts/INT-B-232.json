@@ -1,0 +1,251 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   9.489085680556893e-17,
+   -1.490712368360884e-08,
+   0.0
+  ],
+  "fit_scale": [
+   1.0050251259574683,
+   1.0204081397546425,
+   0.9999999719507562
+  ]
+ },
+ "contract": {
+  "family": "spa_robe_cubby",
+  "form": "open",
+  "generator": "interior_engine/catalog/items/spa_robe_cubby.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "量挂放或叠放净深",
+    "如涉及热源、水盆、皮肤接触或电源，验收时区分几何配合与实体热、电、卫生性能。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -58.5,
+     -25.5,
+     0
+    ],
+    [
+     58.5,
+     25.5,
+     170.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 75.0
+   },
+   "finish_targets": {
+    "浴袍格内板": "natural_oak"
+   },
+   "functional_dimensions_cm": {
+    "开放格有效深度": 42.0
+   },
+   "mount": {
+    "基点": "底脚接地中心",
+    "宿主": "地"
+   },
+   "prior_mount_options": "地",
+   "role": "workstations",
+   "specific_components": "开放浴袍格、立边和底架",
+   "support_surfaces": {
+    "宿主接触基准": "底脚接地中心",
+    "待复核的承托或接触部件": "开放浴袍格、立边和底架"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 51.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 56.1,
+    "minimum": 45.9,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 170.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 187.0,
+    "minimum": 153.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "surface_finish_ref": {
+    "default": "natural_oak",
+    "description": "浴袍格内板表面候选材质 / component finish",
+    "enum": [
+     "natural_oak",
+     "walnut_veneer"
+    ],
+    "slot_targets": [
+     "浴袍格内板"
+    ],
+    "target": "浴袍格内板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 117.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 128.7,
+    "minimum": 105.3,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 75.0,
+  "anchor": "底脚接地中心",
+  "excluded": {
+   "cable_management": "SPA浴袍开放格柜采用开放浴袍格、立边和底架。本方案没有单独可切换的布线附件，专用供电或管线接口需按对应实物核对。",
+   "work_surface_height_cm": "SPA浴袍开放格柜采用开放浴袍格、立边和底架。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "开放格有效深度",
+  "feature_cm": 42.0,
+  "host": "地",
+  "n": 232,
+  "params": {
+   "depth_cm": {
+    "default": 51.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 56.1,
+    "minimum": 45.9,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 170.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 187.0,
+    "minimum": 153.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "surface_finish_ref": {
+    "default": "natural_oak",
+    "description": "浴袍格内板表面候选材质 / component finish",
+    "enum": [
+     "natural_oak",
+     "walnut_veneer"
+    ],
+    "slot_targets": [
+     "浴袍格内板"
+    ],
+    "target": "浴袍格内板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 117.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 128.7,
+    "minimum": 105.3,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "底脚接地中心",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    58.5,
+    25.5,
+    170.0
+   ],
+   "min": [
+    -58.5,
+    -25.5,
+    0
+   ],
+   "size": [
+    117.0,
+    51.0,
+    170.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 75.0
+  },
+  "description": "底脚接地中心",
+  "mount": "floor",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "SPA浴袍开放格柜",
+ "native_params": {
+  "depth_cm": {
+   "default": 51.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 56.1,
+   "minimum": 45.9,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 170.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 187.0,
+   "minimum": 153.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "surface_finish_ref": {
+   "default": "natural_oak",
+   "description": "浴袍格内板表面候选材质 / component finish",
+   "enum": [
+    "natural_oak",
+    "walnut_veneer"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 117.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 128.7,
+   "minimum": 105.3,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "f8fe3321aa2cb1fac277ade013c726c428510b5785bd9ffcd69d6fc9e7b37471",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "c05dcf08c8dc5b967e176de4ff9fb6dc650109f46ee92e1b0d0167a9016caf9e",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-232"
+}

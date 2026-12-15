@@ -1,0 +1,336 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   0.9881422951990397,
+   1.0695187572376037,
+   1.0
+  ]
+ },
+ "contract": {
+  "family": "warehouse_pallet_rack",
+  "form": "selective",
+  "generator": "interior_engine/catalog/items/warehouse_pallet_rack.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "量各层梁位及叉入前距",
+    "核对货物与操作通道、夹挤或碰撞空间，负载与工业设备性能不得根据视觉模型认定。",
+    "须按实物、宿主与现场物流路线核对承载、固定、作业隔离及检修空间。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -137.5,
+     -55.0,
+     0
+    ],
+    [
+     137.5,
+     55.0,
+     300.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 160.0
+   },
+   "finish_targets": {
+    "托盘横梁": "brushed_steel"
+   },
+   "functional_dimensions_cm": {
+    "层面局部标高_cm": [
+     24.0,
+     156.0
+    ],
+    "模块中心X_cm": [
+     -70.0,
+     70.0
+    ],
+    "模块毛宽_cm": 135.0,
+    "货叉侧入口目标宽": 110.0
+   },
+   "mount": {
+    "基点": "底脚接地中心",
+    "宿主": "地"
+   },
+   "prior_mount_options": "地",
+   "role": "storage",
+   "specific_components": "托盘横梁、立柱、柱脚和连接锁片",
+   "support_surfaces": {
+    "宿主接触基准": "底脚接地中心",
+    "待复核的承托或接触部件": "托盘横梁、立柱、柱脚和连接锁片"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 110.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 121.0,
+    "minimum": 99.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "托盘横梁表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "托盘横梁"
+    ],
+    "target": "托盘横梁",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 300.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 330.0,
+    "minimum": 270.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 2,
+    "description": "托盘货架跨数量 / repeated bays",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "托盘货架跨",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "module_spacing_cm": {
+    "default": 5,
+    "description": "相邻模块侧缝 / repeat spacing",
+    "maximum": 6.0,
+    "minimum": 4.0,
+    "target": "bay",
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 2,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 275.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 302.5,
+    "minimum": 247.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 160.0,
+  "anchor": "底脚接地中心",
+  "excluded": {},
+  "feature": "货叉侧入口目标宽",
+  "feature_cm": 110.0,
+  "host": "地",
+  "n": 261,
+  "params": {
+   "depth_cm": {
+    "default": 110.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 121.0,
+    "minimum": 99.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "托盘横梁表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "托盘横梁"
+    ],
+    "target": "托盘横梁",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 300.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 330.0,
+    "minimum": 270.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 2,
+    "description": "托盘货架跨数量 / repeated bays",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "托盘货架跨",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "module_spacing_cm": {
+    "default": 5,
+    "description": "相邻模块侧缝 / repeat spacing",
+    "maximum": 6.0,
+    "minimum": 4.0,
+    "target": "bay",
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 2,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 275.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 302.5,
+    "minimum": 247.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "底脚接地中心",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    137.5,
+    55.0,
+    300.0
+   ],
+   "min": [
+    -137.5,
+    -55.0,
+    0
+   ],
+   "size": [
+    275.0,
+    110.0,
+    300.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 160.0
+  },
+  "description": "底脚接地中心",
+  "mount": "floor",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "仓库横梁托盘货架",
+ "native_params": {
+  "depth_cm": {
+   "default": 110.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 121.0,
+   "minimum": 99.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "brushed_steel",
+   "description": "托盘横梁表面候选材质 / component finish",
+   "enum": [
+    "brushed_steel",
+    "graphite_powder_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 300.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 330.0,
+   "minimum": 270.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_count": {
+   "default": 2,
+   "description": "托盘货架跨数量 / repeated bays",
+   "maximum": 3,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "module_spacing_cm": {
+   "default": 5,
+   "description": "相邻模块侧缝 / repeat spacing",
+   "maximum": 6.0,
+   "minimum": 4.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "shelf_count": {
+   "default": 2,
+   "description": "每列搁置层数 / support levels per bay",
+   "maximum": 3,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 275.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 302.5,
+   "minimum": 247.5,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "9635c13fe2b701ee0857340402cd916e0091d87161a524a4285921835475116d",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "d7453af725615d9ac50ddedc9bf786a38f0d4e1643e4349f2cd4234565b21ad1",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-261"
+}

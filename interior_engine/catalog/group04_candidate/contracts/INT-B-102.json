@@ -1,0 +1,266 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   -0.0012067663696279849,
+   0.0
+  ],
+  "fit_scale": [
+   1.0,
+   0.9975865554928873,
+   1.0000000264909539
+  ]
+ },
+ "contract": {
+  "family": "hotel_luggage_storage_rack",
+  "form": "modular",
+  "generator": "interior_engine/catalog/items/hotel_luggage_storage_rack.py",
+  "layout_rules": {
+   "conflicting_example": {
+    "module_count": 3,
+    "width_cm": 156
+   },
+   "front": "-Y",
+   "geometry_check_after_approval": "调整跨数时重排孔距与模块拼缝",
+   "paired_valid_examples": [
+    {
+     "module_count": 3,
+     "width_cm": 220
+    },
+    {
+     "height_cm": 202,
+     "shelf_count": 3
+    }
+   ],
+   "resolver": "../resolve_design.py",
+   "up": "+Z"
+  },
+  "metadata": {
+   "bbox_basis": "候选设计目标，暂无模型实测；不替代生产验收。",
+   "bbox_cm": [
+    [
+     -100.0,
+     -31.0,
+     0
+    ],
+    [
+     100.0,
+     31.0,
+     180
+    ]
+   ],
+   "clearance_cm": {
+    "front_loading": 65,
+    "rear_fixing": 6
+   },
+   "default_part_targets": {
+    "bay_centres_cm": [
+     -50.5,
+     50.5
+    ],
+    "deck_count": 4
+   },
+   "functional_components": "分跨立柱、可拆层板、层板挂钩与后挡杆",
+   "mount": {
+    "anchor": "整架底面中心，读取地坪；独立格并排",
+    "host_evidence_required": "行李箱占地示例 55×35，不推断满载安全。",
+    "type": "floor"
+   },
+   "role": "storage",
+   "support_surfaces": {
+    "luggage_decks": {
+     "clear_width_cm": 93.0,
+     "top_z_cm": [
+      12.0,
+      91.5
+     ],
+     "usable_depth_cm": 55
+    }
+   },
+   "thumbnail_kind": "原创二维候选设计参考，绘自本版合同默认尺寸；生产图像认可待审核。"
+  },
+  "params": {
+   "depth_cm": {
+    "default": 62,
+    "description": "整体外廓深 / overall depth",
+    "maximum": 78,
+    "minimum": 56,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "外露正面饰材 / finish for front_crossrail",
+    "enum": [
+     "brushed_steel",
+     "graphite_coat",
+     "bronze_coat"
+    ],
+    "slot_targets": [
+     "front_crossrail"
+    ],
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 180,
+    "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+    "maximum": 205,
+    "minimum": 160,
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 2,
+    "description": "并排行李格数 / luggage bays",
+    "maximum": 3,
+    "minimum": 1,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "module_spacing_cm": {
+    "default": 2,
+    "description": "相邻独立侧架拼缝 / gap between neighbouring bay frames",
+    "maximum": 5,
+    "minimum": 1,
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 2,
+    "description": "每格承托层数，含最低搁层 / luggage decks per bay",
+    "maximum": 3,
+    "minimum": 1,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 200,
+    "description": "整体外廓宽 / overall width",
+    "maximum": 240,
+    "minimum": 156,
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "thumbnail": "阶段0设计参考.png",
+  "version": "1.0"
+ },
+ "design_input": null,
+ "layout_rules": [
+  {
+   "description": "整架底面中心，读取地坪；独立格并排",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    100.0,
+    31.0,
+    180
+   ],
+   "min": [
+    -100.0,
+    -31.0,
+    0
+   ],
+   "size": [
+    200.0,
+    62.0,
+    180
+   ]
+  },
+  "clearance_cm": {
+   "front_loading": 65.0,
+   "rear_fixing": 6.0
+  },
+  "description": "整架底面中心，读取地坪；独立格并排",
+  "mount": "floor",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店行李储存架",
+ "native_params": {
+  "depth_cm": {
+   "default": 62,
+   "description": "整体外廓深 / overall depth",
+   "maximum": 78,
+   "minimum": 56,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "brushed_steel",
+   "description": "外露正面饰材 / finish for front_crossrail",
+   "enum": [
+    "brushed_steel",
+    "graphite_coat",
+    "bronze_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 180,
+   "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+   "maximum": 205,
+   "minimum": 160,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_count": {
+   "default": 2,
+   "description": "并排行李格数 / luggage bays",
+   "maximum": 3,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "module_spacing_cm": {
+   "default": 2,
+   "description": "相邻独立侧架拼缝 / gap between neighbouring bay frames",
+   "maximum": 5,
+   "minimum": 1,
+   "type": "number",
+   "unit": "cm"
+  },
+  "shelf_count": {
+   "default": 2,
+   "description": "每格承托层数，含最低搁层 / luggage decks per bay",
+   "maximum": 3,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 200,
+   "description": "整体外廓宽 / overall width",
+   "maximum": 240,
+   "minimum": 156,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "306bbe3f1216cbe765e721816f6dbce14481e99d95a6efc2e1a124ad05cd4951",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "c9c1d4e37c3854d42502059554686003d7c082619560571c8caedae17cbdac78",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-102"
+}

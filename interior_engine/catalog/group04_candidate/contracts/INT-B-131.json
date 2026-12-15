@@ -1,0 +1,305 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.013440837333096763,
+   -0.11363636363636363
+  ],
+  "fit_scale": [
+   1.0000000207320507,
+   1.0752688132416846,
+   1.000000005418604
+  ]
+ },
+ "contract": {
+  "family": "office_desk_partition",
+  "form": "fabric",
+  "generator": "interior_engine/catalog/items/office_desk_partition.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "量桌面厚度适配区和隔板高度",
+    "核对供应方尺寸与固定节点，数字几何仅供展示。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -57.5,
+     -4.0,
+     -5
+    ],
+    [
+     57.5,
+     4.0,
+     39.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 22.0
+   },
+   "finish_targets": {
+    "双面吸音板": "grey_felt"
+   },
+   "functional_dimensions_cm": {
+    "围板内皮距外皮_cm": 2.4,
+    "桌边夹持深度": 4.0
+   },
+   "mount": {
+    "基点": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+    "宿主": "桌"
+   },
+   "prior_mount_options": "桌",
+   "role": "workstations",
+   "specific_components": "毛毡面板、夹座与防滑垫片",
+   "support_surfaces": {
+    "宿主接触基准": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+    "待复核的承托或接触部件": "毛毡面板、夹座与防滑垫片"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 8.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 8.8,
+    "minimum": 7.2,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 22.0,
+    "description": "主要接近侧的布置预留 / approach envelope",
+    "maximum": 27.5,
+    "minimum": 18.7,
+    "target": "前侧空间",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 44.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 48.4,
+    "minimum": 39.6,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "panel_thickness_cm": {
+    "default": 2.4,
+    "description": "围护板成品厚 / enclosure thickness",
+    "maximum": 3.0,
+    "minimum": 1.8,
+    "target": "围护板",
+    "type": "number",
+    "unit": "cm"
+   },
+   "surface_finish_ref": {
+    "default": "grey_felt",
+    "description": "双面吸音板表面候选材质 / component finish",
+    "enum": [
+     "grey_felt",
+     "indigo_felt"
+    ],
+    "slot_targets": [
+     "双面吸音板"
+    ],
+    "target": "双面吸音板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 115.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 126.5,
+    "minimum": 103.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 22.0,
+  "anchor": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+  "excluded": {
+   "cable_management": "办公桌吸音隔板采用毛毡面板、夹座与防滑垫片。本方案没有单独可切换的布线附件，专用供电或管线接口需按对应实物核对。",
+   "door_clearance_cm": "办公桌吸音隔板采用毛毡面板、夹座与防滑垫片。候选专用结构没有独立铰接门扇；座位入口或开放通道单独核验。",
+   "work_surface_height_cm": "办公桌吸音隔板采用毛毡面板、夹座与防滑垫片。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "桌边夹持深度",
+  "feature_cm": 4.0,
+  "host": "桌",
+  "n": 131,
+  "params": {
+   "depth_cm": {
+    "default": 8.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 8.8,
+    "minimum": 7.2,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 22.0,
+    "description": "主要接近侧的布置预留 / approach envelope",
+    "maximum": 27.5,
+    "minimum": 18.7,
+    "target": "前侧空间",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 44.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 48.4,
+    "minimum": 39.6,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "panel_thickness_cm": {
+    "default": 2.4,
+    "description": "围护板成品厚 / enclosure thickness",
+    "maximum": 3.0,
+    "minimum": 1.8,
+    "target": "围护板",
+    "type": "number",
+    "unit": "cm"
+   },
+   "surface_finish_ref": {
+    "default": "grey_felt",
+    "description": "双面吸音板表面候选材质 / component finish",
+    "enum": [
+     "grey_felt",
+     "indigo_felt"
+    ],
+    "slot_targets": [
+     "双面吸音板"
+    ],
+    "target": "双面吸音板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 115.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 126.5,
+    "minimum": 103.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+   "relation": "on_top"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    57.5,
+    4.0,
+    39.0
+   ],
+   "min": [
+    -57.5,
+    -4.0,
+    -5
+   ],
+   "size": [
+    115.0,
+    8.0,
+    44.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 22.0
+  },
+  "description": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+  "mount": "surface",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "办公桌吸音隔板",
+ "native_params": {
+  "depth_cm": {
+   "default": 8.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 8.8,
+   "minimum": 7.2,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_clearance_cm": {
+   "default": 22.0,
+   "description": "主要接近侧的布置预留 / approach envelope",
+   "maximum": 27.5,
+   "minimum": 18.7,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 44.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 48.4,
+   "minimum": 39.6,
+   "type": "number",
+   "unit": "cm"
+  },
+  "panel_thickness_cm": {
+   "default": 2.4,
+   "description": "围护板成品厚 / enclosure thickness",
+   "maximum": 3.0,
+   "minimum": 1.8,
+   "type": "number",
+   "unit": "cm"
+  },
+  "surface_finish_ref": {
+   "default": "grey_felt",
+   "description": "双面吸音板表面候选材质 / component finish",
+   "enum": [
+    "grey_felt",
+    "indigo_felt"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 115.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 126.5,
+   "minimum": 103.5,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "437e592db1915079171ecfb6c749c4284e0d4bc0225f9f85538bc4103e3e950f",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "ec013cf8dabbceed1d75818d72c0417201b4052cd623670151c203bf913c6229",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-131"
+}

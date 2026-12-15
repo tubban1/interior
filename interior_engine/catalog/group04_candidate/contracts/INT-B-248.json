@@ -1,0 +1,277 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   7.50150692314295e-17,
+   0.0
+  ],
+  "fit_scale": [
+   1.0599957984852435,
+   1.1261261442999884,
+   1.0109988196843642
+  ]
+ },
+ "contract": {
+  "family": "gym_lat_pulldown_station",
+  "form": "seated",
+  "generator": "interior_engine/catalog/items/gym_lat_pulldown_station.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "检查拉杆下拉及膝部固定位置",
+    "核对运动包络、跌落区与固定方式，受力及承载能力须依据正式产品资料和独立证据。",
+    "须用实际器材资料核对运动扫掠、承载、锚固及用户活动范围。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -56.0,
+     -74.0,
+     0
+    ],
+    [
+     56.0,
+     74.0,
+     215.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 95.0
+   },
+   "finish_targets": {
+    "下拉机座垫": "grey_vinyl"
+   },
+   "functional_dimensions_cm": {
+    "拉杆有效宽": 90.0
+   },
+   "mount": {
+    "基点": "底脚接地中心",
+    "宿主": "地"
+   },
+   "prior_mount_options": "地",
+   "role": "mobility_recreation",
+   "specific_components": "顶滑轮、拉杆、座垫与腿部限位",
+   "support_surfaces": {
+    "宿主接触基准": "底脚接地中心",
+    "待复核的承托或接触部件": "顶滑轮、拉杆、座垫与腿部限位"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 148.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 162.8,
+    "minimum": 133.2,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 95.0,
+    "description": "主要接近侧的布置预留 / approach envelope",
+    "maximum": 118.75,
+    "minimum": 80.75,
+    "target": "前侧空间",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 215.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 236.5,
+    "minimum": 193.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "primary_material_ref": {
+    "default": "grey_vinyl",
+    "description": "下拉机座垫表面候选材质 / component finish",
+    "enum": [
+     "grey_vinyl",
+     "blue_vinyl"
+    ],
+    "slot_targets": [
+     "下拉机座垫"
+    ],
+    "target": "下拉机座垫",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 112.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 123.2,
+    "minimum": 100.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 95.0,
+  "anchor": "底脚接地中心",
+  "excluded": {
+   "work_surface_height_cm": "高位下拉训练机采用顶滑轮、拉杆、座垫与腿部限位。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "拉杆有效宽",
+  "feature_cm": 90.0,
+  "host": "地",
+  "n": 248,
+  "params": {
+   "depth_cm": {
+    "default": 148.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 162.8,
+    "minimum": 133.2,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 95.0,
+    "description": "主要接近侧的布置预留 / approach envelope",
+    "maximum": 118.75,
+    "minimum": 80.75,
+    "target": "前侧空间",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 215.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 236.5,
+    "minimum": 193.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "primary_material_ref": {
+    "default": "grey_vinyl",
+    "description": "下拉机座垫表面候选材质 / component finish",
+    "enum": [
+     "grey_vinyl",
+     "blue_vinyl"
+    ],
+    "slot_targets": [
+     "下拉机座垫"
+    ],
+    "target": "下拉机座垫",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 112.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 123.2,
+    "minimum": 100.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "底脚接地中心",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    56.0,
+    74.0,
+    215.0
+   ],
+   "min": [
+    -56.0,
+    -74.0,
+    0
+   ],
+   "size": [
+    112.0,
+    148.0,
+    215.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 95.0
+  },
+  "description": "底脚接地中心",
+  "mount": "floor",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "高位下拉训练机",
+ "native_params": {
+  "depth_cm": {
+   "default": 148.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 162.8,
+   "minimum": 133.2,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_clearance_cm": {
+   "default": 95.0,
+   "description": "主要接近侧的布置预留 / approach envelope",
+   "maximum": 118.75,
+   "minimum": 80.75,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 215.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 236.5,
+   "minimum": 193.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "primary_material_ref": {
+   "default": "grey_vinyl",
+   "description": "下拉机座垫表面候选材质 / component finish",
+   "enum": [
+    "grey_vinyl",
+    "blue_vinyl"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 112.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 123.2,
+   "minimum": 100.8,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "7640ae59d3daaf0dc6c5a2646cca96b8268d77ab5561d4993f673a05742cd547",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "e39ae1bcca3cf01b07565e247eb3863897c842fb89849cfd35f65a6051709c11",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-248"
+}

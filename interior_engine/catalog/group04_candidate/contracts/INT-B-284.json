@@ -1,0 +1,279 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   -0.515463897993305,
+   -0.015624993231667566
+  ],
+  "fit_scale": [
+   1.1111110550908185,
+   1.030927857434699,
+   1.0416666312908491
+  ]
+ },
+ "contract": {
+  "family": "warehouse_charging_station_forklift",
+  "form": "wall",
+  "generator": "interior_engine/catalog/items/warehouse_charging_station_forklift.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "核对车辆侧接近区及线缆挂放路径",
+    "核对货物与操作通道、夹挤或碰撞空间，负载与工业设备性能不得根据视觉模型认定。",
+    "须按实物、宿主与现场物流路线核对承载、固定、作业隔离及检修空间。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -31.0,
+     -30.0,
+     0
+    ],
+    [
+     31.0,
+     0,
+     86.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 95.0
+   },
+   "finish_targets": {
+    "充电站外壳": "brushed_steel"
+   },
+   "functional_dimensions_cm": {
+    "线缆挂钩外伸": 12.0
+   },
+   "mount": {
+    "基点": "后安装面下缘中心",
+    "宿主": "墙"
+   },
+   "prior_mount_options": "墙",
+   "role": "storage",
+   "specific_components": "充电站外壳、连接头停放座和线缆",
+   "support_surfaces": {
+    "宿主接触基准": "后安装面下缘中心",
+    "待复核的承托或接触部件": "充电站外壳、连接头停放座和线缆"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 30.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 33.0,
+    "minimum": 27.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 95.0,
+    "description": "主要接近侧的布置预留 / approach envelope",
+    "maximum": 118.75,
+    "minimum": 80.75,
+    "target": "前侧空间",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "充电站外壳表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "充电站外壳"
+    ],
+    "target": "充电站外壳",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 86.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 94.6,
+    "minimum": 77.4,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 62.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 68.2,
+    "minimum": 55.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 95.0,
+  "anchor": "后安装面下缘中心",
+  "excluded": {
+   "module_count": "叉车充电墙站外观采用充电站外壳、连接头停放座和线缆。候选结构作为单件配套构成；其部件不是可并排复制的柜体模块。",
+   "shelf_count": "叉车充电墙站外观采用充电站外壳、连接头停放座和线缆。专用构件清单未设独立可编辑搁物层；固定托面、踏级或轨道的数量随指定造型保留。",
+   "work_surface_height_cm": "叉车充电墙站外观采用充电站外壳、连接头停放座和线缆。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "线缆挂钩外伸",
+  "feature_cm": 12.0,
+  "host": "墙",
+  "n": 284,
+  "params": {
+   "depth_cm": {
+    "default": 30.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 33.0,
+    "minimum": 27.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 95.0,
+    "description": "主要接近侧的布置预留 / approach envelope",
+    "maximum": 118.75,
+    "minimum": 80.75,
+    "target": "前侧空间",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "充电站外壳表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "充电站外壳"
+    ],
+    "target": "充电站外壳",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 86.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 94.6,
+    "minimum": 77.4,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 62.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 68.2,
+    "minimum": 55.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "后安装面下缘中心",
+   "relation": "wall"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    31.0,
+    0,
+    86.0
+   ],
+   "min": [
+    -31.0,
+    -30.0,
+    0
+   ],
+   "size": [
+    62.0,
+    30.0,
+    86.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 95.0
+  },
+  "description": "后安装面下缘中心",
+  "mount": "wall",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "叉车充电墙站外观",
+ "native_params": {
+  "depth_cm": {
+   "default": 30.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 33.0,
+   "minimum": 27.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_clearance_cm": {
+   "default": 95.0,
+   "description": "主要接近侧的布置预留 / approach envelope",
+   "maximum": 118.75,
+   "minimum": 80.75,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "brushed_steel",
+   "description": "充电站外壳表面候选材质 / component finish",
+   "enum": [
+    "brushed_steel",
+    "graphite_powder_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 86.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 94.6,
+   "minimum": 77.4,
+   "type": "number",
+   "unit": "cm"
+  },
+  "width_cm": {
+   "default": 62.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 68.2,
+   "minimum": 55.8,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "1ac81dc29834a218f964d7eefed446b488011ed8944d72875dae19c21c2c9839",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "f1a897836c89c10074875be77cff9c9d53a724e8360a64e7de392aa886636130",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-284"
+}
