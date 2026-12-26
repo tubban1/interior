@@ -257,7 +257,7 @@ def audit_published_asset(asset_id:str,glb_path:Path,*,apply:bool=False)->dict:
     rows=[]
     for idx,mat in enumerate(payload.get("materials",[])):
         name=mat.get("name","")
-        if not re.fullmatch(r"Interior/[a-z0-9_]+",name) or usage[idx]<=0:
+        if not re.fullmatch(r"(?:Interior/)?[a-z0-9_]+",name) or usage[idx]<=0:
             continue
         pbr=mat.get("pbrMetallicRoughness",{})
         rows.append({

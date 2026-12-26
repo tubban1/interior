@@ -122,7 +122,7 @@ class FinalizeProofTests(unittest.TestCase):
         prior=sum(x.get("reviewed") is True for x in baseline["assets"])
         # A new release preserves every previous pinned admission and proof.
         self.assertEqual(result["release_guard"]["published_with_pinned_admission"],prior+1)
-        manifest=json.loads(Path(result["manifest_proposal"]).read_text())
+        manifest=json.loads(Path(result["manifest_proposal"]).read_text(encoding="utf-8"))
         self.assertEqual(manifest["asset_count"],baseline["asset_count"]+1)
         self.assertEqual(sum(x.get("reviewed") is True for x in manifest["assets"]),prior+1)
 
