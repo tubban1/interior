@@ -2,6 +2,7 @@
 import math
 import re
 import hashlib
+from pathlib import Path
 import bpy
 import bmesh
 from mathutils import Vector
@@ -51,6 +52,32 @@ FACTORY_WEAVE=('linen','linen_oat','linen_sheer','sofa_fabric','fabric_clay','fa
 GRAIN_STRETCH=.35  # wood UV runs 0.35 tile per metre along the grain, so one baked tile covers ~1.7 m of board
 def bake_tile(key,kind):
     return .5 if key in FACTORY_WOOD else .2 if key in FACTORY_WEAVE else TILE_M[kind]
+# 2026-12-26: items whose open review finding was the generated grain or weave use photographic CC0 detail maps
+# (textures/SOURCES.json). Each map stores the colour ratio to its mean, so the authored swatch is kept.
+# PHOTO_COVER is metres covered by one tile along and across the grain. Items outside the set are untouched.
+PHOTO_ITEMS=frozenset({101,102,105,106,110,112,117,120,121,122,123,128,129,130,131,135,136,138,139,146,147,152,157,161,162,
+ 163,179,193,223,226,234,286,287,288,294,298});PHOTO_SURFACE=False
+PHOTO_COVER={'wood_light':(2.4,1.2),'wood_dark':(1.9,1.1),'weave':(.45,.45),'felt':(.6,.6),'carpet':(.5,.5),'vinyl':(.4,.4)}
+PHOTO_NORMAL={'wood_light':.35,'wood_dark':.10,'weave':.45,'felt':.5,'carpet':.8,'vinyl':.35}
+def photo_map(lower,kind):
+    if not PHOTO_SURFACE:return None
+    if kind=='wood':return 'wood_dark' if any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'
+    if kind=='leather':return 'vinyl'
+    if kind=='weave':return 'felt' if 'felt' in lower else 'carpet' if 'carpet' in lower or 'rug' in lower else 'weave'
+    return None
+def photo_images(key,name,swatch):
+    img=bpy.data.images.get('Texture_'+key);nrm=bpy.data.images.get('Normal_'+key)
+    if img and nrm:return img,nrm
+    import numpy as np
+    folder=Path(__file__).resolve().parent/'textures'
+    src=bpy.data.images.load(str(folder/(name+'_ratio.jpg')));w,h=src.size
+    a=np.empty(w*h*4,np.float32);src.pixels.foreach_get(a);bpy.data.images.remove(src);a=a.reshape(h,w,4)
+    base=np.array([int(swatch[i:i+2],16)/255 for i in (0,2,4)],np.float32)
+    ratio=a[:,:,:3]*2;lift=.30*max(0.,.45-float(base@np.array([.2126,.7152,.0722])))
+    a[:,:,:3]=np.clip(base*ratio+lift*(ratio-1),0,1);a[:,:,3]=1
+    img=bpy.data.images.new('Texture_'+key,width=w,height=h,alpha=False);img.pixels.foreach_set(a.ravel());img.pack()
+    nrm=bpy.data.images.load(str(folder/(name+'_normal.jpg')));nrm.name='Normal_'+key;nrm.pack()
+    return img,nrm
 def surface_kind(lower,metal):
     for kind,keys in (('wood',WOOD_KEYS),('weave',WEAVE_KEYS),('leather',LEATHER_KEYS),('stone',STONE_KEYS)):
         if any(k in lower for k in keys):return kind
@@ -110,7 +137,7 @@ def surface_images(key,kind,swatch):
         shade=1-.10*cells+.04*_fbm(np,rng,s,3,3,2)
     elif kind=='stone':
         f=_fbm(np,rng,s,6,6,5);vein=np.exp(-40*np.abs(_fbm(np,rng,s,3,3,4)))
-        fleck=rng.standard_normal((s,s));height=f+.2*fleck;shade=1+.08*f-.06*vein+.035*fleck
+        fleck=rng.standard_normal((s,s));height=f+.2*fleck;shade=1+(1.8 if PHOTO_SURFACE else 1)*(.08*f-.06*vein+.035*fleck)
     elif not LEGACY_SURFACE:
         # Moulded plastic / powder coat: only a fine orange-peel micro texture, no low-frequency mottling.
         height=rng.standard_normal((s,s));shade=np.ones((s,s))
@@ -126,6 +153,17 @@ def surface_images(key,kind,swatch):
     nt=np.ones((s,s,4),np.float32);nt[:,:,:3]=n*.5+.5
     nrm=bpy.data.images.new('Normal_'+key,width=s,height=s,alpha=False,is_data=True);nrm.pixels.foreach_set(nt.ravel());nrm.pack()
     return img,nrm
+def tune(objects,prefix,**inputs):
+    """Set Principled inputs on the material of the parts whose name starts with prefix (per-item finish)."""
+    for ob in objects:
+        if ob.name.startswith(prefix):
+            mat=ob.data.materials[0];shader=mat.node_tree.nodes.get('Principled BSDF')
+            for key,value in inputs.items():shader.inputs[key].default_value=value
+            if 'Alpha' in inputs:mat.diffuse_color=(*mat.diffuse_color[:3],inputs['Alpha'])
+def clear_glazing(objects,prefix,alpha=.10,body=(.36,.43,.42,1)):
+    """Low-iron display glazing: thin, colourless and nearly free of haze, with a faint surface reflection."""
+    # A mid-tone body keeps the lit, alpha-blended pane from veiling what stands behind it.
+    tune(objects,prefix,**{'Base Color':body,'Alpha':alpha,'Roughness':0.,'IOR':1.45,'Transmission Weight':0.})
 def rgb(hexcode):
     def linear(i):
         s=int(hexcode[i:i+2],16)/255
@@ -173,12 +211,17 @@ def make_material(key):
         if kind=='brushed':rough=max(rough,.36)
         if kind=='weave':p.inputs['Sheen Weight'].default_value=.12;p.inputs['Sheen Roughness'].default_value=.85
         p.inputs['Roughness'].default_value=rough
-        img,nrm=surface_images(key,kind,swatch)
+        photo=photo_map(lower,kind)
+        if photo:
+            mat['g04_photo']=photo;mat['interior_seamless_tile']=True  # exporter must not cross-fade a map that already wraps
+            img,nrm=photo_images(key,photo,swatch)
+        else:img,nrm=surface_images(key,kind,swatch)
         tile=mat.node_tree.nodes.new('ShaderNodeTexNoise');tile.label='bake tile size';tile.inputs['Scale'].default_value=300/bake_tile(key,kind)
         node=mat.node_tree.nodes.new('ShaderNodeTexImage');node.image=img;mat.node_tree.links.new(node.outputs['Color'],p.inputs['Base Color'])
         nn=mat.node_tree.nodes.new('ShaderNodeTexImage');nn.image=nrm;nrm.colorspace_settings.name='Non-Color'
         nm=mat.node_tree.nodes.new('ShaderNodeNormalMap');dark=sum(tint)/3<.06
         nm.inputs['Strength'].default_value=(NORMAL_STRENGTH[kind] if LEGACY_SURFACE or kind not in ('grain','brushed') else .03)*(1.6 if dark else 1)  # dark finishes read through their sheen
+        if photo:nm.inputs['Strength'].default_value=PHOTO_NORMAL[photo]
         mat.node_tree.links.new(nn.outputs['Color'],nm.inputs['Color']);mat.node_tree.links.new(nm.outputs['Normal'],p.inputs['Normal'])
     return mat
 
@@ -208,13 +251,20 @@ class Builder:
         uv=m.uv_layers.new(name='authored_m')
         ext=[max(c[j] for c in verts)-min(c[j] for c in verts) for j in range(3)] if verts else [1,1,1]
         seed=hashlib.sha256(f'{name}#{len(self.objects)}'.encode()).digest();off=(seed[0]/255*3.7,seed[1]/255*3.7)
-        k=.92+.16*seed[2]/255;flip=-1 if seed[3]&1 else 1;su=GRAIN_STRETCH if material.get('g04_kind')=='wood' else 1
+        k=.92+.16*seed[2]/255;flip=-1 if seed[3]&1 else 1;su=GRAIN_STRETCH if material.get('g04_kind')=='wood' else 1;sv=1
+        photo=material.get('g04_photo')
+        if photo:
+            tile=bake_tile(str(mat),material['g04_kind']);su,sv=(tile/c for c in PHOTO_COVER[photo])
+            off=(seed[0]/255*tile,seed[1]/255*tile)
+        long_axis=max(range(3),key=lambda j:ext[j]);solid=bool(photo) and photo.startswith('wood')
         for poly in m.polygons:
             normal=poly.normal;axis=max(range(3),key=lambda j:abs(normal[j]))
             ax,ay=((1,2),(0,2),(0,1))[axis]
             if ext[ay]>ext[ax]:ax,ay=ay,ax
+            # Sawn end of a board: ring lines across the thickness instead of stretched long grain.
+            eu=.04 if solid and axis==long_axis and ext[axis]>2.5*ext[ax] else 1
             for i in poly.loop_indices:
-                xyz=m.vertices[m.loops[i].vertex_index].co;uv.data[i].uv=(flip*xyz[ax]*k*su+off[0],xyz[ay]*k+off[1])
+                xyz=m.vertices[m.loops[i].vertex_index].co;uv.data[i].uv=(flip*xyz[ax]*k*su*eu+off[0],xyz[ay]*k*sv+off[1])
         obj=bpy.data.objects.new(name,m);bpy.context.scene.collection.objects.link(obj);self.objects.append(obj)
         return obj
     def mesh(self,name,vertices,faces,mat):return self.create(name,[self.pos(v) for v in vertices],faces,mat,recalc=True)

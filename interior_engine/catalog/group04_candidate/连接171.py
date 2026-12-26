@@ -25,10 +25,9 @@ def apply(n, b):
         # Bottom lip catches the card. Two side returns run past the paper edges
         # and overlap the front 1.5 mm, leaving the printed area unobstructed.
         y = (front + back) / 2
-        # The sill runs under both side returns and the returns reach down over the sill, so the
-        # corners close without a notch.
+        # The sill runs under both side returns and the returns stand on it: butt joints, no overlap.
         g.box(name+'.sill', (left + right)/2, y, bottom, right-left+.5, depth, .34,
               'brushed_steel', .05)
         for suffix, x in (('left', left-.05), ('right', right+.05)):
-            g.box(name+'.'+suffix, x, y, (bottom-.17+top)/2, .4, depth, top-bottom+.17,
+            g.box(name+'.'+suffix, x, y, (bottom+.17+top)/2, .4, depth, top-bottom-.17,
                   'brushed_steel', .05)

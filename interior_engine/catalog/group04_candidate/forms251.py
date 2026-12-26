@@ -1,5 +1,6 @@
 """Group 04. Fitness storage, warehouse machinery and exhibition furniture B251–300."""
 import math
+from .geometry import tune, clear_glazing
 
 def positions(count,lo,hi):
     return [(lo+hi)/2] if count==1 else [lo+(hi-lo)*j/(count-1) for j in range(count)]
@@ -371,10 +372,21 @@ def build(n,b):
         for j in range(p['shelf_count']):
             z=floor+(j+1)*(ceiling-floor)/(p['shelf_count']+1)
             if n!=300 and p.get('module_spacing_cm'):
-                z=min(ceiling-.035,floor+(.08+j*p['module_spacing_cm']/h))
+                first=.08
+                if n==287:  # lift the lowest shelf to a usable exhibit height whenever the stack leaves room
+                    first=max(.08,min(.30,ceiling-floor-.20-(p['shelf_count']-1)*p['module_spacing_cm']/h))
+                z=min(ceiling-.035,floor+(first+j*p['module_spacing_cm']/h))
             board(b,z,.91,.86,glass)
-            for x in (-.44,.44):plate(b,'shelf.clip',x,0,z-.022,.06,.07,.036,'chrome')
-        for z in (lo+.10,.86):b.cyl('showcase.hinge',(-.45,-.47,z),(.036,.05,.055),'chrome',segments=12)
+            if n==300:
+                for x in (-.44,.44):plate(b,'shelf.clip',x,0,z-.022,.06,.07,.036,'chrome')
+            else:  # slim shelf pins at the four corners
+                for x in (-.452,.452):
+                    for y in (-.36,.36):b.cyl('shelf.pin',(x,y,z-.0125-.45/h),(2.6/w,.9/d,.9/h),'chrome','X',24)
+        for z in (lo+.10,.86):
+            if n==300:b.cyl('showcase.hinge',(-.45,-.47,z),(.036,.05,.055),'chrome',segments=12)
+            else:
+                b.cyl('showcase.hinge',(-.4555,-.472,z),(1.2/w,1.2/d,6/h),'chrome',segments=32)
+                b.box('showcase.hinge.leaf',(-.4555+1.8/w,-.4755,z),(3/w,.35/d,5/h),'chrome',.3)
         door_parts.append(b.cyl('door.lock',(.42,-.476,.55),(.038,.041,.043),'metal','Y',16))
         seat=lambda y:y
         if n==287:
@@ -386,6 +398,7 @@ def build(n,b):
             rear=b.pos((0,back,0))[1]
             xf=Matrix.Translation((0,rear,0))@Matrix.Diagonal((1,keep,1,1))@Matrix.Translation((0,-rear,0))
             for ob in b.objects:ob.data.transform(xf)
+        if n!=300:clear_glazing([o for o in b.objects if o.data.materials[0].name==glass],'',.10)
         angle=p.get('door_opening_deg',0)
         if angle:
             from mathutils import Matrix,Vector
@@ -399,7 +412,7 @@ def build(n,b):
         if n==287:
             # The connector runs from the wall-face datum back to the set-back post faces, so its exposed
             # return depth follows mount_offset_cm. It stays outside the door leaf and hinge barrels.
-            face=seat(-.4825);sill,head=(.0785,.108),(.972,.9935)
+            face=seat(-.4825);sill,head=(.0785,.108),(.972,.9915)
             if p['mount_type']=='recess_frame':
                 # Four-sided boxed surround: two stiles, head and sill.
                 for x in (-.4795,.4795):plate(b,'recess.frame.stile',x,(front+face)/2,.536,.021,face-front,.915,'black_anodized')
@@ -414,10 +427,11 @@ def build(n,b):
                     plate(b,'recess.fixing.lug',x,(front+cap+face)/2,z,sx,face-front-cap,sz,'black_anodized')
                     b.cyl('lug.screw',(x,front+.15/d,z),(1.4/w,.3/d,1.4/h),'chrome','Y',12)
     elif n==288:
-        board(b,.085,.96,.96,'wood')
-        plate(b,'recessed.toe',0,0,.04,.87,.84,.08,'charcoal')
-        for x in (-.48,.48):plate(b,'plinth.side',x,0,.52,.04,.96,.88,m)
-        for y in (-.47,.47):plate(b,'plinth.frontback',0,y,.52,.96,.04,.88,m)
+        board(b,.0935,.93,.91,'wood')
+        plate(b,'recessed.toe',0,0,.0405,.87,.84,.081,'charcoal')
+        # Front and back lap the sides; all four stop on the underside of the cap (one tight, even joint).
+        for x in (-.475,.475):plate(b,'plinth.side',x,0,.516,.04,.91,.872,m)
+        for y in (-.475,.475):plate(b,'plinth.frontback',0,y,.516,.99,.04,.872,m)
         plate(b,'display.cap',0,0,.976,1,1,.048,m)
     elif n==289:
         stand(b,'steel',top=.855)
@@ -463,13 +477,13 @@ def build(n,b):
         lift=p['mount_offset_cm']/h
         for x in positions(count+1,-.49,.49):
             if p['mount_type']=='floor_feet':
-                plate(b,'floor.foot',x,0,(lift+.034)/2,.045,1,.034-lift,'steel')
+                b.box('floor.foot',(x,0,(lift+.034)/2),(.045,1,.034-lift),'steel',.2 if n==294 else .02)
                 for y in (-.42,.42):b.cyl('levelling.glide',(x,y,lift/2),(4/w,4/d,lift),'rubber',segments=16)
             else:
                 px=max(-.4675,min(.4675,x))
                 plate(b,'floor.base.plate',px,0,lift/2,.09,1,lift,'steel')
                 for y in (-.4,.4):b.cyl('anchor.bolt',(px,y,lift+.4/h),(1.8/w,1.8/d,.8/h),'chrome',segments=6)
-            plate(b,'joining.stile',x,0,(lift+1)/2,.027,.17,1-lift,'metal')
+            b.box('joining.stile',(x,0,(lift+1)/2),(.027,.17,1-lift),'metal',.2 if n==294 else .02)
         for j in range(count):
             x=-.5+(j+.5)*bay
             if n==294:
@@ -482,14 +496,16 @@ def build(n,b):
     elif n==295:
         count=p['module_count']
         for x in (-.47,.47):
-            for y in (-.43,.43):upright(b,x,y,0,1,'graphite')
-            for z in (.045,.975):plate(b,'track.sidebeam',x,0,z,.047,.94,.05,'steel')
+            for y in (-.43,.43):  # posts stand between the lower and upper ring beams, on rubber pads
+                upright(b,x,y,.07,.95,'graphite')
+                b.cyl('frame.foot',(x*.985,y,.01),(4.4/w,4.4/d,.02),'rubber',segments=32)
+            for z in (.045,.975):plate(b,'track.sidebeam',x,0,z,.04,.808,.05,'steel')
         for z in (.045,.975):
             for y in (-.43,.43):plate(b,'track.transom',0,y,z,.98,.052,.05,'steel')
         # Frame lanes follow the resolved module centres: lane width plus module_spacing_cm is the pitch.
         for j,xcm in enumerate(part['模块中心X_cm']):
             x=xcm/w
-            for z in (.081,.938):plate(b,'roller.track',x,0,z,.044,.95,.046,'metal')
+            for z in (.081,.938):plate(b,'roller.track',x,0,z,.044,.8078,.046,'metal')
             yy=-.08 if j==0 else .05
             for y in (yy-.38,yy+.38):
                 upright(b,x,y,.099,.923,m)
@@ -504,14 +520,15 @@ def build(n,b):
             b.rod('suspension.wire',(x,0,.81),(x,0,1),.012,'steel')
             b.cyl('cable.gripper',(x,0,.825),(.018,.092,.047),'chrome',segments=12)
         for x in (-.49,.49):plate(b,'lightbox.end',x,0,.405,.022,.98,.81,'aluminium')
-        for z in (.018,.792):plate(b,'lightbox.rail',0,0,z,.98,.98,.036,'aluminium')
+        for z in (.018,.792):plate(b,'lightbox.rail',0,0,z,.958,.98,.036,'aluminium')
         for y in (-.46,.46):plate(b,'backlit.display.face',0,y,.405,.963,.036,.754,m)
+        tune(b.objects,'backlit.display.face',**{'Emission Strength':.9})
     elif n==298:
         for x in positions(p['module_count']+1,-.48,.48):plate(b,'counter.gable',x,0,.497,.029,.94,.994,'wood')
         board(b,.069,.98,.92,'wood')
-        plate(b,'guest.front',0,-.45,.47,.98,.052,.94,'wood')
+        plate(b,'guest.front',0,-.45,.4828,.98,.052,.9656,'wood')
         z=p['work_surface_height_cm']/h
-        plate(b,'staff.worktop',0,.13,z,.965,.68,.034,m)
+        plate(b,'staff.worktop',0,.122,z,.965,.664,.034,m)
         plate(b,'guest.write.ledge',0,-.32,.983,1,.36,.034,m)
         for zcm in levels:board(b,min(z-.08,zcm/h),.96,.89,'walnut')
         for x in (-.32,.32):plate(b,'toe.recess',x,0,.033,.24,.79,.066,'graphite')

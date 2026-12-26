@@ -1,6 +1,6 @@
 """Orthographic front/back/side/top renders of an exported GLB, completing the V3 six-view set.
 
-  blender -b -t 1 --factory-startup --python tools/component_factory/group04_ortho_views.py -- \
+  blender -b -t 3 --factory-startup --python tools/component_factory/group04_ortho_views.py -- \
       --glb item.glb --out DIR [--samples 16]
 
 The factory qa-render already gives the isometric, close-up and material views of the reimported GLB.
@@ -33,6 +33,8 @@ def main():
     lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
     mid = (lo + hi) / 2; size = hi - lo; reach = max(size) * 3 + 2
     sc.render.engine = "CYCLES"; sc.cycles.samples = ns.samples; sc.cycles.use_denoising = True
+    # Adaptive sampling spends the budget on the object instead of the plain background.
+    sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .03; sc.cycles.adaptive_min_samples = 12
     sc.render.resolution_x, sc.render.resolution_y = 960, 720; sc.render.film_transparent = False
     world = bpy.data.worlds.new("ortho_world"); sc.world = world; world.use_nodes = True
     bg = world.node_tree.nodes["Background"]; bg.inputs[0].default_value = (.78, .78, .78, 1); bg.inputs[1].default_value = 1.0
