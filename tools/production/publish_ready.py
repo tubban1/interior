@@ -246,7 +246,7 @@ def publish(packet_path,glb,admission_path,*,dry_run=True,out=ROOT/"output/produ
     receipt.parent.mkdir(parents=True,exist_ok=True)
     if receipt.exists(): raise ValueError("Immutable admission receipt collision")
     admission["schema_version"]="1.0"
-    receipt.write_text(json.dumps(admission,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8")
+    receipt.write_text(json.dumps(admission,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8",newline="\n")
     asset["admission_receipt"]=receipt.relative_to(out).as_posix()
     asset["admission_sha256"]=sha(receipt)
     current=json.loads((ROOT/"cloud/manifest.json").read_text(encoding="utf-8-sig"))
@@ -289,9 +289,9 @@ def publish(packet_path,glb,admission_path,*,dry_run=True,out=ROOT/"output/produ
     if proposed_catalog is not None:
         catalog_proposal_path=out/"proposed_cloud_catalog_index.json"
         catalog_proposal_path.write_text(
-            json.dumps(proposed_catalog,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8")
+            json.dumps(proposed_catalog,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8",newline="\n")
     manifest=out/"proposed_cloud_manifest.json"
-    manifest.write_text(json.dumps(current,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8")
+    manifest.write_text(json.dumps(current,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8",newline="\n")
     guarded=verify_cloud_manifest(manifest,root=out,allowed_hosts=set(policy["allowed_hosts"]))
     return {"status":"remote_verified_manifest_proposal_not_live",
             "url":url,"key":key,"glb_sha256":digest,"remote_sha256":remote_sha,

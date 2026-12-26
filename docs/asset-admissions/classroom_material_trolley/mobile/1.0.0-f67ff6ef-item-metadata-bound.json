@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "depth_cm": 48.0,
+    "height_cm": 100.0,
+    "surface_finish_ref": "natural_oak",
+    "wheel_count": 4,
+    "wheel_diameter_cm": 10,
+    "width_cm": 90.0
+  },
+  "bbox_cm": {
+    "max": [
+      45.0,
+      24.0,
+      100.0
+    ],
+    "min": [
+      -45.0,
+      -24.0,
+      0.0
+    ],
+    "size": [
+      90.0,
+      48.0,
+      100.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_material_trolley",
+  "form": "mobile",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 33,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_material_trolley_mobile_674e7f827d5c65e0",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        45.0,
+        24.0,
+        100.0
+      ],
+      "min": [
+        -45.0,
+        -24.0,
+        0.0
+      ],
+      "size": [
+        90.0,
+        48.0,
+        100.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1ef1b9f07e181781d9d64f3ed4ed5cd35fd3e0d9cbe2a7579a0f3e16f7ef2688",
+  "version": "1.0"
+}

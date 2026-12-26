@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "depth_cm": 35.0,
+    "height_cm": 78.0,
+    "module_spacing_cm": 22,
+    "shelf_count": 2,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 105.0
+  },
+  "bbox_cm": {
+    "max": [
+      52.5,
+      17.5,
+      78.0
+    ],
+    "min": [
+      -52.5,
+      -17.5,
+      0.0
+    ],
+    "size": [
+      105.0,
+      35.0,
+      78.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_bookshelf_low",
+  "form": "child_height",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 13,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_bookshelf_low_child_height_2cb1a79c9c908fc5",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.5,
+        17.5,
+        78.0
+      ],
+      "min": [
+        -52.5,
+        -17.5,
+        0.0
+      ],
+      "size": [
+        105.0,
+        35.0,
+        78.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "89ff7558f2534972e7b0528d0f95c55f29af3fc6856a15b422ef777601e4cd10",
+  "version": "1.0"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_luggage_storage_rack/form:modular",
+  "attempt_id": "b04-INT-B-102-a2r1",
+  "contract_sha256": "b2ab16950937b9182d52c8d27b74fcf725cdf29b0892806f15a479e48507a085",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "d57f34b66c2ec9549986e71177dafb3ee9233800a778a58cf16d922fd4c22f33",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:41:36.348032+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9c6d26593adb2bbf8654ddec4d0d5da941162977f3fa961c82e062fbc36fbe3d"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "e175e97985588be0acdcc0ad680c2245dd6c3b231fbfdf4fe8d9be5c031ec13b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "3dddcc50bb586d340b1b5d7dc1d881137466816779cad31287e91c3c575a406c"
+    }
+  ]
+}

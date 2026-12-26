@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:classroom_material_trolley/form:mobile",
+  "attempt_id": "b04-INT-B-162-r2",
+  "contract_sha256": "2e9de64a8d936b15122b3ff4652c00ddace5f2a4be22a7be803c24ec0253f93a",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "6b8bb63de48411b75fdad08f259dc30bc02dfa425c787f6a63962cc0aecf137a",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:42:27.218277+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f67ff6ef47d1fcb1d376a2abd2d5ff2d750e4eebab9ddb643b25b4918746d631"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "198ec9fa1098c614c53212634e5df8c0a1a3986d5f15baaf834732ff4fdd39b2"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "7fa2dbe607ec1c32cb7d5a1c776ad7a6ab2b841ea8d16c4ea280771a5e78ea26"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "cabdc62cb4c19531e999cfef99f3ba175c623242320ecb4d7e1ed26e6ea2a058"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "dc27951cdfc25106987d140b76c1bd57ff905a3cdeec0fbc640af36a46631b67"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "d5e3ed07672d25ee801df1bfd35bcf977792d4d22acccffb8cedc81d21456831"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "f9a70c150bc4a2ce132c8977b4f6b00635d2eabd8eb4ee6bd7f2bd7604eb1188"
+    }
+  ]
+}

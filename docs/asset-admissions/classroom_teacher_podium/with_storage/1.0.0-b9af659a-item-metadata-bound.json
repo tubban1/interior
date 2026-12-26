@@ -1,0 +1,121 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 65.0,
+    "door_clearance_cm": 52,
+    "height_cm": 110.0,
+    "panel_thickness_cm": 2.4,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 125.0,
+    "work_surface_height_cm": 94
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      32.5,
+      110.0
+    ],
+    "min": [
+      -62.5,
+      -32.5,
+      0.0
+    ],
+    "size": [
+      125.0,
+      65.0,
+      110.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_teacher_podium",
+  "form": "with_storage",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4701,
+          0.3137,
+          0.2232
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 9,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_teacher_podium_with_storage_1e37bd3886491389",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        32.5,
+        110.0
+      ],
+      "min": [
+        -62.5,
+        -32.5,
+        0.0
+      ],
+      "size": [
+        125.0,
+        65.0,
+        110.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 78.0,
+      "门侧预留": 52.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "22ee18c7522eebe2af36a8671c3faeed359e1bacdc72e55914beefec8cf839ee",
+  "version": "1.0"
+}

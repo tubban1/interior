@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_material_trolley/form:mobile",
+  "attempt_id": "b04-INT-B-162-r2",
+  "contract_sha256": "2e9de64a8d936b15122b3ff4652c00ddace5f2a4be22a7be803c24ec0253f93a",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "6dcfbc258e533dcf499d39d598c3ce31db9d5f190bad29c41ae40e3e6299e31b",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:42:25.792762+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f67ff6ef47d1fcb1d376a2abd2d5ff2d750e4eebab9ddb643b25b4918746d631"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "569b4e8d40fd27f5ca24131dc8fe7fbe4a260f35577d1da3a41f248bde713678"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "5ac908175bae3ed290072773c968a838c0677c24679be4cbdcb64ebd9024e649"
+    }
+  ]
+}
