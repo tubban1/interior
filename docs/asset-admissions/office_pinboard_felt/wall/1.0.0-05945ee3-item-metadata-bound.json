@@ -1,0 +1,143 @@
+{
+  "actual_params": {
+    "depth_cm": 4.0,
+    "height_cm": 80.0,
+    "surface_finish_ref": "grey_felt",
+    "width_cm": 115.0
+  },
+  "bbox_cm": {
+    "max": [
+      57.5,
+      0.0,
+      80.0
+    ],
+    "min": [
+      -57.5,
+      -4.0,
+      0.0
+    ],
+    "size": [
+      115.0,
+      4.0,
+      80.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_pinboard_felt",
+  "form": "wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "grey_felt",
+        "mean_srgb": [
+          0.6492,
+          0.661,
+          0.661
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oak",
+        "mean_srgb": [
+          0.7766,
+          0.6008,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ply",
+        "mean_srgb": [
+          0.7452,
+          0.6322,
+          0.4789
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_pinboard_felt_wall_6a61af2b93585072",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        57.5,
+        0.0,
+        80.0
+      ],
+      "min": [
+        -57.5,
+        -4.0,
+        0.0
+      ],
+      "size": [
+        115.0,
+        4.0,
+        80.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 60.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8633ee6b5e723f8137189ff8a7645841a9858998fa7084015fb3924a09056767",
+  "version": "1.0"
+}

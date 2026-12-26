@@ -1,0 +1,230 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   0.9999999844931008,
+   0.9999999833661459,
+   1.000000008722631
+  ]
+ },
+ "contract": {
+  "family": "hotel_lobby_sofa_cluster",
+  "form": "modular",
+  "generator": "interior_engine/catalog/items/hotel_lobby_sofa_cluster.py",
+  "layout_rules": {
+   "conflicting_example": {
+    "module_count": 4,
+    "width_cm": 218
+   },
+   "front": "-Y",
+   "geometry_check_after_approval": "组合时核对接缝与转角支撑",
+   "paired_valid_examples": [
+    {
+     "module_count": 4,
+     "width_cm": 260
+    },
+    {
+     "depth_cm": 90,
+     "height_cm": 88
+    }
+   ],
+   "resolver": "../resolve_design.py",
+   "up": "+Z"
+  },
+  "metadata": {
+   "bbox_basis": "候选设计目标，暂无模型实测；不替代生产验收。",
+   "bbox_cm": [
+    [
+     -123.0,
+     -43.0,
+     0
+    ],
+    [
+     123.0,
+     43.0,
+     82
+    ]
+   ],
+   "clearance_cm": {
+    "end_access": 15,
+    "front_approach": 65
+   },
+   "default_part_targets": {
+    "back_depth_cm": 18.06,
+    "back_top_cm": 82,
+    "joiners": 2
+   },
+   "functional_components": "组合座垫、独立底架、模块连接扣",
+   "mount": {
+    "anchor": "连续组合底座投影中心，座位朝 −Y",
+    "host_evidence_required": "软垫为未受载目标轮廓；承载与阻燃等级待产品资料。",
+    "type": "floor"
+   },
+   "role": "storage",
+   "support_surfaces": {
+    "seat_modules": {
+     "clear_width_cm": 77.2,
+     "count": 3,
+     "unloaded_top_cm": 43,
+     "usable_depth_cm": 58.480000000000004
+    }
+   },
+   "thumbnail_kind": "原创二维候选设计参考，绘自本版合同默认尺寸；生产图像认可待审核。"
+  },
+  "params": {
+   "depth_cm": {
+    "default": 86,
+    "description": "整体外廓深 / overall depth",
+    "maximum": 98,
+    "minimum": 77,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "sage_weave",
+    "description": "外露正面饰材 / finish for seat_and_front_apron",
+    "enum": [
+     "sage_weave",
+     "warm_twill",
+     "charcoal_weave"
+    ],
+    "slot_targets": [
+     "seat_and_front_apron"
+    ],
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 82,
+    "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+    "maximum": 94,
+    "minimum": 74,
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 3,
+    "description": "组合坐席模块数 / joined upholstered seat modules",
+    "maximum": 4,
+    "minimum": 2,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 246,
+    "description": "整体外廓宽 / overall width",
+    "maximum": 295,
+    "minimum": 218,
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "thumbnail": "阶段0设计参考.png",
+  "version": "1.0"
+ },
+ "design_input": null,
+ "layout_rules": [
+  {
+   "description": "连续组合底座投影中心，座位朝 −Y",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    123.0,
+    43.0,
+    82
+   ],
+   "min": [
+    -123.0,
+    -43.0,
+    0
+   ],
+   "size": [
+    246.0,
+    86.0,
+    82
+   ]
+  },
+  "clearance_cm": {
+   "end_access": 15.0,
+   "front_approach": 65.0
+  },
+  "description": "连续组合底座投影中心，座位朝 −Y",
+  "mount": "floor",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店大厅组合沙发",
+ "native_params": {
+  "depth_cm": {
+   "default": 86,
+   "description": "整体外廓深 / overall depth",
+   "maximum": 98,
+   "minimum": 77,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "sage_weave",
+   "description": "外露正面饰材 / finish for seat_and_front_apron",
+   "enum": [
+    "sage_weave",
+    "warm_twill",
+    "charcoal_weave"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 82,
+   "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+   "maximum": 94,
+   "minimum": 74,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_count": {
+   "default": 3,
+   "description": "组合坐席模块数 / joined upholstered seat modules",
+   "maximum": 4,
+   "minimum": 2,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 246,
+   "description": "整体外廓宽 / overall width",
+   "maximum": 295,
+   "minimum": 218,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "64336801188303bd5d7fce7c3f543ab2b87de17ee4f0ee4dd87b83ad676fd98a",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "67a289ec72c4a372a84a03e672e1cbfb2a560cf7141865daca96ebb2609d0a60",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-105"
+}

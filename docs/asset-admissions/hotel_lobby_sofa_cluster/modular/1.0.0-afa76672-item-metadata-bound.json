@@ -1,0 +1,123 @@
+{
+  "actual_params": {
+    "depth_cm": 86,
+    "front_material_ref": "sage_weave",
+    "height_cm": 82,
+    "module_count": 3,
+    "width_cm": 246
+  },
+  "bbox_cm": {
+    "max": [
+      123.0,
+      43.0,
+      82.0
+    ],
+    "min": [
+      -123.0,
+      -43.0,
+      0.0
+    ],
+    "size": [
+      246.0,
+      86.0,
+      82.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_lobby_sofa_cluster",
+  "form": "modular",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sage_weave",
+        "mean_srgb": [
+          0.5819,
+          0.669,
+          0.5782
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4701,
+          0.3137,
+          0.2232
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_lobby_sofa_cluster_modular_0b9497ecf5eb7c96",
+  "layout_rules": [
+    {
+      "description": "连续组合底座投影中心，座位朝 −Y",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        123.0,
+        43.0,
+        82.0
+      ],
+      "min": [
+        -123.0,
+        -43.0,
+        0.0
+      ],
+      "size": [
+        246.0,
+        86.0,
+        82.0
+      ]
+    },
+    "clearance_cm": {
+      "end_access": 15.0,
+      "front_approach": 65.0
+    },
+    "description": "连续组合底座投影中心，座位朝 −Y",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0a29dcac2d7f509d9587ee168b6680d7bdf5db77025a9cc018f4b8aed788d7f5",
+  "version": "1.0"
+}

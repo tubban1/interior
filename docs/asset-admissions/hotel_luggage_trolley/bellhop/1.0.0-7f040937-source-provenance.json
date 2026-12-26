@@ -1,0 +1,47 @@
+{
+  "asset_glb_sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "source": "self_generated",
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "reviewer": "system:claude/source-provenance-audit",
+  "external_uris_in_glb": [],
+  "basis": "Project-authored procedural recipe (INT-B-101) built from the recorded Git commit; GLB embeds no external URI; clean rebuild reproduced the reviewed GLB byte-for-byte (reproduction.json). Source-fact record, not a legal guarantee.",
+  "third_party_assets": [
+    {
+      "archive_sha256": "f5c459f278a3b50dc5c2bf535b8c3b6fd4bb6fc458c836b64023961b167fe4f6",
+      "asset": "Carpet012",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/carpet_normal.jpg": "adb552ea38ffc12317f1e595eddae232e4b1fdf1abbfc33f3a5610cee5e5a08e",
+        "interior_engine/catalog/group04_candidate/textures/carpet_ratio.jpg": "1f09071f314fa53e5afb37cd6f13cf6f2d690c7717d15cd0121ac878cbc03ce3"
+      },
+      "license": "CC0-1.0",
+      "map": "carpet",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Carpet012"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "interior_engine/catalog/group04_candidate/contracts/INT-B-101.json",
+      "sha256": "33370edbf593f9a7a8339810f027479ef80f6eb1003a023bbd0204569617dede",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/items/group04_candidate_registrations.py",
+      "sha256": "7b47d2696d9857c56a1fd60da05e322b0a29492103623c9ca87dc17740f1f595",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/carpet_normal.jpg",
+      "sha256": "adb552ea38ffc12317f1e595eddae232e4b1fdf1abbfc33f3a5610cee5e5a08e",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/carpet_ratio.jpg",
+      "sha256": "1f09071f314fa53e5afb37cd6f13cf6f2d690c7717d15cd0121ac878cbc03ce3",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    }
+  ],
+  "checked_utc": "2026-12-26T22:55:05.782416+00:00"
+}

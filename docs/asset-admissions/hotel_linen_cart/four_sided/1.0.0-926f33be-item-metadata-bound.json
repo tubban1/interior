@@ -1,0 +1,138 @@
+{
+  "actual_params": {
+    "depth_cm": 66,
+    "front_material_ref": "sand_canvas",
+    "height_cm": 100,
+    "module_count": 1,
+    "wheel_count": 4,
+    "wheel_diameter_cm": 13,
+    "width_cm": 95
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      33.0,
+      100.0
+    ],
+    "min": [
+      -47.5,
+      -33.0,
+      0.0
+    ],
+    "size": [
+      95.0,
+      66.0,
+      100.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_linen_cart",
+  "form": "four_sided",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sand_canvas",
+        "mean_srgb": [
+          0.8337,
+          0.7467,
+          0.5979
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6627,
+          0.7059,
+          0.7216
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 52,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_linen_cart_four_sided_bdf37e7ca6ba16a6",
+  "layout_rules": [
+    {
+      "description": "脚轮接地面中心，从顶口装卸",
+      "relation": "attach_to"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        33.0,
+        100.0
+      ],
+      "min": [
+        -47.5,
+        -33.0,
+        0.0
+      ],
+      "size": [
+        95.0,
+        66.0,
+        100.0
+      ]
+    },
+    "clearance_cm": {
+      "front_access": 55.0,
+      "handle_push": 65.0,
+      "top_loading": 35.0,
+      "turn_sweep_radius": 57.838
+    },
+    "description": "脚轮接地面中心，从顶口装卸",
+    "mount": "host",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "fe4e629f16834c0265bbc51d638991b64d2b7eea8ed70a952830a7f7901b309a",
+  "version": "1.0"
+}

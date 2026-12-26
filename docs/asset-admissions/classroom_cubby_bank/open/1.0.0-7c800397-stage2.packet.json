@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_cubby_bank/form:open",
+  "attempt_id": "b04-INT-B-163-r2",
+  "contract_sha256": "033271931de4dbb47f970b3c16468722115f633d5e5e87d44c07c5c673858060",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "87e0bf4f4e97580124754cf688df2f21d18986819f09d79a2fc35b3b8c403c2e",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T22:39:50.906865+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "887de736413384763624024f690b734654f581196e079c1b6ab8b752e484b3a9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "235b80d26c299b02cdf33885f5974e25993c58a785ef99957526dc4c3affd4fe"
+    }
+  ]
+}

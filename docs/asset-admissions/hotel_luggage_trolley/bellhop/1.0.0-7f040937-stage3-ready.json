@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_luggage_trolley/form:bellhop",
+  "attempt_id": "b04-INT-B-101-a2r1",
+  "contract_sha256": "33370edbf593f9a7a8339810f027479ef80f6eb1003a023bbd0204569617dede",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "b94bf6560c84b965bafeb1fae7ca51c3d63d7b5d5eec659f88a3633edaa7cba7",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T22:39:10.154460+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "6eded80d362f330239031bccb20dc812b280ec58d097167feab89068a303220a"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "f2e7269f5780728f9cb56a2f8f0c89861bf6f6f3813ad1fa3fa692ac69f4384e"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "e7e53251cb181297a0687ab1923bee04bcca536af31e4e55ba838e8a306596f9"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "2dd377a195c1ca98e2b96dc96c5c45705efcea719c6f6dda6697223f80d0a379"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "a4b1b4776ed538d5581bb80c83b365b52b0c2efd558532564cd53377581a3bf7"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "99ff6c6505eb9b55dd8377bbeb622880ff8cbdba56145501be11a38df5fd9561"
+    }
+  ]
+}

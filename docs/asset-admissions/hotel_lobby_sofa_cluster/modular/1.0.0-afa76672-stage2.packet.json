@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_lobby_sofa_cluster/form:modular",
+  "attempt_id": "b04-INT-B-105-a2r2",
+  "contract_sha256": "e01a2e6e4b851a681dade815e7221cc3947faa6a5a8cc3e8ec3468789bff4517",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "9f19e11563ff2e2700d0f21c69217f2a2a802c3288feb902169ea2f666e6171e",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T22:39:18.691999+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "afa766727b0b4a747f026d4d4b94c5292fc4e908103d1291dff2054c89cddaf9"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "e1151299f2700469f660c962ca5e6bbeefa4c77be487e2ebfcee8a8a18cbd8a4"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "8f1ebf48c9512df70aaa564eabf17323e3af3939d1f3838b9ff4310266d966da"
+    }
+  ]
+}

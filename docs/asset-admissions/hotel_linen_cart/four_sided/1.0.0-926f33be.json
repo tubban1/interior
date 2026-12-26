@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T22:47:33.815298+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-6",
+  "asset_id": "hotel_linen_cart_four_sided_bdf37e7ca6ba16a6",
+  "family": "hotel_linen_cart",
+  "form": "four_sided",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-desktop-browser.json",
+          "sha256": "d71ad1ba467a15982c3ec46e794ec25a078c99315f6b12b42904f1a5aec94164"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-desktop-browser.png",
+          "sha256": "aaadd1d4a4129596047f70213f010bc3d01d77c3ce9f5cfcb06f68e47b0228a4"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-mobile-browser.json",
+          "sha256": "e5628c717fe67102988088e409179743df06af556703f3661d1740fa510383f3"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-mobile-browser.png",
+          "sha256": "8d511d8b367dc143e43961184edaab7690a370b1ce52a95cdc4f8acc302bea55"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "508ac1db5575cf7840cf77e543e1f870a0de6bc7ab4a80ecc300860dacc7a8ec",
+      "measured_bbox_cm": [
+        95.0,
+        66.0,
+        100.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-machine-item-bound.json",
+          "sha256": "5f45693da3722de7ee98dc8d62f37ea67fcef95f53a2bb253e443dddd3c0df7d"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-item-metadata-bound.json",
+          "sha256": "508ac1db5575cf7840cf77e543e1f870a0de6bc7ab4a80ecc300860dacc7a8ec"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-blender-reimport.json",
+          "sha256": "0ae71850a47e8c43b770a13e71ca13911a3f664165be787ffdc04b177cf9b2ef"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-source-contract.json",
+          "sha256": "6021f6c86ab3c48e803f5064109eece9d11bac5b47c69ba61a0aac1c9c5502c9"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-stage2.packet.json",
+          "sha256": "b808b76c58cc0c765e4cd8e1120cc45bfb8f0efe15e20bdf84bce99644f6f5ba"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-stage3-ready.json",
+          "sha256": "e0620b80225d3245d9c1d645998854f73708520a7ec086fa30034dc50fe88d50"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-source-provenance.json",
+          "sha256": "3a2314e29b396007cbb228259c43b7eb85e108b2638e302344c1618d4138c7f3"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-rights-verified.json",
+          "sha256": "2b2fbd3ff11cb5c3bb8f25682c42d6a83955cf73da6e2df56e9a4c1638eb8418"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-source-build.json",
+          "sha256": "3a03f082b3150a0fc27d44df9b9422422c9e8a8536a750ef5672d56cefc04b9d"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-source-reproduction.json",
+          "sha256": "56571c5e6caa1e4a6a72a27ccd5676e330bfbe3ba2b44ef92db91ebb54351de2"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-rights-recheck.json",
+          "sha256": "d36e7ae52b6f8c78c0cfe72c066bbc7bde800520cf166260ac917833713a450f"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-staging-receipt-remote-sha.json",
+          "sha256": "45cd53715ae6a6b02b49a2689189daa2def52d5852221e0c944967d6bd52cdcd"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-claude-windows-remote-get.json",
+          "sha256": "334ec72eadb0291280bc5b611b194e44e3ba07cfec9608ddbee60ec60a6c288a"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-release-workflow-run.json",
+          "sha256": "d650bc2c4c8c4104a7703a153f8f90df561a9849ffb15bed6ef47592055c8ee4"
+        }
+      ],
+      "remote_sha256": "926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-remote-desktop-qa.json",
+          "sha256": "d71ad1ba467a15982c3ec46e794ec25a078c99315f6b12b42904f1a5aec94164"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-remote-desktop-qa.png",
+          "sha256": "aaadd1d4a4129596047f70213f010bc3d01d77c3ce9f5cfcb06f68e47b0228a4"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-independent-vision-review.json",
+          "sha256": "81dfbaf6f791e1972dcd470210e14c56f2679b61bd92be571c008d8e9a749f97"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be-independent-reviewed-sheet.png",
+          "sha256": "0b10b3e64da4c19bcba0f5f1af57d9c81ed77f94e495fc0d64ff321b096a92a3"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b",
+  "producer_agent": "anthropic/claude-opus-5-6",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_linen_cart/four_sided/1.0.0/926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b.glb",
+  "reviewed_at": "2026-12-26T22:32:34.585481+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "0b10b3e64da4c19bcba0f5f1af57d9c81ed77f94e495fc0d64ff321b096a92a3",
+      "e4f14bd806d2641898675302356a193dfab8705ad0ee0b4f0b688eb0642e7643",
+      "e56809279bb18eb331a4e4f82f38df4e3a4bc5d12d2c9c819b9b541a1ab522b2",
+      "3a98b6f1bd0e7613d5ad65b2f10de5d255cc837dbd7408cdfe07c80ed5156087",
+      "7bcde77b9be52600273259a1f89d4faa1562682fe0594b40bca683936b99ba5d",
+      "eb1632ccda55ebc7b3a54833f3210ce4cfbf548677be859b8989ba8e4e0e35ab",
+      "a9c48ec215a33c38aee0d2d6a10b4e147b73bc502e789445b3268ebb92387806",
+      "679759873b6d860923ed6a0b5c18131271f348742f58f83fc34e75ed8ddfa8b6"
+    ],
+    "confidence": 0.96,
+    "decision": "approve",
+    "glb_sha256": "926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "0b10b3e64da4c19bcba0f5f1af57d9c81ed77f94e495fc0d64ff321b096a92a3"
+  }
+}
