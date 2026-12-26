@@ -45,9 +45,10 @@ def trait_for(key:str)->str:
 def _diff(base:dict, target:dict)->dict:
     # __remove_fields__ is a compiler-owned sentinel, never accepted as a
     # user-defined parameter descriptor. It supports Form variants where
-    # an inherited enum/bound is deliberately absent.
+    # an inherited enum/bound is deliberately absent. Values compare by
+    # canonical bytes so 44 and 44.0 stay distinct, matching digest().
     delta={key:copy.deepcopy(value) for key,value in target.items()
-           if key not in base or base[key]!=value}
+           if key not in base or canonical(base[key])!=canonical(value)}
     removed=sorted(set(base)-set(target))
     if removed:delta["__remove_fields__"]=removed
     return delta

@@ -1,15 +1,1887 @@
 {
   "schema_version": 1,
-  "purpose": "Commercial and office Families outside the 2973-name residential inventory (home_inventory_open_world.v4). Added so reviewed store, cafe and office Forms can be registered; the residential inventory and its 500-plan stay unchanged.",
+  "purpose": "Commercial and office Families outside the 2973-name residential inventory (home_inventory_open_world.v4). Added so reviewed store, cafe and office Forms can be registered; the residential inventory and its 500-plan stay unchanged. V3 group-04 (INT-B-101..300) office, healthcare, education, beauty, fitness, logistics and exhibition Families were added on 2026-12-26 so their reviewed Forms can be registered.",
   "families": [
-    {"family_id": "cafe_order_counter", "category": "kitchen_systems", "name_zh": "咖啡店点单柜台", "name_en": "cafe order counter", "forms": ["order_service"]},
-    {"family_id": "checkout_counter", "category": "workstations", "name_zh": "收银台", "name_en": "checkout counter", "forms": ["staff_return"]},
-    {"family_id": "conference_table", "category": "workstations", "name_zh": "会议桌", "name_en": "conference table", "forms": ["cable_trough"]},
-    {"family_id": "mobile_whiteboard_stand", "category": "workstations", "name_zh": "移动白板架", "name_en": "mobile whiteboard stand", "forms": ["double_sided"]},
-    {"family_id": "office_supply_island", "category": "storage", "name_zh": "办公用品岛柜", "name_en": "office supply island", "forms": ["multi_cubby"]},
-    {"family_id": "reception_desk", "category": "workstations", "name_zh": "前台接待台", "name_en": "reception desk", "forms": ["return_counter"]},
-    {"family_id": "retail_gondola_unit", "category": "storage", "name_zh": "零售中岛货架", "name_en": "retail gondola unit", "forms": ["double_sided"]},
-    {"family_id": "retail_slatwall_bay", "category": "storage", "name_zh": "零售槽板展示架", "name_en": "retail slatwall bay", "forms": ["t_slot"]},
-    {"family_id": "training_fliptop_table", "category": "workstations", "name_zh": "培训翻板桌", "name_en": "training flip-top table", "forms": ["flip_top"]}
+    {
+      "family_id": "cafe_order_counter",
+      "category": "kitchen_systems",
+      "name_zh": "咖啡店点单柜台",
+      "name_en": "cafe order counter",
+      "forms": [
+        "order_service"
+      ]
+    },
+    {
+      "family_id": "checkout_counter",
+      "category": "workstations",
+      "name_zh": "收银台",
+      "name_en": "checkout counter",
+      "forms": [
+        "staff_return"
+      ]
+    },
+    {
+      "family_id": "conference_table",
+      "category": "workstations",
+      "name_zh": "会议桌",
+      "name_en": "conference table",
+      "forms": [
+        "cable_trough"
+      ]
+    },
+    {
+      "family_id": "mobile_whiteboard_stand",
+      "category": "workstations",
+      "name_zh": "移动白板架",
+      "name_en": "mobile whiteboard stand",
+      "forms": [
+        "double_sided"
+      ]
+    },
+    {
+      "family_id": "office_supply_island",
+      "category": "storage",
+      "name_zh": "办公用品岛柜",
+      "name_en": "office supply island",
+      "forms": [
+        "multi_cubby"
+      ]
+    },
+    {
+      "family_id": "reception_desk",
+      "category": "workstations",
+      "name_zh": "前台接待台",
+      "name_en": "reception desk",
+      "forms": [
+        "return_counter"
+      ]
+    },
+    {
+      "family_id": "retail_gondola_unit",
+      "category": "storage",
+      "name_zh": "零售中岛货架",
+      "name_en": "retail gondola unit",
+      "forms": [
+        "double_sided"
+      ]
+    },
+    {
+      "family_id": "retail_slatwall_bay",
+      "category": "storage",
+      "name_zh": "零售槽板展示架",
+      "name_en": "retail slatwall bay",
+      "forms": [
+        "t_slot"
+      ]
+    },
+    {
+      "family_id": "training_fliptop_table",
+      "category": "workstations",
+      "name_zh": "培训翻板桌",
+      "name_en": "training flip-top table",
+      "forms": [
+        "flip_top"
+      ]
+    },
+    {
+      "family_id": "hotel_luggage_trolley",
+      "category": "storage",
+      "name_zh": "酒店行李金属推车",
+      "name_en": "hotel luggage trolley",
+      "forms": [
+        "bellhop"
+      ]
+    },
+    {
+      "family_id": "hotel_luggage_storage_rack",
+      "category": "storage",
+      "name_zh": "酒店行李储存架",
+      "name_en": "hotel luggage storage rack",
+      "forms": [
+        "modular"
+      ]
+    },
+    {
+      "family_id": "hotel_keycard_encoder",
+      "category": "media_smart_home",
+      "name_zh": "房卡制卡终端",
+      "name_en": "hotel keycard encoder",
+      "forms": [
+        "desk"
+      ]
+    },
+    {
+      "family_id": "hotel_front_desk_key_cubby",
+      "category": "workstations",
+      "name_zh": "酒店客房钥匙格柜",
+      "name_en": "hotel front desk key cubby",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "hotel_lobby_sofa_cluster",
+      "category": "seating",
+      "name_zh": "酒店大厅组合沙发",
+      "name_en": "hotel lobby sofa cluster",
+      "forms": [
+        "modular"
+      ]
+    },
+    {
+      "family_id": "hotel_lobby_coffee_table",
+      "category": "occasional_tables",
+      "name_zh": "酒店大厅大茶几",
+      "name_en": "hotel lobby coffee table",
+      "forms": [
+        "oversized"
+      ]
+    },
+    {
+      "family_id": "hotel_lobby_art_display_plinth",
+      "category": "mirrors_art",
+      "name_zh": "酒店大堂艺术展台",
+      "name_en": "hotel lobby art display plinth",
+      "forms": [
+        "stone"
+      ]
+    },
+    {
+      "family_id": "hotel_porte_cochere_bench",
+      "category": "seating",
+      "name_zh": "酒店门廊长凳",
+      "name_en": "hotel porte cochere bench",
+      "forms": [
+        "covered"
+      ]
+    },
+    {
+      "family_id": "hotel_service_trolley",
+      "category": "storage",
+      "name_zh": "酒店客房清洁车",
+      "name_en": "hotel service trolley",
+      "forms": [
+        "housekeeping"
+      ]
+    },
+    {
+      "family_id": "hotel_linen_cart",
+      "category": "storage",
+      "name_zh": "酒店布草推车",
+      "name_en": "hotel linen cart",
+      "forms": [
+        "four_sided"
+      ]
+    },
+    {
+      "family_id": "hotel_linen_sorting_shelf",
+      "category": "storage",
+      "name_zh": "酒店布草分类架",
+      "name_en": "hotel linen sorting shelf",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "hotel_guestroom_minibar_cabinet",
+      "category": "appliances",
+      "name_zh": "客房迷你吧柜",
+      "name_en": "hotel guestroom minibar cabinet",
+      "forms": [
+        "built_in"
+      ]
+    },
+    {
+      "family_id": "hotel_guestroom_safe",
+      "category": "safety_security",
+      "name_zh": "酒店客房保险箱",
+      "name_en": "hotel guestroom safe",
+      "forms": [
+        "in_cabinet"
+      ]
+    },
+    {
+      "family_id": "hotel_bedside_control_panel",
+      "category": "media_smart_home",
+      "name_zh": "酒店床边控制面板",
+      "name_en": "hotel bedside control panel",
+      "forms": [
+        "inset"
+      ]
+    },
+    {
+      "family_id": "hotel_room_divider",
+      "category": "architectural_shell",
+      "name_zh": "酒店套房木格屏风",
+      "name_en": "hotel room divider",
+      "forms": [
+        "timber_screen"
+      ]
+    },
+    {
+      "family_id": "hotel_foldaway_luggage_bench",
+      "category": "seating",
+      "name_zh": "酒店折叠行李架",
+      "name_en": "hotel foldaway luggage bench",
+      "forms": [
+        "webbing"
+      ]
+    },
+    {
+      "family_id": "hotel_wardrobe_luggage_cubby",
+      "category": "storage",
+      "name_zh": "酒店衣柜行李格",
+      "name_en": "hotel wardrobe luggage cubby",
+      "forms": [
+        "integrated"
+      ]
+    },
+    {
+      "family_id": "hotel_bathroom_vanity_double",
+      "category": "bath_plumbing",
+      "name_zh": "酒店双台盆悬浮洗漱台",
+      "name_en": "hotel bathroom vanity double",
+      "forms": [
+        "floating"
+      ]
+    },
+    {
+      "family_id": "hotel_towel_heater",
+      "category": "climate_air",
+      "name_zh": "酒店浴巾加热架",
+      "name_en": "hotel towel heater",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "hotel_spa_robe_station",
+      "category": "workstations",
+      "name_zh": "浴袍存取柜",
+      "name_en": "hotel spa robe station",
+      "forms": [
+        "open_cubby"
+      ]
+    },
+    {
+      "family_id": "hotel_breakfast_counter",
+      "category": "workstations",
+      "name_zh": "酒店早餐长柜",
+      "name_en": "hotel breakfast counter",
+      "forms": [
+        "buffet"
+      ]
+    },
+    {
+      "family_id": "hotel_conference_coffee_station",
+      "category": "appliances",
+      "name_zh": "酒店会议茶歇移动台",
+      "name_en": "hotel conference coffee station",
+      "forms": [
+        "mobile"
+      ]
+    },
+    {
+      "family_id": "hotel_concierge_podium",
+      "category": "workstations",
+      "name_zh": "礼宾立式接待台",
+      "name_en": "hotel concierge podium",
+      "forms": [
+        "compact"
+      ]
+    },
+    {
+      "family_id": "hotel_room_service_dining_cart",
+      "category": "storage",
+      "name_zh": "客房送餐推车",
+      "name_en": "hotel room service dining cart",
+      "forms": [
+        "folding_sides"
+      ]
+    },
+    {
+      "family_id": "office_hotdesk_bench",
+      "category": "seating",
+      "name_zh": "四人共享工位长桌",
+      "name_en": "office hotdesk bench",
+      "forms": [
+        "four_person"
+      ]
+    },
+    {
+      "family_id": "office_focus_pod",
+      "category": "architectural_shell",
+      "name_zh": "单人专注办公舱",
+      "name_en": "office focus pod",
+      "forms": [
+        "single_person"
+      ]
+    },
+    {
+      "family_id": "office_phone_booth",
+      "category": "architectural_shell",
+      "name_zh": "隔音电话舱",
+      "name_en": "office phone booth",
+      "forms": [
+        "glass_door"
+      ]
+    },
+    {
+      "family_id": "office_huddle_booth",
+      "category": "architectural_shell",
+      "name_zh": "四人协作卡座",
+      "name_en": "office huddle booth",
+      "forms": [
+        "four_seat"
+      ]
+    },
+    {
+      "family_id": "office_meeting_pod",
+      "category": "architectural_shell",
+      "name_zh": "六人会议舱",
+      "name_en": "office meeting pod",
+      "forms": [
+        "six_seat"
+      ]
+    },
+    {
+      "family_id": "office_manager_desk",
+      "category": "workstations",
+      "name_zh": "主管右侧回转办公桌",
+      "name_en": "office manager desk",
+      "forms": [
+        "return_right"
+      ]
+    },
+    {
+      "family_id": "office_desk_partition",
+      "category": "architectural_shell",
+      "name_zh": "办公桌吸音隔板",
+      "name_en": "office desk partition",
+      "forms": [
+        "fabric"
+      ]
+    },
+    {
+      "family_id": "office_cable_spine",
+      "category": "home_infrastructure",
+      "name_zh": "办公桌线缆管理软脊",
+      "name_en": "office cable spine",
+      "forms": [
+        "flexible"
+      ]
+    },
+    {
+      "family_id": "office_underdesk_cable_tray",
+      "category": "home_infrastructure",
+      "name_zh": "桌下穿孔走线槽",
+      "name_en": "office underdesk cable tray",
+      "forms": [
+        "perforated"
+      ]
+    },
+    {
+      "family_id": "office_floor_power_box",
+      "category": "home_infrastructure",
+      "name_zh": "地面翻盖电源盒",
+      "name_en": "office floor power box",
+      "forms": [
+        "flip_lid"
+      ]
+    },
+    {
+      "family_id": "office_wall_collaboration_board",
+      "category": "mirrors_art",
+      "name_zh": "办公室协作磁吸板",
+      "name_en": "office wall collaboration board",
+      "forms": [
+        "magnetic"
+      ]
+    },
+    {
+      "family_id": "office_pinboard_felt",
+      "category": "mirrors_art",
+      "name_zh": "毛毡公告板",
+      "name_en": "office pinboard felt",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "office_lockable_personal_storage",
+      "category": "storage",
+      "name_zh": "办公个人锁柜",
+      "name_en": "office lockable personal storage",
+      "forms": [
+        "stacked"
+      ]
+    },
+    {
+      "family_id": "office_mail_pigeonhole",
+      "category": "storage",
+      "name_zh": "办公室邮件格柜",
+      "name_en": "office mail pigeonhole",
+      "forms": [
+        "multi_tier"
+      ]
+    },
+    {
+      "family_id": "office_printer_island",
+      "category": "media_smart_home",
+      "name_zh": "办公打印机岛柜",
+      "name_en": "office printer island",
+      "forms": [
+        "storage"
+      ]
+    },
+    {
+      "family_id": "office_meeting_camera_bar",
+      "category": "media_smart_home",
+      "name_zh": "会议摄像条",
+      "name_en": "office meeting camera bar",
+      "forms": [
+        "wall_mount"
+      ]
+    },
+    {
+      "family_id": "office_conference_speakerphone",
+      "category": "media_smart_home",
+      "name_zh": "会议桌扬声免提设备",
+      "name_en": "office conference speakerphone",
+      "forms": [
+        "table"
+      ]
+    },
+    {
+      "family_id": "office_video_conference_screen",
+      "category": "media_smart_home",
+      "name_zh": "视频会议双屏支架",
+      "name_en": "office video conference screen",
+      "forms": [
+        "twin"
+      ]
+    },
+    {
+      "family_id": "office_touch_booking_panel",
+      "category": "media_smart_home",
+      "name_zh": "会议室预约门旁屏",
+      "name_en": "office touch booking panel",
+      "forms": [
+        "door_side"
+      ]
+    },
+    {
+      "family_id": "office_desk_monitor_arm_dual",
+      "category": "workstations",
+      "name_zh": "双臂显示器支架",
+      "name_en": "office desk monitor arm dual",
+      "forms": [
+        "clamp"
+      ]
+    },
+    {
+      "family_id": "office_height_adjustable_podium",
+      "category": "workstations",
+      "name_zh": "可调高演讲台",
+      "name_en": "office height adjustable podium",
+      "forms": [
+        "lectern"
+      ]
+    },
+    {
+      "family_id": "office_breakout_high_table",
+      "category": "workstations",
+      "name_zh": "办公室开放协作高桌",
+      "name_en": "office breakout high table",
+      "forms": [
+        "oval"
+      ]
+    },
+    {
+      "family_id": "office_soft_seating_nook",
+      "category": "seating",
+      "name_zh": "办公弧形休息卡座",
+      "name_en": "office soft seating nook",
+      "forms": [
+        "curved"
+      ]
+    },
+    {
+      "family_id": "office_mobile_storage_pedestal",
+      "category": "storage",
+      "name_zh": "办公带轮抽屉柜",
+      "name_en": "office mobile storage pedestal",
+      "forms": [
+        "three_drawer"
+      ]
+    },
+    {
+      "family_id": "office_acoustic_ceiling_baffle",
+      "category": "architectural_shell",
+      "name_zh": "办公吊顶隔音条",
+      "name_en": "office acoustic ceiling baffle",
+      "forms": [
+        "slat"
+      ]
+    },
+    {
+      "family_id": "office_wayfinding_directory",
+      "category": "mirrors_art",
+      "name_zh": "办公楼导览立柱",
+      "name_en": "office wayfinding directory",
+      "forms": [
+        "standing"
+      ]
+    },
+    {
+      "family_id": "office_coat_storage_wall",
+      "category": "storage",
+      "name_zh": "办公挂衣墙",
+      "name_en": "office coat storage wall",
+      "forms": [
+        "slatted"
+      ]
+    },
+    {
+      "family_id": "office_collaboration_stool",
+      "category": "seating",
+      "name_zh": "带轮协作高脚凳",
+      "name_en": "office collaboration stool",
+      "forms": [
+        "rolling"
+      ]
+    },
+    {
+      "family_id": "office_shared_stationery_bar",
+      "category": "workstations",
+      "name_zh": "共享文具领用台",
+      "name_en": "office shared stationery bar",
+      "forms": [
+        "pegboard"
+      ]
+    },
+    {
+      "family_id": "office_reception_lounge_chair",
+      "category": "seating",
+      "name_zh": "办公室前台旋转休闲椅",
+      "name_en": "office reception lounge chair",
+      "forms": [
+        "swivel"
+      ]
+    },
+    {
+      "family_id": "classroom_student_desk",
+      "category": "workstations",
+      "name_zh": "学生单人课桌",
+      "name_en": "classroom student desk",
+      "forms": [
+        "single"
+      ]
+    },
+    {
+      "family_id": "classroom_student_chair",
+      "category": "seating",
+      "name_zh": "可叠放学生椅",
+      "name_en": "classroom student chair",
+      "forms": [
+        "stackable"
+      ]
+    },
+    {
+      "family_id": "classroom_teacher_podium",
+      "category": "workstations",
+      "name_zh": "教师讲台",
+      "name_en": "classroom teacher podium",
+      "forms": [
+        "with_storage"
+      ]
+    },
+    {
+      "family_id": "classroom_whiteboard_wall",
+      "category": "mirrors_art",
+      "name_zh": "三层轨道白板",
+      "name_en": "classroom whiteboard wall",
+      "forms": [
+        "triple_track"
+      ]
+    },
+    {
+      "family_id": "classroom_interactive_panel",
+      "category": "media_smart_home",
+      "name_zh": "交互教学屏移动推车",
+      "name_en": "classroom interactive panel",
+      "forms": [
+        "trolley"
+      ]
+    },
+    {
+      "family_id": "classroom_projector_mount",
+      "category": "media_smart_home",
+      "name_zh": "教室吊顶投影机支架",
+      "name_en": "classroom projector mount",
+      "forms": [
+        "ceiling"
+      ]
+    },
+    {
+      "family_id": "classroom_bookshelf_low",
+      "category": "storage",
+      "name_zh": "儿童低矮书架",
+      "name_en": "classroom bookshelf low",
+      "forms": [
+        "child_height"
+      ]
+    },
+    {
+      "family_id": "classroom_material_trolley",
+      "category": "storage",
+      "name_zh": "课堂教具推车",
+      "name_en": "classroom material trolley",
+      "forms": [
+        "mobile"
+      ]
+    },
+    {
+      "family_id": "classroom_cubby_bank",
+      "category": "storage",
+      "name_zh": "教室学生开放储物格",
+      "name_en": "classroom cubby bank",
+      "forms": [
+        "open"
+      ]
+    },
+    {
+      "family_id": "classroom_drying_rack",
+      "category": "storage",
+      "name_zh": "美术作业晾晒架",
+      "name_en": "classroom drying rack",
+      "forms": [
+        "art"
+      ]
+    },
+    {
+      "family_id": "classroom_art_easel",
+      "category": "mirrors_art",
+      "name_zh": "双面美术画架",
+      "name_en": "classroom art easel",
+      "forms": [
+        "double_sided"
+      ]
+    },
+    {
+      "family_id": "classroom_science_lab_bench",
+      "category": "workstations",
+      "name_zh": "化学实验室工作台",
+      "name_en": "classroom science lab bench",
+      "forms": [
+        "water_gas"
+      ]
+    },
+    {
+      "family_id": "classroom_lab_stool",
+      "category": "seating",
+      "name_zh": "实验室可调高凳",
+      "name_en": "classroom lab stool",
+      "forms": [
+        "height_adjustable"
+      ]
+    },
+    {
+      "family_id": "classroom_safety_eyewash",
+      "category": "safety_security",
+      "name_zh": "实验室紧急洗眼台",
+      "name_en": "classroom safety eyewash",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "classroom_fume_hood",
+      "category": "appliances",
+      "name_zh": "教学实验通风柜",
+      "name_en": "classroom fume hood",
+      "forms": [
+        "bench_top"
+      ]
+    },
+    {
+      "family_id": "classroom_maker_workbench",
+      "category": "seating",
+      "name_zh": "创客教室工作台",
+      "name_en": "classroom maker workbench",
+      "forms": [
+        "heavy"
+      ]
+    },
+    {
+      "family_id": "classroom_robotics_parts_cabinet",
+      "category": "storage",
+      "name_zh": "机器人零件抽屉柜",
+      "name_en": "classroom robotics parts cabinet",
+      "forms": [
+        "drawer_wall"
+      ]
+    },
+    {
+      "family_id": "classroom_language_headset_station",
+      "category": "media_smart_home",
+      "name_zh": "语言课耳机座",
+      "name_en": "classroom language headset station",
+      "forms": [
+        "tabletop"
+      ]
+    },
+    {
+      "family_id": "classroom_instrument_storage",
+      "category": "storage",
+      "name_zh": "音乐教室乐器架",
+      "name_en": "classroom instrument storage",
+      "forms": [
+        "rack"
+      ]
+    },
+    {
+      "family_id": "classroom_music_stand",
+      "category": "mirrors_art",
+      "name_zh": "乐谱折叠架",
+      "name_en": "classroom music stand",
+      "forms": [
+        "folding"
+      ]
+    },
+    {
+      "family_id": "library_book_return_slot",
+      "category": "architectural_shell",
+      "name_zh": "图书馆还书投递口",
+      "name_en": "library book return slot",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "library_book_trolley",
+      "category": "storage",
+      "name_zh": "图书馆推书车",
+      "name_en": "library book trolley",
+      "forms": [
+        "double_sided"
+      ]
+    },
+    {
+      "family_id": "library_reading_carrel",
+      "category": "workstations",
+      "name_zh": "图书馆独立阅览桌",
+      "name_en": "library reading carrel",
+      "forms": [
+        "single"
+      ]
+    },
+    {
+      "family_id": "library_catalog_kiosk",
+      "category": "media_smart_home",
+      "name_zh": "图书检索终端",
+      "name_en": "library catalog kiosk",
+      "forms": [
+        "standing"
+      ]
+    },
+    {
+      "family_id": "training_roleplay_divider",
+      "category": "architectural_shell",
+      "name_zh": "培训模拟场景折叠隔断",
+      "name_en": "training roleplay divider",
+      "forms": [
+        "folding"
+      ]
+    },
+    {
+      "family_id": "education_lockable_device_cart",
+      "category": "storage",
+      "name_zh": "平板电脑充电推车",
+      "name_en": "education lockable device cart",
+      "forms": [
+        "charging"
+      ]
+    },
+    {
+      "family_id": "clinic_reception_barrier",
+      "category": "safety_security",
+      "name_zh": "医疗接诊玻璃隔板",
+      "name_en": "clinic reception barrier",
+      "forms": [
+        "glazed"
+      ]
+    },
+    {
+      "family_id": "clinic_patient_checkin_kiosk",
+      "category": "media_smart_home",
+      "name_zh": "诊所患者自助报到机",
+      "name_en": "clinic patient checkin kiosk",
+      "forms": [
+        "touchscreen"
+      ]
+    },
+    {
+      "family_id": "clinic_waiting_chair_row",
+      "category": "seating",
+      "name_zh": "四联排候诊座椅",
+      "name_en": "clinic waiting chair row",
+      "forms": [
+        "four_seat"
+      ]
+    },
+    {
+      "family_id": "clinic_examination_couch",
+      "category": "personal_care",
+      "name_zh": "可调节诊疗床",
+      "name_en": "clinic examination couch",
+      "forms": [
+        "adjustable"
+      ]
+    },
+    {
+      "family_id": "clinic_examination_lamp",
+      "category": "lighting",
+      "name_zh": "关节式检查灯",
+      "name_en": "clinic examination lamp",
+      "forms": [
+        "articulated"
+      ]
+    },
+    {
+      "family_id": "clinic_instrument_trolley",
+      "category": "storage",
+      "name_zh": "诊室双层器械车",
+      "name_en": "clinic instrument trolley",
+      "forms": [
+        "double_tray"
+      ]
+    },
+    {
+      "family_id": "clinic_handwash_station",
+      "category": "bath_plumbing",
+      "name_zh": "医疗感应洗手盆",
+      "name_en": "clinic handwash station",
+      "forms": [
+        "sensor"
+      ]
+    },
+    {
+      "family_id": "clinic_ppe_dispensing_wall",
+      "category": "safety_security",
+      "name_zh": "防护用品分配墙柜",
+      "name_en": "clinic ppe dispensing wall",
+      "forms": [
+        "multi_bin"
+      ]
+    },
+    {
+      "family_id": "clinic_sharps_bin_wall_mount",
+      "category": "safety_security",
+      "name_zh": "壁挂锐器收集箱",
+      "name_en": "clinic sharps bin wall mount",
+      "forms": [
+        "lockable"
+      ]
+    },
+    {
+      "family_id": "clinic_medical_storage_cabinet",
+      "category": "storage",
+      "name_zh": "医疗玻璃门药品柜",
+      "name_en": "clinic medical storage cabinet",
+      "forms": [
+        "glass_door"
+      ]
+    },
+    {
+      "family_id": "clinic_vaccine_refrigerator",
+      "category": "appliances",
+      "name_zh": "疫苗冷藏柜外观",
+      "name_en": "clinic vaccine refrigerator",
+      "forms": [
+        "single_door"
+      ]
+    },
+    {
+      "family_id": "clinic_ambulatory_privacy_screen",
+      "category": "media_smart_home",
+      "name_zh": "三扇患者隐私屏风",
+      "name_en": "clinic ambulatory privacy screen",
+      "forms": [
+        "three_panel"
+      ]
+    },
+    {
+      "family_id": "clinic_blood_draw_chair",
+      "category": "personal_care",
+      "name_zh": "采血护理椅",
+      "name_en": "clinic blood draw chair",
+      "forms": [
+        "arm_support"
+      ]
+    },
+    {
+      "family_id": "clinic_sample_pass_box",
+      "category": "architectural_shell",
+      "name_zh": "检验样本传递柜",
+      "name_en": "clinic sample pass box",
+      "forms": [
+        "two_door"
+      ]
+    },
+    {
+      "family_id": "clinic_lab_bench",
+      "category": "workstations",
+      "name_zh": "医疗实验台",
+      "name_en": "clinic lab bench",
+      "forms": [
+        "chemical_resistant"
+      ]
+    },
+    {
+      "family_id": "clinic_lab_reagent_rack",
+      "category": "storage",
+      "name_zh": "试剂瓶层架",
+      "name_en": "clinic lab reagent rack",
+      "forms": [
+        "bench_top"
+      ]
+    },
+    {
+      "family_id": "clinic_sterilization_tray_cart",
+      "category": "storage",
+      "name_zh": "消毒托盘车",
+      "name_en": "clinic sterilization tray cart",
+      "forms": [
+        "mobile"
+      ]
+    },
+    {
+      "family_id": "clinic_autoclave_enclosure",
+      "category": "appliances",
+      "name_zh": "台式高压灭菌柜外观",
+      "name_en": "clinic autoclave enclosure",
+      "forms": [
+        "countertop"
+      ]
+    },
+    {
+      "family_id": "clinic_dental_chair",
+      "category": "personal_care",
+      "name_zh": "牙科诊疗椅",
+      "name_en": "clinic dental chair",
+      "forms": [
+        "articulated"
+      ]
+    },
+    {
+      "family_id": "clinic_dental_overhead_light",
+      "category": "lighting",
+      "name_zh": "牙科悬臂照明灯",
+      "name_en": "clinic dental overhead light",
+      "forms": [
+        "boom"
+      ]
+    },
+    {
+      "family_id": "clinic_dental_cabinet",
+      "category": "storage",
+      "name_zh": "牙科器械收纳柜",
+      "name_en": "clinic dental cabinet",
+      "forms": [
+        "instrument"
+      ]
+    },
+    {
+      "family_id": "clinic_physiotherapy_treatment_table",
+      "category": "personal_care",
+      "name_zh": "康复治疗床",
+      "name_en": "clinic physiotherapy treatment table",
+      "forms": [
+        "split"
+      ]
+    },
+    {
+      "family_id": "clinic_physiotherapy_parallel_bars",
+      "category": "personal_care",
+      "name_zh": "物理治疗平行杠",
+      "name_en": "clinic physiotherapy parallel bars",
+      "forms": [
+        "adjustable"
+      ]
+    },
+    {
+      "family_id": "clinic_gait_training_stairs",
+      "category": "personal_care",
+      "name_zh": "步态训练阶梯",
+      "name_en": "clinic gait training stairs",
+      "forms": [
+        "dual_rail"
+      ]
+    },
+    {
+      "family_id": "clinic_rehabilitation_pulley",
+      "category": "personal_care",
+      "name_zh": "康复滑轮器械",
+      "name_en": "clinic rehabilitation pulley",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "clinic_wheelchair_parking_bay",
+      "category": "seating",
+      "name_zh": "轮椅停放架",
+      "name_en": "clinic wheelchair parking bay",
+      "forms": [
+        "floor_marked"
+      ]
+    },
+    {
+      "family_id": "clinic_patient_records_cart",
+      "category": "storage",
+      "name_zh": "病历锁闭推车",
+      "name_en": "clinic patient records cart",
+      "forms": [
+        "lockable"
+      ]
+    },
+    {
+      "family_id": "clinic_emergency_supply_cabinet",
+      "category": "safety_security",
+      "name_zh": "急救物资储存柜",
+      "name_en": "clinic emergency supply cabinet",
+      "forms": [
+        "sealed"
+      ]
+    },
+    {
+      "family_id": "clinic_mobile_ultrasound_cart",
+      "category": "personal_care",
+      "name_zh": "移动超声推车外观",
+      "name_en": "clinic mobile ultrasound cart",
+      "forms": [
+        "screen"
+      ]
+    },
+    {
+      "family_id": "clinic_infusion_stand",
+      "category": "personal_care",
+      "name_zh": "四钩输液架",
+      "name_en": "clinic infusion stand",
+      "forms": [
+        "four_hook"
+      ]
+    },
+    {
+      "family_id": "salon_styling_mirror_station",
+      "category": "mirrors_art",
+      "name_zh": "美发带灯化妆镜台",
+      "name_en": "salon styling mirror station",
+      "forms": [
+        "lit"
+      ]
+    },
+    {
+      "family_id": "salon_hairdresser_chair",
+      "category": "personal_care",
+      "name_zh": "美发升降椅",
+      "name_en": "salon hairdresser chair",
+      "forms": [
+        "hydraulic"
+      ]
+    },
+    {
+      "family_id": "salon_shampoo_backwash",
+      "category": "bath_plumbing",
+      "name_zh": "理发躺式洗头台",
+      "name_en": "salon shampoo backwash",
+      "forms": [
+        "reclining"
+      ]
+    },
+    {
+      "family_id": "salon_dryer_hood",
+      "category": "appliances",
+      "name_zh": "落地罩式烘发机",
+      "name_en": "salon dryer hood",
+      "forms": [
+        "floor_stand"
+      ]
+    },
+    {
+      "family_id": "salon_trolley",
+      "category": "storage",
+      "name_zh": "美发多抽屉推车",
+      "name_en": "salon trolley",
+      "forms": [
+        "multi_drawer"
+      ]
+    },
+    {
+      "family_id": "salon_color_mix_station",
+      "category": "workstations",
+      "name_zh": "染发调色工作台",
+      "name_en": "salon color mix station",
+      "forms": [
+        "counter"
+      ]
+    },
+    {
+      "family_id": "salon_towel_cabinet",
+      "category": "storage",
+      "name_zh": "美发毛巾加热柜",
+      "name_en": "salon towel cabinet",
+      "forms": [
+        "heated"
+      ]
+    },
+    {
+      "family_id": "salon_product_display_wall",
+      "category": "storage",
+      "name_zh": "美发产品背光展示墙",
+      "name_en": "salon product display wall",
+      "forms": [
+        "backlit"
+      ]
+    },
+    {
+      "family_id": "salon_waiting_bench",
+      "category": "seating",
+      "name_zh": "美发候客双人长凳",
+      "name_en": "salon waiting bench",
+      "forms": [
+        "two_seat"
+      ]
+    },
+    {
+      "family_id": "salon_reception_counter",
+      "category": "workstations",
+      "name_zh": "美发前台弧形柜",
+      "name_en": "salon reception counter",
+      "forms": [
+        "curved"
+      ]
+    },
+    {
+      "family_id": "nail_service_table",
+      "category": "personal_care",
+      "name_zh": "美甲带吸尘台",
+      "name_en": "nail service table",
+      "forms": [
+        "dust_extractor"
+      ]
+    },
+    {
+      "family_id": "nail_service_chair",
+      "category": "personal_care",
+      "name_zh": "美甲技师带轮座椅",
+      "name_en": "nail service chair",
+      "forms": [
+        "rolling"
+      ]
+    },
+    {
+      "family_id": "nail_polish_display",
+      "category": "storage",
+      "name_zh": "指甲油陈列墙",
+      "name_en": "nail polish display",
+      "forms": [
+        "wall_grid"
+      ]
+    },
+    {
+      "family_id": "nail_uv_curing_lamp",
+      "category": "lighting",
+      "name_zh": "美甲弧形固化灯外观",
+      "name_en": "nail uv curing lamp",
+      "forms": [
+        "arch"
+      ]
+    },
+    {
+      "family_id": "pedicure_spa_chair",
+      "category": "mobility_recreation",
+      "name_zh": "足疗护理座椅",
+      "name_en": "pedicure spa chair",
+      "forms": [
+        "foot_basin"
+      ]
+    },
+    {
+      "family_id": "lash_extension_bed",
+      "category": "personal_care",
+      "name_zh": "美睫护理床",
+      "name_en": "lash extension bed",
+      "forms": [
+        "flat"
+      ]
+    },
+    {
+      "family_id": "beauty_magnifying_lamp",
+      "category": "lighting",
+      "name_zh": "美容放大照明灯",
+      "name_en": "beauty magnifying lamp",
+      "forms": [
+        "articulated"
+      ]
+    },
+    {
+      "family_id": "spa_massage_table",
+      "category": "personal_care",
+      "name_zh": "SPA可调高按摩床",
+      "name_en": "spa massage table",
+      "forms": [
+        "height_adjustable"
+      ]
+    },
+    {
+      "family_id": "spa_stone_heater",
+      "category": "climate_air",
+      "name_zh": "SPA热石加热箱",
+      "name_en": "spa stone heater",
+      "forms": [
+        "countertop"
+      ]
+    },
+    {
+      "family_id": "spa_oil_bottle_rack",
+      "category": "storage",
+      "name_zh": "精油瓶壁架",
+      "name_en": "spa oil bottle rack",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "spa_relaxation_lounger",
+      "category": "personal_care",
+      "name_zh": "SPA休闲躺椅",
+      "name_en": "spa relaxation lounger",
+      "forms": [
+        "reclined"
+      ]
+    },
+    {
+      "family_id": "spa_robe_cubby",
+      "category": "storage",
+      "name_zh": "SPA浴袍开放格柜",
+      "name_en": "spa robe cubby",
+      "forms": [
+        "open"
+      ]
+    },
+    {
+      "family_id": "spa_steam_room_bench",
+      "category": "climate_air",
+      "name_zh": "蒸汽房阶梯长凳",
+      "name_en": "spa steam room bench",
+      "forms": [
+        "tiered"
+      ]
+    },
+    {
+      "family_id": "spa_sauna_heater_guard",
+      "category": "climate_air",
+      "name_zh": "桑拿炉木围栏",
+      "name_en": "spa sauna heater guard",
+      "forms": [
+        "wooden"
+      ]
+    },
+    {
+      "family_id": "spa_facility_storage",
+      "category": "storage",
+      "name_zh": "SPA用品滑门柜",
+      "name_en": "spa facility storage",
+      "forms": [
+        "sliding"
+      ]
+    },
+    {
+      "family_id": "gym_treadmill_commercial",
+      "category": "mobility_recreation",
+      "name_zh": "商用跑步机",
+      "name_en": "gym treadmill commercial",
+      "forms": [
+        "incline"
+      ]
+    },
+    {
+      "family_id": "gym_cross_trainer",
+      "category": "mobility_recreation",
+      "name_zh": "商用椭圆机",
+      "name_en": "gym cross trainer",
+      "forms": [
+        "elliptical"
+      ]
+    },
+    {
+      "family_id": "gym_stationary_bike",
+      "category": "mobility_recreation",
+      "name_zh": "商用动感单车",
+      "name_en": "gym stationary bike",
+      "forms": [
+        "upright"
+      ]
+    },
+    {
+      "family_id": "gym_spin_bike",
+      "category": "mobility_recreation",
+      "name_zh": "动感单车课程车",
+      "name_en": "gym spin bike",
+      "forms": [
+        "studio"
+      ]
+    },
+    {
+      "family_id": "gym_rowing_machine",
+      "category": "mobility_recreation",
+      "name_zh": "划船训练器",
+      "name_en": "gym rowing machine",
+      "forms": [
+        "air_resistance"
+      ]
+    },
+    {
+      "family_id": "gym_free_weight_rack",
+      "category": "mobility_recreation",
+      "name_zh": "哑铃分级架",
+      "name_en": "gym free weight rack",
+      "forms": [
+        "multi_tier"
+      ]
+    },
+    {
+      "family_id": "gym_dumbbell_set",
+      "category": "mobility_recreation",
+      "name_zh": "成套哑铃",
+      "name_en": "gym dumbbell set",
+      "forms": [
+        "paired_rows"
+      ]
+    },
+    {
+      "family_id": "gym_barbell_plate_tree",
+      "category": "mobility_recreation",
+      "name_zh": "杠铃片收纳树",
+      "name_en": "gym barbell plate tree",
+      "forms": [
+        "vertical"
+      ]
+    },
+    {
+      "family_id": "gym_power_rack",
+      "category": "mobility_recreation",
+      "name_zh": "四立柱深蹲架",
+      "name_en": "gym power rack",
+      "forms": [
+        "four_post"
+      ]
+    },
+    {
+      "family_id": "gym_smith_machine",
+      "category": "mobility_recreation",
+      "name_zh": "史密斯训练机",
+      "name_en": "gym smith machine",
+      "forms": [
+        "guided"
+      ]
+    },
+    {
+      "family_id": "gym_adjustable_bench",
+      "category": "mobility_recreation",
+      "name_zh": "可调斜角训练凳",
+      "name_en": "gym adjustable bench",
+      "forms": [
+        "incline"
+      ]
+    },
+    {
+      "family_id": "gym_cable_cross_station",
+      "category": "mobility_recreation",
+      "name_zh": "双滑轮龙门架",
+      "name_en": "gym cable cross station",
+      "forms": [
+        "dual_pulley"
+      ]
+    },
+    {
+      "family_id": "gym_lat_pulldown_station",
+      "category": "mobility_recreation",
+      "name_zh": "高位下拉训练机",
+      "name_en": "gym lat pulldown station",
+      "forms": [
+        "seated"
+      ]
+    },
+    {
+      "family_id": "gym_leg_press_machine",
+      "category": "mobility_recreation",
+      "name_zh": "坐式蹬腿机",
+      "name_en": "gym leg press machine",
+      "forms": [
+        "seated"
+      ]
+    },
+    {
+      "family_id": "gym_pec_deck_station",
+      "category": "mobility_recreation",
+      "name_zh": "夹胸训练器",
+      "name_en": "gym pec deck station",
+      "forms": [
+        "dual_arm"
+      ]
+    },
+    {
+      "family_id": "gym_kettlebell_storage",
+      "category": "mobility_recreation",
+      "name_zh": "壶铃金字塔收纳架",
+      "name_en": "gym kettlebell storage",
+      "forms": [
+        "pyramid"
+      ]
+    },
+    {
+      "family_id": "gym_battle_rope_anchor",
+      "category": "mobility_recreation",
+      "name_zh": "战绳固定锚点",
+      "name_en": "gym battle rope anchor",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "gym_pullup_station",
+      "category": "mobility_recreation",
+      "name_zh": "壁挂引体向上架",
+      "name_en": "gym pullup station",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "gym_medicine_ball_rack",
+      "category": "mobility_recreation",
+      "name_zh": "药球收纳架",
+      "name_en": "gym medicine ball rack",
+      "forms": [
+        "open"
+      ]
+    },
+    {
+      "family_id": "gym_recovery_foam_roller_rack",
+      "category": "mobility_recreation",
+      "name_zh": "泡沫轴收纳架",
+      "name_en": "gym recovery foam roller rack",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "gym_mat_storage_hanger",
+      "category": "mobility_recreation",
+      "name_zh": "瑜伽垫悬挂架",
+      "name_en": "gym mat storage hanger",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "gym_studio_mirror_wall",
+      "category": "mobility_recreation",
+      "name_zh": "健身教室整面镜墙",
+      "name_en": "gym studio mirror wall",
+      "forms": [
+        "seamless"
+      ]
+    },
+    {
+      "family_id": "gym_studio_ballet_barre",
+      "category": "mobility_recreation",
+      "name_zh": "双层把杆",
+      "name_en": "gym studio ballet barre",
+      "forms": [
+        "double_height"
+      ]
+    },
+    {
+      "family_id": "gym_climbing_training_board",
+      "category": "mobility_recreation",
+      "name_zh": "攀岩练习板",
+      "name_en": "gym climbing training board",
+      "forms": [
+        "incline"
+      ]
+    },
+    {
+      "family_id": "gym_bench_locker",
+      "category": "mobility_recreation",
+      "name_zh": "更衣室柜凳组合",
+      "name_en": "gym bench locker",
+      "forms": [
+        "integrated"
+      ]
+    },
+    {
+      "family_id": "warehouse_pallet_rack",
+      "category": "storage",
+      "name_zh": "仓库横梁托盘货架",
+      "name_en": "warehouse pallet rack",
+      "forms": [
+        "selective"
+      ]
+    },
+    {
+      "family_id": "warehouse_cantilever_rack",
+      "category": "storage",
+      "name_zh": "单侧悬臂货架",
+      "name_en": "warehouse cantilever rack",
+      "forms": [
+        "single_sided"
+      ]
+    },
+    {
+      "family_id": "warehouse_bin_shelving",
+      "category": "storage",
+      "name_zh": "周转箱层架",
+      "name_en": "warehouse bin shelving",
+      "forms": [
+        "multi_tier"
+      ]
+    },
+    {
+      "family_id": "warehouse_flow_rack",
+      "category": "storage",
+      "name_zh": "重力流利式货架",
+      "name_en": "warehouse flow rack",
+      "forms": [
+        "gravity"
+      ]
+    },
+    {
+      "family_id": "warehouse_pick_cart",
+      "category": "storage",
+      "name_zh": "拣货四层推车",
+      "name_en": "warehouse pick cart",
+      "forms": [
+        "four_shelf"
+      ]
+    },
+    {
+      "family_id": "warehouse_packing_bench",
+      "category": "workstations",
+      "name_zh": "称重包装台",
+      "name_en": "warehouse packing bench",
+      "forms": [
+        "scale"
+      ]
+    },
+    {
+      "family_id": "warehouse_shipping_label_printer",
+      "category": "media_smart_home",
+      "name_zh": "运单打印机工作台",
+      "name_en": "warehouse shipping label printer",
+      "forms": [
+        "bench"
+      ]
+    },
+    {
+      "family_id": "warehouse_conveyor_straight",
+      "category": "architectural_shell",
+      "name_zh": "直线滚筒输送机",
+      "name_en": "warehouse conveyor straight",
+      "forms": [
+        "roller"
+      ]
+    },
+    {
+      "family_id": "warehouse_conveyor_corner",
+      "category": "architectural_shell",
+      "name_zh": "转角输送带",
+      "name_en": "warehouse conveyor corner",
+      "forms": [
+        "powered"
+      ]
+    },
+    {
+      "family_id": "warehouse_sortation_chute",
+      "category": "architectural_shell",
+      "name_zh": "包裹分拣滑槽",
+      "name_en": "warehouse sortation chute",
+      "forms": [
+        "gravity"
+      ]
+    },
+    {
+      "family_id": "warehouse_pallet_jack",
+      "category": "tools_diy",
+      "name_zh": "手动液压托盘车",
+      "name_en": "warehouse pallet jack",
+      "forms": [
+        "manual"
+      ]
+    },
+    {
+      "family_id": "warehouse_hand_truck",
+      "category": "tools_diy",
+      "name_zh": "双轮手推搬运车",
+      "name_en": "warehouse hand truck",
+      "forms": [
+        "two_wheel"
+      ]
+    },
+    {
+      "family_id": "warehouse_mobile_step_ladder",
+      "category": "tools_diy",
+      "name_zh": "仓库移动平台梯",
+      "name_en": "warehouse mobile step ladder",
+      "forms": [
+        "platform"
+      ]
+    },
+    {
+      "family_id": "warehouse_safety_bollard",
+      "category": "safety_security",
+      "name_zh": "仓库防撞立柱",
+      "name_en": "warehouse safety bollard",
+      "forms": [
+        "steel"
+      ]
+    },
+    {
+      "family_id": "warehouse_loading_dock_bumper",
+      "category": "safety_security",
+      "name_zh": "装卸月台橡胶缓冲垫",
+      "name_en": "warehouse loading dock bumper",
+      "forms": [
+        "rubber"
+      ]
+    },
+    {
+      "family_id": "warehouse_dock_leveler",
+      "category": "home_infrastructure",
+      "name_zh": "装卸升降搭板",
+      "name_en": "warehouse dock leveler",
+      "forms": [
+        "hinged"
+      ]
+    },
+    {
+      "family_id": "warehouse_roll_cage_trolley",
+      "category": "storage",
+      "name_zh": "网笼周转车",
+      "name_en": "warehouse roll cage trolley",
+      "forms": [
+        "mesh"
+      ]
+    },
+    {
+      "family_id": "warehouse_stackable_tote",
+      "category": "storage",
+      "name_zh": "可堆叠周转箱",
+      "name_en": "warehouse stackable tote",
+      "forms": [
+        "lid"
+      ]
+    },
+    {
+      "family_id": "warehouse_pallet",
+      "category": "storage",
+      "name_zh": "四向叉车托盘",
+      "name_en": "warehouse pallet",
+      "forms": [
+        "four_way"
+      ]
+    },
+    {
+      "family_id": "warehouse_stretch_wrap_station",
+      "category": "tools_diy",
+      "name_zh": "薄膜缠绕操作架",
+      "name_en": "warehouse stretch wrap station",
+      "forms": [
+        "manual"
+      ]
+    },
+    {
+      "family_id": "warehouse_floor_barrier",
+      "category": "safety_security",
+      "name_zh": "仓库区域防护栏",
+      "name_en": "warehouse floor barrier",
+      "forms": [
+        "guardrail"
+      ]
+    },
+    {
+      "family_id": "warehouse_warehouse_scale",
+      "category": "tools_diy",
+      "name_zh": "仓库地磅平台",
+      "name_en": "warehouse warehouse scale",
+      "forms": [
+        "platform"
+      ]
+    },
+    {
+      "family_id": "warehouse_return_sorting_bay",
+      "category": "storage",
+      "name_zh": "退货分拣柜",
+      "name_en": "warehouse return sorting bay",
+      "forms": [
+        "multi_bin"
+      ]
+    },
+    {
+      "family_id": "warehouse_charging_station_forklift",
+      "category": "home_infrastructure",
+      "name_zh": "叉车充电墙站外观",
+      "name_en": "warehouse charging station forklift",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "warehouse_bin_location_sign",
+      "category": "mirrors_art",
+      "name_zh": "货位吊牌标识架",
+      "name_en": "warehouse bin location sign",
+      "forms": [
+        "overhead"
+      ]
+    },
+    {
+      "family_id": "museum_display_vitrine",
+      "category": "storage",
+      "name_zh": "博物馆独立玻璃展柜",
+      "name_en": "museum display vitrine",
+      "forms": [
+        "freestanding"
+      ]
+    },
+    {
+      "family_id": "museum_display_case_wall",
+      "category": "storage",
+      "name_zh": "博物馆嵌墙展柜",
+      "name_en": "museum display case wall",
+      "forms": [
+        "recessed"
+      ]
+    },
+    {
+      "family_id": "museum_art_plinth",
+      "category": "mirrors_art",
+      "name_zh": "博物馆方形展台",
+      "name_en": "museum art plinth",
+      "forms": [
+        "rectangular"
+      ]
+    },
+    {
+      "family_id": "museum_label_stand",
+      "category": "mirrors_art",
+      "name_zh": "展品说明牌立架",
+      "name_en": "museum label stand",
+      "forms": [
+        "angled"
+      ]
+    },
+    {
+      "family_id": "museum_barrier_rope",
+      "category": "safety_security",
+      "name_zh": "博物馆展线隔离绳柱",
+      "name_en": "museum barrier rope",
+      "forms": [
+        "stanchion"
+      ]
+    },
+    {
+      "family_id": "museum_interactive_touch_kiosk",
+      "category": "media_smart_home",
+      "name_zh": "博物馆触摸交互台",
+      "name_en": "museum interactive touch kiosk",
+      "forms": [
+        "tilted"
+      ]
+    },
+    {
+      "family_id": "museum_projection_screen",
+      "category": "media_smart_home",
+      "name_zh": "博物馆投影展示幕",
+      "name_en": "museum projection screen",
+      "forms": [
+        "wall"
+      ]
+    },
+    {
+      "family_id": "gallery_track_spotlight",
+      "category": "lighting",
+      "name_zh": "美术馆轨道射灯",
+      "name_en": "gallery track spotlight",
+      "forms": [
+        "aimable"
+      ]
+    },
+    {
+      "family_id": "gallery_wall_panel",
+      "category": "mirrors_art",
+      "name_zh": "展厅可拆隔墙板",
+      "name_en": "gallery wall panel",
+      "forms": [
+        "modular"
+      ]
+    },
+    {
+      "family_id": "gallery_print_rack",
+      "category": "mirrors_art",
+      "name_zh": "版画抽拉展示架",
+      "name_en": "gallery print rack",
+      "forms": [
+        "sliding"
+      ]
+    },
+    {
+      "family_id": "expo_modular_booth_wall",
+      "category": "architectural_shell",
+      "name_zh": "展览标准展位墙",
+      "name_en": "expo modular booth wall",
+      "forms": [
+        "slat"
+      ]
+    },
+    {
+      "family_id": "expo_branding_lightbox",
+      "category": "media_smart_home",
+      "name_zh": "展位吊装灯箱",
+      "name_en": "expo branding lightbox",
+      "forms": [
+        "overhead"
+      ]
+    },
+    {
+      "family_id": "expo_registration_desk",
+      "category": "workstations",
+      "name_zh": "展览注册台",
+      "name_en": "expo registration desk",
+      "forms": [
+        "front"
+      ]
+    },
+    {
+      "family_id": "expo_leaflet_rack",
+      "category": "storage",
+      "name_zh": "宣传册旋转架",
+      "name_en": "expo leaflet rack",
+      "forms": [
+        "carousel"
+      ]
+    },
+    {
+      "family_id": "expo_display_counter",
+      "category": "workstations",
+      "name_zh": "展会锁闭展示柜",
+      "name_en": "expo display counter",
+      "forms": [
+        "lockable"
+      ]
+    }
   ]
 }

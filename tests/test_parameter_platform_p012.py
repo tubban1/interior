@@ -18,7 +18,7 @@ class P0CompactDiscoveryTests(unittest.TestCase):
         payload=agent_service.compact_capabilities()
         encoded=json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()
         self.assertLess(len(encoded),1400)
-        self.assertEqual(payload["catalog"]["family_candidates"],2982)  # 2973 residential + 9 commercial extension
+        self.assertEqual(payload["catalog"]["family_candidates"],3182)  # 2973 residential + 209 commercial extension (incl. V3 group-04)
         self.assertNotIn("catalog_forms",encoded.decode())
         self.assertNotIn("published_forms",encoded.decode())
         self.assertIn("search",payload["discovery"])
@@ -158,7 +158,7 @@ class P1CompilerTests(unittest.TestCase):
         self.assertEqual(compiled["metrics"]["forms"],len(source["forms"]))
         self.assertGreaterEqual(compiled["metrics"]["forms"],224)
         self.assertEqual(compiled["metrics"]["full_source_parameter_occurrences"],sum(len(f["params"]) for f in source["forms"]))
-        self.assertEqual(compiled["metrics"]["form_override_fields"],285)  # 347-Form registry (20261117)
+        self.assertEqual(compiled["metrics"]["form_override_fields"],921)  # 710-Form registry (20261226)
         self.assertGreaterEqual(compiled["metrics"]["trait_count"],8)
         self.assertLess(compiled["metrics"]["form_override_fields"],compiled["metrics"]["full_source_parameter_occurrences"])
         for f in source["forms"]:
@@ -171,7 +171,12 @@ class P1CompilerTests(unittest.TestCase):
         d=parameter_system.COMPILED_PARAMETERS
         sofa=d["families"]["sofa"]
         self.assertIn("material.upholstery",sofa["traits"])
-        self.assertIn("width",sofa["shared"])
+        # sofa/sleeper (native cm schema) shares no keys with the legacy sofa
+        # Forms, so width is a Form-level ref; tablecloth keeps a shared key.
+        cloth=d["families"]["tablecloth"]
+        self.assertIn("drop",cloth["shared"])
+        self.assertIn("drop",d["forms"]["tablecloth/fitted_drop"]["delta"])
+        self.assertNotIn("ref",d["forms"]["tablecloth/fitted_drop"]["delta"]["drop"])
         self.assertIn("sofa/three_seat",d["forms"])
         self.assertIn("width",d["forms"]["sofa/three_seat"]["delta"])
         self.assertNotIn("type",d["forms"]["sofa/three_seat"]["delta"]["width"]["override"])
