@@ -1,0 +1,120 @@
+{
+  "actual_params": {
+    "depth_cm": 62,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 180,
+    "module_count": 2,
+    "module_spacing_cm": 2,
+    "shelf_count": 2,
+    "width_cm": 200
+  },
+  "bbox_cm": {
+    "max": [
+      100.0,
+      31.0,
+      180.0
+    ],
+    "min": [
+      -100.0,
+      -31.0,
+      0.0
+    ],
+    "size": [
+      200.0,
+      62.0,
+      180.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_luggage_storage_rack",
+  "form": "modular",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oak",
+        "mean_srgb": [
+          0.7766,
+          0.6008,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 71,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_luggage_storage_rack_modular_e9d97a8f99631d20",
+  "layout_rules": [
+    {
+      "description": "整架底面中心，读取地坪；独立格并排",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        100.0,
+        31.0,
+        180.0
+      ],
+      "min": [
+        -100.0,
+        -31.0,
+        0.0
+      ],
+      "size": [
+        200.0,
+        62.0,
+        180.0
+      ]
+    },
+    "clearance_cm": {
+      "front_loading": 65.0,
+      "rear_fixing": 6.0
+    },
+    "description": "整架底面中心，读取地坪；独立格并排",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "cdcedf865bdebfb13be2ad7748b1a540fad2dae2a41021f1910c52bb61637297",
+  "version": "1.0"
+}

@@ -1,5 +1,5 @@
 {
-  "count": 372,
+  "count": 378,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -58,11 +58,14 @@
     "chest_of_drawers",
     "child_bed",
     "children_desk",
+    "classroom_bookshelf_low",
     "classroom_drying_rack",
     "classroom_interactive_panel",
+    "classroom_material_trolley",
     "classroom_projector_mount",
     "classroom_student_chair",
     "classroom_student_desk",
+    "classroom_teacher_podium",
     "classroom_whiteboard_wall",
     "cleaning_closet",
     "clinic_physiotherapy_parallel_bars",
@@ -163,10 +166,12 @@
     "hotel_front_desk_key_cubby",
     "hotel_linen_sorting_shelf",
     "hotel_lobby_art_display_plinth",
+    "hotel_luggage_storage_rack",
     "hotel_porte_cochere_bench",
     "hotel_room_divider",
     "hotel_room_service_dining_cart",
     "hotel_service_trolley",
+    "hotel_spa_robe_station",
     "hotel_towel_heater",
     "humidifier",
     "incense_holder",
@@ -214,6 +219,7 @@
     "office_height_adjustable_podium",
     "office_hotdesk_bench",
     "office_lockable_personal_storage",
+    "office_manager_desk",
     "office_mobile_storage_pedestal",
     "office_phone_booth",
     "office_shared_stationery_bar",
@@ -12516,6 +12522,153 @@
     {
       "bbox_cm": {
         "max": [
+          52.5,
+          17.5,
+          78.0
+        ],
+        "min": [
+          -52.5,
+          -17.5,
+          0.0
+        ],
+        "size": [
+          105.0,
+          35.0,
+          78.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 35.0,
+        "height_cm": 78.0,
+        "module_spacing_cm": 22,
+        "shelf_count": 2,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 105.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 35.0,
+          "maximum": 38.5,
+          "minimum": 31.5,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 78.0,
+          "maximum": 85.8,
+          "minimum": 70.2,
+          "unit": "cm"
+        },
+        "module_spacing_cm": {
+          "default": 22,
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 105.0,
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "unit": "cm"
+        }
+      },
+      "family": "classroom_bookshelf_low",
+      "form": "child_height",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.5,
+            17.5,
+            78.0
+          ],
+          "min": [
+            -52.5,
+            -17.5,
+            0.0
+          ],
+          "size": [
+            105.0,
+            35.0,
+            78.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 65.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 35.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 38.5,
+          "minimum": 31.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 78.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 85.8,
+          "minimum": 70.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "module_spacing_cm": {
+          "default": 22,
+          "description": "相邻层面垂直节距 / repeat spacing",
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "description": "每列搁置层数 / support levels per bay",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "低位书格侧板表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 105.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           40.0,
           30.0,
           132.0
@@ -12782,6 +12935,157 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 137.5,
           "minimum": 112.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          45.0,
+          24.0,
+          100.0
+        ],
+        "min": [
+          -45.0,
+          -24.0,
+          0.0
+        ],
+        "size": [
+          90.0,
+          48.0,
+          100.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 48.0,
+        "height_cm": 100.0,
+        "surface_finish_ref": "natural_oak",
+        "wheel_count": 4,
+        "wheel_diameter_cm": 10,
+        "width_cm": 90.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 48.0,
+          "maximum": 52.8,
+          "minimum": 43.2,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 100.0,
+          "maximum": 110.0,
+          "minimum": 90.0,
+          "unit": "cm"
+        },
+        "wheel_count": {
+          "default": 4,
+          "maximum": 6,
+          "minimum": 4,
+          "unit": "unitless"
+        },
+        "wheel_diameter_cm": {
+          "default": 10,
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 90.0,
+          "maximum": 99.0,
+          "minimum": 81.0,
+          "unit": "cm"
+        }
+      },
+      "family": "classroom_material_trolley",
+      "form": "mobile",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            45.0,
+            24.0,
+            100.0
+          ],
+          "min": [
+            -45.0,
+            -24.0,
+            0.0
+          ],
+          "size": [
+            90.0,
+            48.0,
+            100.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 65.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 48.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 52.8,
+          "minimum": 43.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 100.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 110.0,
+          "minimum": 90.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "教具格面板表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "wheel_count": {
+          "default": 4,
+          "description": "成对脚轮，四轮或六轮 / paired caster count",
+          "enum": [
+            4,
+            6
+          ],
+          "maximum": 6,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "wheel_diameter_cm": {
+          "default": 10,
+          "description": "四轮踏面外径 / caster tread diameter",
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 90.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 99.0,
+          "minimum": 81.0,
           "type": "number",
           "unit": "cm"
         }
@@ -13230,6 +13534,180 @@
           "description": "可用工作面标高 / work plane elevation",
           "maximum": 79.2,
           "minimum": 64.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          62.5,
+          32.5,
+          110.0
+        ],
+        "min": [
+          -62.5,
+          -32.5,
+          0.0
+        ],
+        "size": [
+          125.0,
+          65.0,
+          110.0
+        ]
+      },
+      "default_params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 65.0,
+        "door_clearance_cm": 52,
+        "height_cm": 110.0,
+        "panel_thickness_cm": 2.4,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 125.0,
+        "work_surface_height_cm": 94
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 65.0,
+          "maximum": 71.5,
+          "minimum": 58.5,
+          "unit": "cm"
+        },
+        "door_clearance_cm": {
+          "default": 52,
+          "maximum": 62,
+          "minimum": 47,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 110.0,
+          "maximum": 121.0,
+          "minimum": 99.0,
+          "unit": "cm"
+        },
+        "panel_thickness_cm": {
+          "default": 2.4,
+          "maximum": 3.0,
+          "minimum": 1.8,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 125.0,
+          "maximum": 137.5,
+          "minimum": 112.5,
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 94,
+          "maximum": 103.4,
+          "minimum": 84.6,
+          "unit": "cm"
+        }
+      },
+      "family": "classroom_teacher_podium",
+      "form": "with_storage",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            62.5,
+            32.5,
+            110.0
+          ],
+          "min": [
+            -62.5,
+            -32.5,
+            0.0
+          ],
+          "size": [
+            125.0,
+            65.0,
+            110.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 78.0,
+          "门侧预留": 52.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": {
+          "default": "rear_clip",
+          "description": "布线附件截面 / cable guide profile",
+          "enum": [
+            "rear_clip",
+            "rear_guide_channel"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 65.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 71.5,
+          "minimum": 58.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door_clearance_cm": {
+          "default": 52,
+          "description": "开门侧保留深度 / door-side reservation",
+          "maximum": 62,
+          "minimum": 47,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 110.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 121.0,
+          "minimum": 99.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "panel_thickness_cm": {
+          "default": 2.4,
+          "description": "围护板成品厚 / enclosure thickness",
+          "maximum": 3.0,
+          "minimum": 1.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "教师台板表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 125.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 137.5,
+          "minimum": 112.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 94,
+          "description": "可用工作面标高 / work plane elevation",
+          "maximum": 103.4,
+          "minimum": 84.6,
           "type": "number",
           "unit": "cm"
         }
@@ -29677,6 +30155,170 @@
     {
       "bbox_cm": {
         "max": [
+          100.0,
+          31.0,
+          180.0
+        ],
+        "min": [
+          -100.0,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          200.0,
+          62.0,
+          180.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 62,
+        "front_material_ref": "brushed_steel",
+        "height_cm": 180,
+        "module_count": 2,
+        "module_spacing_cm": 2,
+        "shelf_count": 2,
+        "width_cm": 200
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 62,
+          "maximum": 78,
+          "minimum": 56,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 180,
+          "maximum": 205,
+          "minimum": 160,
+          "unit": "cm"
+        },
+        "module_count": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "module_spacing_cm": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 1,
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 200,
+          "maximum": 240,
+          "minimum": 156,
+          "unit": "cm"
+        }
+      },
+      "family": "hotel_luggage_storage_rack",
+      "form": "modular",
+      "layout_rules": [
+        {
+          "description": "整架底面中心，读取地坪；独立格并排",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            100.0,
+            31.0,
+            180.0
+          ],
+          "min": [
+            -100.0,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            200.0,
+            62.0,
+            180.0
+          ]
+        },
+        "clearance_cm": {
+          "front_loading": 65.0,
+          "rear_fixing": 6.0
+        },
+        "description": "整架底面中心，读取地坪；独立格并排",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 62,
+          "description": "整体外廓深 / overall depth",
+          "maximum": 78,
+          "minimum": 56,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_material_ref": {
+          "default": "brushed_steel",
+          "description": "外露正面饰材 / finish for front_crossrail",
+          "enum": [
+            "brushed_steel",
+            "graphite_coat",
+            "bronze_coat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height_cm": {
+          "default": 180,
+          "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+          "maximum": 205,
+          "minimum": 160,
+          "type": "number",
+          "unit": "cm"
+        },
+        "module_count": {
+          "default": 2,
+          "description": "并排行李格数 / luggage bays",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "module_spacing_cm": {
+          "default": 2,
+          "description": "相邻独立侧架拼缝 / gap between neighbouring bay frames",
+          "maximum": 5,
+          "minimum": 1,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "description": "每格承托层数，含最低搁层 / luggage decks per bay",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 200,
+          "description": "整体外廓宽 / overall width",
+          "maximum": 240,
+          "minimum": 156,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           90.0,
           33.0,
           86.0
@@ -30299,6 +30941,168 @@
           "description": "整体外廓宽 / overall width",
           "maximum": 150,
           "minimum": 107,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          60.0,
+          25.0,
+          175.0
+        ],
+        "min": [
+          -60.0,
+          -25.0,
+          0.0
+        ],
+        "size": [
+          120.0,
+          50.0,
+          175.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 50.0,
+        "front_clearance_cm": 70.0,
+        "front_material_ref": "natural_oak",
+        "height_cm": 175.0,
+        "module_count": 3,
+        "shelf_count": 3,
+        "width_cm": 120.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 50.0,
+          "maximum": 55.0,
+          "minimum": 45.0,
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 70.0,
+          "maximum": 87.5,
+          "minimum": 59.5,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 175.0,
+          "maximum": 192.5,
+          "minimum": 157.5,
+          "unit": "cm"
+        },
+        "module_count": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 2,
+          "unit": "unitless"
+        },
+        "shelf_count": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 2,
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 120.0,
+          "maximum": 132.0,
+          "minimum": 108.0,
+          "unit": "cm"
+        }
+      },
+      "family": "hotel_spa_robe_station",
+      "form": "open_cubby",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            25.0,
+            175.0
+          ],
+          "min": [
+            -60.0,
+            -25.0,
+            0.0
+          ],
+          "size": [
+            120.0,
+            50.0,
+            175.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 70.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 50.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 55.0,
+          "minimum": 45.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 70.0,
+          "description": "主要接近侧的布置预留 / approach envelope",
+          "maximum": 87.5,
+          "minimum": 59.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_material_ref": {
+          "default": "natural_oak",
+          "description": "方格前缘表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height_cm": {
+          "default": 175.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 192.5,
+          "minimum": 157.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "module_count": {
+          "default": 3,
+          "description": "浴袍分列数量 / repeated bays",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "shelf_count": {
+          "default": 3,
+          "description": "每列搁置层数 / support levels per bay",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 120.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 132.0,
+          "minimum": 108.0,
           "type": "number",
           "unit": "cm"
         }
@@ -37996,6 +38800,164 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 104.5,
           "minimum": 85.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          100.0,
+          82.5,
+          75.0
+        ],
+        "min": [
+          -100.0,
+          -82.5,
+          0.0
+        ],
+        "size": [
+          200.0,
+          165.0,
+          75.0
+        ]
+      },
+      "default_params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 165.0,
+        "front_clearance_cm": 90.0,
+        "height_cm": 75.0,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 200.0,
+        "work_surface_height_cm": 75
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 165.0,
+          "maximum": 181.5,
+          "minimum": 148.5,
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 90.0,
+          "maximum": 112.5,
+          "minimum": 76.5,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 75.0,
+          "maximum": 82.5,
+          "minimum": 67.5,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 200.0,
+          "maximum": 220.0,
+          "minimum": 180.0,
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 75,
+          "maximum": 82.5,
+          "minimum": 67.5,
+          "unit": "cm"
+        }
+      },
+      "family": "office_manager_desk",
+      "form": "return_right",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            100.0,
+            82.5,
+            75.0
+          ],
+          "min": [
+            -100.0,
+            -82.5,
+            0.0
+          ],
+          "size": [
+            200.0,
+            165.0,
+            75.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 90.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": {
+          "default": "rear_clip",
+          "description": "布线附件截面 / cable guide profile",
+          "enum": [
+            "rear_clip",
+            "rear_guide_channel"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 165.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 181.5,
+          "minimum": 148.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 90.0,
+          "description": "主要接近侧的布置预留 / approach envelope",
+          "maximum": 112.5,
+          "minimum": 76.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 75.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 82.5,
+          "minimum": 67.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "右回转桌板表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 200.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 220.0,
+          "minimum": 180.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 75,
+          "description": "可用工作面标高 / work plane elevation",
+          "maximum": 82.5,
+          "minimum": 67.5,
           "type": "number",
           "unit": "cm"
         }

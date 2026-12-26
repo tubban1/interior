@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_manager_desk/form:return_right",
+  "attempt_id": "b04-INT-B-130-a2r1",
+  "contract_sha256": "2ef00674527a559ddc8a29f9c9d14e633f32b7f5448eda5d38eb9536d0b1ea9e",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "51507ea2588731118a9a9de395e5d9c4a8b62403029fd0b0d0688fceb113901c",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:41:55.539261+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5f0898f62d345f06b3d457eb4a2a93364458a9eab702e5c994c63d88e564aa94"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "145cd50db50dd967ca3d1d8899ef7aaea4d085324f5a0acc3d5b7f91ae924203"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "6ba523431d3d5355e9503912c188b4a27bdc105fb5c1ae4406a387de7bb17600"
+    }
+  ]
+}

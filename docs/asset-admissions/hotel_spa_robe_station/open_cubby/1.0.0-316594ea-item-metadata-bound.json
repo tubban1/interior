@@ -1,0 +1,97 @@
+{
+  "actual_params": {
+    "depth_cm": 50.0,
+    "front_clearance_cm": 70.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 175.0,
+    "module_count": 3,
+    "shelf_count": 3,
+    "width_cm": 120.0
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      25.0,
+      175.0
+    ],
+    "min": [
+      -60.0,
+      -25.0,
+      0.0
+    ],
+    "size": [
+      120.0,
+      50.0,
+      175.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_spa_robe_station",
+  "form": "open_cubby",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_spa_robe_station_open_cubby_c8a65fadc86d59a6",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        25.0,
+        175.0
+      ],
+      "min": [
+        -60.0,
+        -25.0,
+        0.0
+      ],
+      "size": [
+        120.0,
+        50.0,
+        175.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 70.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0ad83d0c9470c00444b5addb981bc70c5044481822816d22f6cd3e58924cee39",
+  "version": "1.0"
+}

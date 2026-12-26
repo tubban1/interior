@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_teacher_podium/form:with_storage",
+  "attempt_id": "b04-INT-B-157-a2r1",
+  "contract_sha256": "1abf0b1a07bccb5e9843eab0b2ac43270a983b2ddd877f9045b9441ea1d2f903",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "cf24c30c45ee580f47bb147dd2b27f3fd7a1881fa34b1b24bc590e7ad67ef463",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:42:07.185745+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b9af659a8e3603d01557e49f7f7d39c3cb32249c0ddd3b35eeeec8cc9e7bf0d1"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "8e6d253caec6ca752cd7efda21418462764282da4c6522d36c063a82f9ee56e8"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "b2e60b0aa25d1245b68a85d1f9d0ad29c0a3c53a52b449bf53bbde6bbf51bd27"
+    }
+  ]
+}

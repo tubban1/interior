@@ -1,0 +1,108 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 165.0,
+    "front_clearance_cm": 90.0,
+    "height_cm": 75.0,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 200.0,
+    "work_surface_height_cm": 75
+  },
+  "bbox_cm": {
+    "max": [
+      100.0,
+      82.5,
+      75.0
+    ],
+    "min": [
+      -100.0,
+      -82.5,
+      0.0
+    ],
+    "size": [
+      200.0,
+      165.0,
+      75.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_manager_desk",
+  "form": "return_right",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 34,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_manager_desk_return_right_9f3656992bf08ab8",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        100.0,
+        82.5,
+        75.0
+      ],
+      "min": [
+        -100.0,
+        -82.5,
+        0.0
+      ],
+      "size": [
+        200.0,
+        165.0,
+        75.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 90.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0a92199199c05b9797095276383251a65f0004e614d205ffd8bc558d9b11f643",
+  "version": "1.0"
+}

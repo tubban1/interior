@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_spa_robe_station/form:open_cubby",
+  "attempt_id": "b04-INT-B-120-a2r1",
+  "contract_sha256": "c18ef6858a326627c85bcf06b83f89dd0f70a1b42c94ecd7579b1621b28f5216",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "d40900afebe973c3b233f35f8393a932dcf42e82fb1f79f1f54dcd30f33182e4",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:41:47.937649+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "316594ea96af3e575be531da669fd566f032585d5b3a3ac1760d402a400599e0"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "18beaa9edcf79db26be0009f1b98e0e2d2570dca74c066c4d8c8ed715ff73da6"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "9eb3537e3ec756abd4e00ee4e25069193502eb92da2492affd5d88f3910317ce"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "807b0c18fcf98d7fe49160370c4dc40647bb0564afaf38ee232679bb4691a558"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "12573a3438bbaae90d16bc3e2bdb6c36051cb6e10c70608b4e19a367360ad732"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "e7a6c4ea34c669e3bd7f4e66f764d91f1e916ccb719201f7fcb0f2d2f63d213a"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "7e05ef0c462ee132b02cee53582b44e06ed66bf8ebc14e9a9147f52bf2458d22"
+    }
+  ]
+}

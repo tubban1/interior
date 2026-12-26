@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_bookshelf_low/form:child_height",
+  "attempt_id": "b04-INT-B-161-a2r0",
+  "contract_sha256": "e86ae3732fa3f98716d78637df0f9a20e8e39d0c83e0f8de8e9096dded564962",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "1148f57045a3e292b392b13dea84f1cd52b9a79ac529ae11f0251a95d793484e",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T20:42:17.170934+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a4a60eb0474ad9b1a11401f5f83c7e854219ce74e6e764abde94b2a324968df8"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "e95703b3d875c4afa53d10acab12251ed4cadb583c3627fa138b76ff84df48c3"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "5042079f983c6eb89e1375f0088b0fe74160eba8bcde4291fd5a9798ee055fe6"
+    }
+  ]
+}
