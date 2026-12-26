@@ -6,7 +6,7 @@
   "attempt_id": "b04-INT-B-149-a2r0",
   "contract_sha256": "dd3326ab4feaba48bf11f4fa0d46960a7d3b23eb86c4c272aa0fdd424b32ecb7",
   "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
-  "previous_packet_sha256": "7d41a5649671e51453926b6bb50ff2522d31b5fab50bd4e3a64ee1005955f93a",
+  "previous_packet_sha256": "86d91f3a44b5fc15575a7d35dd0d51391ebe55f20c025f86bf35725d6ac4317a",
   "executor": {
     "agent": "anthropic/claude-opus-5-5",
     "host": "windows"
@@ -22,12 +22,12 @@
     {
       "role": "machine_qa",
       "path": "machine_qa.json",
-      "sha256": "8945496fc7710a9855f8752c6d331e6e88f335914aa5c5d60aad50b825777abe"
+      "sha256": "1e2e4b458848277a8d4d08ad8924f0e3b6727a837dd427a531fb6478a69b3e7c"
     },
     {
       "role": "visual_review",
       "path": "visual_review.json",
-      "sha256": "49d5d3deeb8db070df99b641ebd9f1b1d4870cec42e4155a251273aa1ba9b8c8"
+      "sha256": "5c9262ad7aa38f4df7c6326423e3e983cd15f47124591cf7a3679cd3fef8904d"
     },
     {
       "role": "viewer_capture",
@@ -37,17 +37,17 @@
     {
       "role": "item_metadata",
       "path": "item.json",
-      "sha256": "63c1782d9af45d6ebd98b1420229553b894b262a732ef195cba9023ae35c735e"
+      "sha256": "2f63dedcf9070fc13a4139602e33a7a936f039aeae9a57b697130289acfe7e67"
     },
     {
       "role": "source_reproduction",
       "path": "reproduction.json",
-      "sha256": "1aac64398ad86fa205ae914053733ddd21863cd840920e28099e3aa440c760d8"
+      "sha256": "ea79bc5378d54f784cda14260ffd1da321ec8b58d085645d23cc06c745739c3b"
     },
     {
       "role": "rights_provenance",
       "path": "rights_verified.json",
-      "sha256": "9e35b26eae954b0eeda3107deecb6d3320d6b9b43a7bcbde0a50d0501d17c029"
+      "sha256": "20b3c07714c7741330082708619ed89417ff934774e9c8498022483687cde4ed"
     }
   ]
 }
