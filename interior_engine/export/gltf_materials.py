@@ -397,7 +397,10 @@ def _bake_into(mat, img, bake_type: str, out_socket=None) -> None:
     if restore is not None:
         nt.links.new(restore, out.inputs["Surface"])
     nt.nodes.remove(tex)
-    make_seamless(img, normal=(bake_type == "NORMAL"))
+    # A generator that supplies an already periodic map opts out: the crossfade would repeat its motif
+    # every half tile.
+    if not mat.get("interior_seamless_tile"):
+        make_seamless(img, normal=(bake_type == "NORMAL"))
     # JPEG keeps GLBs small; AUTO export format then embeds image/jpeg.
     img.file_format = "JPEG"
     img.pack()

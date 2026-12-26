@@ -29,6 +29,37 @@ def bent_seat(b,name,y0,z0,y1,z1,w,th,mat):
     return ob
 
 
+def seam_band(b,name,z,w,d,r,t,mat,seg=8):
+    """Welt running round a cushion: a thin plate whose corners follow the cushion corner radius r (cm)."""
+    W,D,H=b.dims;hx,hy=w*W/2,d*D/2;ring=[]
+    for q,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        for i in range(seg+1):
+            a=math.pi/2*(q+i/seg);ring.append(((sx*(hx-r)+r*math.cos(a))/W,(sy*(hy-r)+r*math.sin(a))/D))
+    m=len(ring);verts=[(x,y,z+s*t/2/H) for s in (-1,1) for x,y in ring]
+    faces=[list(reversed(range(m))),list(range(m,2*m))]+[[i,(i+1)%m,m+(i+1)%m,m+i] for i in range(m)]
+    return b.mesh(name,verts,faces,mat)
+
+
+def crowned_pillow(b,name,c,size,mat,nu=28,nv=18):
+    """Soft pillow: crowned top, flatter underside, both falling to one rounded edge line."""
+    verts=[];top={};low={}
+    fall=lambda a:(1-abs(a)**3.2)**.62 if abs(a)<1 else 0.
+    for i in range(nu+1):
+        for j in range(nv+1):
+            u,v=(-math.cos(math.pi*k/n) for k,n in ((i,nu),(j,nv)))
+            r=fall(u)*fall(v);x,y=c[0]+size[0]*u*.5,c[1]+size[1]*v*.5
+            top[i,j]=len(verts);verts.append((x,y,c[2]+size[2]*(.62*r-.12)))
+            if i in (0,nu) or j in (0,nv):low[i,j]=top[i,j]
+            else:low[i,j]=len(verts);verts.append((x,y,c[2]+size[2]*(-.38*r-.12)))
+    faces=[]
+    for i in range(nu):
+        for j in range(nv):
+            q=((i,j),(i+1,j),(i+1,j+1),(i,j+1));faces.append([top[k] for k in q])
+            f=list(dict.fromkeys(low[k] for k in reversed(q)))
+            if set(f)!=set(faces[-1]):faces.append(f)
+    return b.mesh(name,verts,faces,mat)
+
+
 def wheelset(b,base_z,w=.39,d=.36):
     p=b.params
     diam=p.get('wheel_diameter_cm',b.dims[2]*.075)
@@ -392,7 +423,7 @@ def salon(n,b,mat):
                     else:cyl('mount.spacer',(x,.44+off*.3,z),(.06,off,.048),M,'Y',14)
         elif n==223:
             for x in (-.24,0,.24):box('grid.vertical',(x,.456,.53),(.018,.048,.89),'brass')
-            for z in (.22,.44,.67,.86):box('grid.horizontal',(0,.445,z),(.84,.033,.017),'brass')
+            for z in (.22,.44,.67,.86):box('grid.horizontal',(0,.450,z),(.785,.033,.017),'brass')
     elif n==219:
         z=p['seat_height_cm']/h;sd=p['seat_depth_cm']/d
         for x in (-.38,.38):
@@ -446,10 +477,13 @@ def salon(n,b,mat):
             else:
                 for y in (-.34,.34):rod('bed.leg',(x,y,.049),(x*.91,y*.94,z-.12),.031,M)
             box('upper.long_rail',(x,0,z-.13),(.075,.83,.065),M)
-        for y in (-.32,.33):box('upper.cross_rail',(0,y,z-.13),(.71,.05,.065),M)
+        for y in (-.32,.33):box('upper.cross_rail',(0,y,z-.13),(.71,.05,.065 if n==228 else .058),M)
         if n==226:
-            box('bed.lash_cushion',(0,0,z-.10),(.98,.99,.14),mat,.19)
-            box('head.pillow',(0,.33,z-.030),(feature(b,'头枕宽',38)/w,.19,.061),'ivory',.20)
+            box('bed.lash_cushion',(0,0,z-.10),(.98,.99,.14),mat,.34).modifiers['edge_softening'].segments=6
+            for dz in (-.030,.030):seam_band(b,'cushion.edge_seam',z-.10+dz,.986,.9925,.5*.14*h+.2,.55,mat)
+            crowned_pillow(b,'head.pillow',(0,.33,z-.034),(feature(b,'头枕宽',38)/w,.19,.085),'ivory')
+            for x in (-.33,.33):
+                for y in (-.34,.34):box('leg.mount_plate',(x*.95,y*.94,z-.169),(.15,.055,.013),M,.2)
         else:pierced_top(b,'massage.cushion_with_face_port',0,0,z-.13,.98,.99,.13,0,.34,.094,feature(b,'头孔长轴',19)/d*.50,mat)
     elif n==227:
         star(b,'chrome',.57,True)
@@ -501,7 +535,7 @@ def salon(n,b,mat):
         for k in range(3):
             # Front and both returns leave access on the concealed service side.
             for z in (.19,.85):
-                if k==0:box('fence.rail',(0,-.45,z),(.92,.045,.067),mat)
+                if k==0:box('fence.rail',(0,-.45,z),(.854,.045,.067),mat)
                 else:box('fence.rail',((1 if k==1 else -1)*.45,0,z),(.045,.92,.067),mat)
             for j in range(7):
                 a=(j-3)*.11

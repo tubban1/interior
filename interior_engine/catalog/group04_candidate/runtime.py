@@ -63,6 +63,7 @@ def create_item(n, params):
         for key, pbr in s.get('appearance_proposals', {}).items():
             FORM_PBR[key] = {'sRGB': pbr.get('base_color_srgb', ''), 'roughness': pbr.get('roughness', .5)}
     _geometry.LEGACY_SURFACE = n in _geometry.LEGACY_SURFACE_ITEMS
+    _geometry.PHOTO_SURFACE = n in _geometry.PHOTO_ITEMS
     b = Builder(dims.tolist(), vals); b.layout = item['layout_rules']; b.resolved = answer
     recipe = importlib.import_module(__package__ + '.forms' + str(101 + 50 * ((n - 101) // 50)))
     recipe.build(n, b)

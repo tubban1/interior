@@ -1,6 +1,7 @@
 """Education, office and medical furniture. Axes +Z up, -Y front; dimensional details in cm."""
 import math
 from mathutils import Matrix,Vector
+from .geometry import clear_glazing
 
 METAL='brushed_steel'
 EDGE='graphite'
@@ -202,6 +203,25 @@ class Parts:
         self.box(name+'.deck',0,0,z,w,d,1.4,mat)
         for y in (-d/2+.4,d/2-.4):self.box(name+'.lip',0,y,z+lip*.5,w,.8,lip,mat)
         for x in (-w/2+.4,w/2-.4):self.box(name+'.end',x,0,z+lip*.5,.8,d,lip,mat)
+    def rim_tray(self,name,z,w,d,mat,lip=2):
+        """Pressed tray: the deck sits inside a one-height rim whose ends butt between front and back."""
+        t=.9;hh=lip+.7;zc=z+(lip-.7)/2
+        self.box(name+'.deck',0,0,z,w-2*t+.1,d-2*t+.1,1.2,mat,0)
+        for s in (-1,1):
+            self.box(name+'.lip',0,s*(d-t)/2,zc,w,t,hh,mat,.22)
+            self.box(name+'.end',s*(w-t)/2,0,zc,t,d-2*t,hh,mat,.22)
+    def trolley_posts(self,z0,front_top,top):
+        """Posts stand on plates over the casters; the rear pair and the push grip are one bent tube."""
+        dia=self.p.get('wheel_diameter_cm',6)
+        sx=min(self.w*.42,self.w/2-dia*.33);sy=min(self.d*.39,self.d/2-dia*.50)
+        for x in (-sx,sx):
+            for y in (-sy,sy):self.box('caster.mount_plate',x,y,z0-.1,max(5.6,dia*.62),max(5.,dia*.55),.7,METAL,.15)
+            self.tube('upright',(x,-sy,z0),(x,-sy,front_top),1.4)
+        self.bent('upright.push.handle',[(-sx,sy,z0),(-sx,sy,top),(sx,sy,top),(sx,sy,z0)],1.4,METAL,5.5,40)
+    def pad(self,ob,segments=6):
+        mod=ob.modifiers.get('edge_softening')
+        if mod:mod.segments=segments
+        return ob
     def handlebar(self,z,y1,y2,xspan):
         # One bent tube: returns and grip are a single swept bar with radiused corners.
         self.bent('push.handle',[(-xspan,y1,z-5),(-xspan,y2,z),(xspan,y2,z),(xspan,y1,z-5)],1.5,METAL,2.5)
@@ -230,11 +250,16 @@ def stool(g,rolling):
             for side in (-1,1):g.tyre('twin.caster.wheel',x+side*dia*.325,y,dia/2,dia*.30,dia,'rubber',40)
             g.cyl('caster.axle',x,y,dia/2,dia*.42,dia*.2,dia*.2,'steel','X',20)
             g.turned('caster.housing',x,y-dia*.06,dia*.66,dia*.34,dia*.86,dia*.5,[(0,0),(1,0),(1,.55),(.85,.86),(.55,1),(0,1)],EDGE,'Z',32)
+            for side in (-1,1):g.cyl('caster.hub.cap',x+side*dia*.48,y,dia/2,dia*.03,dia*.5,dia*.5,METAL,'X',48)
             g.cyl('swivel.stem',x,y,(dia*.85+base)/2,dia*.2,dia*.2,base-dia*.85+.6,'steel',seg=24)
         else:g.turned('nonslip.glide',x,y,1.6,4.7,4.7,3.2,[(0,0),(.9,0),(1,.15),(1,.7),(.9,1),(0,1)],RUBBER,'Z',40)
         g.rod('footrest.spoke',(c*3.6,s*3.6,h*.39),(c*rc,s*rc,h*.39),.8)
-        g.ell('footring.weld',c*rc,s*rc,h*.39,2.1,2.1,2.1,'chrome')
-    g.ring('chrome.footrest',(0,0,h*.39),(ring,ring,2.2),'chrome',tube=.058)
+        if not rolling:g.ell('footring.weld',c*rc,s*rc,h*.39,2.1,2.1,2.1,'chrome')
+    if rolling:
+        # Finely divided ring: round in plan and section, spokes simply run into the tube.
+        prof=[((1+.058*math.cos(TWO_PI*k/20))/1.058,.5+.5*math.sin(TWO_PI*k/20)) for k in range(20)]
+        g.turned('chrome.footrest',0,0,h*.39,ring,ring,2.03,prof+[prof[0]],'chrome','Z',128)
+    else:g.ring('chrome.footrest',(0,0,h*.39),(ring,ring,2.2),'chrome',tube=.058)
     g.rod('height.release',(0,0,h-7),(w*.29,0,h-9),.6)
 def workstation(g,z,thick=3):
     g.box('work.surface',0,0,z-thick/2,g.w,g.d,thick,g.m,.07)
@@ -596,8 +621,8 @@ def education(n,g):
         if h-2.2-hi>1:g.box('header.fascia',0,yk,(hi+h-2.2)/2,w-4,1.2,h-2.2-hi,'graphite',.04)
         for col in range(5):
             for row in range(6):
-                x=w*(.91*(col-2)/5);zz=h*(.08+(row+.5)*.86/6);dh=h*.86/6
-                g.box('parts.drawer',x,-2,zz,w*.173,d*.83,dh-1.4,m,.012)
+                x=(w-4)/5*(col-2);zz=h*(.08+(row+.5)*.86/6);dh=h*.86/6
+                g.box('parts.drawer',x,-2,zz,(w-4)/5-.6,d*.83,dh-1.4,m,.012)
                 # Card lies on the drawer face (no air gap behind the label).
                 g.box('identification.card',x,-d*.42-1.97,zz+dh*.17,w*.093,.37,dh*.24,'paper',0)
                 # Bridge pull: grip bar held off the face by two posts leaves finger clearance.
@@ -605,7 +630,7 @@ def education(n,g):
                 g.box('finger.pull',x,-d*.42-2.775,zz-dh*.16,pw,.95,1.15,EDGE,.3)
                 for sx in (-1,1):g.box('finger.pull.post',x+sx*(pw/2-.55),face-.5,zz-dh*.16,1.0,1.1,1.0,EDGE,.15)
     elif n==172:
-        g.cyl('weighted.base',0,0,1.15,w*.91,d*.90,2.3,EDGE,seg=64)
+        g.turned('weighted.base',0,0,1.15,w*.91,d*.90,2.3,[(0,0),(.95,0),(.985,.06),(1,.2),(1,.68),(.985,.88),(.955,.98),(.92,1),(0,1)],EDGE,'Z',96)
         g.turned('stem.base.collar',0,0,2.8,3.4,3.4,1.4,[(0,0),(1,0),(1,.55),(.85,.9),(.66,1),(0,1)],METAL,'Z',48)
         g.tube('headset.stem',(0,0,2),(0,0,h-2.7),1.1,METAL,48)
         # One continuous padded saddle swept along the headband curve: a rounded-rectangle section
@@ -623,12 +648,13 @@ def education(n,g):
         for i in range(sec):
             for k in range(nsec):faces.append((nsec*i+k,nsec*i+(k+1)%nsec,nsec*i+nsec+(k+1)%nsec,nsec*i+nsec+k))
         faces+=[tuple(reversed(range(nsec))),tuple(range(nsec*sec,nsec*sec+nsec))]
-        g.b.mesh('band.saddle',verts,faces,m)
+        ob=g.b.mesh('band.saddle',verts,faces,m)
+        mod=ob.modifiers.new('edge_softening','BEVEL');mod.width=.0035;mod.segments=4;mod.limit_method='ANGLE';mod.angle_limit=math.radians(50)
         pts=[(x,0,zc(x)-T/2-.35) for x in [span*.92*(j/12-1) for j in range(25)]]
         g.path('saddle.rail',pts,.45,METAL,20)
         for x in (pts[0][0],pts[-1][0]):g.ell('saddle.rail.end',x,0,zc(x)-T/2-.35,1.0,1.0,1.0,METAL)
         g.cyl('stem.head',0,0,h-3.9,3.0,3.0,2.2,METAL,seg=48)
-        g.cable(0,.6,3)
+        if p.get('cable_management'):g.cable(0,d*.31,3.2)  # cable fitting stands clear of the post collar
     elif n==173:
         for x in (-w*.43,w*.43):
             g.box('floor.runner',x,0,2.3,5,d,4.6,EDGE)
@@ -660,15 +686,18 @@ def education(n,g):
         g.rod('flap.hinge',(-opening/2,-d*.41,h*.76),(opening/2,-d*.41,h*.76),1.0)
     elif n in (176,186,197):
         z=g.wheels()
-        lower_frame(g,z,h-4)
+        if n in (176,186):g.trolley_posts(z,(h*.78 if n==176 else h-11)-.3,h-1)
+        else:lower_frame(g,z,h-4)
         if n==176:
             for zz in (z+2,h*.47,h*.78):
-                g.tray('two.sided.book.shelf',zz,w*.94,d*.95,m,1.5)
-                g.box('central.book.spine',0,0,zz+6.5,w*.93,1.7,13,'steel')
+                g.rim_tray('two.sided.book.shelf',zz,w*.98,d*.99,m,1.5)
+                g.box('central.book.spine',0,0,zz+6.8,w*.93,1.7,12.5,'steel',.2)
         else:
             levels=((z+3,h-11) if n==186 else (z+2,h*.48,h-12))
-            for zz in levels:g.tray('instrument.tray',zz,w*.94,d*.94,m,2.5 if n==186 else 3)
-        g.handlebar(h-1,d*.426,d*.47,w*.44)
+            for zz in levels:
+                if n==186:g.rim_tray('instrument.tray',zz,w*.98,d*.98,m,2.5)
+                else:g.tray('instrument.tray',zz,w*.94,d*.94,m,3)
+        if n==197:g.handlebar(h-1,d*.426,d*.47,w*.44)
     elif n==177:
         workstation(g,p['work_surface_height_cm'])
         g.box('book.ledge',0,d*.39,h-4,w*.90,4.6,5,'oak')
@@ -696,11 +725,11 @@ def education(n,g):
             first=len(g.b.objects)
             g.box('panel.infill',x,0,h*.53,fw-3,2.8,h*.89,m)
             for sx in (-1,1):g.box('panel.stile',x+sx*(fw/2-1),0,h*.52,2.3,3.4,h*.94,'aluminium')
-            for zz in (.078*h,.976*h):g.box('panel.rail',x,0,zz,fw,3.4,2.4,'aluminium')
+            for zz in (.078*h,.976*h):g.box('panel.rail',x,0,zz,fw if n==192 else fw-4.3,3.4 if n==192 else 3.0,2.4,'aluminium')
             g.rotate(g.b.objects[first:],'Z',turn,(x,0,h*.5))
             # End columns carry the stabilising outriggers.
             xleft=x-projected/2;y=-math.sin(math.radians(turn))*fw/2
-            for zz in (h*.20,h*.79):g.cyl('hinge.knuckle',xleft,y,zz,3.8,3.8,7,METAL,seg=14)
+            for zz in (h*.20,h*.79):g.cyl('hinge.knuckle',xleft,y,zz,3.8,3.8,7,METAL,seg=14 if n==192 else 48)
             if j in (0,count-1):
                 xx=xleft if j==0 else x+projected/2
                 yy=y if j==0 else -y
@@ -823,9 +852,19 @@ def medical(n,g):
     elif n in (188,189):
         g.wall(.84)
         cols=3 if n==188 else 1
-        g.box('rear.hanger',0,d*.36,h*.51,w*.94,2,h*.87,'steel')
+        g.box('rear.hanger',0,d*.36,h*.51,w*.94 if n==189 else w-2.6,2,h*.87,'steel')
         for j in range(cols):
             x=(j-(cols-1)/2)*w/cols;cw=w/cols-1.2
+            if n==188:
+                # Folded bin: sides stand behind the front panels and between floor and lid, so every edge is a
+                # butt joint; neighbouring bins keep an even 3 mm joint.
+                cw=w/cols-.3;yf=-d*.40;zl=h*.94-1;zb=h*.045
+                for s in (-1,1):g.box('bin.side',x+s*(cw/2-.65),(yf+.7+d*.43)/2,(zb+zl)/2,1.3,d*.43-yf-.7,zl-zb,m,.1)
+                g.box('bin.floor',x,(yf+.7+d*.43)/2,zb+1,cw-2.6,d*.43-yf-.7,2,m,0)
+                g.box('dispensing.lip',x,yf,(zb+h*.185)/2,cw,1.4,h*.185-zb,m,.2)
+                g.box('bin.face',x,yf,(h*.33+zl)/2,cw,1.4,zl-h*.33,m,.2)
+                g.rotate([g.box('replenishment.lid',x,0,h*.94,cw,d*.92,2,WHITE,.2)],'X',-p.get('door_opening_deg',0),(x,d*.42,h*.94))
+                continue
             for s in (-1,1):
                 g.box('bin.side',x+s*(cw/2-.65),0,h*.49,1.3,d*.86,h*.89,m)
             g.box('bin.floor',x,0,h*.07,cw,d*.86,2,m)
@@ -851,7 +890,10 @@ def medical(n,g):
             g.box('adjustable.shelf',0,0,z,w-5.4,d-5.4,1.6,'clear_glass' if n==190 else METAL)
         if n==190:
             for s in (-1,1):g.face('medicine.glazed.door',s*w*.244,-d*.46,(h+base)/2,w*.478,h-base-4,m,2.2,True,-s)
-            g.cyl('key.lock',w*.035,-d*.49,h*.48,2.4,1,2.4,'brass','Y',12)
+            g.turned('key.lock',w*.035,-d*.49,h*.48,2.4,1,2.4,[(0,0),(.8,0),(.95,.08),(1,.25),(1,1),(0,1)],'brass','Y',48)
+            g.cyl('key.lock.plug',w*.035,-d*.49-.52,h*.48,1.5,.08,1.5,'brushed_steel','Y',40)
+            g.box('key.lock.keyway',w*.035,-d*.49-.57,h*.48,.24,.04,.95,'black',0)
+            clear_glazing(g.b.objects,'adjustable.shelf',.10)  # doors and shelves share one glass
         else:
             g.face('cold.storage.door',0,-d*.46,(h+base)/2,w*.96,h-base-3,m,3.0,True)
             for j in range(5):g.box('compressor.grille',-w*.12,-d*.47,base*(j+1)/6,w*.54,1.2,.9,'silver',0)
@@ -861,15 +903,20 @@ def medical(n,g):
         g.feet(sh-5,.34)
         g.box('chair.seat.underframe',0,0,sh-5,w*.78,sd*.82,4.5,METAL)
         for side in (-1,1):
-            g.box('stretcher.underframe',side*w*.34,0,sh-6,3.4,d*.86,3.5,METAL)
-        g.box('patient.seat',0,-3,sh-2.5,w*.75,sd,5,m,.16)
-        g.slab('adjustable.back',(0,sd*.40,(h+sh)/2),(w*.74,6,h-sh),-10,m,bev=.16)
+            g.box('stretcher.underframe',side*w*.34,0,sh-6,3.4,d*.86,3.5,METAL,.15)
+            for e in (-1,1):g.box('stretcher.end.cap',side*w*.34,e*(d*.43+.25),sh-6,3.7,.9,3.8,EDGE,.3)
+        g.pad(g.box('patient.seat',0,-3,sh-2.2,w*.75,sd,6.4,m,.36))
+        g.pad(g.slab('adjustable.back',(0,sd*.40,(h+sh)/2),(w*.74,7,h-sh),-10,m,bev=.36))
         g.cyl('tilt.axis',0,sd*.39,sh,w*.66,5.4,5.4,EDGE,'X')
         for s in (-1,1):
             x=s*w*.385
             g.rod('arm.post',(x*.89,sd*.20,sh-4),(x,sd*.20,sh+15),1.8)
             g.rod('positioning.link',(x,sd*.20,sh+14),(x,-sd*.12,sh+16),1.8)
-            g.box('phlebotomy.arm.pad',x,-sd*.11,sh+18,17,sd*.72,4.3,m,.17)
+            g.pad(g.box('phlebotomy.arm.pad',x,-sd*.11,sh+18,17,sd*.72,5,m,.38))
+            # Bolted carrier plate under the pad and a flange where the post leaves the seat frame.
+            g.box('arm.pad.carrier',x,sd*.03,sh+15.6,6,sd*.42,.7,METAL,.2)
+            g.ell('arm.post.knuckle',x,sd*.20,sh+14.5,4.4,4.4,4.4,METAL)
+            g.cyl('arm.post.flange',x*.89,sd*.20,sh-4,5.6,5.6,1.2,METAL,seg=48)
     elif n==194:
         g.shell(0,h,m,back=False,t=3)
         for side in (-1,1):

@@ -2,6 +2,7 @@
 Recipe coordinates in centimetres around the footprint centre, front towards -Y.
 """
 from math import sin, cos, tan, pi, ceil, radians
+from .geometry import tune, clear_glazing
 
 class Parts:
     def __init__(self,b):
@@ -158,7 +159,7 @@ def furniture(n,s,p,m,res):
     w,d,h=s.w,s.d,s.h
     if n==101:
         r=res['wheel_radius_cm'];deck=res['deck_top_cm'];s.casters([(x,y) for x,y,z in res['wheel_centres_cm']],r,deck-5.5)
-        s.box('bumper_rail',0,0,deck-3,w,d,5,'rubber',.19);s.box('platform.trim',0,0,deck-1.4,w-2,d-2,2.8,m);s.box('carpet.deck',0,0,deck-.25,w-7,d-7,.5,'charcoal_weave')
+        s.box('bumper_rail',0,0,deck-3,w,d,5,'rubber',.19);s.box('platform.trim',0,0,deck-1.4,w-2,d-2,2.8,m);s.box('carpet.deck',0,0,deck-.05,w-7,d-7,.5,'charcoal_carpet')
         r0=1.6; rise=min(w*.22,h*.15);xx=w/2-5;top=h-r0
         for y in [-d/2+6,d/2-6]:
             pts=[(-xx,y,deck),(-xx,y,top-rise)]
@@ -239,14 +240,14 @@ def furniture(n,s,p,m,res):
             # Upholstery spans the module pitch with a 2 mm seam and stops at the bolster faces
             # (no cushion buried in the arm, no frame showing between neighbouring pads).
             a=max(x-(cw+1.2)/2+.1,-inner);e=min(x+(cw+1.2)/2-.1,inner)
-            s.rounding(s.box('rear.pad',(a+e)/2,d*.38,(h+sh-12)/2,e-a,d*.24,h-sh+12,m,.30),6)
+            s.rounding(s.box('rear.pad',(a+e)/2,d*.38,(h+sh-12)/2,e-a-.3,d*.24,h-sh+12,m,.17),6)
             cd=max(sd,d*.76);s.rounding(s.box('seat.cushion',(a+e)/2,-d*.5+cd/2,sh-6,e-a,cd,12,m,.32),6)
             if j+1<cnt:
                 xj=x+(cw+1.2)/2;s.box('module.coupler',xj,0,12,5,15,2,'steel')
                 # One shared foot pair under each module joint instead of two feet side by side.
                 for y in (-(d-10)/2,(d-10)/2):s.box('isolating.foot',xj,y,4,5,4,8,'black',.12)
         # Upholstered back rail behind the pads: the V between neighbouring pads shows fabric, not frame.
-        s.box('rear.pad.spine',0,d*.40,sh-12+6,2*inner,d*.18,12,m,.2)
+        s.box('rear.pad.spine',0,d*.37,sh-6,2*inner,d*.18,11.4,m,.2)
         for k in (-1,1):
             # Arm bolsters stand on the plinth line with their own feet instead of hanging off the seat.
             top=sh+4+sh*.42;s.rounding(s.box('side.bolster',k*(w/2-3.5),0,(8+top)/2,7,d,top-8,m,.25),6)
@@ -312,8 +313,8 @@ def furniture(n,s,p,m,res):
             for side in (-1,1):s.rounding(s.box('liner.cuff',bx+side*(bw-4)/2,0,zt-1.3,1.5,d-10.8,2.6,'sand_canvas',.45),4)
         else:
             # The bag hangs inside the corner tubes and rests on the cart floor (closed bottom).
-            zb=deck;zt=h-1.5;bw=w-9;bd=d-9  # side panels sit down on the floor tray: no gap
-            s.box('linen.bottom',0,0,zb+.4,bw,bd,.8,m)
+            zb=deck-.8;zt=h-1.5;bw=w-8.6;bd=d-8.6  # panels are let into the floor tray and touch the corner tubes: no gap
+            s.box('linen.bottom',0,0,deck+.4,bw-2.4,bd-2.4,.8,m)
             for sign in (-1,1):
                 s.box('linen.front.or.back',0,sign*(bd/2-.6),(zb+zt)/2,bw,1.2,zt-zb,m)
                 s.box('linen.end',sign*(bw/2-.6),0,(zb+zt)/2,1.2,bd-2.4,zt-zb,m)
@@ -361,14 +362,21 @@ def hotel(n,s,p,m,res):
         for z in (h*.32,h*.75):
             s.cyl('refrigerator.hinge',-w/2+2,-d/2+1,z,2.7,2.7,4,'steel')
         # Grille: black plenum behind, louvre blades standing proud of it, so the slots read as openings.
-        s.box('vent.perforated.backer',left,-d/2+.65,h*.064,bw+1,1.4,h*.087,'black')
-        for j in range(4):s.box('vent.louvre',left,-d/2,h*.045+j*1.12,bw-5,.8,.5,'brushed_steel',.3)
+        # A steel frame stands round the opening; the plenum wall lies 3 cm behind the blades.
+        vlo,vhi=h*.0225,h*.1075
+        s.box('vent.plenum',left,-d/2+3.4,(vlo+vhi)/2,bw+1,.8,vhi-vlo,'black')
+        for z in (vlo+.45,vhi-.45):s.box('vent.frame.rail',left,-d/2+.5,z,bw-1,1.2,.9,'brushed_steel',.15)
+        for k in (-1,1):s.box('vent.frame.stile',left+k*(bw/2-.95),-d/2+.5,(vlo+vhi)/2,.9,1.2,vhi-vlo-1.8,'brushed_steel',.15)
+        nb=5;vp=(vhi-vlo-1.8)/nb
+        for j in range(nb):s.box('vent.louvre',left,-d/2+.75,vlo+.9+vp*(j+.5),bw-2.8,1.3,.42,'brushed_steel',.3)
         for j in range(side):
             for z in zs:s.shelf('amenities.shelf',x0+bayw/2+j*(bayw+1.7),0,z,bayw,d-4,m)
             if min(zs)-1.7>2.4:  # close the slot under a raised bottom shelf with a recessed kick
                 s.box('amenities.kick',x0+bayw/2+j*(bayw+1.7),-d/2+4,(2+min(zs)-1.7)/2,bayw,1.6,min(zs)-1.7-2,'walnut')
     elif n==113:
-        s.cabinet('safe.body',0,0,0,w,d,h,'graphite',t=1.4,edge=.25)
+        # The rear plate laps the full back of the shell, so there is no joint gap at the rear corners.
+        s.cabinet('safe.body',0,-.65,0,w,d-1.3,h,'graphite',back=False,t=1.4,edge=.12)
+        s.rounding(s.box('safe.body.rear',0,d/2-.7,h/2,w,1.4,h,'graphite',.12),3)
         # Door set 3 mm back in the body opening with an even 2 mm reveal all round, eased edges.
         s.box('safe.armoured.leaf',0,-d/2+1.05,h/2,w-3.2,1.5,h-3.2,m,.3)
         # Compact keypad: a slim bezel just larger than the 3 x 4 keys plus a small status display.
@@ -379,8 +387,14 @@ def hotel(n,s,p,m,res):
             for row in range(4):
                 kxx=kx+(col-1)*1.35;kzz=kz+(row-1.5)*1.2
                 s.box('keypad.key',kxx,-d/2-.66,kzz,1.05,.24,.85,'silver',.25)
-                # Printed legend on each key face (digits / * / #), as a dark mark pattern.
-                s.box('keypad.key.legend',kxx,-d/2-.785,kzz+(.08 if (row+col)%2 else -.05),.32 if col!=1 else .14,.01,.36,'black',0)
+                # Printed legend: segment digits 1-9, C (clear), 0 and E (enter), flush films on the key face.
+                key=('C0E','789','456','123')[row][col]
+                seg={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abfgcd','C':'afed','E':'afged'}[key]
+                hw,hh,st=.15,.25,.075
+                at={'a':(0,hh,1),'g':(0,0,1),'d':(0,-hh,1),'f':(-hw,hh/2,0),'b':(hw,hh/2,0),'e':(-hw,-hh/2,0),'c':(hw,-hh/2,0)}
+                for flat in (1,0):
+                    marks=[(kxx+at[q][0],-d/2-.7825-.001*flat,kzz+at[q][1]) for q in seg if at[q][2]==flat]
+                    if marks:s.blocks('keypad.key.legend',marks,(2*hw+st,.008,st) if flat else (st,.008,hh+st),'black')
         s.cyl('turn.knob',-w*.23,-d/2-.55,h*.49,5,1.2,5,'metal','Y',64)
         s.cyl('turn.knob.rose',-w*.23,-d/2-.1,h*.49,6.2,.3,6.2,'brushed_steel','Y',64)
         for z in (h*.23,h*.77):s.cyl('safe.hinge',-w/2+1,-d/2,z,1.6,1.6,3.4,'black',seg=32)
@@ -441,7 +455,7 @@ def hotel(n,s,p,m,res):
             # Inlaid wear strips: evenly spaced, about one per 12 cm of deck, set back 5 cm from the
             # deck ends and 3 cm from the side walls, 1 mm proud of the deck.
             k=max(1,int(span/12));pitch=(span-6)/k
-            for j in range(k):s.box('wear.strip',x+3+pitch*(j+.5),0,4.0,.9,d-13,.2,'steel',.4)
+            for j in range(k):s.rounding(s.box('wear.strip',x+3+pitch*(j+.5),0,4.0,1.5,d-13,.7,'brushed_steel',.4),4)
             x+=span+1.2
         if levels>1:s.shelf('adjustable.divider',0,0,h*.48,w-4,d-4,'oak')
     elif n==118:
@@ -498,29 +512,36 @@ def hotel(n,s,p,m,res):
         if n==122:
             lo=13;s.casters(wheel_xy(w,d,4),4,10);s.box('mobile.chassis',0,0,11.5,w-3,d-3,3,'steel')
         else:s.box('buffet.plinth',0,0,lo/2,w-6,d-6,lo,'charcoal')
-        s.cabinet('service.carcass',0,0,lo,w-4,d-3,hi-lo-3,'walnut')
-        bay=(w-4)/cols;t=1.6
+        # Mobile version: the carcass stops 8 cm short of the counter end, which leaves finger room behind the
+        # push rail hung under the counter overhang.
+        cw,cx=(w-10,-3) if n==122 else (w-4,0)
+        s.cabinet('service.carcass',cx,0,lo,cw,d-3,hi-lo-3,'walnut')
+        bay=cw/cols;t=1.6;x0=cx-cw/2
         for j in range(cols):
             # Doors and bays share the carcass pitch: consistent 0.5 cm door reveals.
-            x=-(w-4)/2+(j+.5)*bay
+            x=x0+(j+.5)*bay
             if n==121 or j==0:s.door('service.cabinet',x,-d/2+2,(hi+lo-3)/2,bay-.5,(hi-lo-3)-1,'walnut',pull_side=1 if x<0 else -1)
             else:
                 # Open bays are closed by a full-height partition; shelves span the bay and are seated
                 # on the partition/side faces.
-                xl=-(w-4)/2+j*bay;s.box('bay.partition',xl,0,(lo+hi-3)/2,t,d-4.5,hi-lo-3-2*1.6,'walnut')
-                a=xl+t/2;e=-(w-4)/2+(j+1)*bay-(t/2 if j<cols-1 else t)
+                xl=x0+j*bay;s.box('bay.partition',xl,0,(lo+hi-3)/2,t,d-4.5,hi-lo-3-2*1.6,'walnut')
+                a=xl+t/2;e=x0+(j+1)*bay-(t/2 if j<cols-1 else t)
                 for i in range(levels):s.shelf('service.shelf',(a+e)/2,0,lo+(hi-lo)*(i+1)/(levels+1),e-a,d-6,'oak')
-        s.shelf('service.counter',0,0,hi,w,d,m,3)
+        s.rounding(s.box('service.counter',0,0,hi-1.5,w,d,3,m,.14),4)
         if n==122:
-            s.rod('push.rail',(w/2-2,-d*.41,hi-5),(w/2-2,d*.41,hi-5),1.5,'steel')
-            for y in (-d*.41,d*.41):s.rod('push.bracket',(w/2-4,y,hi-9),(w/2-2,y,hi-5),1,'steel')
+            zr=hi-10;xr=w/2-2.2;xw=cx+cw/2
+            s.rod('push.rail',(xr,-d*.38,zr),(xr,d*.38,zr),1.3,'brushed_steel')
+            for y in (-d*.38,d*.38):s.ball('push.rail.end',xr,y,zr,1.3,'brushed_steel')
+            for y in (-d*.30,d*.30):
+                s.rod('push.bracket',(xw,y,zr),(xr,y,zr),.8,'brushed_steel')
+                s.cyl('push.bracket.rose',xw+.25,y,zr,.5,3.6,3.6,'brushed_steel','X')
     elif n==123:
         s.box('reception.plinth',0,0,3,w-3,d-3,6,'graphite')
         t=p.get('panel_thickness_cm',2.4)
         # Guest face laps the side edges; sides and counter sit behind / between: plain butt joints
         # without coplanar overlapping faces (the dark bands at the front corners).
-        for x in [-(w-t)/2,(w-t)/2]:s.box('concierge.side',x,t/2,(h+6)/2,t,d-t,h-6,'walnut')
-        s.box('guest.face',0,-(d-t)/2,h/2,w,t,h,m)
+        for x in [-(w-t)/2,(w-t)/2]:s.box('concierge.side',x,t/2,(h+6)/2,t,d-t,h-6,'walnut',.13)
+        s.box('guest.face',0,-(d-t)/2,h/2,w,t,h,m,.13)
         cy0=-d/2+t;cy1=-d*.18
         s.shelf('visitor.counter',0,(cy0+cy1)/2,h,w-2*t,cy1-cy0,m,3)
         s.shelf('staff.writing.surface',0,d*.08,a['书写台离地'],w-2*t,d*.77,'oak',2.7)
@@ -661,11 +682,15 @@ def office(n,s,p,m,res):
             shader.inputs['Roughness'].default_value=.045
             shader.inputs['IOR'].default_value=1.48
             mat.diffuse_color=(*mat.diffuse_color[:3],.18)
+        if n==129:
+            clear_glazing(s.b.objects,'entrance.glass',.06,(.97,.985,.98,1))
+            tune(s.b.objects,'ceiling.led',**{'Emission Strength':6.})
     elif n==128:
         panel=p.get('panel_thickness_cm',3)
         for side in (-1,1):
             x=side*w*.365;sd=w*.22
-            s.box('booth.plinth',x,0,20,sd,d-5,40,'walnut')
+            # Plinth runs from the seat front to the inside of the outer shell: no open slot behind it.
+            pa=abs(x)-sd/2;pe=w/2-panel+.1;s.box('booth.plinth',side*(pa+pe)/2,0,20,pe-pa,d-5,40,'walnut')
             # Lofted seat cushions and a deeper padded back (rounded edges), tucked inside the shell.
             # Seat cushions stop 3 mm into the padded back (no pinched corners buried in the back).
             xi=x-side*(sd/2+.5);xb=side*(w/2-10.5)+side*.3
@@ -777,7 +802,7 @@ def office(n,s,p,m,res):
         # Depth stack measured from the wall plane: connector (= mount_offset) | frame | marker-tray lip,
         # together exactly the envelope depth, so the board body is depth minus offset. The calibrated fit
         # of this item compresses depth by 1/1.4; depth-wise sizes are authored 1.4x and come out true.
-        border=4;k=1.4;off=p['mount_offset_cm'];ft=(d-off)*.5;face=off+ft  # tray projects half the depth
+        border=4;k=1.4;off=p['mount_offset_cm'];ft=(d-off)*.42;face=off+ft  # tray projects more than half the depth
         def span(name,x,z,sx,sz,near,far,mat,edge=.045):  # box from `near` to `far` cm in front of the wall
             s.box(name,x,d/2-k*(near+far)/2,z,sx,k*(far-near),sz,mat,edge)
         def stud(name,x,z,dia,near,far,mat,seg=16):
@@ -785,8 +810,8 @@ def office(n,s,p,m,res):
         span('panel.core',0,h/2,w-2*border,h-2*border,off,off+ft*.30,'ply')
         span('writing.face',0,h/2,w-2*border,h-2*border,off+ft*.30,off+ft*.82,m,.05)
         for side in (-1,1):
-            span('extruded.stile',side*(w-border)/2,h/2,border,h,off,face,'aluminium')
-            span('extruded.rail',0,h/2+side*(h-border)/2,w-2*border,border,off,face,'aluminium')
+            span('extruded.stile',side*(w-border)/2,h/2,border,h,off,face,'aluminium',.16)
+            span('extruded.rail',0,h/2+side*(h-border)/2,w-2*border,border,off,face,'aluminium',.16)
         if 'standoff' in p.get('mount_type',''):
             # Four round stand-offs behind the frame corners, wall plane to frame back, each with the cap
             # of its through-fixing on the frame face.
@@ -799,7 +824,7 @@ def office(n,s,p,m,res):
             for x in (-w*.32,w*.32):span('wall.bracket',x,h*.73,4,7,0,off,'graphite')
         # Marker tray as a channel: floor plus a raised front retaining lip.
         span('marker.tray',0,.5,w*.56,.5,off+ft*.75,d,'aluminium')
-        span('marker.tray.lip',0,1.7,w*.56,2.9,d-.25,d,'aluminium',.3)
+        span('marker.tray.lip',0,1.25,w*.56,2.0,d-.16,d,'aluminium',.3)
         for side in (-1,1):span('marker.tray.end',side*(w*.28-.15),1.4,.3,2.3,off+ft,d-.25,'aluminium')
         for j,color in enumerate(['blue','green']):stud('board.magnet',w*(.23+j*.05),h*.77,2,off+ft*.82-.1,off+ft*.82+.25,color)
     elif n==136:
@@ -834,7 +859,13 @@ def office(n,s,p,m,res):
                         zl=z+ch*.32+j*1.3
                         s.box('louvre',x,-d/2-1.33,zl,cw*.46,.08,.5,'black',0)
                         s.box('louvre.hood',x,-d/2-1.5,zl+.33,cw*.46+.3,.34,.18,'steel',.3)
-                else:s.box('mail.label',x,-d/2+.2,z-ch/2+.8,cw*.52,1.45,1.7,'brass',.22)
+                else:
+                    # Label holder: four slim brass bars round a recessed paper insert.
+                    lw=cw*.56;zl=z-ch/2+.8;yf=-d/2-.25
+                    for k in (-1,1):
+                        s.box('mail.label.rail',x,yf,zl+k*.95,lw,.55,.3,'brass',.25)
+                        s.box('mail.label.stile',x+k*(lw/2-.15),yf,zl,.3,.55,1.6,'brass',.25)
+                    s.box('mail.label.insert',x,-d/2-.06,zl,lw-.5,.12,1.7,'paper',0)
     elif n==139:
         s.box('toner.cabinet.plinth',0,0,3,w-5,d-5,6,'black')
         s.cabinet('printer.island',0,0,6,w-1,d-2,h-8,'oak')
@@ -842,7 +873,9 @@ def office(n,s,p,m,res):
         dz0=6.3;dz1=h-3.4
         for i in (-1,1):s.door('toner.storage',i*(w*.25-.1),-d/2+.5,(dz0+dz1)/2,w*.5-.6,dz1-dz0,'oak',pull_side=-i)
         s.shelf('printer.counter',0,0,h,w,d,m,3)
-        s.cyl('cable.grommet',w*.34,d*.32,h,5,5,.45,'graphite')
+        s.lathe_axis('cable.grommet.rim',w*.34,d*.32,h+.05,6.4,6.4,.5,[(0,.2),(.74,.2),(.78,.85),(.84,1),(.93,1),(1,.7),(1,0),(0,0)],'graphite','Z',64)
+        s.cyl('cable.grommet.cap',w*.34,d*.32,h+.1,4.5,4.5,.34,'graphite_abs',seg=64)
+        s.box('cable.grommet.slot',w*.34,d*.32+1.35,h+.29,1.5,1.7,.04,'black',0)
         cable_guide(s,p,0,d*.44,h-3.05,w*.52)
     elif n==140:
         s.rounding(s.box('camera.bar',0,-d*.13,h*.55,w,d*.72,h*.75,m,.22),8)
@@ -990,7 +1023,7 @@ def office(n,s,p,m,res):
     elif n==146:
         th=a['桌沿厚度']
         # Oval top with a softly eased edge, 160 segments round (no polygonal silhouette).
-        s.lathe_axis('oval.tabletop',0,0,h-th/2,w,d,th,[(0,0),(.985,0),(.997,.12),(1,.3),(1,.7),(.997,.88),(.985,1),(0,1)],m,'Z',160)
+        s.lathe_axis('oval.tabletop',0,0,h-th/2,w,d,th,[(0,0),(.9,0),(.975,0),(.985,0),(.997,.12),(1,.3),(1,.7),(.997,.88),(.985,1),(.975,1),(.9,1),(0,1)],m,'Z',160)
         for x in (-w*.25,w*.25):
             s.lathe_axis('disk.base',x,0,2,min(w*.27,d*.64),d*.64,4,[(0,0),(.97,0),(1,.12),(1,.4),(.95,.75),(.86,1),(0,1)],'graphite','Z',128)
             s.cyl('pedestal',x,0,(h-th)/2,8,8,h-th,'metal',seg=64);s.cyl('top.flange',x,0,h-th-1,22,22,2,'steel',seg=96)
