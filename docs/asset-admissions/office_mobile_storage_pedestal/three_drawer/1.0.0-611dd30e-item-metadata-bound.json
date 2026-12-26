@@ -1,0 +1,139 @@
+{
+  "actual_params": {
+    "depth_cm": 54.0,
+    "height_cm": 64.0,
+    "surface_finish_ref": "brushed_steel",
+    "wheel_diameter_cm": 5,
+    "width_cm": 44.0
+  },
+  "bbox_cm": {
+    "max": [
+      22.0,
+      27.0,
+      64.0
+    ],
+    "min": [
+      -22.0,
+      -27.0,
+      0.0
+    ],
+    "size": [
+      44.0,
+      54.0,
+      64.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_mobile_storage_pedestal",
+  "form": "three_drawer",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6506,
+          0.674,
+          0.6662
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2748,
+          0.2983,
+          0.314
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4826,
+          0.5219,
+          0.5298
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1985,
+          0.2143,
+          0.2222
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6627,
+          0.7058,
+          0.7214
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 57,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_mobile_storage_pedestal_three_drawer_1bc82344a0699081",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        22.0,
+        27.0,
+        64.0
+      ],
+      "min": [
+        -22.0,
+        -27.0,
+        0.0
+      ],
+      "size": [
+        44.0,
+        54.0,
+        64.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 62.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c9423f389f5bd641198f3653a0e29a9d04a6f9ce42544be7303716e4a2317a33",
+  "version": "1.0"
+}

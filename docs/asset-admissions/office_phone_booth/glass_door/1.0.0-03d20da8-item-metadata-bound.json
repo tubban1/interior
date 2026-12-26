@@ -1,0 +1,186 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 115.0,
+    "door_clearance_cm": 82,
+    "height_cm": 222.0,
+    "panel_thickness_cm": 1.2,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 110.0,
+    "work_surface_height_cm": 103
+  },
+  "bbox_cm": {
+    "max": [
+      55.0,
+      57.5,
+      222.0
+    ],
+    "min": [
+      -55.0,
+      -57.5,
+      0.0
+    ],
+    "size": [
+      110.0,
+      115.0,
+      222.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_phone_booth",
+  "form": "glass_door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "clear_glass",
+        "mean_srgb": [
+          0.8588,
+          0.9098,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "diffuser",
+        "mean_srgb": [
+          0.9647,
+          0.9176,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "felt",
+        "mean_srgb": [
+          0.5128,
+          0.5401,
+          0.501
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7193,
+          0.5528,
+          0.3786
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sage_weave",
+        "mean_srgb": [
+          0.5789,
+          0.6651,
+          0.575
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 32,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_phone_booth_glass_door_bc26c6473557a0e8",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        55.0,
+        57.5,
+        222.0
+      ],
+      "min": [
+        -55.0,
+        -57.5,
+        0.0
+      ],
+      "size": [
+        110.0,
+        115.0,
+        222.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 85.0,
+      "门侧预留": 82.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "751df9822c3677ad98942ba56d673659239d1b21a02f5e10d83867358cb2ac4e",
+  "version": "1.0"
+}

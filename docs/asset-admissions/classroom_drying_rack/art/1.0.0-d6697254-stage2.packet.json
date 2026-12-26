@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_drying_rack/form:art",
+  "attempt_id": "b04-INT-B-164-r1",
+  "contract_sha256": "62f856e5fdbe52a33e8f8cd1e1eb8e41c002595c36f558ed3b9043be6bbdf290",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "6d9454f516ea3c09a9d34a1fc9294d8ca5fef047ff3b6899da1ae0ad0fdf0814",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:27.452919+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d6697254b8e7ededef12decf403c8c4128e0f0718b883d038967d66e4898cb20"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "6c56f626fa9ccda0201384986b7f111cee4ef822f17b8eb8c9201a4a1d81604c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "8ac26b53172ab9a5e739fa74a55d2e8492ca8d90cbaa1c4bc171e78ac97d28a1"
+    }
+  ]
+}

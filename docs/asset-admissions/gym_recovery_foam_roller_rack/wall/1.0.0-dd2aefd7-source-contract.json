@@ -1,0 +1,308 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   5.664403186863044e-17,
+   -0.5141388177269044,
+   0.0
+  ],
+  "fit_scale": [
+   1.0416666543123878,
+   1.0282776584376057,
+   0.9999999818594563
+  ]
+ },
+ "contract": {
+  "family": "gym_recovery_foam_roller_rack",
+  "form": "wall",
+  "generator": "interior_engine/catalog/items/gym_recovery_foam_roller_rack.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "量轴径、取出方向和离墙深度",
+    "核对运动包络、跌落区与固定方式，受力及承载能力须依据正式产品资料和独立证据。",
+    "须用实际器材资料核对运动扫掠、承载、锚固及用户活动范围。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -49.0,
+     -32.0,
+     0
+    ],
+    [
+     49.0,
+     0,
+     92.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 65.0
+   },
+   "finish_targets": {
+    "泡沫轴托槽": "brushed_steel"
+   },
+   "functional_dimensions_cm": {
+    "层面局部标高_cm": [
+     7.36,
+     41.36
+    ],
+    "托槽内径": 16.0
+   },
+   "mount": {
+    "基点": "后安装面下缘中心",
+    "宿主": "墙"
+   },
+   "prior_mount_options": "墙",
+   "role": "mobility_recreation",
+   "specific_components": "泡沫轴槽、墙板和防滑挡沿",
+   "support_surfaces": {
+    "宿主接触基准": "后安装面下缘中心",
+    "待复核的承托或接触部件": "泡沫轴槽、墙板和防滑挡沿"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 32.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 35.2,
+    "minimum": 28.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 92.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 101.2,
+    "minimum": 82.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_spacing_cm": {
+    "default": 34,
+    "description": "相邻层面垂直节距 / repeat spacing",
+    "maximum": 40.8,
+    "minimum": 27.2,
+    "target": "level",
+    "type": "number",
+    "unit": "cm"
+   },
+   "primary_material_ref": {
+    "default": "brushed_steel",
+    "description": "泡沫轴托槽表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "泡沫轴托槽"
+    ],
+    "target": "泡沫轴托槽",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "shelf_count": {
+    "default": 2,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 98.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 107.8,
+    "minimum": 88.2,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 65.0,
+  "anchor": "后安装面下缘中心",
+  "excluded": {
+   "wheel_count": "泡沫轴收纳架采用泡沫轴槽、墙板和防滑挡沿。本候选采用墙面托槽，安装路径和部件清单均无行走轮，拟同时排除轮数及轮径。",
+   "wheel_diameter_cm": "泡沫轴收纳架采用泡沫轴槽、墙板和防滑挡沿。该型号挂接墙面，专用部件无接地行走轮，未设计轮径调节。"
+  },
+  "feature": "托槽内径",
+  "feature_cm": 16.0,
+  "host": "墙",
+  "n": 255,
+  "params": {
+   "depth_cm": {
+    "default": 32.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 35.2,
+    "minimum": 28.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 92.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 101.2,
+    "minimum": 82.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_spacing_cm": {
+    "default": 34,
+    "description": "相邻层面垂直节距 / repeat spacing",
+    "maximum": 40.8,
+    "minimum": 27.2,
+    "target": "level",
+    "type": "number",
+    "unit": "cm"
+   },
+   "primary_material_ref": {
+    "default": "brushed_steel",
+    "description": "泡沫轴托槽表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "泡沫轴托槽"
+    ],
+    "target": "泡沫轴托槽",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "shelf_count": {
+    "default": 2,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 98.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 107.8,
+    "minimum": 88.2,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "后安装面下缘中心",
+   "relation": "wall"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    49.0,
+    0,
+    92.0
+   ],
+   "min": [
+    -49.0,
+    -32.0,
+    0
+   ],
+   "size": [
+    98.0,
+    32.0,
+    92.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 65.0
+  },
+  "description": "后安装面下缘中心",
+  "mount": "wall",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "泡沫轴收纳架",
+ "native_params": {
+  "depth_cm": {
+   "default": 32.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 35.2,
+   "minimum": 28.8,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 92.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 101.2,
+   "minimum": 82.8,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_spacing_cm": {
+   "default": 34,
+   "description": "相邻层面垂直节距 / repeat spacing",
+   "maximum": 40.8,
+   "minimum": 27.2,
+   "type": "number",
+   "unit": "cm"
+  },
+  "primary_material_ref": {
+   "default": "brushed_steel",
+   "description": "泡沫轴托槽表面候选材质 / component finish",
+   "enum": [
+    "brushed_steel",
+    "graphite_powder_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "shelf_count": {
+   "default": 2,
+   "description": "每列搁置层数 / support levels per bay",
+   "maximum": 3,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 98.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 107.8,
+   "minimum": 88.2,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "4a873748d7a2eada3cbf6323f536ff44ae2e877d069cbeeec95119d39da86810",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "3313fb1c4395f36d26545b587116f86ad50ecdd8e3abb39b5556467a6badeaff",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-255"
+}

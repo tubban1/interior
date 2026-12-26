@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_video_conference_screen/form:twin",
+  "attempt_id": "b04-INT-B-142-a2r0",
+  "contract_sha256": "009cd4740a9daa4b2d7f2e8c658ba669dc2203868c3c50a2bd801b00c5c1b01d",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "363d13ff285bbb77ad38c1d4ba4cd75d02e8350c00ff36b53b9df0f332311a89",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:54.648836+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f46f1455bc34c739a82fa4d3ebde105011010b1aa94433f3b7396b54c9f98929"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "fcf046ba0f352f84ca283e785f2ef5d7b2119fc0b0183a1f395768a6c3a7dc73"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "9008b55f6fc07419b65b4cf50e48f6d11d411fdc886655e66381ef728cf5aaba"
+    }
+  ]
+}

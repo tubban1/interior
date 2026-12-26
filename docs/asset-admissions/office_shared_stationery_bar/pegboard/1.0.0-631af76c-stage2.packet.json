@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_shared_stationery_bar/form:pegboard",
+  "attempt_id": "b04-INT-B-153-a2r0",
+  "contract_sha256": "07171d024894afb27b4413328d7fc59752f2dde2ee231715f3284fd17fed07c5",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "3b9110ce524f95fa401ba34e7f20b7bc3af88c5098c004298535e586699b80da",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:07.242052+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "631af76cc35cee96abe0b27c643ec43907cba0ef24259ab9008f43056b5b9f82"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "b42b01d7d111c98c8dd91f0402f4f7197d9ca2d5547f4742afa811632ed35c71"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "89b95b67fe56b4927e02d9c4e00d1e6b23b86358550a7053f49ebd227516507e"
+    }
+  ]
+}

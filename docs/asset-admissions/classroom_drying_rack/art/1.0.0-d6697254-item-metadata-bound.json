@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "depth_cm": 60.0,
+    "height_cm": 132.0,
+    "module_spacing_cm": 9,
+    "shelf_count": 10,
+    "surface_finish_ref": "brushed_steel",
+    "width_cm": 80.0
+  },
+  "bbox_cm": {
+    "max": [
+      40.0,
+      30.0,
+      132.0
+    ],
+    "min": [
+      -40.0,
+      -30.0,
+      0.0
+    ],
+    "size": [
+      80.0,
+      60.0,
+      132.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_drying_rack",
+  "form": "art",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6506,
+          0.674,
+          0.6662
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2748,
+          0.2983,
+          0.314
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 191,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_drying_rack_art_aea3eb3cbd12aeb7",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        40.0,
+        30.0,
+        132.0
+      ],
+      "min": [
+        -40.0,
+        -30.0,
+        0.0
+      ],
+      "size": [
+        80.0,
+        60.0,
+        132.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 75.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f25cbecebb56c1f1fc7721940d362c62813b345620566c209a689aae1ef5b078",
+  "version": "1.0"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_floor_power_box/form:flip_lid",
+  "attempt_id": "b04-INT-B-134-a2r1",
+  "contract_sha256": "46de8712ac00874b23a9245892a97326da172b88a817480093838ab0d44aa7f0",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "47e526f98faff175c9cf3aeb7d37d86f2f17e73c7b9b94ce7409c5768abc1a19",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:48.274027+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "116a078d1b88c6cb23c315fa13c5a63b4572007bdd274753b5995d4a28705ef6"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "2ff5a494112fef38a79343ba15901fba0126e67e654d6df6971b5cfdbe0960d1"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "8cbf643d770fa9925252b58b5de0f68bebbcf431f8ca12c6e12f77b2611d2eb4"
+    }
+  ]
+}

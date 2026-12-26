@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:warehouse_pallet/form:four_way",
+  "attempt_id": "b04-INT-B-279-r0",
+  "contract_sha256": "a1398a45c3c94778e84f945c9398b526bd25df89777da1972eb27365eaa542a9",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "4f82ae778b5d7134bdc780b1a628ba350094a34e8d2bee28e5d0403a25d20a1d",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:43.426882+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e58d17e1e5e200a814a17b7509b96037fcf4ae8015da1260710adc163c7f15f3"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "7dac8b1765874b0e02668891727d7dc5687b37a3b19d3a0576454d00d7d15a4c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "1257c1628173628169e67acce50d7e8314d48379a8504238a74efe9c504c28cd"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_mobile_storage_pedestal/form:three_drawer",
+  "attempt_id": "b04-INT-B-148-a2r0",
+  "contract_sha256": "6b708e5c1074240721ab2ec61df390a889d77de844d073b3fd4efa3174c33e3d",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "61336a2ea5144cd0b26c2b4723efbd36d7e72e28aeab89aa1b8bf86cf8b3a08d",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:00.785784+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "611dd30e32b04ffde053cac3963d25ecfe90e76f7686278e8fbc6fa2f408dbed"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "c32211d34d2d593469ffa02e4f48dbac52cc58a6d9141789f5bbf0422b816733"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "857ee2609b03f38ba5ff15d7f7b76c7174b6fab7dd2eb95c22a44298cbd35cfa"
+    }
+  ]
+}

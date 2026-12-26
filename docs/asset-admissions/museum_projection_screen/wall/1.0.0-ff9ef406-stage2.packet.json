@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:museum_projection_screen/form:wall",
+  "attempt_id": "b04-INT-B-292-r0",
+  "contract_sha256": "77b302dd6f36b692dbfea22f68098931e4f0acca9ccbe7186ccba8298bae380f",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "005b30b201a4165ca81d6077be3e4232ddc8b0ffce70835ae8c6a50cc4df340a",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:50.016706+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ff9ef406eef055a5882522769425ed806d7aab4ed49584514776a0c405886648"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "203d576ee248a9729187cb47230d43901712ce8c5c58331f8b3913c721f38cc9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "b8a723fb11e1ed126b910da78c88d2c005df7ebd32462cdbf9e738a3ba2deab3"
+    }
+  ]
+}

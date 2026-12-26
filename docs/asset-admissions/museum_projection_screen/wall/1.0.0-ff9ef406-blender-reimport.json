@@ -1,0 +1,143 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    2.2,
+    0.13,
+    1.45
+  ],
+  "imported_object_count": 15,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 6,
+    "materials": {
+      "black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "brushed_steel": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "chrome": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal_map": false,
+        "transmission": 0.0,
+        "uses_image": false
+      },
+      "ivory": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.9137,
+          0.902,
+          0.8353
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "metal": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.4863,
+          0.5176,
+          0.5294
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "steel": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.3922,
+          0.4431,
+          0.4784
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 14,
+  "ok": true,
+  "sha256": "ff9ef406eef055a5882522769425ed806d7aab4ed49584514776a0c405886648"
+}

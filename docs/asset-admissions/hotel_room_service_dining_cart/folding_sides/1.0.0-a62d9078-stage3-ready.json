@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_room_service_dining_cart/form:folding_sides",
+  "attempt_id": "b04-INT-B-124-a2r0",
+  "contract_sha256": "fb8f44ebdfc52135835d080d7a4cdba6a9a6515d40404565c9ab99f88fca9d8d",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "38e3fc465441de93a1bf7283bd057cf1bee9d2c512752722ba468e94df05a0c6",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:35.927385+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a62d9078d8677f275cf1161361e56d2eca9c890ae4a732a3d3db13589235fd6c"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "6f80bfd9ba7f3403f906154399fe4f542c205df23196214b9740f775f88e9411"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "07d82aca35cd6da2970cfbc1144e19221310f3c8d0f013267dfe6a5105887455"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "92c0c918f8c92cbab14179dd840b8c5d9c93744649cfd7b3c9a70ee20c49b5a9"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "1b776aab06f36a3e3dd1642e9ed9ed880e91db75f0d31c79f470c38aef12dd18"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "b2a9f7ba037047e77a61c18d0be9279b27996720e45c8f7fd6ee17a12863e452"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "4daf4575556bdd4b579570846fab6727c5aba553484523f38566be2ca54c64ea"
+    }
+  ]
+}

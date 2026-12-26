@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_coat_storage_wall/form:slatted",
+  "attempt_id": "b04-INT-B-151-r2",
+  "contract_sha256": "7141e46c2727dbd92a1a91ece8738d0838568b9984dcc2e295e92a4af30181dc",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "9ad5f792ee4aaf8e337faa9542a26f9b0044bf71e5a1f0a9f3e8e5c3f808f1dc",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:04.145936+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e2a36951815f1dbdda0d2aef44582747bfe45516290eb9708bafca642a4f5f1f"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "6ca8fd0ad8a9194fbace49b331d674284f008bbe1e1abd9b9ef57ab050dff8cd"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "230e07c53eb7dcaf35e5c4007d2eda1b4641f25b8268a9935fde873fc18a1cb0"
+    }
+  ]
+}

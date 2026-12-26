@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_acoustic_ceiling_baffle/form:slat",
+  "attempt_id": "b04-INT-B-149-a2r0",
+  "contract_sha256": "dd3326ab4feaba48bf11f4fa0d46960a7d3b23eb86c4c272aa0fdd424b32ecb7",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "eb7b07652ec9e84d000dab59b1ca26cfe1da52e1ea2842a05ca411105df30e69",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T04:08:38.974508+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "070f82332196c2926aef768695c5dbf0e89d6e1d437138dabce2657388b9dcc7"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "626d4eefd331c0b8cc861f5a95f3101a3f9c54fe2726597f938ffa879479f974"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "78eed838a8d3d16ab2eeea10888d397ca3476bef2897dd0f6169c64dadfd259f"
+    }
+  ]
+}

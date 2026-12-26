@@ -1,0 +1,98 @@
+{
+  "actual_params": {
+    "depth_cm": 45.0,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 115.0,
+    "module_count": 3,
+    "module_spacing_cm": 2,
+    "shelf_count": 3,
+    "width_cm": 150.0
+  },
+  "bbox_cm": {
+    "max": [
+      75.0,
+      0.0,
+      115.0
+    ],
+    "min": [
+      -75.0,
+      -45.0,
+      0.0
+    ],
+    "size": [
+      150.0,
+      45.0,
+      115.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_linen_sorting_shelf",
+  "form": "wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6506,
+          0.674,
+          0.6662
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 53,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_linen_sorting_shelf_wall_406a811ec12a7efa",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        75.0,
+        0.0,
+        115.0
+      ],
+      "min": [
+        -75.0,
+        -45.0,
+        0.0
+      ],
+      "size": [
+        150.0,
+        45.0,
+        115.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 70.0,
+      "架顶挂入余量": 5.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c5b35716cef0fd0a288fd149e9ddf336066bdf47e643c0cad6d23c01927fde89",
+  "version": "1.0"
+}

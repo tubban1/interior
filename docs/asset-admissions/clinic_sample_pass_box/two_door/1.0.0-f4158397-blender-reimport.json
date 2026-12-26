@@ -1,0 +1,80 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.76,
+    0.68,
+    0.78
+  ],
+  "imported_object_count": 27,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "brushed_steel": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "clear_glass": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.8588,
+          0.9098,
+          0.8941
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.8588,
+          0.9098,
+          0.8941
+        ],
+        "normal_map": false,
+        "transmission": 0.95,
+        "uses_image": false
+      },
+      "sage": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.5804,
+          0.6667,
+          0.5765
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.5804,
+          0.6667,
+          0.5765
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 26,
+  "ok": true,
+  "sha256": "f41583977514c0a1a6c3acf31bdaadd9f3d1ba3784c1feb039da7897b75119d1"
+}

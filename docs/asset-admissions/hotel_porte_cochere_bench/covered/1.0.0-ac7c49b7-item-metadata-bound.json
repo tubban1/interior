@@ -1,0 +1,109 @@
+{
+  "actual_params": {
+    "depth_cm": 66,
+    "front_material_ref": "oiled_teak",
+    "height_cm": 86,
+    "module_count": 3,
+    "seat_depth_cm": 47,
+    "seat_height_cm": 45,
+    "width_cm": 180
+  },
+  "bbox_cm": {
+    "max": [
+      90.0,
+      33.0,
+      86.0
+    ],
+    "min": [
+      -90.0,
+      -33.0,
+      0.0
+    ],
+    "size": [
+      180.0,
+      66.0,
+      86.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_porte_cochere_bench",
+  "form": "covered",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oiled_teak",
+        "mean_srgb": [
+          0.6372,
+          0.5955,
+          0.5196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 44,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_porte_cochere_bench_covered_b59d5a44348f1280",
+  "layout_rules": [
+    {
+      "description": "底脚投影中心，位置挂靠门廊遮篷覆盖区",
+      "relation": "attach_to"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        90.0,
+        33.0,
+        86.0
+      ],
+      "min": [
+        -90.0,
+        -33.0,
+        0.0
+      ],
+      "size": [
+        180.0,
+        66.0,
+        86.0
+      ]
+    },
+    "clearance_cm": {
+      "back_to_column": 6.0,
+      "front_seating": 65.0
+    },
+    "description": "底脚投影中心，位置挂靠门廊遮篷覆盖区",
+    "mount": "host",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6047611d7357c0089de923b1013dc464890b41570ebef3a1859e8bea682e72e7",
+  "version": "1.0"
+}

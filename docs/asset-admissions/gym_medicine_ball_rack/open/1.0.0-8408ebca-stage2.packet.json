@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:gym_medicine_ball_rack/form:open",
+  "attempt_id": "b04-INT-B-254-r0",
+  "contract_sha256": "d7db48768fe46af76223b161ddc918d5d6876e2db022b7b89adfc4572ddae3da",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "650f6654a1f7d40cd278e1be7557e40690500bb6bf3140b8bd0e4441d458a40a",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:37.194048+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8408ebca981fe5531f75f7dbbf64c3aeeac94787fef8160d1e19eba1ec3419d4"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "2011d868918cba44c07ef68e20d792d13d1ca19cab1478b7540b662a7b63fdd5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "cba35bb2ff9d87d64e83c3e92a7b67660922bda1af926e5be3bd2b2af67cdb24"
+    }
+  ]
+}

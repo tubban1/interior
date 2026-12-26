@@ -1,0 +1,171 @@
+{
+  "actual_params": {
+    "depth_cm": 57,
+    "front_material_ref": "graphite_hpl",
+    "height_cm": 116,
+    "module_count": 2,
+    "shelf_count": 2,
+    "wheel_count": 4,
+    "wheel_diameter_cm": 15,
+    "width_cm": 125
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      28.5,
+      116.0
+    ],
+    "min": [
+      -62.5,
+      -28.5,
+      0.0
+    ],
+    "size": [
+      125.0,
+      57.0,
+      116.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_service_trolley",
+  "form": "housekeeping",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "ash",
+        "mean_srgb": [
+          0.7814,
+          0.7234,
+          0.6423
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite_hpl",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sage",
+        "mean_srgb": [
+          0.5804,
+          0.6667,
+          0.5765
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sand_canvas",
+        "mean_srgb": [
+          0.8436,
+          0.7488,
+          0.5992
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6627,
+          0.7059,
+          0.7216
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 66,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_service_trolley_housekeeping_d8245a7b96f7f0f1",
+  "layout_rules": [
+    {
+      "description": "脚轮接地面的中心，−Y 为补给侧",
+      "relation": "attach_to"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        28.5,
+        116.0
+      ],
+      "min": [
+        -62.5,
+        -28.5,
+        0.0
+      ],
+      "size": [
+        125.0,
+        57.0,
+        116.0
+      ]
+    },
+    "clearance_cm": {
+      "front_access": 55.0,
+      "handle_push": 65.0,
+      "turn_sweep_radius": 68.691
+    },
+    "description": "脚轮接地面的中心，−Y 为补给侧",
+    "mount": "host",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4bf2d3257f48a83fe952fd8cfe984be08b64e122e4580cbeae529e9c93a4dc97",
+  "version": "1.0"
+}

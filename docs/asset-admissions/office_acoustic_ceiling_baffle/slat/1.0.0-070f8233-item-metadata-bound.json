@@ -1,0 +1,123 @@
+{
+  "actual_params": {
+    "depth_cm": 5.0,
+    "height_cm": 40.0,
+    "mount_offset_cm": 2,
+    "mount_type": "ceiling_rail",
+    "surface_finish_ref": "grey_felt",
+    "width_cm": 150.0
+  },
+  "bbox_cm": {
+    "max": [
+      75.0,
+      2.5,
+      0.0
+    ],
+    "min": [
+      -75.0,
+      -2.5,
+      -40.0
+    ],
+    "size": [
+      150.0,
+      5.0,
+      40.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_acoustic_ceiling_baffle",
+  "form": "slat",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6686,
+          0.692,
+          0.6998
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "grey_felt",
+        "mean_srgb": [
+          0.6461,
+          0.6579,
+          0.6579
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4826,
+          0.5219,
+          0.5298
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_acoustic_ceiling_baffle_slat_c853c22795ec95a6",
+  "layout_rules": [
+    {
+      "description": "顶面连接中心，向下为负 Z",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        75.0,
+        2.5,
+        0.0
+      ],
+      "min": [
+        -75.0,
+        -2.5,
+        -40.0
+      ],
+      "size": [
+        150.0,
+        5.0,
+        40.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 18.0
+    },
+    "description": "顶面连接中心，向下为负 Z",
+    "mount": "ceiling",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6fd2440581308821fd64221ce8d489f11650982998f7972ed7e7524439c6f56e",
+  "version": "1.0"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:classroom_drying_rack/form:art",
+  "attempt_id": "b04-INT-B-164-r1",
+  "contract_sha256": "62f856e5fdbe52a33e8f8cd1e1eb8e41c002595c36f558ed3b9043be6bbdf290",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "d0c8a012e08499bc673a63a6949e545ee4b22c8bda53146db3ad6a0f56c1a038",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:28.101553+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d6697254b8e7ededef12decf403c8c4128e0f0718b883d038967d66e4898cb20"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "8ef7a6aa553fb4d1f0b602314323182c9abd1ab496c28d83f3ae6d74bdbb4540"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "d08a1512f5d2d3fa6920da91ce8c529cfcfb2048dd9dd375c29fb48095db3265"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "bd58e93c77a9e8177d93416cf083c3a669eef11f3f4deb40b7db51177bf29874"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "d7f68b60fd7e67a7d00a270d9072531b25801c5aa827f8fc3d335d640b4b29f2"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "6488650cc6e837d4c76baa3a337b928460d81cc41ad92f706ed7b640f388acfb"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "7c321d64e432d18badb075b25b1aeeee735930311f01939903408040e09761a3"
+    }
+  ]
+}

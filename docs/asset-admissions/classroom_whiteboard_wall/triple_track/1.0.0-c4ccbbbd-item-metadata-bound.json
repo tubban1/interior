@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "depth_cm": 14.0,
+    "height_cm": 125.0,
+    "mount_offset_cm": 2,
+    "mount_type": "wall_rail",
+    "surface_finish_ref": "white_enamel",
+    "width_cm": 340.0
+  },
+  "bbox_cm": {
+    "max": [
+      170.0,
+      0.0,
+      125.0
+    ],
+    "min": [
+      -170.0,
+      -14.0,
+      0.0
+    ],
+    "size": [
+      340.0,
+      14.0,
+      125.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_whiteboard_wall",
+  "form": "triple_track",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6706,
+          0.6941,
+          0.702
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "white_enamel",
+        "mean_srgb": [
+          0.9333,
+          0.9294,
+          0.902
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_whiteboard_wall_triple_track_f6cb261a2442f036",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        170.0,
+        0.0,
+        125.0
+      ],
+      "min": [
+        -170.0,
+        -14.0,
+        0.0
+      ],
+      "size": [
+        340.0,
+        14.0,
+        125.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 70.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c6e9c2b6751dc25578b0ea83ee252abf891a3d3efff0289bd838fe8f128e5342",
+  "version": "1.0"
+}

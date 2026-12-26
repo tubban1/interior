@@ -1,0 +1,95 @@
+{
+  "actual_params": {
+    "depth_cm": 55,
+    "front_material_ref": "cream_limestone",
+    "height_cm": 92,
+    "width_cm": 65
+  },
+  "bbox_cm": {
+    "max": [
+      32.5,
+      27.5,
+      92.0
+    ],
+    "min": [
+      -32.5,
+      -27.5,
+      0.0
+    ],
+    "size": [
+      65.0,
+      55.0,
+      92.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_lobby_art_display_plinth",
+  "form": "stone",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "charcoal",
+        "mean_srgb": [
+          0.2847,
+          0.3042,
+          0.3042
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "cream_limestone",
+        "mean_srgb": [
+          0.8882,
+          0.861,
+          0.7835
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 7,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_lobby_art_display_plinth_stone_c5461bba465cdd38",
+  "layout_rules": [
+    {
+      "description": "隐藏基座到地坪接触面中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        32.5,
+        27.5,
+        92.0
+      ],
+      "min": [
+        -32.5,
+        -27.5,
+        0.0
+      ],
+      "size": [
+        65.0,
+        55.0,
+        92.0
+      ]
+    },
+    "clearance_cm": {
+      "maintenance_rear": 10.0,
+      "view_front": 65.0
+    },
+    "description": "隐藏基座到地坪接触面中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e5051d763bf90dfcef483f2320c8e8945c7087006cb7601a99a5dd917879ffc6",
+  "version": "1.0"
+}

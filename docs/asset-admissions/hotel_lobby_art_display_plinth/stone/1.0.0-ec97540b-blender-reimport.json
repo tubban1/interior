@@ -1,0 +1,63 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.65,
+    0.55,
+    0.92
+  ],
+  "imported_object_count": 8,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 2,
+    "materials": {
+      "charcoal": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2847,
+          0.3042,
+          0.3042
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.2847,
+          0.3082,
+          0.3082
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "cream_limestone": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8882,
+          0.861,
+          0.7835
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0024,
+        "mean_srgb": [
+          0.8893,
+          0.8605,
+          0.7859
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 7,
+  "ok": true,
+  "sha256": "ec97540bf097582242f35474711133a23d144c1063eafad1b152399360b83d03"
+}

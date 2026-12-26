@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T10:41:41.190625+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "office_acoustic_ceiling_baffle_slat_c853c22795ec95a6",
+  "family": "office_acoustic_ceiling_baffle",
+  "form": "slat",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-desktop-browser.json",
+          "sha256": "0dd9968dfb9fcf3b5b7c530ca75256f7376364a726da6377c86f6fb8351203ef"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-desktop-browser.png",
+          "sha256": "ac2e124e2ed45b91b08055a859b103328d1b88c38b23a25160610aa1220a38ce"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-mobile-browser.json",
+          "sha256": "d86be2821f6b32b2784118f82dbfa135eaa029ad41b264daf7bc693a3f5f01a9"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-mobile-browser.png",
+          "sha256": "ad7120be6f6135d7d0e1dee38b6a2280cf06d00491cdcc21431f33bc46af17dc"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "63c1782d9af45d6ebd98b1420229553b894b262a732ef195cba9023ae35c735e",
+      "measured_bbox_cm": [
+        150.0,
+        5.0,
+        40.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-machine-item-bound.json",
+          "sha256": "8945496fc7710a9855f8752c6d331e6e88f335914aa5c5d60aad50b825777abe"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-item-metadata-bound.json",
+          "sha256": "63c1782d9af45d6ebd98b1420229553b894b262a732ef195cba9023ae35c735e"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-blender-reimport.json",
+          "sha256": "78eed838a8d3d16ab2eeea10888d397ca3476bef2897dd0f6169c64dadfd259f"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-source-contract.json",
+          "sha256": "dd3326ab4feaba48bf11f4fa0d46960a7d3b23eb86c4c272aa0fdd424b32ecb7"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-stage2.packet.json",
+          "sha256": "7d41a5649671e51453926b6bb50ff2522d31b5fab50bd4e3a64ee1005955f93a"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-stage3-ready.json",
+          "sha256": "20dc5b0d73bfa0f72fa6ae1ec5b996c14f2d20101fc04d594ca601846f483acc"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-source-provenance.json",
+          "sha256": "fd37b5847e48e95134e6856eca97ee16561e6d8f8e8f57e430e44c7cf783d424"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-rights-verified.json",
+          "sha256": "9e35b26eae954b0eeda3107deecb6d3320d6b9b43a7bcbde0a50d0501d17c029"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-source-build.json",
+          "sha256": "626d4eefd331c0b8cc861f5a95f3101a3f9c54fe2726597f938ffa879479f974"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-source-reproduction.json",
+          "sha256": "1aac64398ad86fa205ae914053733ddd21863cd840920e28099e3aa440c760d8"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-rights-recheck.json",
+          "sha256": "c0e6cc02000052e5654ae690387fb8fd053e5d761b73032d87d739b57a07149d"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-staging-receipt-remote-sha.json",
+          "sha256": "1a829b20487008069adac80aacc64cdf22ac2f1d47153eccdaae80006ccad372"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-claude-windows-remote-get.json",
+          "sha256": "52c92037a5f0a45ae01e04958affd2ce480cd12740fda67e2d56d0b6b162bfdc"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-release-workflow-run.json",
+          "sha256": "5fb913373f43fee4fa6102b15c9d4b69ad4f1f3a126231550cc1380dcfeb854b"
+        }
+      ],
+      "remote_sha256": "070f82332196c2926aef768695c5dbf0e89d6e1d437138dabce2657388b9dcc7",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-remote-desktop-qa.json",
+          "sha256": "0dd9968dfb9fcf3b5b7c530ca75256f7376364a726da6377c86f6fb8351203ef"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-remote-desktop-qa.png",
+          "sha256": "ac2e124e2ed45b91b08055a859b103328d1b88c38b23a25160610aa1220a38ce"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-independent-vision-review.json",
+          "sha256": "49d5d3deeb8db070df99b641ebd9f1b1d4870cec42e4155a251273aa1ba9b8c8"
+        },
+        {
+          "path": "docs/asset-admissions/office_acoustic_ceiling_baffle/slat/1.0.0-070f8233-independent-reviewed-sheet.png",
+          "sha256": "723b87d2444e183101a17c391d755ab57fba02ada4f0e594657a53c50cf018d0"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "070f82332196c2926aef768695c5dbf0e89d6e1d437138dabce2657388b9dcc7",
+  "producer_agent": "anthropic/claude-fable-5-2",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_acoustic_ceiling_baffle/slat/1.0.0/070f82332196c2926aef768695c5dbf0e89d6e1d437138dabce2657388b9dcc7.glb",
+  "reviewed_at": "2026-12-26T04:07:42.439291+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "723b87d2444e183101a17c391d755ab57fba02ada4f0e594657a53c50cf018d0",
+      "17274cec36277757fbd59a117f37c5837b37dcab7fc2baf783c7e98d6e47a540",
+      "0816fe2909a28c0402a0590d1412ec22a5b8de4f088b00f1e2b961b10fd98937",
+      "b39146ca035562f80de31fadb5471e5e96067e2a10aee04bcd5cbe9f085f9b45",
+      "7e06879a16a0a07c833ef0f97c3dd8c2e0993a911af99607a384e2d9565e3fc2",
+      "b1d091cb00d673ee6b68137699dfe2c549eb4369538c69c6162f16e7b5433ba1",
+      "4f6dc87ad03fc6c2b8523539573dc218b3a10e7286b0664d8ca04c03236ee61a",
+      "1dbe1de0d1fee9703726a3258f5edf6c0fa65fc21f27d4110635ca1997288d9c"
+    ],
+    "confidence": 0.96,
+    "decision": "approve",
+    "glb_sha256": "070f82332196c2926aef768695c5dbf0e89d6e1d437138dabce2657388b9dcc7",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "723b87d2444e183101a17c391d755ab57fba02ada4f0e594657a53c50cf018d0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:classroom_projector_mount/form:ceiling",
+  "attempt_id": "b04-INT-B-160-a2r1",
+  "contract_sha256": "b9389bcfb5ab14ba8daf016d000ba266d1692de31ec05b620f777da06492bd7f",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "3490e20b684ff10be4da0d8f0bb9f05a99e851dcd585ffe37eb300c1d65ef16d",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:24.709253+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "cccc65dad18baa8b4e66c55cc331906376b5d03b50e3764b11d94ced53210856"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "537884728dda4da34892a8a1ed40dd5ef2366ee1996cf9376bf85e8c19ebc20b"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "acdb60585e39392f830fcea31621c017be9a0c39578420b40c495a257633d216"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "a2d4db23127e80e128399806e8429bd34904bb668ed6830deb139514752a5b76"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "80409ee88430ae64e83c31dc60b54827e97fe476f14b7321e51dec9c5ca0c04d"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "1091b3fd8d6bb71c275a3fc64eb05396986c4e28095e384f73992f4d5dad235e"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "6436145d32760ae80d3afce3c63c35a9ecc2e720b1f6c11183cf3ef9ef03e965"
+    }
+  ]
+}

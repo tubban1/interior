@@ -1,0 +1,138 @@
+{
+  "actual_params": {
+    "depth_cm": 48.0,
+    "height_cm": 170.0,
+    "surface_finish_ref": "brushed_steel",
+    "width_cm": 95.0
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      24.0,
+      170.0
+    ],
+    "min": [
+      -47.5,
+      -24.0,
+      0.0
+    ],
+    "size": [
+      95.0,
+      48.0,
+      170.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_lockable_personal_storage",
+  "form": "stacked",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 104,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_lockable_personal_storage_stacked_ceec2c1211c8c032",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        24.0,
+        170.0
+      ],
+      "min": [
+        -47.5,
+        -24.0,
+        0.0
+      ],
+      "size": [
+        95.0,
+        48.0,
+        170.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a6002be5b1c87481fd4b4d6407e22daa72957949fb9d727dd41d01951fab94cd",
+  "version": "1.0"
+}

@@ -1,0 +1,316 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   1.0389609842723477,
+   0.9999999602635717,
+   0.9898592550007818
+  ]
+ },
+ "contract": {
+  "family": "classroom_drying_rack",
+  "form": "art",
+  "generator": "interior_engine/catalog/items/classroom_drying_rack.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "检查晾晒层翻起及抽取净空",
+    "学校场景须核对学生年龄段、可触及高度、夹挤间隙；设备用途由设施方确认。",
+    "教育场景须确认使用者年龄、可及区、夹隙、边缘与防倾固定。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -40.0,
+     -30.0,
+     0
+    ],
+    [
+     40.0,
+     30.0,
+     132.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 75.0
+   },
+   "finish_targets": {
+    "晾晒网框": "brushed_steel"
+   },
+   "functional_dimensions_cm": {
+    "层面局部标高_cm": [
+     10.56,
+     19.56,
+     28.56,
+     37.56,
+     46.56,
+     55.56,
+     64.56,
+     73.56,
+     82.56,
+     91.56
+    ],
+    "网框有效宽": 65.0
+   },
+   "mount": {
+    "基点": "底脚接地中心",
+    "宿主": "地"
+   },
+   "prior_mount_options": "地",
+   "role": "workstations",
+   "specific_components": "多层网架、摆动支点和限位",
+   "support_surfaces": {
+    "宿主接触基准": "底脚接地中心",
+    "待复核的承托或接触部件": "多层网架、摆动支点和限位"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 60.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 66.0,
+    "minimum": 54.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 132.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 145.2,
+    "minimum": 118.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_spacing_cm": {
+    "default": 9,
+    "description": "相邻层面垂直节距 / repeat spacing",
+    "maximum": 10.8,
+    "minimum": 7.2,
+    "target": "level",
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 10,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 11,
+    "minimum": 9,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "surface_finish_ref": {
+    "default": "brushed_steel",
+    "description": "晾晒网框表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "晾晒网框"
+    ],
+    "target": "晾晒网框",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 80.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 88.0,
+    "minimum": 72.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 75.0,
+  "anchor": "底脚接地中心",
+  "excluded": {
+   "cable_management": "美术作业晾晒架采用多层网架、摆动支点和限位。本方案没有单独可切换的布线附件，专用供电或管线接口需按对应实物核对。",
+   "work_surface_height_cm": "美术作业晾晒架采用多层网架、摆动支点和限位。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "网框有效宽",
+  "feature_cm": 65.0,
+  "host": "地",
+  "n": 164,
+  "params": {
+   "depth_cm": {
+    "default": 60.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 66.0,
+    "minimum": 54.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 132.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 145.2,
+    "minimum": 118.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_spacing_cm": {
+    "default": 9,
+    "description": "相邻层面垂直节距 / repeat spacing",
+    "maximum": 10.8,
+    "minimum": 7.2,
+    "target": "level",
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 10,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 11,
+    "minimum": 9,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "surface_finish_ref": {
+    "default": "brushed_steel",
+    "description": "晾晒网框表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "晾晒网框"
+    ],
+    "target": "晾晒网框",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 80.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 88.0,
+    "minimum": 72.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "底脚接地中心",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    40.0,
+    30.0,
+    132.0
+   ],
+   "min": [
+    -40.0,
+    -30.0,
+    0
+   ],
+   "size": [
+    80.0,
+    60.0,
+    132.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 75.0
+  },
+  "description": "底脚接地中心",
+  "mount": "floor",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "美术作业晾晒架",
+ "native_params": {
+  "depth_cm": {
+   "default": 60.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 66.0,
+   "minimum": 54.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 132.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 145.2,
+   "minimum": 118.8,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_spacing_cm": {
+   "default": 9,
+   "description": "相邻层面垂直节距 / repeat spacing",
+   "maximum": 10.8,
+   "minimum": 7.2,
+   "type": "number",
+   "unit": "cm"
+  },
+  "shelf_count": {
+   "default": 10,
+   "description": "每列搁置层数 / support levels per bay",
+   "maximum": 11,
+   "minimum": 9,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "surface_finish_ref": {
+   "default": "brushed_steel",
+   "description": "晾晒网框表面候选材质 / component finish",
+   "enum": [
+    "brushed_steel",
+    "graphite_powder_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 80.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 88.0,
+   "minimum": 72.0,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "901d849e5814fe8955f5c9409fd42f68f8671235631e80e435887c4c61f69545",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "226f2c8dbce8e5564b761a07a24fcf63c9d9a04b73444694fc8b2e48c1047679",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-164"
+}

@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "depth_cm": 20.0,
+    "height_cm": 110.0,
+    "mount_offset_cm": 2,
+    "mount_type": "wall_rail",
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 125.0
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      0.0,
+      110.0
+    ],
+    "min": [
+      -62.5,
+      -20.0,
+      0.0
+    ],
+    "size": [
+      125.0,
+      20.0,
+      110.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_coat_storage_wall",
+  "form": "slatted",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6706,
+          0.6941,
+          0.702
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7193,
+          0.5528,
+          0.3786
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 36,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_coat_storage_wall_slatted_1bbb98458d7016e7",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        0.0,
+        110.0
+      ],
+      "min": [
+        -62.5,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        125.0,
+        20.0,
+        110.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 55.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "56ce0df42bdb2bb64674af77f926adecb491875fbcc543178eebe9e8cb1f3abe",
+  "version": "1.0"
+}

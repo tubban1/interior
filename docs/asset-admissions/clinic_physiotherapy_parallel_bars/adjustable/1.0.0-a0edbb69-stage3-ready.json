@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:clinic_physiotherapy_parallel_bars/form:adjustable",
+  "attempt_id": "b04-INT-B-203-r0",
+  "contract_sha256": "a1ce60494ed8af80da9312e2a41ea4845c3ee8b2b3d2179056060b368babb24e",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "545ea83cc9c93b096d2788d95e976a789233b1169f47c8af60ff14532c2d994a",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:34.635749+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a0edbb69bf2bc520ecad02b3248f78b4f341dfefdf01178061a2054a8e4a9219"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "12f23ee152bbcd79f4d5c170dcc8344fa9b104f4ad38991f5c09905cd82e6b1f"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "57f4465c8473454a3adc99e2455f97b31761353395f96167a87476d111617fa4"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "2b11eece603378e531fe5ff4608ee6a9f0b77827f4073d6478a758937575320d"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "497f3f9ae07a1bf4f1580412461d57a60143647cb70ebfea97a0d4fb1df44a2a"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "4d7c132a7ea9371a7efb76e70bd7c0ac893f5445ee892da1903051d4ca0490cc"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "26d4ae891f661629cf86db19efef98eea661adc52fd34072f6f33785837f3977"
+    }
+  ]
+}

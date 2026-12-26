@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:office_acoustic_ceiling_baffle/form:slat",
+  "attempt_id": "b04-INT-B-149-a2r0",
+  "contract_sha256": "dd3326ab4feaba48bf11f4fa0d46960a7d3b23eb86c4c272aa0fdd424b32ecb7",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "7d41a5649671e51453926b6bb50ff2522d31b5fab50bd4e3a64ee1005955f93a",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T04:08:39.883090+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "070f82332196c2926aef768695c5dbf0e89d6e1d437138dabce2657388b9dcc7"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "8945496fc7710a9855f8752c6d331e6e88f335914aa5c5d60aad50b825777abe"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "49d5d3deeb8db070df99b641ebd9f1b1d4870cec42e4155a251273aa1ba9b8c8"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "723b87d2444e183101a17c391d755ab57fba02ada4f0e594657a53c50cf018d0"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "63c1782d9af45d6ebd98b1420229553b894b262a732ef195cba9023ae35c735e"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "1aac64398ad86fa205ae914053733ddd21863cd840920e28099e3aa440c760d8"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "9e35b26eae954b0eeda3107deecb6d3320d6b9b43a7bcbde0a50d0501d17c029"
+    }
+  ]
+}

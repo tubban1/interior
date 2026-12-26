@@ -1,0 +1,151 @@
+{
+  "actual_params": {
+    "depth_cm": 65.0,
+    "front_clearance_cm": 80.0,
+    "height_cm": 150.0,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 125.0,
+    "work_surface_height_cm": 90
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      32.5,
+      150.0
+    ],
+    "min": [
+      -62.5,
+      -32.5,
+      0.0
+    ],
+    "size": [
+      125.0,
+      65.0,
+      150.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_shared_stationery_bar",
+  "form": "pegboard",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7193,
+          0.5528,
+          0.3786
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "teal",
+        "mean_srgb": [
+          0.3216,
+          0.5608,
+          0.5686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "wood",
+        "mean_srgb": [
+          0.715,
+          0.5448,
+          0.3784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 86,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_shared_stationery_bar_pegboard_e956f9c687e417ca",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        32.5,
+        150.0
+      ],
+      "min": [
+        -62.5,
+        -32.5,
+        0.0
+      ],
+      "size": [
+        125.0,
+        65.0,
+        150.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 80.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a90ec6dbac6f0a281d5833aa33b1b83c76f37fbf1a482c007c489edc870464d3",
+  "version": "1.0"
+}

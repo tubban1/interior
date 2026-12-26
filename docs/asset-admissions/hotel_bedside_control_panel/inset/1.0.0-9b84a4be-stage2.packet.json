@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_bedside_control_panel/form:inset",
+  "attempt_id": "b04-INT-B-114-a2r1",
+  "contract_sha256": "db66824f164d857d3662409d2ebc54a936c5ffea52c2371d19cbb88cd2eb2b81",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "99dfbe30d0a4fe0dfac079031c15506dc66e2e9948dea9d7f99d71f472893c74",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:25.500695+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9b84a4bebb923f30928f3876600584f1a899d44b92c48dc54d9e2c770fba5e02"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "73fd3c3ba2c07047ec6bece7e1ae02bb083d5c644c857c505be5687edba709ab"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "70c18eeef958785c4a1e5cae442a1d5e850026c70106e3f365deec7272d6e386"
+    }
+  ]
+}

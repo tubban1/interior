@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:gym_recovery_foam_roller_rack/form:wall",
+  "attempt_id": "b04-INT-B-255-r0",
+  "contract_sha256": "9fcaace20f330958be10f0b9c791f92e8c2fbb0f1bab67c8e04335c7b0ac1c53",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "c1efcbb2269f35b36d08b83ba93bed1373185c333baa8f16a6195e5acd28edac",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:40.285436+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "dd2aefd74823ff8bbf85a6fc6540950a9ddd42d174218e64e37cb916bc8a2ba3"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "82444e4f091e1f413ee93b9fd3d7a9d38a1c60db4aa42850f149141e096be67b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "32cf9682e23f1a08be76072bcbb8630c09034279673d9019961e06c0c9dc60b7"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "actual_params": {
+    "body_finish_ref": "brushed_steel",
+    "depth_cm": 68.0,
+    "door_opening_deg": 0,
+    "height_cm": 78.0,
+    "width_cm": 76.0
+  },
+  "bbox_cm": {
+    "max": [
+      38.0,
+      0.0,
+      78.0
+    ],
+    "min": [
+      -38.0,
+      -68.0,
+      0.0
+    ],
+    "size": [
+      76.0,
+      68.0,
+      78.0
+    ]
+  },
+  "clamps": [],
+  "family": "clinic_sample_pass_box",
+  "form": "two_door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "clear_glass",
+        "mean_srgb": [
+          0.8588,
+          0.9098,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sage",
+        "mean_srgb": [
+          0.5804,
+          0.6667,
+          0.5765
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "clinic_sample_pass_box_two_door_725e01539cbc612f",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        38.0,
+        0.0,
+        78.0
+      ],
+      "min": [
+        -38.0,
+        -68.0,
+        0.0
+      ],
+      "size": [
+        76.0,
+        68.0,
+        78.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 90.0,
+      "开至90度前方维护区": 57.0,
+      "当前后门向后伸出": 0.0,
+      "当前门尖向前伸出": 0.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0bf53ba54f2110cc64ba9ea0b0a0bc9e27b8055de355eeb75de9d6b24df072b2",
+  "version": "1.0"
+}

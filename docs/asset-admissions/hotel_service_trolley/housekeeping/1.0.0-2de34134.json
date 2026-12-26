@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T09:59:36.321904+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "hotel_service_trolley_housekeeping_d8245a7b96f7f0f1",
+  "family": "hotel_service_trolley",
+  "form": "housekeeping",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-desktop-browser.json",
+          "sha256": "50acac71b1c7462ac66938f6839e63a82a4069e5c425c53d39f17216e02e6a74"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-desktop-browser.png",
+          "sha256": "5b00aa4c974af42b4d8cc21bbef0786db670356ac021a92d5e323caad57e2e4e"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-mobile-browser.json",
+          "sha256": "1f1ae0f6488f3200162955e3dc4d9457ab1b19c3acce0cf3841197c23db0d864"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-mobile-browser.png",
+          "sha256": "47b2c4fb2ec84960b55d30a17add184c5ef7b1c95c4d1a230cce2e7fe7a014fb"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "8970ce35b540274e265091cb513957e1ae728b6be781ebd0983f3bd96731cbba",
+      "measured_bbox_cm": [
+        125.0,
+        57.0,
+        116.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-machine-item-bound.json",
+          "sha256": "e7bd4b54910c33648a453e00099b79a55c50f8fd8bc805392f8496f825932479"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-item-metadata-bound.json",
+          "sha256": "8970ce35b540274e265091cb513957e1ae728b6be781ebd0983f3bd96731cbba"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-blender-reimport.json",
+          "sha256": "46eefa4640de627e6b9a5fe2f2cb1c8492b79861cb544474ff667a4f96d97ec1"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-source-contract.json",
+          "sha256": "9f5d66234c5233c5368d825fc20fd744f19254c1e2ad2f6ceb122aef4a20673a"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-stage2.packet.json",
+          "sha256": "1d107737b97ddee82527532e2b07c3c9d1440546120568a0a01bb4be953fe524"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-stage3-ready.json",
+          "sha256": "00cf8dd1c5a8e393592ecb729d335dae040841e51b1a6cb33e69c18733ece356"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-source-provenance.json",
+          "sha256": "2763e193072fdb2466117dda46d1394d75ddae1650ad6db353a47ae2a10dcdbe"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-rights-verified.json",
+          "sha256": "86d119d5a73d301aa941d05e05062f5594d2e7c37879601eab6340562aec25be"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-source-build.json",
+          "sha256": "49bf9a05ac652ee67950a609dc239417478138f608f4b52452ad629f4f0630d5"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-source-reproduction.json",
+          "sha256": "c0996eacb5bf645c4817047758b7d0844eb787a754661058549cc81a3ac132b1"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-rights-recheck.json",
+          "sha256": "5218ce49668e9ce062f6ae065d3087bd8b9b803b8603f3ef4daa24fb70b08852"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-staging-receipt-remote-sha.json",
+          "sha256": "ad902270fe2b55bb57e830bd80a01f3da84cd09c4f74c7c3643aadf20372d779"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-claude-windows-remote-get.json",
+          "sha256": "1e2fafc2032c9dbaa7fc23464cbcaa2a9cb781dc411da9e0a344a6ab6310d0a0"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-release-workflow-run.json",
+          "sha256": "69c726061d9b994ebdfde9b23d1141f448e9ad977c3b6adab2400f68eb9feaa8"
+        }
+      ],
+      "remote_sha256": "2de3413450c4a31d47c1ac65c19b03a0461c2f66146c3d8663d2ed854ec32a4e",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-remote-desktop-qa.json",
+          "sha256": "50acac71b1c7462ac66938f6839e63a82a4069e5c425c53d39f17216e02e6a74"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-remote-desktop-qa.png",
+          "sha256": "5b00aa4c974af42b4d8cc21bbef0786db670356ac021a92d5e323caad57e2e4e"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-independent-vision-review.json",
+          "sha256": "c02eb96c2f27e492ea7353ce37811203ff610cc4981b581a96bbf4e04dfc59da"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_service_trolley/housekeeping/1.0.0-2de34134-independent-reviewed-sheet.png",
+          "sha256": "e5272195e8f889832861e6a5605a53d729ce877d5b1d6501f86fcf5ddaa05a2b"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "2de3413450c4a31d47c1ac65c19b03a0461c2f66146c3d8663d2ed854ec32a4e",
+  "producer_agent": "anthropic/claude-fable-5-2",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_service_trolley/housekeeping/1.0.0/2de3413450c4a31d47c1ac65c19b03a0461c2f66146c3d8663d2ed854ec32a4e.glb",
+  "reviewed_at": "2026-12-19T08:36:43.850150+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "e5272195e8f889832861e6a5605a53d729ce877d5b1d6501f86fcf5ddaa05a2b",
+      "186bedd68c4d2d83a9f0c9632d243520e77a8b744ecd80ff88975caa8fc1eef9",
+      "a461abd906604ea605a1d06818a7933d62e9a2e09c521bfc3f43fe1aa625bd89",
+      "868985ff39d10cd7eabdacfc431488f8b81296e7a57ac3776b15804c5b16aa96",
+      "7a810cc5a851dfd49b358574df99b2645b8c9309b0a748b84579d1361ab6c534",
+      "b9152266d8e4339e54758ba77e0ccbc09efb5588ef7c569bc9aad938bfe03b97",
+      "7d5ff115b989e17b2adeb0578df6f5af99289082b00f6bb3573d79e07e788752",
+      "fd7beeb7e62f7f9d0585ca76b084337ccd837cca0f108ff5948d858f801ec096"
+    ],
+    "confidence": 0.96,
+    "decision": "approve",
+    "glb_sha256": "2de3413450c4a31d47c1ac65c19b03a0461c2f66146c3d8663d2ed854ec32a4e",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "e5272195e8f889832861e6a5605a53d729ce877d5b1d6501f86fcf5ddaa05a2b"
+  }
+}

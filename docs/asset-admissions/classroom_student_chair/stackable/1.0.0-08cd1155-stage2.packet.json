@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_student_chair/form:stackable",
+  "attempt_id": "b04-INT-B-156-a2r1",
+  "contract_sha256": "eb3c6e78e31197ffc461d755c9945c931fc1542401533183d4ac0992b566922c",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "037e470ab00b93f1c2e64ba99a4fd18a73013f654965e114ad548d191941ca11",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:14.493348+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "08cd115598eb7952d33f42f957748f5a406903b4e908c05cd7574041b6beae3d"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "eff344b2a2e1987699cc02b7d54a0011ce4b0a8e5a2f386d75df50354495b14c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "2197c9bd039c91c543049fe26bec10dd6ed395cca3b59d2a6e1ff4739a5961fe"
+    }
+  ]
+}

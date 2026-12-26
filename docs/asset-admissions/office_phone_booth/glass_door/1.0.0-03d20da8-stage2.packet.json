@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_phone_booth/form:glass_door",
+  "attempt_id": "b04-INT-B-127-a2r0",
+  "contract_sha256": "4ffd1ada3a230ea6f6bbda5e56fb8dca4c5d4f87833a8bb7790d5453e478414a",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "057b08ab10e50267f18826e61dfb3fa7cc6e239283eb25e48d28023270079334",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:45.044884+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "03d20da87e237a008975e88c181d983829b42890050ad11bad61755e889969a8"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "c05d1e06234ae5c862896241d1d1adcf731774ebc476e290c1ae7223a8c4787c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "221c0e1e05a602b43a1c4853f3810a49ea5dc6de2c48977db5341a763344e4ad"
+    }
+  ]
+}
