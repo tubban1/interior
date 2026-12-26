@@ -1,0 +1,298 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   1.0000000125483464,
+   0.9999999602635717,
+   1.0
+  ]
+ },
+ "contract": {
+  "family": "hotel_linen_cart",
+  "form": "four_sided",
+  "generator": "interior_engine/catalog/items/hotel_linen_cart.py",
+  "layout_rules": {
+   "conflicting_example": {
+    "wheel_count": 6,
+    "width_cm": 76
+   },
+   "front": "-Y",
+   "geometry_check_after_approval": "核对装卸口净宽及柔性袋底承托",
+   "paired_valid_examples": [
+    {
+     "module_count": 2,
+     "width_cm": 104
+    },
+    {
+     "wheel_count": 6,
+     "wheel_diameter_cm": 15
+    }
+   ],
+   "resolver": "../resolve_design.py",
+   "up": "+Z"
+  },
+  "metadata": {
+   "bbox_basis": "候选设计目标，暂无模型实测；不替代生产验收。",
+   "bbox_cm": [
+    [
+     -47.5,
+     -33.0,
+     0
+    ],
+    [
+     47.5,
+     33.0,
+     100
+    ]
+   ],
+   "clearance_cm": {
+    "front_access": 55,
+    "handle_push": 65,
+    "top_loading": 35,
+    "turn_sweep_radius": 57.838136207868935
+   },
+   "default_part_targets": {
+    "liner_count": 1,
+    "liner_internal_cm": [
+     87.0,
+     58,
+     73
+    ],
+    "rim_z_cm": 97,
+    "wheel_centres_cm": [
+     [
+      -38.0,
+      -23.5,
+      6.5
+     ],
+     [
+      -38.0,
+      23.5,
+      6.5
+     ],
+     [
+      38.0,
+      -23.5,
+      6.5
+     ],
+     [
+      38.0,
+      23.5,
+      6.5
+     ]
+    ],
+    "wheel_radius_cm": 6.5
+   },
+   "functional_components": "四面布围、顶口、骨架与脚轮",
+   "mount": {
+    "anchor": "脚轮接地面中心，从顶口装卸",
+    "host_evidence_required": "布草袋示意为未装载状态，袋体变形和核定容量待验证。",
+    "type": "floor_mobile"
+   },
+   "role": "storage",
+   "support_surfaces": {
+    "bag_bottom": {
+     "clear_xy_cm": [
+      88,
+      59
+     ],
+     "tray_top_z_cm": 19
+    }
+   },
+   "thumbnail_kind": "原创二维候选设计参考，绘自本版合同默认尺寸；生产图像认可待审核。"
+  },
+  "params": {
+   "depth_cm": {
+    "default": 66,
+    "description": "整体外廓深 / overall depth",
+    "maximum": 78,
+    "minimum": 56,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "sand_canvas",
+    "description": "外露正面饰材 / finish for front_fabric_panel",
+    "enum": [
+     "sand_canvas",
+     "slate_canvas",
+     "navy_canvas"
+    ],
+    "slot_targets": [
+     "front_fabric_panel"
+    ],
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 100,
+    "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+    "maximum": 113,
+    "minimum": 90,
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 1,
+    "description": "可拆布袋分区数 / removable liner compartments",
+    "maximum": 2,
+    "minimum": 1,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "wheel_count": {
+    "default": 4,
+    "description": "轮叉组件数，仅四或六 / caster assemblies, four or six",
+    "maximum": 6,
+    "minimum": 4,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "wheel_diameter_cm": {
+    "default": 13,
+    "description": "轮胎外径 / wheel outside diameter",
+    "maximum": 17,
+    "minimum": 9,
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 95,
+    "description": "整体外廓宽 / overall width",
+    "maximum": 118,
+    "minimum": 76,
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "thumbnail": "阶段0设计参考.png",
+  "version": "1.0"
+ },
+ "design_input": null,
+ "layout_rules": [
+  {
+   "description": "脚轮接地面中心，从顶口装卸",
+   "relation": "attach_to"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    47.5,
+    33.0,
+    100
+   ],
+   "min": [
+    -47.5,
+    -33.0,
+    0
+   ],
+   "size": [
+    95.0,
+    66.0,
+    100
+   ]
+  },
+  "clearance_cm": {
+   "front_access": 55.0,
+   "handle_push": 65.0,
+   "top_loading": 35.0,
+   "turn_sweep_radius": 57.838136207868935
+  },
+  "description": "脚轮接地面中心，从顶口装卸",
+  "mount": "host",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店布草推车",
+ "native_params": {
+  "depth_cm": {
+   "default": 66,
+   "description": "整体外廓深 / overall depth",
+   "maximum": 78,
+   "minimum": 56,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "sand_canvas",
+   "description": "外露正面饰材 / finish for front_fabric_panel",
+   "enum": [
+    "sand_canvas",
+    "slate_canvas",
+    "navy_canvas"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 100,
+   "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+   "maximum": 113,
+   "minimum": 90,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_count": {
+   "default": 1,
+   "description": "可拆布袋分区数 / removable liner compartments",
+   "maximum": 2,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "wheel_count": {
+   "default": 4,
+   "description": "轮叉组件数，仅四或六 / caster assemblies, four or six",
+   "maximum": 6,
+   "minimum": 4,
+   "type": "integer",
+   "unit": "unitless",
+   "enum": [
+    4,
+    6
+   ]
+  },
+  "wheel_diameter_cm": {
+   "default": 13,
+   "description": "轮胎外径 / wheel outside diameter",
+   "maximum": 17,
+   "minimum": 9,
+   "type": "number",
+   "unit": "cm"
+  },
+  "width_cm": {
+   "default": 95,
+   "description": "整体外廓宽 / overall width",
+   "maximum": 118,
+   "minimum": 76,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "a2346df2dc9bdf9ffe22e095fe2e8e2bbdb14b72fc1533d4db1dc39af9dcc92a",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "597329141c3c2566de77de5c6487665564d1242ad5a26f9e7e485b95b7b5ec14",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-110"
+}

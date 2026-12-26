@@ -1,0 +1,36 @@
+{
+  "asset_glb_sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9",
+  "author": "Interior",
+  "basis": [
+    "Geometry is generated procedurally by repository code from in-repo JSON contracts.",
+    "Wood, fabric or vinyl detail comes from ambientCG CC0-1.0 texture maps committed in the repository (see third_party_assets); other surfaces are generated procedurally.",
+    "No external model or scan is used and the generator downloads nothing.",
+    "Rebuilding from clean committed source 5aed1e7f70dc in Blender 5.2.3 reproduced the reviewed GLB byte-for-byte (see reproduction.json)."
+  ],
+  "generator": {
+    "contract": "interior_engine/catalog/group04_candidate/contracts/INT-B-101.json",
+    "recipes": "interior_engine/catalog/group04_candidate/",
+    "registration": "interior_engine/catalog/items/group04_candidate_registrations.py",
+    "task": "INT-B-101"
+  },
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "schema_version": "interior.rights.v1",
+  "source": "self_generated",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "third_party_assets": [
+    {
+      "archive_sha256": "f5c459f278a3b50dc5c2bf535b8c3b6fd4bb6fc458c836b64023961b167fe4f6",
+      "asset": "Carpet012",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/carpet_normal.jpg": "adb552ea38ffc12317f1e595eddae232e4b1fdf1abbfc33f3a5610cee5e5a08e",
+        "interior_engine/catalog/group04_candidate/textures/carpet_ratio.jpg": "1f09071f314fa53e5afb37cd6f13cf6f2d690c7717d15cd0121ac878cbc03ce3"
+      },
+      "license": "CC0-1.0",
+      "map": "carpet",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Carpet012"
+    }
+  ],
+  "verified_by": "anthropic/claude-opus-5-6"
+}

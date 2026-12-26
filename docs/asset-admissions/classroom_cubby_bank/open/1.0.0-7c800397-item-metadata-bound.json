@@ -1,0 +1,116 @@
+{
+  "actual_params": {
+    "depth_cm": 43.0,
+    "height_cm": 116.0,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 140.0
+  },
+  "bbox_cm": {
+    "max": [
+      70.0,
+      21.5,
+      116.0
+    ],
+    "min": [
+      -70.0,
+      -21.5,
+      0.0
+    ],
+    "size": [
+      140.0,
+      43.0,
+      116.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_cubby_bank",
+  "form": "open",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 31,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_cubby_bank_open_ae6a90ab935bcc1b",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        70.0,
+        21.5,
+        116.0
+      ],
+      "min": [
+        -70.0,
+        -21.5,
+        0.0
+      ],
+      "size": [
+        140.0,
+        43.0,
+        116.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6d7a57aec885229d123bfee91a18e0fcb34b06a10fa41ea101fc1adcf41ad034",
+  "version": "1.0"
+}

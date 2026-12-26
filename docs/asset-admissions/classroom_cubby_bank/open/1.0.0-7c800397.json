@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T22:43:20.932780+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-6",
+  "asset_id": "classroom_cubby_bank_open_ae6a90ab935bcc1b",
+  "family": "classroom_cubby_bank",
+  "form": "open",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-desktop-browser.json",
+          "sha256": "f239a961e20db98d24bfdad21d7f3870cc9e62e6bece45a62b4280ae198c2fa8"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-desktop-browser.png",
+          "sha256": "9de04a7ef9a73eb3272a939782da3e453383aa3c39b5827c84a1de232ee4526c"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-mobile-browser.json",
+          "sha256": "e098bef37fef5c884d28dce1366454f45cc78a82fefb926ce8d2c87edad65f41"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-mobile-browser.png",
+          "sha256": "74574516cdce35d5a5db0d66c0a2401773846664906253b01c9acaf4b4e8c2b9"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "f14aaad57c8dd3ff85bc62aba4e7ab2a5fb6fe93fbd487caeaa28d787ffdea99",
+      "measured_bbox_cm": [
+        140.0,
+        43.0,
+        116.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-machine-item-bound.json",
+          "sha256": "3f1d51be8ff15d9f1c4486133a2ed8685e78f8fdbef0e8d900b5e8cfd41d7f16"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-item-metadata-bound.json",
+          "sha256": "f14aaad57c8dd3ff85bc62aba4e7ab2a5fb6fe93fbd487caeaa28d787ffdea99"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-blender-reimport.json",
+          "sha256": "235b80d26c299b02cdf33885f5974e25993c58a785ef99957526dc4c3affd4fe"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-source-contract.json",
+          "sha256": "033271931de4dbb47f970b3c16468722115f633d5e5e87d44c07c5c673858060"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-stage2.packet.json",
+          "sha256": "11517d5b69f585c705dcb5d46886b95522027b1094830756cfea9285d1dc7624"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-stage3-ready.json",
+          "sha256": "417cf0166853101b1c3eac97d1a643d843d969b2a1ab3a00343cd58da224534b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-source-provenance.json",
+          "sha256": "96634615394d208325e16b4e75c2c29f5d7f2a7ae785875250f4981835ff2d9b"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-rights-verified.json",
+          "sha256": "9646f3f614081d3c2f5b1f9e5c1148f5f0ab18fc6cece758eac82ea36c23aca7"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-source-build.json",
+          "sha256": "887de736413384763624024f690b734654f581196e079c1b6ab8b752e484b3a9"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-source-reproduction.json",
+          "sha256": "a819e5a4990fe837e30779e4716276a22917f6f2f1ea43a7e97c45b44dedbf79"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-rights-recheck.json",
+          "sha256": "23968a80fe8cf07fd7806671f0495753b6e435ed70b2a98397117689502f51c8"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-staging-receipt-remote-sha.json",
+          "sha256": "323e432b3cbcf8550ba4367ec45cd97a24bcae45180d4c35fa01d38b7b06b367"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-claude-windows-remote-get.json",
+          "sha256": "eb7276ec0d05687f2777ea76791cf00f1ea00f87138697302118bbe374482540"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-release-workflow-run.json",
+          "sha256": "d650bc2c4c8c4104a7703a153f8f90df561a9849ffb15bed6ef47592055c8ee4"
+        }
+      ],
+      "remote_sha256": "7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-remote-desktop-qa.json",
+          "sha256": "f239a961e20db98d24bfdad21d7f3870cc9e62e6bece45a62b4280ae198c2fa8"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-remote-desktop-qa.png",
+          "sha256": "9de04a7ef9a73eb3272a939782da3e453383aa3c39b5827c84a1de232ee4526c"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-independent-vision-review.json",
+          "sha256": "7591e72fce2a1e17318edb3d273d9f61ba4b2dae780f4b2f5dc1a17e25fb8251"
+        },
+        {
+          "path": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397-independent-reviewed-sheet.png",
+          "sha256": "a2592c814f02ccf4087155d1cdad9019093bfb133465a6afd0c1c1f8a849dd2f"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871",
+  "producer_agent": "anthropic/claude-fable-5-2",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/classroom_cubby_bank/open/1.0.0/7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871.glb",
+  "reviewed_at": "2026-12-26T20:00:09.440197+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "a2592c814f02ccf4087155d1cdad9019093bfb133465a6afd0c1c1f8a849dd2f",
+      "3180f8465b8c28aac99fe4da44a098fd7aea08f0b711301c4b6ed8bfd9483380",
+      "25b6a6be63886f3aea6802ba8e92737d4dcb7df25a0a50327d151dd0b93a2d73",
+      "f0da7bd2f5d203195841644bd1052d1cbb73e399a5426a9842cd2e693a7a1e6b",
+      "eb7d508aba9dd785e245affad85967540bd3cb1811786e4bd4d28afcbaacc890",
+      "efe1081fd03430c4239f1fdc7c11456ad1ac7accc522a7f6accabf73408a4639",
+      "f0a6ecc234d1c3ee114ee9a8dc222f5480d95523079a606bae26f44140988371",
+      "780a21bd03c713040854d63823c0d32dba31a3ab0ce193f42779b00e05378154"
+    ],
+    "confidence": 0.98,
+    "decision": "approve",
+    "glb_sha256": "7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "a2592c814f02ccf4087155d1cdad9019093bfb133465a6afd0c1c1f8a849dd2f"
+  }
+}

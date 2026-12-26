@@ -1,0 +1,69 @@
+{
+  "reviewer": "vision:openai/codex-cli",
+  "producer_agent": "anthropic/claude-opus-5-6",
+  "source_glb_sha256": "afa766727b0b4a747f026d4d4b94c5292fc4e908103d1291dff2054c89cddaf9",
+  "vision_assessment": {
+    "model_id": "vision:openai/codex-cli",
+    "glb_sha256": "afa766727b0b4a747f026d4d4b94c5292fc4e908103d1291dff2054c89cddaf9",
+    "visual_evidence_sha256": "da0f569ac9cb48a0eddfeedd3662919f96a24a8e02af9a1e084864804217ffcd",
+    "all_visual_evidence_sha256": [
+      "da0f569ac9cb48a0eddfeedd3662919f96a24a8e02af9a1e084864804217ffcd",
+      "deae4fa40fb9e5219488b4d2e627d51bc97910267aa003a5804d00c351214073",
+      "31e2ca22bdffbc3ca45336c9ee5a8a7099d1cac03a3fb8dbd38782861e97ef0d",
+      "b5deabdd45e6207f3417a5f9b0d8089652a4f6d80b1f6de56fea18233d4d55b9",
+      "9bad972d878419dab88738a2f50f75a2ed24c0c744d355416a9ae1fc7636c92b",
+      "647b0731e653170f20b028e6832fd03437cc92e66c9eef7a945f03bbff058553",
+      "ac7dac382f7616bd08406782395d063a00b032120e88e7a3231d913421034b4b",
+      "a3981c76e7535977ba5b3879d724233abc2cebfb671273a5487b750df61626bd"
+    ],
+    "confidence": 0.95,
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "decision": "approve"
+  },
+  "actual_invocation": {
+    "runner": "Codex CLI",
+    "attempt_id": "b04-INT-B-105-a2r2",
+    "reviewed_at": "2026-12-26T22:15:16.558655+00:00",
+    "underlying_model_version": "not_exposed_by_cli",
+    "images": [
+      {
+        "name": "reimport_cycles.png",
+        "sha256": "da0f569ac9cb48a0eddfeedd3662919f96a24a8e02af9a1e084864804217ffcd"
+      },
+      {
+        "name": "view_detail_low.png",
+        "sha256": "deae4fa40fb9e5219488b4d2e627d51bc97910267aa003a5804d00c351214073"
+      },
+      {
+        "name": "view_detail_top.png",
+        "sha256": "31e2ca22bdffbc3ca45336c9ee5a8a7099d1cac03a3fb8dbd38782861e97ef0d"
+      },
+      {
+        "name": "reimport_material.png",
+        "sha256": "b5deabdd45e6207f3417a5f9b0d8089652a4f6d80b1f6de56fea18233d4d55b9"
+      },
+      {
+        "name": "view_front.png",
+        "sha256": "9bad972d878419dab88738a2f50f75a2ed24c0c744d355416a9ae1fc7636c92b"
+      },
+      {
+        "name": "view_back.png",
+        "sha256": "647b0731e653170f20b028e6832fd03437cc92e66c9eef7a945f03bbff058553"
+      },
+      {
+        "name": "view_side.png",
+        "sha256": "ac7dac382f7616bd08406782395d063a00b032120e88e7a3231d913421034b4b"
+      },
+      {
+        "name": "view_top.png",
+        "sha256": "a3981c76e7535977ba5b3879d724233abc2cebfb671273a5487b750df61626bd"
+      }
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "actual_params": {
+    "depth_cm": 67,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 186,
+    "wheel_count": 4,
+    "wheel_diameter_cm": 15,
+    "width_cm": 112
+  },
+  "bbox_cm": {
+    "max": [
+      56.0,
+      33.5,
+      186.0
+    ],
+    "min": [
+      -56.0,
+      -33.5,
+      0.0
+    ],
+    "size": [
+      112.0,
+      67.0,
+      186.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_luggage_trolley",
+  "form": "bellhop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "charcoal_carpet",
+        "mean_srgb": [
+          0.2875,
+          0.3074,
+          0.3076
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "satin_steel",
+        "mean_srgb": [
+          0.6353,
+          0.6627,
+          0.6902
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6627,
+          0.7059,
+          0.7216
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 52,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_luggage_trolley_bellhop_e07cfffad099f1a9",
+  "layout_rules": [
+    {
+      "description": "wheel contact plane centre",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        56.0,
+        33.5,
+        186.0
+      ],
+      "min": [
+        -56.0,
+        -33.5,
+        0.0
+      ],
+      "size": [
+        112.0,
+        67.0,
+        186.0
+      ]
+    },
+    "clearance_cm": {
+      "front_loading_proposal": 60.0,
+      "rear_push_proposal": 75.0
+    },
+    "description": "wheel contact plane centre",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "853eaa2c1a9e6968038b746d7ea668f67046af7432b89c3909350c2644422ac9",
+  "version": "1.0"
+}

@@ -1,0 +1,134 @@
+{
+  "actual_params": {
+    "depth_cm": 8.0,
+    "front_clearance_cm": 22.0,
+    "height_cm": 44.0,
+    "panel_thickness_cm": 2.4,
+    "surface_finish_ref": "grey_felt",
+    "width_cm": 115.0
+  },
+  "bbox_cm": {
+    "max": [
+      57.5,
+      4.0,
+      39.0
+    ],
+    "min": [
+      -57.5,
+      -4.0,
+      -5.0
+    ],
+    "size": [
+      115.0,
+      8.0,
+      44.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_desk_partition",
+  "form": "fabric",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1547,
+          0.1741,
+          0.1897
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6506,
+          0.674,
+          0.6662
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "grey_felt",
+        "mean_srgb": [
+          0.6492,
+          0.661,
+          0.661
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1985,
+          0.2143,
+          0.2222
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 15,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_desk_partition_fabric_ef4319a92235c363",
+  "layout_rules": [
+    {
+      "description": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+      "relation": "on_top"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        57.5,
+        4.0,
+        39.0
+      ],
+      "min": [
+        -57.5,
+        -4.0,
+        -5.0
+      ],
+      "size": [
+        115.0,
+        8.0,
+        44.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 22.0
+    },
+    "description": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+    "mount": "surface",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "51ce1eb0c85b90e27ba3490aa6dcf634d2b95cd7f8badff2e0d8df20ec75ca80",
+  "version": "1.0"
+}

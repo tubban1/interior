@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T22:55:05.871279+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-6",
+  "asset_id": "hotel_luggage_trolley_bellhop_e07cfffad099f1a9",
+  "family": "hotel_luggage_trolley",
+  "form": "bellhop",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-desktop-browser.json",
+          "sha256": "d520d92780582ce7450bfdb0d7a212b03e6fc9047c1b7e89aa5a44af192d0470"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-desktop-browser.png",
+          "sha256": "6a1470ee00152236da93af52ecea57bb159fefa6457479e5153754a8eb8507c0"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-mobile-browser.json",
+          "sha256": "09d22d40b654ae61b1c84753ea4b6fe1bd10634d7aa06fe941a8c7172e24e02a"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-mobile-browser.png",
+          "sha256": "4a466dfec48c9788b9ae05116df227c19800ba75599f6eb76ab0cf0cf37b5340"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "2dd377a195c1ca98e2b96dc96c5c45705efcea719c6f6dda6697223f80d0a379",
+      "measured_bbox_cm": [
+        112.0,
+        67.0,
+        186.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-machine-item-bound.json",
+          "sha256": "6eded80d362f330239031bccb20dc812b280ec58d097167feab89068a303220a"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-item-metadata-bound.json",
+          "sha256": "2dd377a195c1ca98e2b96dc96c5c45705efcea719c6f6dda6697223f80d0a379"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-blender-reimport.json",
+          "sha256": "f1a97705857dc6b0280deb50fc9141a442bbc79d7249128bb7bc46abc5bd9f6a"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-source-contract.json",
+          "sha256": "33370edbf593f9a7a8339810f027479ef80f6eb1003a023bbd0204569617dede"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-stage2.packet.json",
+          "sha256": "41aa9c5c758340470b486d122c43d7fb331f5d7dfa25b1abde81d07c32a6b923"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-stage3-ready.json",
+          "sha256": "15b6a8f84044196be730e27957f04d8bfd95e922034a19244a76615f633bbf70"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-source-provenance.json",
+          "sha256": "a3a19e519ae6579537b0f7f8261b4748a30be22485468065affe07d1a0a39381"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-rights-verified.json",
+          "sha256": "99ff6c6505eb9b55dd8377bbeb622880ff8cbdba56145501be11a38df5fd9561"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-source-build.json",
+          "sha256": "23910f510572815d99a7ff5fe75248fbecbc39340b6f15ecf8dd904ec7f5a1c9"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-source-reproduction.json",
+          "sha256": "a4b1b4776ed538d5581bb80c83b365b52b0c2efd558532564cd53377581a3bf7"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-rights-recheck.json",
+          "sha256": "e16553e4ec3c21b6b6a1e2d28f932ae1f14d7eb3d9c68d9b4e669935883db871"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-staging-receipt-remote-sha.json",
+          "sha256": "8b512d869b723478af065fe429e8c32913a6ef25c4a3a70fb2925bd2682e91a5"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-claude-windows-remote-get.json",
+          "sha256": "4d2c5547efd2756bd2a4578735295af3158e3b2f29c5593e0a1683605987b66c"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-release-workflow-run.json",
+          "sha256": "d650bc2c4c8c4104a7703a153f8f90df561a9849ffb15bed6ef47592055c8ee4"
+        }
+      ],
+      "remote_sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-remote-desktop-qa.json",
+          "sha256": "d520d92780582ce7450bfdb0d7a212b03e6fc9047c1b7e89aa5a44af192d0470"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-remote-desktop-qa.png",
+          "sha256": "6a1470ee00152236da93af52ecea57bb159fefa6457479e5153754a8eb8507c0"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-independent-vision-review.json",
+          "sha256": "f2e7269f5780728f9cb56a2f8f0c89861bf6f6f3813ad1fa3fa692ac69f4384e"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937-independent-reviewed-sheet.png",
+          "sha256": "e7e53251cb181297a0687ab1923bee04bcca536af31e4e55ba838e8a306596f9"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9",
+  "producer_agent": "anthropic/claude-opus-5-6",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_luggage_trolley/bellhop/1.0.0/7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9.glb",
+  "reviewed_at": "2026-12-26T21:52:31.620474+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "e7e53251cb181297a0687ab1923bee04bcca536af31e4e55ba838e8a306596f9",
+      "661538babf7f79572610addb6b4937f05778d9919bab7cc1a21f1af19078d2be",
+      "23b6e41db111808214ef32681dd82f0eb5d3b83cf204c6f2474d237142650433",
+      "513ce6ce9a9baed13b32b53b1ae356efbaabf3a0a71d2f4ebfcab949165ef388",
+      "9ed646a041883fb6a1404db042cce32644d8fe0bbc33c2496cd76fe46fc4217d",
+      "c1354cf2d619913c3f13bbd1c14c697f323732b458926e991e06f2fdd80ab200",
+      "a02fbb7083e46f5a1e14b2db1fe41be3fa270aba37038abe8f1e7d3c58a48e74",
+      "fe1740bb6bb31361a12ba80898334cbd4636f6a6f297f3f22de5f588b88381ff"
+    ],
+    "confidence": 0.96,
+    "decision": "approve",
+    "glb_sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "e7e53251cb181297a0687ab1923bee04bcca536af31e4e55ba838e8a306596f9"
+  }
+}

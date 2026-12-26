@@ -1,5 +1,5 @@
 {
-  "asset_count": 375,
+  "asset_count": 381,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -32657,10 +32657,413 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/classroom_cubby_bank/open/1.0.0-7c800397.json",
+      "admission_sha256": "d2d6b3159d1f344ed9a6f76436612b646861d514564cdf9ff66fb63266bba4ef",
+      "bbox": {
+        "max": [
+          70.0,
+          21.5,
+          116.0
+        ],
+        "min": [
+          -70.0,
+          -21.5,
+          0.0
+        ],
+        "size": [
+          140.0,
+          43.0,
+          116.0
+        ]
+      },
+      "family": "classroom_cubby_bank",
+      "form": "open",
+      "glb_relative_path": "interior/classroom_cubby_bank/open/1.0.0/7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871.glb",
+      "glb_sha256": "7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871",
+      "id": "classroom_cubby_bank_open_ae6a90ab935bcc1b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            70.0,
+            21.5,
+            116.0
+          ],
+          "min": [
+            -70.0,
+            -21.5,
+            0.0
+          ],
+          "size": [
+            140.0,
+            43.0,
+            116.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 65.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 43.0,
+        "height_cm": 116.0,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 140.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/classroom_cubby_bank/open/1.0.0/7c800397883754561b155fc598c0d635693b4aebd4f0c6221d5703a02175c871.glb",
+      "reviewed": true,
+      "size_bytes": 717760,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hotel_linen_cart/four_sided/1.0.0-926f33be.json",
+      "admission_sha256": "6a0a0a8adb9f48c2828628776501ff4fa4eb31eab8dc5b6b8a61833117502878",
+      "bbox": {
+        "max": [
+          47.5,
+          33.0,
+          100.0
+        ],
+        "min": [
+          -47.5,
+          -33.0,
+          0.0
+        ],
+        "size": [
+          95.0,
+          66.0,
+          100.0
+        ]
+      },
+      "family": "hotel_linen_cart",
+      "form": "four_sided",
+      "glb_relative_path": "interior/hotel_linen_cart/four_sided/1.0.0/926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b.glb",
+      "glb_sha256": "926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b",
+      "id": "hotel_linen_cart_four_sided_bdf37e7ca6ba16a6",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            33.0,
+            100.0
+          ],
+          "min": [
+            -47.5,
+            -33.0,
+            0.0
+          ],
+          "size": [
+            95.0,
+            66.0,
+            100.0
+          ]
+        },
+        "clearance_cm": {
+          "front_access": 55.0,
+          "handle_push": 65.0,
+          "top_loading": 35.0,
+          "turn_sweep_radius": 57.838
+        },
+        "description": "脚轮接地面中心，从顶口装卸",
+        "mount": "host",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "host",
+      "params": {
+        "depth_cm": 66,
+        "front_material_ref": "sand_canvas",
+        "height_cm": 100,
+        "module_count": 1,
+        "wheel_count": 4,
+        "wheel_diameter_cm": 13,
+        "width_cm": 95
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_linen_cart/four_sided/1.0.0/926f33bef8697528f098205ff774b0eb85578ff9feaf1a5597f96790a79d542b.glb",
+      "reviewed": true,
+      "size_bytes": 1368284,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hotel_lobby_sofa_cluster/modular/1.0.0-afa76672.json",
+      "admission_sha256": "b55f59aeb47d92027ee2530fe7eadb4e0526c77374a516ab8758e6b7278a1735",
+      "bbox": {
+        "max": [
+          123.0,
+          43.0,
+          82.0
+        ],
+        "min": [
+          -123.0,
+          -43.0,
+          0.0
+        ],
+        "size": [
+          246.0,
+          86.0,
+          82.0
+        ]
+      },
+      "family": "hotel_lobby_sofa_cluster",
+      "form": "modular",
+      "glb_relative_path": "interior/hotel_lobby_sofa_cluster/modular/1.0.0/afa766727b0b4a747f026d4d4b94c5292fc4e908103d1291dff2054c89cddaf9.glb",
+      "glb_sha256": "afa766727b0b4a747f026d4d4b94c5292fc4e908103d1291dff2054c89cddaf9",
+      "id": "hotel_lobby_sofa_cluster_modular_0b9497ecf5eb7c96",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            123.0,
+            43.0,
+            82.0
+          ],
+          "min": [
+            -123.0,
+            -43.0,
+            0.0
+          ],
+          "size": [
+            246.0,
+            86.0,
+            82.0
+          ]
+        },
+        "clearance_cm": {
+          "end_access": 15.0,
+          "front_approach": 65.0
+        },
+        "description": "连续组合底座投影中心，座位朝 −Y",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 86,
+        "front_material_ref": "sage_weave",
+        "height_cm": 82,
+        "module_count": 3,
+        "width_cm": 246
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_lobby_sofa_cluster/modular/1.0.0/afa766727b0b4a747f026d4d4b94c5292fc4e908103d1291dff2054c89cddaf9.glb",
+      "reviewed": true,
+      "size_bytes": 1293392,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hotel_luggage_trolley/bellhop/1.0.0-7f040937.json",
+      "admission_sha256": "fa675f0ecbf806b80bed6f15c2e42f2882996ac0831a3fb0b33c633679e9c490",
+      "bbox": {
+        "max": [
+          56.0,
+          33.5,
+          186.0
+        ],
+        "min": [
+          -56.0,
+          -33.5,
+          0.0
+        ],
+        "size": [
+          112.0,
+          67.0,
+          186.0
+        ]
+      },
+      "family": "hotel_luggage_trolley",
+      "form": "bellhop",
+      "glb_relative_path": "interior/hotel_luggage_trolley/bellhop/1.0.0/7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9.glb",
+      "glb_sha256": "7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9",
+      "id": "hotel_luggage_trolley_bellhop_e07cfffad099f1a9",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            56.0,
+            33.5,
+            186.0
+          ],
+          "min": [
+            -56.0,
+            -33.5,
+            0.0
+          ],
+          "size": [
+            112.0,
+            67.0,
+            186.0
+          ]
+        },
+        "clearance_cm": {
+          "front_loading_proposal": 60.0,
+          "rear_push_proposal": 75.0
+        },
+        "description": "wheel contact plane centre",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 67,
+        "front_material_ref": "brushed_steel",
+        "height_cm": 186,
+        "wheel_count": 4,
+        "wheel_diameter_cm": 15,
+        "width_cm": 112
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_luggage_trolley/bellhop/1.0.0/7f04093743779adf9f2ff6f15b22813b0da3e753df7437e700c91b4579c527b9.glb",
+      "reviewed": true,
+      "size_bytes": 1592104,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_desk_partition/fabric/1.0.0-ca4f42ab.json",
+      "admission_sha256": "269b626a8f3134a0236fa363d978957c37e8593297d5c9b5deb6a3c524b9d82b",
+      "bbox": {
+        "max": [
+          57.5,
+          4.0,
+          39.0
+        ],
+        "min": [
+          -57.5,
+          -4.0,
+          -5.0
+        ],
+        "size": [
+          115.0,
+          8.0,
+          44.0
+        ]
+      },
+      "family": "office_desk_partition",
+      "form": "fabric",
+      "glb_relative_path": "interior/office_desk_partition/fabric/1.0.0/ca4f42abc3b2734048d465bd434a716a5e950b58eb36bcfb9d82c3331a14ac3f.glb",
+      "glb_sha256": "ca4f42abc3b2734048d465bd434a716a5e950b58eb36bcfb9d82c3331a14ac3f",
+      "id": "office_desk_partition_fabric_ef4319a92235c363",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            57.5,
+            4.0,
+            39.0
+          ],
+          "min": [
+            -57.5,
+            -4.0,
+            -5.0
+          ],
+          "size": [
+            115.0,
+            8.0,
+            44.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 22.0
+        },
+        "description": "桌边上表面夹座中心，后侧压紧；夹具跨越桌板",
+        "mount": "surface",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth_cm": 8.0,
+        "front_clearance_cm": 22.0,
+        "height_cm": 44.0,
+        "panel_thickness_cm": 2.4,
+        "surface_finish_ref": "grey_felt",
+        "width_cm": 115.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_desk_partition/fabric/1.0.0/ca4f42abc3b2734048d465bd434a716a5e950b58eb36bcfb9d82c3331a14ac3f.glb",
+      "reviewed": true,
+      "size_bytes": 745704,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_pinboard_felt/wall/1.0.0-05945ee3.json",
+      "admission_sha256": "1b53ecc9de101b5132fe086839d244f49c1aabe5ae5a86c8156649210714ef68",
+      "bbox": {
+        "max": [
+          57.5,
+          0.0,
+          80.0
+        ],
+        "min": [
+          -57.5,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          115.0,
+          4.0,
+          80.0
+        ]
+      },
+      "family": "office_pinboard_felt",
+      "form": "wall",
+      "glb_relative_path": "interior/office_pinboard_felt/wall/1.0.0/05945ee37b4e6bfdf2508bd3ede55213aa46c5255e148cd8f5327692b0032cbe.glb",
+      "glb_sha256": "05945ee37b4e6bfdf2508bd3ede55213aa46c5255e148cd8f5327692b0032cbe",
+      "id": "office_pinboard_felt_wall_6a61af2b93585072",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            57.5,
+            0.0,
+            80.0
+          ],
+          "min": [
+            -57.5,
+            -4.0,
+            0.0
+          ],
+          "size": [
+            115.0,
+            4.0,
+            80.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 60.0
+        },
+        "description": "后安装面下缘中心",
+        "mount": "wall",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth_cm": 4.0,
+        "height_cm": 80.0,
+        "surface_finish_ref": "grey_felt",
+        "width_cm": 115.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_pinboard_felt/wall/1.0.0/05945ee37b4e6bfdf2508bd3ede55213aa46c5255e148cd8f5327692b0032cbe.glb",
+      "reviewed": true,
+      "size_bytes": 841004,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 331,
-  "catalog_forms": 378,
+  "catalog_families": 337,
+  "catalog_forms": 384,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -32695,6 +33098,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 489600312,
+  "total_glb_bytes": 496158560,
   "version": 1
 }
