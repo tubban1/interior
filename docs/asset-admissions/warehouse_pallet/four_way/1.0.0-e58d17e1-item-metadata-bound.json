@@ -1,0 +1,83 @@
+{
+  "actual_params": {
+    "depth_cm": 100.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 15.0,
+    "width_cm": 120.0
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      50.0,
+      15.0
+    ],
+    "min": [
+      -60.0,
+      -50.0,
+      0.0
+    ],
+    "size": [
+      120.0,
+      100.0,
+      15.0
+    ]
+  },
+  "clamps": [],
+  "family": "warehouse_pallet",
+  "form": "four_way",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7193,
+          0.5528,
+          0.3786
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "warehouse_pallet_four_way_701f8558591d72de",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        50.0,
+        15.0
+      ],
+      "min": [
+        -60.0,
+        -50.0,
+        0.0
+      ],
+      "size": [
+        120.0,
+        100.0,
+        15.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 120.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b4cfb733a5ca527cb72fcb7e8cc8f8731137ad37db57d05836b498d3970818de",
+  "version": "1.0"
+}

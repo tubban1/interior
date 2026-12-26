@@ -1,0 +1,117 @@
+{
+  "actual_params": {
+    "depth_cm": 35.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 170.0,
+    "module_count": 3,
+    "width_cm": 150.0
+  },
+  "bbox_cm": {
+    "max": [
+      75.0,
+      17.5,
+      170.0
+    ],
+    "min": [
+      -75.0,
+      -17.5,
+      0.0
+    ],
+    "size": [
+      150.0,
+      35.0,
+      170.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_room_divider",
+  "form": "timber_screen",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7193,
+          0.5528,
+          0.3786
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 37,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_room_divider_timber_screen_e202b8bd4058824c",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        75.0,
+        17.5,
+        170.0
+      ],
+      "min": [
+        -75.0,
+        -17.5,
+        0.0
+      ],
+      "size": [
+        150.0,
+        35.0,
+        170.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 60.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "aaedc3bbf2dc09725f488b5d4eb3ab720b5293989138f3f7868cf530bafbc4e3",
+  "version": "1.0"
+}

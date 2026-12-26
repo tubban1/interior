@@ -1,0 +1,275 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   -0.5051777049943869,
+   0.0
+  ],
+  "fit_scale": [
+   0.999999985098839,
+   1.0075566375474716,
+   1.0000000125483464
+  ]
+ },
+ "contract": {
+  "family": "hotel_front_desk_key_cubby",
+  "form": "wall",
+  "generator": "interior_engine/catalog/items/hotel_front_desk_key_cubby.py",
+  "layout_rules": {
+   "conflicting_example": {
+    "module_count": 8,
+    "width_cm": 65
+   },
+   "front": "-Y",
+   "geometry_check_after_approval": "核对格内净深和挂轨位置",
+   "paired_valid_examples": [
+    {
+     "module_count": 8,
+     "width_cm": 95
+    },
+    {
+     "height_cm": 105,
+     "shelf_count": 7
+    }
+   ],
+   "resolver": "../resolve_design.py",
+   "up": "+Z"
+  },
+  "metadata": {
+   "bbox_basis": "候选设计目标，暂无模型实测；不替代生产验收。",
+   "bbox_cm": [
+    [
+     -40.0,
+     -18,
+     0
+    ],
+    [
+     40.0,
+     0,
+     95
+    ]
+   ],
+   "clearance_cm": {
+    "front_service": 45,
+    "mount_top_access": 5
+   },
+   "default_part_targets": {
+    "cubby_grid": [
+     6,
+     5
+    ],
+    "rear_rail_hole_x_cm": [
+     -25.6,
+     25.6
+    ]
+   },
+   "functional_components": "钥匙格、编号牌槽、背板与挂轨",
+   "mount": {
+    "anchor": "背板中心线与柜底同高的墙面安装原点",
+    "host_evidence_required": "挂轨孔系、墙体承托和实际柜底标高由宿主确认。",
+    "type": "wall"
+   },
+   "role": "storage",
+   "support_surfaces": {
+    "key_cubbies": {
+     "bottoms_z_cm": [
+      1.5,
+      20.14,
+      38.78,
+      57.42,
+      76.06
+     ],
+     "opening_cm": [
+      11.833333333333334,
+      16.5,
+      17.44
+     ]
+    }
+   },
+   "thumbnail_kind": "原创二维候选设计参考，绘自本版合同默认尺寸；生产图像认可待审核。"
+  },
+  "params": {
+   "depth_cm": {
+    "default": 18,
+    "description": "整体外廓深 / overall depth",
+    "maximum": 24,
+    "minimum": 14,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_clearance_cm": {
+    "default": 45,
+    "description": "格口以外操作净空 / service depth beyond cubby opening",
+    "maximum": 65,
+    "minimum": 32,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "oiled_oak",
+    "description": "外露正面饰材 / finish for cubby_face_lipping",
+    "enum": [
+     "oiled_oak",
+     "dark_walnut",
+     "graphite_coat"
+    ],
+    "slot_targets": [
+     "cubby_face_lipping"
+    ],
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 95,
+    "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+    "maximum": 115,
+    "minimum": 78,
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 6,
+    "description": "钥匙格列数 / key cubby columns",
+    "maximum": 8,
+    "minimum": 4,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "shelf_count": {
+    "default": 5,
+    "description": "水平格底数，包含最底层 / horizontal cubby levels",
+    "maximum": 7,
+    "minimum": 3,
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 80,
+    "description": "整体外廓宽 / overall width",
+    "maximum": 105,
+    "minimum": 65,
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "thumbnail": "阶段0设计参考.png",
+  "version": "1.0"
+ },
+ "design_input": null,
+ "layout_rules": [
+  {
+   "description": "背板中心线与柜底同高的墙面安装原点",
+   "relation": "wall"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    40.0,
+    0,
+    95
+   ],
+   "min": [
+    -40.0,
+    -18,
+    0
+   ],
+   "size": [
+    80.0,
+    18,
+    95
+   ]
+  },
+  "clearance_cm": {
+   "front_service": 45.0,
+   "mount_top_access": 5.0
+  },
+  "description": "背板中心线与柜底同高的墙面安装原点",
+  "mount": "wall",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店客房钥匙格柜",
+ "native_params": {
+  "depth_cm": {
+   "default": 18,
+   "description": "整体外廓深 / overall depth",
+   "maximum": 24,
+   "minimum": 14,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_clearance_cm": {
+   "default": 45,
+   "description": "格口以外操作净空 / service depth beyond cubby opening",
+   "maximum": 65,
+   "minimum": 32,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "oiled_oak",
+   "description": "外露正面饰材 / finish for cubby_face_lipping",
+   "enum": [
+    "oiled_oak",
+    "dark_walnut",
+    "graphite_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 95,
+   "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+   "maximum": 115,
+   "minimum": 78,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_count": {
+   "default": 6,
+   "description": "钥匙格列数 / key cubby columns",
+   "maximum": 8,
+   "minimum": 4,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "shelf_count": {
+   "default": 5,
+   "description": "水平格底数，包含最底层 / horizontal cubby levels",
+   "maximum": 7,
+   "minimum": 3,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 80,
+   "description": "整体外廓宽 / overall width",
+   "maximum": 105,
+   "minimum": 65,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "38fe93406e69de05c518344cc92a8f1c23f56089ea10adfa6d50fc144b6a5f87",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "61f82406bfe6ff0a966ee34e1125c0883c75dd1e91adfbcb7aced63d73b4ba2b",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-104"
+}

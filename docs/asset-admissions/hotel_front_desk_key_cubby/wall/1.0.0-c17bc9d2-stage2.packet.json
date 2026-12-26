@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_front_desk_key_cubby/form:wall",
+  "attempt_id": "b04-INT-B-104-a2r1",
+  "contract_sha256": "d9844a10e718ed22ebe00c2d443829690b176e3cf525f8cb27473227c847d0e5",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "89da3c9f309ee49465bfd9a3df53829e94e33c87f9575395bc63c081a8164272",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:12.536563+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c17bc9d22c4b9de8fa0b8740b081a5a8bf39c57fcf33413f10306a233addeeea"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "1fd20e519a1f936a40242b24c2ee25f57311fd57745f68bffdd7495343cc3b88"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "1b5dd5dfdba66c1c0e57179b35c21efaa850329859211f0a4b4434305153a7cf"
+    }
+  ]
+}

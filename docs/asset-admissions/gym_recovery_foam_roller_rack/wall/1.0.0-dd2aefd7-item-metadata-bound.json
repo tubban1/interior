@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "depth_cm": 32.0,
+    "height_cm": 92.0,
+    "module_spacing_cm": 34,
+    "primary_material_ref": "brushed_steel",
+    "shelf_count": 2,
+    "width_cm": 98.0
+  },
+  "bbox_cm": {
+    "max": [
+      49.0,
+      0.0,
+      92.0
+    ],
+    "min": [
+      -49.0,
+      -32.0,
+      0.0
+    ],
+    "size": [
+      98.0,
+      32.0,
+      92.0
+    ]
+  },
+  "clamps": [],
+  "family": "gym_recovery_foam_roller_rack",
+  "form": "wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "gym_recovery_foam_roller_rack_wall_bfca969ef0f480b0",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        49.0,
+        0.0,
+        92.0
+      ],
+      "min": [
+        -49.0,
+        -32.0,
+        0.0
+      ],
+      "size": [
+        98.0,
+        32.0,
+        92.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "594884373aa907c41d2a0bdc7d656124544efbde9698f1d1a3a9263d20d17305",
+  "version": "1.0"
+}

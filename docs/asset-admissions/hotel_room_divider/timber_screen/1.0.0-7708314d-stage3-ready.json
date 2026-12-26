@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_room_divider/form:timber_screen",
+  "attempt_id": "b04-INT-B-115-a2r0",
+  "contract_sha256": "45da58318d545771bcf9e61411c47572458dd149591c6dae581e41ff2e506a06",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "96934edfadfc19a7b741fc1869ed9e634b1618e37a6e0cd1e4982dcfafb93c62",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:29.245839+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "7708314d3927e6eee48d71a1396655720cdb1b97dc644cd6e249011ba8d53fae"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "19f2dd753b81f09014505dc1f56b13d0cec7d0630010befd93f828e9d70a13cf"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "e1592df4f57966feccd9d39d7b9819fd260fafccbf686b68fd9ed06e23853568"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "188d94a4a394e6c77f416f3da3ba492c03d2e1fcea70f8ed5994ebee18cee847"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "e26fa3483b675e45aaddc8e75b7560a61e826521ced4de4117cafed146054b16"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "ca402fd65a2c2cbea066b8d26ec392e9763392f55456c89c6ceba7c883e29996"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "afdc2a338bec90504c7d96b3e8644963d14d81ab7f8ff8d4d538c6ce152aab27"
+    }
+  ]
+}

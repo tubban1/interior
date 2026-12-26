@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_focus_pod/form:single_person",
+  "attempt_id": "b04-INT-B-126-a2r0",
+  "contract_sha256": "148cafccad08f14ca1a39d4a2147d65ab9d63cd05f5996db21933dc576d30979",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "134145ef94dcd0d92dcca9636dfaf833e95d388191a341344b91efff4c6000ab",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:41.691244+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3b7f35c175d148ffbd4164c4ce1efadffa90f67a96f3751653d347f93878f26f"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "61e0836ef489dff387c9a82893da136f9965c2c2b9176c38c6b45499b51b647d"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "cd5571105b6432bca6079103ef1b449e6f50aba606e3daca4e36c7801611c452"
+    }
+  ]
+}

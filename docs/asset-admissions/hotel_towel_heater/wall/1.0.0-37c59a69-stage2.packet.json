@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_towel_heater/form:wall",
+  "attempt_id": "b04-INT-B-119-a2r0",
+  "contract_sha256": "a371e9998b26b1530fa8e85a47c5aaec3fe0743f6d01ac0e665bc7cea419f592",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "67a186a21f4db7c53eccd5b5e206395d0faa35eb8685dd7a2371d3249d57f191",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:32.046706+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "37c59a69a30791b33ccee45e2faa7620e550f61ac10037326cc44dc50a014139"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "db41c68e4af495720424a1c6c8259a7beac6b742b698b852143fb993e51fbabc"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "6c1d63b7da0bd6d9a25da98c387d901c099792c1cb9663a5f23d524163d3938e"
+    }
+  ]
+}

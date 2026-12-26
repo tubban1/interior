@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_lobby_art_display_plinth/form:stone",
+  "attempt_id": "b04-INT-B-107-a2r0",
+  "contract_sha256": "2115c359d33d36ccbaa058063cc56709960fb0c79bca603b83266072792896cc",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "6d77766275dfe37c346422ad33197c56a5e2659af5a6301141a8981d5dec1646",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-26T04:08:34.696920+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ec97540bf097582242f35474711133a23d144c1063eafad1b152399360b83d03"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "56dee687937bae5e952406df36e5b08b5bc5d164a4bb61553dc6d0f8687cfd67"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "4bb490e05e6139e58c7517fdb1cff71f8f0bfaf161ceced9d18154bb1a33de57"
+    }
+  ]
+}

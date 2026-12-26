@@ -1,0 +1,22 @@
+{
+  "asset_glb_sha256": "a62d9078d8677f275cf1161361e56d2eca9c890ae4a732a3d3db13589235fd6c",
+  "author": "Interior",
+  "basis": [
+    "Geometry and PBR textures are generated procedurally by repository code (numpy pixel arrays packed into bpy images); the generator reads only in-repo JSON contracts.",
+    "No external model, scan, image or texture file is imported or downloaded by the generator.",
+    "Rebuilding from clean committed source 813ef2a76db4 in Blender 5.2.3 reproduced the reviewed GLB byte-for-byte (see reproduction.json)."
+  ],
+  "generator": {
+    "contract": "interior_engine/catalog/group04_candidate/contracts/INT-B-124.json",
+    "recipes": "interior_engine/catalog/group04_candidate/",
+    "registration": "interior_engine/catalog/items/group04_candidate_registrations.py",
+    "task": "INT-B-124"
+  },
+  "license": "original",
+  "license_verified": true,
+  "schema_version": "interior.rights.v1",
+  "source": "self_generated",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "third_party_assets": [],
+  "verified_by": "anthropic/claude-opus-5-5"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:clinic_physiotherapy_parallel_bars/form:adjustable",
+  "attempt_id": "b04-INT-B-203-r0",
+  "contract_sha256": "a1ce60494ed8af80da9312e2a41ea4845c3ee8b2b3d2179056060b368babb24e",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "c90eb18fd2f5ee9b6c45cdd896af07a4f97e0955acb283767a5fd490d74749c4",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:34.018872+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a0edbb69bf2bc520ecad02b3248f78b4f341dfefdf01178061a2054a8e4a9219"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "11056ac55e4a2bc0dd0f932d407f0432ba0e37c6fef5fefe3b22cbc18dc75841"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "38713f09c66ad5243f3b1907e66074db780223b02865008c3a71070718e526bb"
+    }
+  ]
+}

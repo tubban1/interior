@@ -1,0 +1,69 @@
+{
+  "reviewer": "vision:openai/codex-cli",
+  "producer_agent": "anthropic/claude-fable-5-2",
+  "source_glb_sha256": "611dd30e32b04ffde053cac3963d25ecfe90e76f7686278e8fbc6fa2f408dbed",
+  "vision_assessment": {
+    "model_id": "vision:openai/codex-cli",
+    "glb_sha256": "611dd30e32b04ffde053cac3963d25ecfe90e76f7686278e8fbc6fa2f408dbed",
+    "visual_evidence_sha256": "b0416dd2b30588525a2f687409f0efbba88e199019573acbf57a854289c4422c",
+    "all_visual_evidence_sha256": [
+      "b0416dd2b30588525a2f687409f0efbba88e199019573acbf57a854289c4422c",
+      "f3c2d2e44eb1b1a8b97904c65c5d73ec4d94800671b00c04b6e3936c9ecaf9f5",
+      "3d4814d69fe6b2f3a863da5cfef0e5c741c103c3ea49ae9558029a63b537c89a",
+      "8735cabb2f779e9507d3b217981d84e8c3e9062a367f816e29638b8224836136",
+      "1003e889344b2ba59073ab848f73d3111942a0df66a5abbe4e37f8a3460c6615",
+      "490d5c0a11748cc87a17a06f68cdde5ad192efe17f5556de3651bc2bec2304e6",
+      "76b51d9228b5826afa3ea05a49e4bc2b4852264b34b362b94fcc576984e3ee50",
+      "c5d55dd27d0bf69a9b8ad8d2685482a6df27f7a28ae59092338b19a5feeceb84"
+    ],
+    "confidence": 0.94,
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "decision": "approve"
+  },
+  "actual_invocation": {
+    "runner": "Codex CLI",
+    "attempt_id": "b04-INT-B-148-a2r0",
+    "reviewed_at": "2026-12-14T13:06:55.467328+00:00",
+    "underlying_model_version": "not_exposed_by_cli",
+    "images": [
+      {
+        "name": "reimport_cycles.png",
+        "sha256": "b0416dd2b30588525a2f687409f0efbba88e199019573acbf57a854289c4422c"
+      },
+      {
+        "name": "view_detail_low.png",
+        "sha256": "f3c2d2e44eb1b1a8b97904c65c5d73ec4d94800671b00c04b6e3936c9ecaf9f5"
+      },
+      {
+        "name": "view_detail_top.png",
+        "sha256": "3d4814d69fe6b2f3a863da5cfef0e5c741c103c3ea49ae9558029a63b537c89a"
+      },
+      {
+        "name": "reimport_material.png",
+        "sha256": "8735cabb2f779e9507d3b217981d84e8c3e9062a367f816e29638b8224836136"
+      },
+      {
+        "name": "view_front.png",
+        "sha256": "1003e889344b2ba59073ab848f73d3111942a0df66a5abbe4e37f8a3460c6615"
+      },
+      {
+        "name": "view_back.png",
+        "sha256": "490d5c0a11748cc87a17a06f68cdde5ad192efe17f5556de3651bc2bec2304e6"
+      },
+      {
+        "name": "view_side.png",
+        "sha256": "76b51d9228b5826afa3ea05a49e4bc2b4852264b34b362b94fcc576984e3ee50"
+      },
+      {
+        "name": "view_top.png",
+        "sha256": "c5d55dd27d0bf69a9b8ad8d2685482a6df27f7a28ae59092338b19a5feeceb84"
+      }
+    ]
+  }
+}

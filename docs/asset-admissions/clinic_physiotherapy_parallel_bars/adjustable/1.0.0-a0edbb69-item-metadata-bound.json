@@ -1,0 +1,127 @@
+{
+  "actual_params": {
+    "body_finish_ref": "brushed_steel",
+    "depth_cm": 310.0,
+    "height_cm": 105.0,
+    "width_cm": 82.0
+  },
+  "bbox_cm": {
+    "max": [
+      41.0,
+      155.0,
+      105.0
+    ],
+    "min": [
+      -41.0,
+      -155.0,
+      0.0
+    ],
+    "size": [
+      82.0,
+      310.0,
+      105.0
+    ]
+  },
+  "clamps": [],
+  "family": "clinic_physiotherapy_parallel_bars",
+  "form": "adjustable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1547,
+          0.1741,
+          0.1897
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6506,
+          0.674,
+          0.6662
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2748,
+          0.2983,
+          0.314
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "satin_steel",
+        "mean_srgb": [
+          0.6358,
+          0.6633,
+          0.6909
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "clinic_physiotherapy_parallel_bars_adjustable_c0bc9f7a74aae265",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        41.0,
+        155.0,
+        105.0
+      ],
+      "min": [
+        -41.0,
+        -155.0,
+        0.0
+      ],
+      "size": [
+        82.0,
+        310.0,
+        105.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 100.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "2abe1fb3abf86cfb851cec3a445c217943cbb663c2b179fa403c79872da52010",
+  "version": "1.0"
+}

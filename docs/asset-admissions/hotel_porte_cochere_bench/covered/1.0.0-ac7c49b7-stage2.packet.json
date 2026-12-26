@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_porte_cochere_bench/form:covered",
+  "attempt_id": "b04-INT-B-108-a2r1",
+  "contract_sha256": "1eec7541215975f822a1717885967af7db9f2ab523df40fe0123526f0423a993",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "462286fd981ec0a3c49b35969aeff6882860da5fabada3a221b1f1c7c556af9f",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:15.773356+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ac7c49b752e85e47449220a92a0057592f65ff6727cfacbb8bf9a5c892dbd55c"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "2c3b0913e7467ed10e9919b6f6cf8cdc05f4224973c2750665283282c3531d13"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "6a613d93fb48ab6743cf350412c7ad207ee64a7cc4e180d356948352eb59ee98"
+    }
+  ]
+}

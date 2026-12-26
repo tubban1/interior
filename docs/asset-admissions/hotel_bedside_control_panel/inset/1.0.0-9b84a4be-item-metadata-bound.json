@@ -1,0 +1,128 @@
+{
+  "actual_params": {
+    "depth_cm": 5.0,
+    "front_material_ref": "warm_grey_abs",
+    "height_cm": 9.0,
+    "width_cm": 16.0
+  },
+  "bbox_cm": {
+    "max": [
+      8.0,
+      4.4,
+      9.0
+    ],
+    "min": [
+      -8.0,
+      -0.6,
+      0.0
+    ],
+    "size": [
+      16.0,
+      5.0,
+      9.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_bedside_control_panel",
+  "form": "inset",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "teal",
+        "mean_srgb": [
+          0.3216,
+          0.5608,
+          0.5686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "warm_grey_abs",
+        "mean_srgb": [
+          0.6471,
+          0.6588,
+          0.6588
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 28,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_bedside_control_panel_inset_952bda5365f94a95",
+  "layout_rules": [
+    {
+      "description": "墙面开孔下缘中心，面板正面向 −Y，底盒嵌入 +Y",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        8.0,
+        4.4,
+        9.0
+      ],
+      "min": [
+        -8.0,
+        -0.6,
+        0.0
+      ],
+      "size": [
+        16.0,
+        5.0,
+        9.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 18.0,
+      "盒后接线空间": 3.0
+    },
+    "description": "墙面开孔下缘中心，面板正面向 −Y，底盒嵌入 +Y",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "027c8e6ca595556a1c2219b10598990e1fa31e118cc1d03b4d643c5ac82c692d",
+  "version": "1.0"
+}

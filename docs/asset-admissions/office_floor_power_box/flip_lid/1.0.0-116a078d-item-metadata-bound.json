@@ -1,0 +1,150 @@
+{
+  "actual_params": {
+    "cable_management": "single_feed",
+    "depth_cm": 18.0,
+    "height_cm": 9.0,
+    "surface_finish_ref": "brushed_steel",
+    "width_cm": 18.0
+  },
+  "bbox_cm": {
+    "max": [
+      9.0,
+      9.0,
+      -0.0
+    ],
+    "min": [
+      -9.0,
+      -9.0,
+      -9.0
+    ],
+    "size": [
+      18.0,
+      18.0,
+      9.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_floor_power_box",
+  "form": "flip_lid",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6627,
+          0.7059,
+          0.7216
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_floor_power_box_flip_lid_6c05cf93b51f7010",
+  "layout_rules": [
+    {
+      "description": "地面开口中心，向下为负 Z",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        9.0,
+        9.0,
+        -0.0
+      ],
+      "min": [
+        -9.0,
+        -9.0,
+        -9.0
+      ],
+      "size": [
+        18.0,
+        18.0,
+        9.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 22.0
+    },
+    "description": "地面开口中心，向下为负 Z",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "933a21d3fe5e30db721c3a0de0f047d304109c8f28c81d4c072b57971dee78d3",
+  "version": "1.0"
+}

@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T09:37:08.392999+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "gym_medicine_ball_rack_open_eca4ccc09671a1f6",
+  "family": "gym_medicine_ball_rack",
+  "form": "open",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-desktop-browser.json",
+          "sha256": "9d0c402a9c4273d3049a13c9ed1ffa3fe69a3846538918b367d98689fadac3ed"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-desktop-browser.png",
+          "sha256": "c31220c9e3de7841b04e7b7d59d40af3ec2e9bec8135d37be5d6df4816c2313e"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-mobile-browser.json",
+          "sha256": "61865ebf75b32e5ab8fb977e27289712ca4b84b00e0ef53d3e6bb04e1f0a5fcc"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-mobile-browser.png",
+          "sha256": "1da4c895c6794a8c1fd79e900f6f0dc91785d50e702c2d72c71c83f1904f051a"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "f86c035faf2c546e828fee4fa678a8b77318da5934a8d9de9a1a34346a66ba85",
+      "measured_bbox_cm": [
+        115.0,
+        52.0,
+        125.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-machine-item-bound.json",
+          "sha256": "8049ca70a3a9f52a404ed009faa14713d7a631b104b54d945de2babfe5128495"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-item-metadata-bound.json",
+          "sha256": "f86c035faf2c546e828fee4fa678a8b77318da5934a8d9de9a1a34346a66ba85"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-blender-reimport.json",
+          "sha256": "6166edb09f1ba912e3f9edf7646a4b2c3372f7590fab01bde1b73735ef35718c"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-source-contract.json",
+          "sha256": "d7db48768fe46af76223b161ddc918d5d6876e2db022b7b89adfc4572ddae3da"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-stage2.packet.json",
+          "sha256": "061af1dc6239f326d2d5511f1725f3cdf33b13bbaf1f29d3dfc33853ae240701"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-stage3-ready.json",
+          "sha256": "059719a338f06067244aaba87a84e21e8bb6eea6c17744eb12a55ff8952bb608"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-source-provenance.json",
+          "sha256": "bf6e3291b2481b923bb67d3bdb78293335e10e9f0409db373a98ea07c817400c"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-rights-verified.json",
+          "sha256": "43c59b005d5ab07caca403f3a9d3b801d071f9fbc9331fbae23da065c0cf36d6"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-source-build.json",
+          "sha256": "2011d868918cba44c07ef68e20d792d13d1ca19cab1478b7540b662a7b63fdd5"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-source-reproduction.json",
+          "sha256": "2d065cca6a9f2a4e295779331d484150daa94f34013f54b35a5607fd0547215a"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-rights-recheck.json",
+          "sha256": "84dd8b58460b5b0e4f0f6d84fba65272bc7b7d82c8935d2c95deddf1c7dddaa6"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-staging-receipt-remote-sha.json",
+          "sha256": "76c937c5128360360e1e11b29f784ee0cb668f32305427e977e15675632e378f"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-claude-windows-remote-get.json",
+          "sha256": "126e5b5318d1c4d0da93d30dee37a9fad758f796d26148cc0e1d83288afafd2b"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-release-workflow-run.json",
+          "sha256": "ec45023cadcf20d18f11692cf72177913580825e2fd41dfecf6dfd9d7522215d"
+        }
+      ],
+      "remote_sha256": "8408ebca981fe5531f75f7dbbf64c3aeeac94787fef8160d1e19eba1ec3419d4",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-remote-desktop-qa.json",
+          "sha256": "9d0c402a9c4273d3049a13c9ed1ffa3fe69a3846538918b367d98689fadac3ed"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-remote-desktop-qa.png",
+          "sha256": "c31220c9e3de7841b04e7b7d59d40af3ec2e9bec8135d37be5d6df4816c2313e"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-independent-vision-review.json",
+          "sha256": "451a214445687d11f203c8271a2f276b3500f20c7c2a7672cf02d313e8594236"
+        },
+        {
+          "path": "docs/asset-admissions/gym_medicine_ball_rack/open/1.0.0-8408ebca-independent-reviewed-sheet.png",
+          "sha256": "f1d4668914f9a9da7d138f87bba657b2bfec4624b421ecd849de17e0406b29e2"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "8408ebca981fe5531f75f7dbbf64c3aeeac94787fef8160d1e19eba1ec3419d4",
+  "producer_agent": "anthropic/claude-fable-5-2",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/gym_medicine_ball_rack/open/1.0.0/8408ebca981fe5531f75f7dbbf64c3aeeac94787fef8160d1e19eba1ec3419d4.glb",
+  "reviewed_at": "2026-12-19T08:33:17.650906+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "f1d4668914f9a9da7d138f87bba657b2bfec4624b421ecd849de17e0406b29e2",
+      "0ccaf56ab79d6ccab69288954451ec52e9ccc3e0e1b6159d5dbcaf88ceb11dc3",
+      "53b25ab410cc545ce58a6e0fe37257b098e53b2aab3896838e39496a162eefcc",
+      "fefca31cd5f27a36993108ae502a21d1393cb5126cce452ab26beac54f223f7e",
+      "e999e2f7c876af3df00cd02fc0818dfcd03314aae5c4065bbd271ade4f0d3528",
+      "c4508aea89d173a491b28035cfdc24d8197cb78dbef3412e66ec318b7076117b",
+      "6a58127d8def618d09a7f266b0d7c61ef59bfb97debdf3ff07b024c46091d7fc",
+      "60b4759ca242f309e0fda56c452a096fceab45f20f1911cd22fefafd940b1fb2"
+    ],
+    "confidence": 0.94,
+    "decision": "approve",
+    "glb_sha256": "8408ebca981fe5531f75f7dbbf64c3aeeac94787fef8160d1e19eba1ec3419d4",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "f1d4668914f9a9da7d138f87bba657b2bfec4624b421ecd849de17e0406b29e2"
+  }
+}

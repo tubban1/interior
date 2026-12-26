@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_height_adjustable_podium/form:lectern",
+  "attempt_id": "b04-INT-B-145-a2r0",
+  "contract_sha256": "7a389b6d9b6d37feb22ab7f5197405df61b58a3cb6fd58b1ea323bee37f1da40",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "407351bf8f2aa815f70e00cf7097ff1969b8d5c16c52ddc7171f915c1e67cdaf",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:57.774616+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "231423fe24076768302c69bdabab32c46af345539d6b13210ddc4094f887c7dd"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "236d1a558cc57d769fb22e831e74149f50f41ba23ed7b1556d4dc8848d2653a9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "67693e073b451cd80986bfd6f27ff157f819fe4904bca7bfab412cdc620cd9cc"
+    }
+  ]
+}

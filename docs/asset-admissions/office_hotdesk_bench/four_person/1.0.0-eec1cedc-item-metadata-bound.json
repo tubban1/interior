@@ -1,0 +1,119 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 145.0,
+    "front_clearance_cm": 85.0,
+    "height_cm": 75.0,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 280.0,
+    "work_surface_height_cm": 75
+  },
+  "bbox_cm": {
+    "max": [
+      140.0,
+      72.5,
+      75.0
+    ],
+    "min": [
+      -140.0,
+      -72.5,
+      0.0
+    ],
+    "size": [
+      280.0,
+      145.0,
+      75.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_hotdesk_bench",
+  "form": "four_person",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7193,
+          0.5528,
+          0.3786
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 40,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_hotdesk_bench_four_person_3313c00097d17f3a",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        140.0,
+        72.5,
+        75.0
+      ],
+      "min": [
+        -140.0,
+        -72.5,
+        0.0
+      ],
+      "size": [
+        280.0,
+        145.0,
+        75.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 85.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7dcdc775277df0bb9bd54c180cd1f2db20918e7118920d739ffcb688ea112052",
+  "version": "1.0"
+}

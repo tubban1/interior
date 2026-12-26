@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-26T10:02:14.686271+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "hotel_towel_heater_wall_58f567d38de5d77e",
+  "family": "hotel_towel_heater",
+  "form": "wall",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-desktop-browser.json",
+          "sha256": "c56df250cf981e73da4aa99b402b73478f18711ed81342ebf1b08bfed88216d1"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-desktop-browser.png",
+          "sha256": "875ab0bb1ed8b8b3155296a51424c0d31cd56551896890be6db6629f33bae88d"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-mobile-browser.json",
+          "sha256": "3f2d217bc96fd52172ea6f867d9afb4546f78ce2f1b1a5f823d64eaaef1326a4"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-mobile-browser.png",
+          "sha256": "6fca38074a8fdf719362cfb942eef366d2cd76938a90cf32903ae6223a49792f"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "81356a8cea126a405c68ad200c672c39f86c37409812750b9dd1aef532d7e181",
+      "measured_bbox_cm": [
+        55.0,
+        12.0,
+        85.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-machine-item-bound.json",
+          "sha256": "692e603223c95f0caec7924c3efc8b3b531fb5333d8cd72fecc6d1882020e89e"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-item-metadata-bound.json",
+          "sha256": "81356a8cea126a405c68ad200c672c39f86c37409812750b9dd1aef532d7e181"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-blender-reimport.json",
+          "sha256": "6c1d63b7da0bd6d9a25da98c387d901c099792c1cb9663a5f23d524163d3938e"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-source-contract.json",
+          "sha256": "a371e9998b26b1530fa8e85a47c5aaec3fe0743f6d01ac0e665bc7cea419f592"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-stage2.packet.json",
+          "sha256": "7d19360a44449deb33f46bd75ac92ffe920efaae2c110d97bc420b7fb1711605"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-stage3-ready.json",
+          "sha256": "afbc1577707f476a9db43be8e9b0b53c4ab06b1b05f3249a7d3e6e447e61642c"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-source-provenance.json",
+          "sha256": "ee463671d550e3eb93e161350fb7726f2d3e06a1ee29fec963c4d4b94fa5234b"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-rights-verified.json",
+          "sha256": "c953c955c3e9ac412e76d256008a7dea4a48ef5a7e0dbc4bf860d0e68c43daed"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-source-build.json",
+          "sha256": "db41c68e4af495720424a1c6c8259a7beac6b742b698b852143fb993e51fbabc"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-source-reproduction.json",
+          "sha256": "dd846b9e262987b684c4678b99bba184faef8e5c786479cde09277a4f8969245"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-rights-recheck.json",
+          "sha256": "816f3a46f1aec5a441c138272743bcbad05e2302ac9c60a9c58c34d05636bf78"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-staging-receipt-remote-sha.json",
+          "sha256": "c9d4c4b2dff05fe0915e13ca6176dedd0dec73d894a02dfe5e95710446d7ba83"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-claude-windows-remote-get.json",
+          "sha256": "8104d4e01d087e20ba6942c8a90c33b9c2fb23d6d486ff5f146810a229661830"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-release-workflow-run.json",
+          "sha256": "ec45023cadcf20d18f11692cf72177913580825e2fd41dfecf6dfd9d7522215d"
+        }
+      ],
+      "remote_sha256": "37c59a69a30791b33ccee45e2faa7620e550f61ac10037326cc44dc50a014139",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-remote-desktop-qa.json",
+          "sha256": "c56df250cf981e73da4aa99b402b73478f18711ed81342ebf1b08bfed88216d1"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-remote-desktop-qa.png",
+          "sha256": "875ab0bb1ed8b8b3155296a51424c0d31cd56551896890be6db6629f33bae88d"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-independent-vision-review.json",
+          "sha256": "e7ddff32e3f9457f3749cda85246c29ab573f7ad2c9081a9c7e1d330a0d9e2ad"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_towel_heater/wall/1.0.0-37c59a69-independent-reviewed-sheet.png",
+          "sha256": "0be9f9764fe1f7c07a3eb901535725c30b020474188c254b2a05c6b8aa05e1b9"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "37c59a69a30791b33ccee45e2faa7620e550f61ac10037326cc44dc50a014139",
+  "producer_agent": "anthropic/claude-fable-5-2",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_towel_heater/wall/1.0.0/37c59a69a30791b33ccee45e2faa7620e550f61ac10037326cc44dc50a014139.glb",
+  "reviewed_at": "2026-12-14T13:05:06.968772+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "0be9f9764fe1f7c07a3eb901535725c30b020474188c254b2a05c6b8aa05e1b9",
+      "c4f1a80e9382e8a1bfa6a9dc3c43bf05041927a3e527c98c23115da9647b1024",
+      "fd2052a2e8f37e4f937737cfe18b87d72f004efe248b36f602431a237a452370",
+      "7e83ce14f05db0ce79d282605368bdd4296bd690df6b0c0888556eb19c044b2a",
+      "f276e173550a4dbd136ed181450cfb79ca0fb6fe40c7c48c90f63e43d4588eff",
+      "a01113ed6e85146908d0840a73d01c29be3283825ee0736d8ffaeb1ef867c7d1",
+      "430ec51e87f7d78a56f1cd2f83c4af96331d810812dbdf232c98e813d2289d14",
+      "a9872b0b04aaf3b4fb165d8c34807171f5febd7354042ffdad5c4260ec4c7094"
+    ],
+    "confidence": 0.92,
+    "decision": "approve",
+    "glb_sha256": "37c59a69a30791b33ccee45e2faa7620e550f61ac10037326cc44dc50a014139",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "0be9f9764fe1f7c07a3eb901535725c30b020474188c254b2a05c6b8aa05e1b9"
+  }
+}

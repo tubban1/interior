@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_interactive_panel/form:trolley",
+  "attempt_id": "b04-INT-B-159-a2r1",
+  "contract_sha256": "0882fd84896000d36e39d829ca52e27b55bbc4dc7a6e805a2fc06c6d6d74b365",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "fd17e06de03ab1b8fd60fc2ef7af92e1c093a16a04337799a2ee511889abcb79",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:20.951460+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "27a16985d4d6aa661f2dd5043fa9db46d8830556714dff85b3710ff711ed7151"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "589e9bbc80227938694bf902892eb0c7271d9ca0fd6fcfea7d9f00ca10860d9e"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "d9c9e45445911951ba82ca92f9f297364cac3a6087b968314c10564cb888e416"
+    }
+  ]
+}

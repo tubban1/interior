@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "depth_cm": 52.0,
+    "height_cm": 125.0,
+    "module_spacing_cm": 32,
+    "primary_material_ref": "brushed_steel",
+    "shelf_count": 3,
+    "width_cm": 115.0
+  },
+  "bbox_cm": {
+    "max": [
+      57.5,
+      26.0,
+      125.0
+    ],
+    "min": [
+      -57.5,
+      -26.0,
+      0.0
+    ],
+    "size": [
+      115.0,
+      52.0,
+      125.0
+    ]
+  },
+  "clamps": [],
+  "family": "gym_medicine_ball_rack",
+  "form": "open",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "gym_medicine_ball_rack_open_eca4ccc09671a1f6",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        57.5,
+        26.0,
+        125.0
+      ],
+      "min": [
+        -57.5,
+        -26.0,
+        0.0
+      ],
+      "size": [
+        115.0,
+        52.0,
+        125.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 75.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "eab975094cd792c2ee0957d9ce3a9deee0ff754def86517950c33a7527f84660",
+  "version": "1.0"
+}

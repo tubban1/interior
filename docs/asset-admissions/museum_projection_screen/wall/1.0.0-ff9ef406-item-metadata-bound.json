@@ -1,0 +1,138 @@
+{
+  "actual_params": {
+    "depth_cm": 13.0,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 145.0,
+    "width_cm": 220.0
+  },
+  "bbox_cm": {
+    "max": [
+      110.0,
+      0.0,
+      145.0
+    ],
+    "min": [
+      -110.0,
+      -13.0,
+      0.0
+    ],
+    "size": [
+      220.0,
+      13.0,
+      145.0
+    ]
+  },
+  "clamps": [],
+  "family": "museum_projection_screen",
+  "form": "wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "museum_projection_screen_wall_c3e54b8ea41941f4",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        110.0,
+        0.0,
+        145.0
+      ],
+      "min": [
+        -110.0,
+        -13.0,
+        0.0
+      ],
+      "size": [
+        220.0,
+        13.0,
+        145.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 60.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "903d451223ecdb5e8eef85d4b5c14015386568b160ad217f708f6f03a943f31c",
+  "version": "1.0"
+}

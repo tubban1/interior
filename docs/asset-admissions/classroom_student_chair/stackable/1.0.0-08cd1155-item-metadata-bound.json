@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "depth_cm": 48.0,
+    "height_cm": 78.0,
+    "seat_depth_cm": 39,
+    "seat_height_cm": 43,
+    "surface_finish_ref": "warm_grey_abs",
+    "width_cm": 46.0
+  },
+  "bbox_cm": {
+    "max": [
+      23.0,
+      24.0,
+      78.0
+    ],
+    "min": [
+      -23.0,
+      -24.0,
+      0.0
+    ],
+    "size": [
+      46.0,
+      48.0,
+      78.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_student_chair",
+  "form": "stackable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "warm_grey_abs",
+        "mean_srgb": [
+          0.6471,
+          0.6588,
+          0.6588
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_student_chair_stackable_42afbb45c4c9c88c",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        23.0,
+        24.0,
+        78.0
+      ],
+      "min": [
+        -23.0,
+        -24.0,
+        0.0
+      ],
+      "size": [
+        46.0,
+        48.0,
+        78.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 60.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4bf70b9bd20b5a66a018decdcd7518cb547972e2d62c65abe924a317e7d1277d",
+  "version": "1.0"
+}

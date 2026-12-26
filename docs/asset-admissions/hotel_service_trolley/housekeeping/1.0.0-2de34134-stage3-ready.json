@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_service_trolley/form:housekeeping",
+  "attempt_id": "b04-INT-B-109-a2r1",
+  "contract_sha256": "9f5d66234c5233c5368d825fc20fd744f19254c1e2ad2f6ceb122aef4a20673a",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "4b15d7252d3ecce90feaeb10c079e8dee12ce9b5338b6cc050bb91b7ee195137",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:38:19.603459+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2de3413450c4a31d47c1ac65c19b03a0461c2f66146c3d8663d2ed854ec32a4e"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "a302ef37b69984ad40bd1fd5e38d9f1633d43ecb8e964f579f3ac3524f0c5d99"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "f97fed8dff55722f07ae88e7c78534d60cc7a02f8c5db9d2de6bdaf86188cc44"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "e5272195e8f889832861e6a5605a53d729ce877d5b1d6501f86fcf5ddaa05a2b"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "805a3cbaa52c802ced2770feda18defa10eae3cbd66fc7c771924877578f54b4"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "0617205fbbabd878d887d08f31b89ea2e8e8dd0035eb7ed0a4a86b301e4f7b48"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "c40bf5bb5bdbcfc5eeada3d1e3b8ee4eb5dc5c219f8ce8e37dcda8abd35216c1"
+    }
+  ]
+}

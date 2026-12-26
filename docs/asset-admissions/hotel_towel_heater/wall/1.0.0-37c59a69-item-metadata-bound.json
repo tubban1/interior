@@ -1,0 +1,117 @@
+{
+  "actual_params": {
+    "depth_cm": 12.0,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 85.0,
+    "width_cm": 55.0
+  },
+  "bbox_cm": {
+    "max": [
+      27.5,
+      -0.0,
+      85.0
+    ],
+    "min": [
+      -27.5,
+      -12.0,
+      0.0
+    ],
+    "size": [
+      55.0,
+      12.0,
+      85.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_towel_heater",
+  "form": "wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6506,
+          0.674,
+          0.6662
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9189,
+          0.9032,
+          0.8403
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4826,
+          0.5219,
+          0.5298
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 23,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_towel_heater_wall_58f567d38de5d77e",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        27.5,
+        -0.0,
+        85.0
+      ],
+      "min": [
+        -27.5,
+        -12.0,
+        0.0
+      ],
+      "size": [
+        55.0,
+        12.0,
+        85.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 45.0,
+      "墙侧织物间隔": 7.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "564fec1cb71f91809422edc2f99eefc26557c9e51a0b2f95b77629bb57b20cc3",
+  "version": "1.0"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:gym_medicine_ball_rack/form:open",
+  "attempt_id": "b04-INT-B-254-r0",
+  "contract_sha256": "d7db48768fe46af76223b161ddc918d5d6876e2db022b7b89adfc4572ddae3da",
+  "source_commit": "813ef2a76db409efa85cd1e51c992461a403a84b",
+  "previous_packet_sha256": "061af1dc6239f326d2d5511f1725f3cdf33b13bbaf1f29d3dfc33853ae240701",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5",
+    "host": "windows"
+  },
+  "created_at": "2026-12-19T14:39:37.848319+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8408ebca981fe5531f75f7dbbf64c3aeeac94787fef8160d1e19eba1ec3419d4"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "8049ca70a3a9f52a404ed009faa14713d7a631b104b54d945de2babfe5128495"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "451a214445687d11f203c8271a2f276b3500f20c7c2a7672cf02d313e8594236"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "f1d4668914f9a9da7d138f87bba657b2bfec4624b421ecd849de17e0406b29e2"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "f86c035faf2c546e828fee4fa678a8b77318da5934a8d9de9a1a34346a66ba85"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "2d065cca6a9f2a4e295779331d484150daa94f34013f54b35a5607fd0547215a"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "43c59b005d5ab07caca403f3a9d3b801d071f9fbc9331fbae23da065c0cf36d6"
+    }
+  ]
+}

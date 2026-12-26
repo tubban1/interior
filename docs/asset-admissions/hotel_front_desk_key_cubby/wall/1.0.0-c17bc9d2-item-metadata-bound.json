@@ -1,0 +1,120 @@
+{
+  "actual_params": {
+    "depth_cm": 18,
+    "front_clearance_cm": 45,
+    "front_material_ref": "oiled_oak",
+    "height_cm": 95,
+    "module_count": 6,
+    "shelf_count": 5,
+    "width_cm": 80
+  },
+  "bbox_cm": {
+    "max": [
+      40.0,
+      0.0,
+      95.0
+    ],
+    "min": [
+      -40.0,
+      -18.0,
+      0.0
+    ],
+    "size": [
+      80.0,
+      18.0,
+      95.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_front_desk_key_cubby",
+  "form": "wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oiled_oak",
+        "mean_srgb": [
+          0.7712,
+          0.596,
+          0.3896
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "paper",
+        "mean_srgb": [
+          0.9137,
+          0.902,
+          0.8039
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 186,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_front_desk_key_cubby_wall_247ad6e0ec3bdf0d",
+  "layout_rules": [
+    {
+      "description": "背板中心线与柜底同高的墙面安装原点",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        40.0,
+        0.0,
+        95.0
+      ],
+      "min": [
+        -40.0,
+        -18.0,
+        0.0
+      ],
+      "size": [
+        80.0,
+        18.0,
+        95.0
+      ]
+    },
+    "clearance_cm": {
+      "front_service": 45.0,
+      "mount_top_access": 5.0
+    },
+    "description": "背板中心线与柜底同高的墙面安装原点",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "73e0e1691c289f33f920aa65e1ce668449c2f64e434f3aa6fda3c210d7adaefe",
+  "version": "1.0"
+}
