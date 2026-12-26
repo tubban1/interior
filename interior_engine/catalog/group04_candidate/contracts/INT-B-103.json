@@ -1,0 +1,240 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   0.9999999871125096,
+   0.9950248754251804,
+   0.9939259480626681
+  ]
+ },
+ "contract": {
+  "family": "hotel_keycard_encoder",
+  "form": "desk",
+  "generator": "interior_engine/catalog/items/hotel_keycard_encoder.py",
+  "layout_rules": {
+   "conflicting_example": {
+    "height_cm": 6.4,
+    "width_cm": 12
+   },
+   "front": "-Y",
+   "geometry_check_after_approval": "检查插卡轨迹及线缆弯折空间",
+   "paired_valid_examples": [
+    {
+     "height_cm": 5.5,
+     "width_cm": 17
+    },
+    {
+     "depth_cm": 14,
+     "front_material_ref": "ivory_polymer"
+    }
+   ],
+   "resolver": "../resolve_design.py",
+   "up": "+Z"
+  },
+  "metadata": {
+   "bbox_basis": "候选设计目标，暂无模型实测；不替代生产验收。",
+   "bbox_cm": [
+    [
+     -7.4,
+     -6.0,
+     0
+    ],
+    [
+     7.4,
+     6.0,
+     4.5
+    ]
+   ],
+   "clearance_cm": {
+    "front_card_access": 12,
+    "rear_cable": 5
+   },
+   "default_part_targets": {
+    "cable_exit_local_cm": [
+     0,
+     6.0,
+     1.1
+    ],
+    "card_alignment_recess_cm": [
+     8.8,
+     5.7,
+     0.12
+    ],
+    "card_reader_face_cm": [
+     12.4,
+     10
+    ]
+   },
+   "functional_components": "读写区、卡槽导口、状态灯与后出线",
+   "mount": {
+    "anchor": "设备底脚接触面的中心，配对前台台面",
+    "host_evidence_required": "卡片外形占位采用 8.56×5.40 cm 设计参照，读写协议及真实设备型号待选。",
+    "type": "countertop"
+   },
+   "role": "storage",
+   "support_surfaces": {
+    "feet": {
+     "foot_centres_xy_cm": [
+      [
+       -6.6000000000000005,
+       -5.2
+      ],
+      [
+       -6.6000000000000005,
+       5.2
+      ],
+      [
+       6.6000000000000005,
+       -5.2
+      ],
+      [
+       6.6000000000000005,
+       5.2
+      ]
+     ],
+     "type": "countertop-contact"
+    }
+   },
+   "thumbnail_kind": "原创二维候选设计参考，绘自本版合同默认尺寸；生产图像认可待审核。"
+  },
+  "params": {
+   "depth_cm": {
+    "default": 12,
+    "description": "整体外廓深 / overall depth",
+    "maximum": 16,
+    "minimum": 10,
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "graphite_polymer",
+    "description": "外露正面饰材 / finish for reader_face",
+    "enum": [
+     "graphite_polymer",
+     "ivory_polymer",
+     "pewter_polymer"
+    ],
+    "slot_targets": [
+     "reader_face"
+    ],
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 4.5,
+    "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+    "maximum": 6.4,
+    "minimum": 3.3,
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 14.8,
+    "description": "整体外廓宽 / overall width",
+    "maximum": 19,
+    "minimum": 12,
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "thumbnail": "阶段0设计参考.png",
+  "version": "1.0"
+ },
+ "design_input": null,
+ "layout_rules": [
+  {
+   "description": "设备底脚接触面的中心，配对前台台面",
+   "relation": "on_top"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    7.4,
+    6.0,
+    4.5
+   ],
+   "min": [
+    -7.4,
+    -6.0,
+    0
+   ],
+   "size": [
+    14.8,
+    12.0,
+    4.5
+   ]
+  },
+  "clearance_cm": {
+   "front_card_access": 12.0,
+   "rear_cable": 5.0
+  },
+  "description": "设备底脚接触面的中心，配对前台台面",
+  "mount": "surface",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "房卡制卡终端",
+ "native_params": {
+  "depth_cm": {
+   "default": 12,
+   "description": "整体外廓深 / overall depth",
+   "maximum": 16,
+   "minimum": 10,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "graphite_polymer",
+   "description": "外露正面饰材 / finish for reader_face",
+   "enum": [
+    "graphite_polymer",
+    "ivory_polymer",
+    "pewter_polymer"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 4.5,
+   "description": "相对宿主基准最高标高 / overall height relative to mount plane",
+   "maximum": 6.4,
+   "minimum": 3.3,
+   "type": "number",
+   "unit": "cm"
+  },
+  "width_cm": {
+   "default": 14.8,
+   "description": "整体外廓宽 / overall width",
+   "maximum": 19,
+   "minimum": 12,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "f2d226596ee4dbcbce5e1b7f548a0cfa0bd354accfa82675448867f11dc7a6fc",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "8a296cfec033baa3111ba53c1cc65e029e904c71225189579dcd1ae619dce296",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-103"
+}

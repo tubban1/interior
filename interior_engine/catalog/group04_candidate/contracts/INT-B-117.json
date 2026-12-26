@@ -1,0 +1,307 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_scale": [
+   1.0000000125483464,
+   0.9999999602635717,
+   1.0
+  ]
+ },
+ "contract": {
+  "family": "hotel_wardrobe_luggage_cubby",
+  "form": "integrated",
+  "generator": "interior_engine/catalog/items/hotel_wardrobe_luggage_cubby.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "测量箱体进出净宽及搁放净高",
+    "核对供应方尺寸与固定节点，数字几何仅供展示。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -47.5,
+     -30.0,
+     0
+    ],
+    [
+     47.5,
+     30.0,
+     75.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 75.0
+   },
+   "finish_targets": {
+    "行李格耐磨底板": "natural_oak"
+   },
+   "functional_dimensions_cm": {
+    "主格与侧格净宽_cm": [
+     78.0,
+     12.200000000000001
+    ],
+    "层面局部标高_cm": [
+     6.0
+    ],
+    "箱体入口净宽": 78.0
+   },
+   "mount": {
+    "基点": "柜内承托底面中心",
+    "宿主": "柜"
+   },
+   "prior_mount_options": "柜",
+   "role": "storage",
+   "specific_components": "行李格隔板、耐磨底板、柜侧连接",
+   "support_surfaces": {
+    "宿主接触基准": "柜内承托底面中心",
+    "待复核的承托或接触部件": "行李格隔板、耐磨底板、柜侧连接"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 60.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 66.0,
+    "minimum": 54.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "natural_oak",
+    "description": "行李格耐磨底板表面候选材质 / component finish",
+    "enum": [
+     "natural_oak",
+     "walnut_veneer"
+    ],
+    "slot_targets": [
+     "行李格耐磨底板"
+    ],
+    "target": "行李格耐磨底板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 75.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 82.5,
+    "minimum": 67.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 2,
+    "description": "行李格数量 / repeated bays",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "行李格",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "shelf_count": {
+    "default": 1,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 2,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 95.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 104.5,
+    "minimum": 85.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 75.0,
+  "anchor": "柜内承托底面中心",
+  "excluded": {},
+  "feature": "箱体入口净宽",
+  "feature_cm": 78.0,
+  "host": "柜",
+  "n": 117,
+  "params": {
+   "depth_cm": {
+    "default": 60.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 66.0,
+    "minimum": 54.0,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "natural_oak",
+    "description": "行李格耐磨底板表面候选材质 / component finish",
+    "enum": [
+     "natural_oak",
+     "walnut_veneer"
+    ],
+    "slot_targets": [
+     "行李格耐磨底板"
+    ],
+    "target": "行李格耐磨底板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 75.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 82.5,
+    "minimum": 67.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "module_count": {
+    "default": 2,
+    "description": "行李格数量 / repeated bays",
+    "maximum": 3,
+    "minimum": 1,
+    "target": "行李格",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "shelf_count": {
+    "default": 1,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 2,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 95.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 104.5,
+    "minimum": 85.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "柜内承托底面中心",
+   "relation": "on_top"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    47.5,
+    30.0,
+    75.0
+   ],
+   "min": [
+    -47.5,
+    -30.0,
+    0
+   ],
+   "size": [
+    95.0,
+    60.0,
+    75.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 75.0
+  },
+  "description": "柜内承托底面中心",
+  "mount": "surface",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店衣柜行李格",
+ "native_params": {
+  "depth_cm": {
+   "default": 60.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 66.0,
+   "minimum": 54.0,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "natural_oak",
+   "description": "行李格耐磨底板表面候选材质 / component finish",
+   "enum": [
+    "natural_oak",
+    "walnut_veneer"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 75.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 82.5,
+   "minimum": 67.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "module_count": {
+   "default": 2,
+   "description": "行李格数量 / repeated bays",
+   "maximum": 3,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "shelf_count": {
+   "default": 1,
+   "description": "每列搁置层数 / support levels per bay",
+   "maximum": 2,
+   "minimum": 1,
+   "type": "integer",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 95.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 104.5,
+   "minimum": 85.5,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "5d1221a53fe3680d1c03114c20851d5238d49a93e55a8751da0112d69f8843ae",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "f95421246e3aa1aaf381083f8b24225d1024df6bcbe7e480bf9b58af22d1e8eb",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-117"
+}

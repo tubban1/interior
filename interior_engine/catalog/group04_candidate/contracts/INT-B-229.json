@@ -1,0 +1,283 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   -6.033820786006285e-17,
+   0.030685917565457084,
+   -0.0009931713328933164
+  ],
+  "fit_scale": [
+   1.0309278046442463,
+   1.0314594824562189,
+   0.9931713713649222
+  ]
+ },
+ "contract": {
+  "family": "spa_stone_heater",
+  "form": "countertop",
+  "generator": "interior_engine/catalog/items/spa_stone_heater.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "核对取石开口与置台接触面",
+    "如涉及热源、水盆、皮肤接触或电源，验收时区分几何配合与实体热、电、卫生性能。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -23.0,
+     -17.5,
+     0
+    ],
+    [
+     23.0,
+     17.5,
+     27.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 48.0
+   },
+   "finish_targets": {
+    "热石箱外壳": "brushed_steel"
+   },
+   "functional_dimensions_cm": {
+    "内胆净深": 24.0,
+    "线缆附件型式": "rear_clip"
+   },
+   "mount": {
+    "基点": "台面接触中心",
+    "宿主": "台"
+   },
+   "prior_mount_options": "台",
+   "role": "workstations",
+   "specific_components": "热石箱外壳、内胆、顶盖和旋钮",
+   "support_surfaces": {
+    "宿主接触基准": "台面接触中心",
+    "待复核的承托或接触部件": "热石箱外壳、内胆、顶盖和旋钮"
+   }
+  },
+  "params": {
+   "cable_management": {
+    "default": "rear_clip",
+    "description": "布线附件截面 / cable guide profile",
+    "enum": [
+     "rear_clip",
+     "rear_guide_channel"
+    ],
+    "target": "走线槽或线夹",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "depth_cm": {
+    "default": 35.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 38.5,
+    "minimum": 31.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 27.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 29.7,
+    "minimum": 24.3,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "surface_finish_ref": {
+    "default": "brushed_steel",
+    "description": "热石箱外壳表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "热石箱外壳"
+    ],
+    "target": "热石箱外壳",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 46.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 50.6,
+    "minimum": 41.4,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 48.0,
+  "anchor": "台面接触中心",
+  "excluded": {
+   "work_surface_height_cm": "SPA热石加热箱采用热石箱外壳、内胆、顶盖和旋钮。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "内胆净深",
+  "feature_cm": 24.0,
+  "host": "台",
+  "n": 229,
+  "params": {
+   "cable_management": {
+    "default": "rear_clip",
+    "description": "布线附件截面 / cable guide profile",
+    "enum": [
+     "rear_clip",
+     "rear_guide_channel"
+    ],
+    "target": "走线槽或线夹",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "depth_cm": {
+    "default": 35.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 38.5,
+    "minimum": 31.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 27.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 29.7,
+    "minimum": 24.3,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "surface_finish_ref": {
+    "default": "brushed_steel",
+    "description": "热石箱外壳表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "热石箱外壳"
+    ],
+    "target": "热石箱外壳",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 46.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 50.6,
+    "minimum": 41.4,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "台面接触中心",
+   "relation": "on_top"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    23.0,
+    17.5,
+    27.0
+   ],
+   "min": [
+    -23.0,
+    -17.5,
+    0
+   ],
+   "size": [
+    46.0,
+    35.0,
+    27.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 48.0
+  },
+  "description": "台面接触中心",
+  "mount": "surface",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "SPA热石加热箱",
+ "native_params": {
+  "cable_management": {
+   "default": "rear_clip",
+   "description": "布线附件截面 / cable guide profile",
+   "enum": [
+    "rear_clip",
+    "rear_guide_channel"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "depth_cm": {
+   "default": 35.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 38.5,
+   "minimum": 31.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 27.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 29.7,
+   "minimum": 24.3,
+   "type": "number",
+   "unit": "cm"
+  },
+  "surface_finish_ref": {
+   "default": "brushed_steel",
+   "description": "热石箱外壳表面候选材质 / component finish",
+   "enum": [
+    "brushed_steel",
+    "graphite_powder_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 46.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 50.6,
+   "minimum": 41.4,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "380552a8f118ccf49d336663413f6a9d76d5af28165f1fc8971e1927c1aced03",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "82476037efbe3fb984db02fb3a99aebb2ff32a76a10043e6d5e49da3bd505e4f",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-229"
+}

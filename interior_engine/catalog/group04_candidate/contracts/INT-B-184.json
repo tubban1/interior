@@ -1,0 +1,251 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   0.0,
+   -0.0018004272125907233,
+   0.0
+  ],
+  "fit_scale": [
+   0.9999999602635717,
+   0.9953782336259032,
+   0.9460990788009532
+  ]
+ },
+ "contract": {
+  "family": "clinic_examination_couch",
+  "form": "adjustable",
+  "generator": "interior_engine/catalog/items/clinic_examination_couch.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "核对姿态变换的铰点和净空",
+    "诊疗环境使用边界、人员接触区域、清洁与安装证据须由独立负责人核对；不以视觉模型认证医疗功能。",
+    "仅拟外观布置。患者接触、清洁、设备功能和使用适应性须取实际型号资料。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -36.0,
+     -97.5,
+     0
+    ],
+    [
+     36.0,
+     97.5,
+     83.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 95.0
+   },
+   "finish_targets": {
+    "可调床背软垫": "grey_vinyl"
+   },
+   "functional_dimensions_cm": {
+    "背板段长度": 65.0
+   },
+   "mount": {
+    "基点": "底脚接地中心",
+    "宿主": "地"
+   },
+   "prior_mount_options": "地",
+   "role": "appliances",
+   "specific_components": "可调背板、床垫段、升降架与底座",
+   "support_surfaces": {
+    "宿主接触基准": "底脚接地中心",
+    "待复核的承托或接触部件": "可调背板、床垫段、升降架与底座"
+   }
+  },
+  "params": {
+   "body_finish_ref": {
+    "default": "grey_vinyl",
+    "description": "可调床背软垫表面候选材质 / component finish",
+    "enum": [
+     "grey_vinyl",
+     "blue_vinyl"
+    ],
+    "slot_targets": [
+     "可调床背软垫"
+    ],
+    "target": "可调床背软垫",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "depth_cm": {
+    "default": 195.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 214.5,
+    "minimum": 175.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 83.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 91.3,
+    "minimum": 74.7,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 72.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 79.2,
+    "minimum": 64.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 95.0,
+  "anchor": "底脚接地中心",
+  "excluded": {
+   "door_opening_deg": "可调节诊疗床采用可调背板、床垫段、升降架与底座。没有独立可旋转的门扇；具体折叠、调姿或抽拉运动由各自专用机构决定。"
+  },
+  "feature": "背板段长度",
+  "feature_cm": 65.0,
+  "host": "地",
+  "n": 184,
+  "params": {
+   "body_finish_ref": {
+    "default": "grey_vinyl",
+    "description": "可调床背软垫表面候选材质 / component finish",
+    "enum": [
+     "grey_vinyl",
+     "blue_vinyl"
+    ],
+    "slot_targets": [
+     "可调床背软垫"
+    ],
+    "target": "可调床背软垫",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "depth_cm": {
+    "default": 195.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 214.5,
+    "minimum": 175.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 83.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 91.3,
+    "minimum": 74.7,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "width_cm": {
+    "default": 72.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 79.2,
+    "minimum": 64.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "底脚接地中心",
+   "relation": "floor"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    36.0,
+    97.5,
+    83.0
+   ],
+   "min": [
+    -36.0,
+    -97.5,
+    0
+   ],
+   "size": [
+    72.0,
+    195.0,
+    83.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 95.0
+  },
+  "description": "底脚接地中心",
+  "mount": "floor",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "可调节诊疗床",
+ "native_params": {
+  "body_finish_ref": {
+   "default": "grey_vinyl",
+   "description": "可调床背软垫表面候选材质 / component finish",
+   "enum": [
+    "grey_vinyl",
+    "blue_vinyl"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "depth_cm": {
+   "default": 195.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 214.5,
+   "minimum": 175.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 83.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 91.3,
+   "minimum": 74.7,
+   "type": "number",
+   "unit": "cm"
+  },
+  "width_cm": {
+   "default": 72.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 79.2,
+   "minimum": 64.8,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "provenance": {
+  "candidate_item_json_sha256": "a64f3179fa40b34655845a394862b9c233097239bc9284d90a21921f58d0cc6c",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "2c6910be5855932ebe42f888226679b9a8abab1374886163eb9b6adc0c4f1aec",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-184"
+}
