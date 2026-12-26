@@ -1,4 +1,5 @@
-import * as THREE from "three";
+// The page loads the self-hosted Three.js bundle first; there is no import map.
+const { THREE } = globalThis.InteriorThreeRuntime;
 
 /**
  * Public, read-only material appearance renderer.

@@ -39,6 +39,21 @@ class ViewerBundleTests(unittest.TestCase):
         self.assertEqual(css.headers.get("Cache-Control"),"no-store")
         self.assertIn("noindex",r.headers.get("X-Robots-Tag",""))
 
+    def test_viewer_modules_have_no_bare_imports(self):
+        # The page has no import map, so one bare specifier such as "three"
+        # stops the whole Viewer from loading.
+        import re
+        pending,seen=["viewer.js"],set()
+        while pending:
+            name=pending.pop()
+            if name in seen:continue
+            seen.add(name)
+            source=(ROOT/"cloud"/"public"/name).read_text(encoding="utf-8")
+            for spec in re.findall(r'^\s*import\s+(?:[^"\';]*?from\s+)?["\']([^"\']+)["\']',source,re.M):
+                self.assertTrue(spec.startswith("./"),name+" imports "+spec)
+                pending.append(spec[2:])
+        self.assertIn("item_appearance.js",seen)
+
     def test_authorized_view_fetches_real_scene_and_glb_url(self):
         # Regression: the old handler invoked an undefined _work function and
         # swallowed NameError as SCENE_UNAVAILABLE/404 for every valid draft.
