@@ -1,5 +1,5 @@
 {
-  "count": 391,
+  "count": 394,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -64,6 +64,7 @@
     "classroom_interactive_panel",
     "classroom_material_trolley",
     "classroom_projector_mount",
+    "classroom_robotics_parts_cabinet",
     "classroom_student_chair",
     "classroom_student_desk",
     "classroom_teacher_podium",
@@ -220,8 +221,10 @@
     "napkin_holder",
     "network_rack",
     "office_acoustic_ceiling_baffle",
+    "office_breakout_high_table",
     "office_chair",
     "office_coat_storage_wall",
+    "office_collaboration_stool",
     "office_desk_partition",
     "office_floor_power_box",
     "office_focus_pod",
@@ -13370,6 +13373,123 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 41.8,
           "minimum": 34.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          47.5,
+          20.0,
+          110.0
+        ],
+        "min": [
+          -47.5,
+          -20.0,
+          0.0
+        ],
+        "size": [
+          95.0,
+          40.0,
+          110.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 40.0,
+        "height_cm": 110.0,
+        "surface_finish_ref": "warm_grey_abs",
+        "width_cm": 95.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 40.0,
+          "maximum": 44.0,
+          "minimum": 36.0,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 110.0,
+          "maximum": 121.0,
+          "minimum": 99.0,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 95.0,
+          "maximum": 104.5,
+          "minimum": 85.5,
+          "unit": "cm"
+        }
+      },
+      "family": "classroom_robotics_parts_cabinet",
+      "form": "drawer_wall",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            20.0,
+            110.0
+          ],
+          "min": [
+            -47.5,
+            -20.0,
+            0.0
+          ],
+          "size": [
+            95.0,
+            40.0,
+            110.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 65.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 40.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 44.0,
+          "minimum": 36.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 110.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 121.0,
+          "minimum": 99.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "warm_grey_abs",
+          "description": "零件抽屉面板表面候选材质 / component finish",
+          "enum": [
+            "warm_grey_abs",
+            "black_abs"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 95.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 104.5,
+          "minimum": 85.5,
           "type": "number",
           "unit": "cm"
         }
@@ -38900,6 +39020,164 @@
     {
       "bbox_cm": {
         "max": [
+          95.0,
+          45.0,
+          105.0
+        ],
+        "min": [
+          -95.0,
+          -45.0,
+          0.0
+        ],
+        "size": [
+          190.0,
+          90.0,
+          105.0
+        ]
+      },
+      "default_params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 90.0,
+        "front_clearance_cm": 85.0,
+        "height_cm": 105.0,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 190.0,
+        "work_surface_height_cm": 105
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 90.0,
+          "maximum": 99.0,
+          "minimum": 81.0,
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 85.0,
+          "maximum": 106.25,
+          "minimum": 72.25,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 105.0,
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 190.0,
+          "maximum": 209.0,
+          "minimum": 171.0,
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 105,
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "unit": "cm"
+        }
+      },
+      "family": "office_breakout_high_table",
+      "form": "oval",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            95.0,
+            45.0,
+            105.0
+          ],
+          "min": [
+            -95.0,
+            -45.0,
+            0.0
+          ],
+          "size": [
+            190.0,
+            90.0,
+            105.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 85.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": {
+          "default": "rear_clip",
+          "description": "布线附件截面 / cable guide profile",
+          "enum": [
+            "rear_clip",
+            "rear_guide_channel"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 90.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 99.0,
+          "minimum": 81.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 85.0,
+          "description": "主要接近侧的布置预留 / approach envelope",
+          "maximum": 106.25,
+          "minimum": 72.25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 105.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "椭圆桌面表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 190.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 209.0,
+          "minimum": 171.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 105,
+          "description": "可用工作面标高 / work plane elevation",
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           37.1,
           37.138,
           98.73
@@ -39238,6 +39516,123 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 137.5,
           "minimum": 112.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          24.0,
+          24.0,
+          76.0
+        ],
+        "min": [
+          -24.0,
+          -24.0,
+          0.0
+        ],
+        "size": [
+          48.0,
+          48.0,
+          76.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 48.0,
+        "height_cm": 76.0,
+        "surface_finish_ref": "oat_weave",
+        "width_cm": 48.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 48.0,
+          "maximum": 52.8,
+          "minimum": 43.2,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 76.0,
+          "maximum": 83.6,
+          "minimum": 68.4,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 48.0,
+          "maximum": 52.8,
+          "minimum": 43.2,
+          "unit": "cm"
+        }
+      },
+      "family": "office_collaboration_stool",
+      "form": "rolling",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.0,
+            24.0,
+            76.0
+          ],
+          "min": [
+            -24.0,
+            -24.0,
+            0.0
+          ],
+          "size": [
+            48.0,
+            48.0,
+            76.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 65.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 48.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 52.8,
+          "minimum": 43.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 76.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 83.6,
+          "minimum": 68.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "oat_weave",
+          "description": "座盘表面候选材质 / component finish",
+          "enum": [
+            "oat_weave",
+            "slate_weave"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 48.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 52.8,
+          "minimum": 43.2,
           "type": "number",
           "unit": "cm"
         }

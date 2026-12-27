@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:classroom_robotics_parts_cabinet/form:drawer_wall",
+  "attempt_id": "b04-INT-B-171-a2r0",
+  "contract_sha256": "1fa875201b0d08fbdf146e827f6f06fb3c1c9749bc267fc5b9e8a52b98faac0d",
+  "source_commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840",
+  "previous_packet_sha256": "95e82058919ad5a290ccd8810fc657e5e9b2b8a7b41ed474be3fb8df3c03ab9f",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T05:23:34.464612+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4b6cf4f0781890939eaf4196a2c006e6ae0098abd922434351140772bc3fcecf"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "b83746fbc91521125ee23be2932f398e829b0418db3d92bd8539bc06c6dbe7bc"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "e0ad7ae357331cbdbf693fd5fe8b0d7b11308a5ed292aa2d6d90aed0d3541e5e"
+    }
+  ]
+}

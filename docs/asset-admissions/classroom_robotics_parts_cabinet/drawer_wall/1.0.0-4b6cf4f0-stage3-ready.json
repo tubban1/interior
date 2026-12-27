@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:classroom_robotics_parts_cabinet/form:drawer_wall",
+  "attempt_id": "b04-INT-B-171-a2r0",
+  "contract_sha256": "1fa875201b0d08fbdf146e827f6f06fb3c1c9749bc267fc5b9e8a52b98faac0d",
+  "source_commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840",
+  "previous_packet_sha256": "21b4b7ef494210e417e832551e4e970e501053410c9a093574b86f98fbd36da8",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T05:23:43.658137+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4b6cf4f0781890939eaf4196a2c006e6ae0098abd922434351140772bc3fcecf"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "38e7cc2f8cc2c0473a9747e254972b204088f53c82cc0455a46a8691d147e099"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "85970cc1632be82b6cc0f36a83ec83954af5a41bbe036f0a2352326779a3e643"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "72ab8e6dfa1c5e8714753e06a2bbf13757cd7288149af836c5bea0c6814c3c52"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "5dcfa2383d888be63dc6785ea42e7af57ad0d83c8f22f4ab879d3fc412a08e13"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "bffa6812849470f4ea8d0b883f590e56e23c22887eb5465d575371b177572240"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "80b008dfcf6c467e83ef0051ed6ceb7cfb6631f7757c3fbce26ead9fbb630666"
+    }
+  ]
+}

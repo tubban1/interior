@@ -1,0 +1,143 @@
+{
+  "actual_params": {
+    "depth_cm": 48.0,
+    "height_cm": 76.0,
+    "surface_finish_ref": "oat_weave",
+    "width_cm": 48.0
+  },
+  "bbox_cm": {
+    "max": [
+      24.0,
+      24.0,
+      76.0
+    ],
+    "min": [
+      -24.0,
+      -24.0,
+      0.0
+    ],
+    "size": [
+      48.0,
+      48.0,
+      76.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_collaboration_stool",
+  "form": "rolling",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oat_weave",
+        "mean_srgb": [
+          0.6606,
+          0.6179,
+          0.5388
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 59,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_collaboration_stool_rolling_1bf2dc709e7d3c8e",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        24.0,
+        24.0,
+        76.0
+      ],
+      "min": [
+        -24.0,
+        -24.0,
+        0.0
+      ],
+      "size": [
+        48.0,
+        48.0,
+        76.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "def16ce4462142cb2b3f3c484b596899166dd1ea05a5016c69ecc494a4238ad0",
+  "version": "1.0"
+}

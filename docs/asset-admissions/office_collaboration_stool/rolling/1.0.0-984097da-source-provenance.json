@@ -1,0 +1,47 @@
+{
+  "asset_glb_sha256": "984097da0173a816991b57135251352997e5ab990117d689298bda8ca93c67fb",
+  "source_commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840",
+  "source": "self_generated",
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "reviewer": "system:claude/source-provenance-audit",
+  "external_uris_in_glb": [],
+  "basis": "Project-authored procedural recipe (INT-B-152) built from the recorded Git commit; GLB embeds no external URI; clean rebuild reproduced the reviewed GLB byte-for-byte (reproduction.json). Source-fact record, not a legal guarantee.",
+  "third_party_assets": [
+    {
+      "archive_sha256": "82d4d00ccf901cf4707c5489005945ab8574933fc60437e26c6737f0436699e0",
+      "asset": "Fabric030",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/weave_normal.jpg": "b44e8a5bf45c1108f053b79ad1290ad0916d7f8ff6be1ab32e180ea30d17d755",
+        "interior_engine/catalog/group04_candidate/textures/weave_ratio.jpg": "fa5efe0ccf2289950dc5aad9dd5c27c864afe813cea2bcd179c5350ac1ee9644"
+      },
+      "license": "CC0-1.0",
+      "map": "weave",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Fabric030"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "interior_engine/catalog/group04_candidate/contracts/INT-B-152.json",
+      "sha256": "c27ca267f37c47f9f3c15434fe7fd96a1c6f5cf113f716efe7d5f19bd7a76eb2",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    },
+    {
+      "path": "interior_engine/catalog/items/group04_candidate_registrations.py",
+      "sha256": "7b47d2696d9857c56a1fd60da05e322b0a29492103623c9ca87dc17740f1f595",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/weave_normal.jpg",
+      "sha256": "b44e8a5bf45c1108f053b79ad1290ad0916d7f8ff6be1ab32e180ea30d17d755",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/weave_ratio.jpg",
+      "sha256": "fa5efe0ccf2289950dc5aad9dd5c27c864afe813cea2bcd179c5350ac1ee9644",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    }
+  ],
+  "checked_utc": "2026-12-27T05:38:49.371668+00:00"
+}

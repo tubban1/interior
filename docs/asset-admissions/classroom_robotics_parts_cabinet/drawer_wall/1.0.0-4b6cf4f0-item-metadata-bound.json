@@ -1,0 +1,127 @@
+{
+  "actual_params": {
+    "depth_cm": 40.0,
+    "height_cm": 110.0,
+    "surface_finish_ref": "warm_grey_abs",
+    "width_cm": 95.0
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      20.0,
+      110.0
+    ],
+    "min": [
+      -47.5,
+      -20.0,
+      0.0
+    ],
+    "size": [
+      95.0,
+      40.0,
+      110.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_robotics_parts_cabinet",
+  "form": "drawer_wall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6706,
+          0.6941,
+          0.702
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "paper",
+        "mean_srgb": [
+          0.9137,
+          0.902,
+          0.8039
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "warm_grey_abs",
+        "mean_srgb": [
+          0.6471,
+          0.6588,
+          0.6588
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 253,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_robotics_parts_cabinet_drawer_wall_e7b0ff8f5c90ac9f",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        20.0,
+        110.0
+      ],
+      "min": [
+        -47.5,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        95.0,
+        40.0,
+        110.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 65.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "428502bcb154408d3b12d6ecdedd0e5e8cb4906546c5e67b44707a0d465f8cd3",
+  "version": "1.0"
+}

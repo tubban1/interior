@@ -1,0 +1,130 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 90.0,
+    "front_clearance_cm": 85.0,
+    "height_cm": 105.0,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 190.0,
+    "work_surface_height_cm": 105
+  },
+  "bbox_cm": {
+    "max": [
+      95.0,
+      45.0,
+      105.0
+    ],
+    "min": [
+      -95.0,
+      -45.0,
+      0.0
+    ],
+    "size": [
+      190.0,
+      90.0,
+      105.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_breakout_high_table",
+  "form": "oval",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 17,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_breakout_high_table_oval_f04d7952861ad08c",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        95.0,
+        45.0,
+        105.0
+      ],
+      "min": [
+        -95.0,
+        -45.0,
+        0.0
+      ],
+      "size": [
+        190.0,
+        90.0,
+        105.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 85.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3743b600b9dcd7d4cefed7e229212fe93ec60b852c82cde1784bb89f033bf593",
+  "version": "1.0"
+}
