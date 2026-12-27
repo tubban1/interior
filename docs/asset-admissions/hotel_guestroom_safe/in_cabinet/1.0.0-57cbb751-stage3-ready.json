@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_guestroom_safe/form:in_cabinet",
+  "attempt_id": "b04-INT-B-113-a2r2",
+  "contract_sha256": "1a6144fae133fafe90be6a70aff582376c2841f792bd6dcaa11522c7d0863b00",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "57f6c0a8f08261c6c67b1649950bef207d7a5ad27582bff06f68c8b40bfe5d31",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T00:43:50.977263+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "57cbb7510e002aedd7ffc2213c90a986e1237058ed20012fe6f21aaf075eb875"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "76d24d7614d4ff6da2050b9580e28b61f9be6da9e637c4930d931b6af9ab9aaf"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "cca26c511d51d55b5f2102a3362e6646a79554e4c6177117d4dd332d33e8853b"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "269785691512dd930e5ac64568f775b4a530aefeee3f77bfd032b730eb693ed2"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "15ca5162246e01860a8717feab1b03f06353a6bf5a99f08040fc5e504dc34e96"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "2add372f90eea9ea319e3040177415f5dfdef1217b9a7b4bae2f9a5c559aef0d"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "fbc9caba60229be083aaf60af6687301db5d550702f3965904aac4b3f86c696f"
+    }
+  ]
+}

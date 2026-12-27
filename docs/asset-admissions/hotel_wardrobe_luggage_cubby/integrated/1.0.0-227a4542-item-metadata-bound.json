@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "depth_cm": 60.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 75.0,
+    "module_count": 2,
+    "shelf_count": 1,
+    "width_cm": 95.0
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      30.0,
+      75.0
+    ],
+    "min": [
+      -47.5,
+      -30.0,
+      0.0
+    ],
+    "size": [
+      95.0,
+      60.0,
+      75.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_wardrobe_luggage_cubby",
+  "form": "integrated",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oak",
+        "mean_srgb": [
+          0.7766,
+          0.6008,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 15,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_wardrobe_luggage_cubby_integrated_849f30a05aa0632b",
+  "layout_rules": [
+    {
+      "description": "柜内承托底面中心",
+      "relation": "on_top"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        30.0,
+        75.0
+      ],
+      "min": [
+        -47.5,
+        -30.0,
+        0.0
+      ],
+      "size": [
+        95.0,
+        60.0,
+        75.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 75.0
+    },
+    "description": "柜内承托底面中心",
+    "mount": "surface",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b9be27ca5eb57e72d2ece30a6bb7c23e0306b4acc859bd97e2bd3822848da413",
+  "version": "1.0"
+}

@@ -1,0 +1,141 @@
+{
+  "actual_params": {
+    "depth_cm": 62.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 90.0,
+    "module_count": 2,
+    "shelf_count": 1,
+    "width_cm": 105.0
+  },
+  "bbox_cm": {
+    "max": [
+      52.5,
+      31.0,
+      90.0
+    ],
+    "min": [
+      -52.5,
+      -31.0,
+      0.0
+    ],
+    "size": [
+      105.0,
+      62.0,
+      90.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_guestroom_minibar_cabinet",
+  "form": "built_in",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4701,
+          0.3137,
+          0.2232
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 24,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_guestroom_minibar_cabinet_built_in_a4ad6e0e3b946c39",
+  "layout_rules": [
+    {
+      "description": "柜内承托底面中心",
+      "relation": "on_top"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.5,
+        31.0,
+        90.0
+      ],
+      "min": [
+        -52.5,
+        -31.0,
+        0.0
+      ],
+      "size": [
+        105.0,
+        62.0,
+        90.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 75.0,
+      "设备后部预留": 8.0
+    },
+    "description": "柜内承托底面中心",
+    "mount": "surface",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e679a1a2126a44ce5e8c35ed1bf32c2fa8bbd4bf98ca12eee39dd0da275f3730",
+  "version": "1.0"
+}

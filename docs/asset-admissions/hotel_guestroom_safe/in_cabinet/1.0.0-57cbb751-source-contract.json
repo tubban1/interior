@@ -1,0 +1,278 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   6.608470384673551e-17,
+   0.015072084903260832,
+   0.0
+  ],
+  "fit_scale": [
+   1.0000000312214816,
+   0.9698558176944705,
+   1.0
+  ]
+ },
+ "contract": {
+  "family": "hotel_guestroom_safe",
+  "form": "in_cabinet",
+  "generator": "interior_engine/catalog/items/hotel_guestroom_safe.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "计算门扇和宿主门板的先后开启包络",
+    "核对供应方尺寸与固定节点，数字几何仅供展示。"
+   ],
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。"
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -21.0,
+     -18.5,
+     0
+    ],
+    [
+     21.0,
+     18.5,
+     25.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 50.0,
+    "宿主柜门先行打开": "待比对宿主门铰与重叠扫掠",
+    "箱门90度开启前距": 39.6
+   },
+   "finish_targets": {
+    "箱门外板": "brushed_steel"
+   },
+   "functional_dimensions_cm": {
+    "层面局部标高_cm": [
+     2.0
+    ],
+    "门内收纳净深": 29.0,
+    "门轴局部X_cm": -19.8
+   },
+   "mount": {
+    "基点": "柜内承托底面中心",
+    "宿主": "柜"
+   },
+   "prior_mount_options": "柜",
+   "role": "storage",
+   "specific_components": "箱体、铰链、锁键区与柜内固定孔",
+   "support_surfaces": {
+    "宿主接触基准": "柜内承托底面中心",
+    "待复核的承托或接触部件": "箱体、铰链、锁键区与柜内固定孔"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 37.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 40.7,
+    "minimum": 33.3,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "箱门外板表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "箱门外板"
+    ],
+    "target": "箱门外板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 25.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 27.5,
+    "minimum": 22.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 1,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 2,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 42.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 46.2,
+    "minimum": 37.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 50.0,
+  "anchor": "柜内承托底面中心",
+  "excluded": {
+   "module_count": "酒店客房保险箱采用箱体、铰链、锁键区与柜内固定孔。候选结构作为单件配套构成；其部件不是可并排复制的柜体模块。"
+  },
+  "feature": "门内收纳净深",
+  "feature_cm": 29.0,
+  "host": "柜",
+  "n": 113,
+  "params": {
+   "depth_cm": {
+    "default": 37.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 40.7,
+    "minimum": 33.3,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "front_material_ref": {
+    "default": "brushed_steel",
+    "description": "箱门外板表面候选材质 / component finish",
+    "enum": [
+     "brushed_steel",
+     "graphite_powder_coat"
+    ],
+    "slot_targets": [
+     "箱门外板"
+    ],
+    "target": "箱门外板",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "height_cm": {
+    "default": 25.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 27.5,
+    "minimum": 22.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "shelf_count": {
+    "default": 1,
+    "description": "每列搁置层数 / support levels per bay",
+    "maximum": 2,
+    "minimum": 1,
+    "target": "承托层",
+    "type": "integer",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 42.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 46.2,
+    "minimum": 37.8,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "柜内承托底面中心",
+   "relation": "on_top"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    21.0,
+    18.5,
+    25.0
+   ],
+   "min": [
+    -21.0,
+    -18.5,
+    0
+   ],
+   "size": [
+    42.0,
+    37.0,
+    25.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 50.0,
+   "箱门90度开启前距": 39.6
+  },
+  "description": "柜内承托底面中心",
+  "mount": "surface",
+  "role": "storage",
+  "support_surfaces": []
+ },
+ "name_zh": "酒店客房保险箱",
+ "native_params": {
+  "depth_cm": {
+   "default": 37.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 40.7,
+   "minimum": 33.3,
+   "type": "number",
+   "unit": "cm"
+  },
+  "front_material_ref": {
+   "default": "brushed_steel",
+   "description": "箱门外板表面候选材质 / component finish",
+   "enum": [
+    "brushed_steel",
+    "graphite_powder_coat"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "height_cm": {
+   "default": 25.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 27.5,
+   "minimum": 22.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "width_cm": {
+   "default": 42.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 46.2,
+   "minimum": 37.8,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "port_notes": [
+  "shelf_count not registered: interior shelves sit behind the closed armoured door and the form has no opening pose, so the parameter could only drive hidden geometry. Source contract keeps the declaration; owner approved the removal on 2026-11-28."
+ ],
+ "provenance": {
+  "candidate_item_json_sha256": "d803c759ad559d3fc61bce889db1dc77a2ba29c494afc59553f346fb30336260",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "ed91046ded18772c235c9f3a872f484ebe06919f38e77c4ad60c74bc40033569",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-113"
+}

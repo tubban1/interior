@@ -1,0 +1,139 @@
+{
+  "actual_params": {
+    "depth_cm": 37.0,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 25.0,
+    "width_cm": 42.0
+  },
+  "bbox_cm": {
+    "max": [
+      21.0,
+      18.5,
+      25.0
+    ],
+    "min": [
+      -21.0,
+      -18.5,
+      0.0
+    ],
+    "size": [
+      42.0,
+      37.0,
+      25.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_guestroom_safe",
+  "form": "in_cabinet",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "silver",
+        "mean_srgb": [
+          0.6706,
+          0.6863,
+          0.698
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "smoked_glass",
+        "mean_srgb": [
+          0.2627,
+          0.3176,
+          0.3569
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      }
+    ],
+    "mesh_objects": 47,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_guestroom_safe_in_cabinet_ea020d773b775bba",
+  "layout_rules": [
+    {
+      "description": "柜内承托底面中心",
+      "relation": "on_top"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        21.0,
+        18.5,
+        25.0
+      ],
+      "min": [
+        -21.0,
+        -18.5,
+        0.0
+      ],
+      "size": [
+        42.0,
+        37.0,
+        25.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 50.0,
+      "箱门90度开启前距": 39.6
+    },
+    "description": "柜内承托底面中心",
+    "mount": "surface",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ff9319e0a49ef3c533dd51e8d05b4f0f62d9e67d57247a12c681e0b04e01e143",
+  "version": "1.0"
+}

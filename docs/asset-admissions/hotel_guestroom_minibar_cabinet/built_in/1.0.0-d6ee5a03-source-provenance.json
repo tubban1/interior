@@ -1,0 +1,69 @@
+{
+  "asset_glb_sha256": "d6ee5a0326b82de29ccb11509148a16013c20af4cfe7b13675987f0dd3c07310",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "source": "self_generated",
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "reviewer": "system:claude/source-provenance-audit",
+  "external_uris_in_glb": [],
+  "basis": "Project-authored procedural recipe (INT-B-112) built from the recorded Git commit; GLB embeds no external URI; clean rebuild reproduced the reviewed GLB byte-for-byte (reproduction.json). Source-fact record, not a legal guarantee.",
+  "third_party_assets": [
+    {
+      "archive_sha256": "2c488713213befd7c9f04467e7ccb4fb457af43e635c28e0d821225eedb5381f",
+      "asset": "Wood052",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/wood_dark_normal.jpg": "0fc323829a875eaf5ccf3e3091694922f54f4b22c060ea421a36330489c83d41",
+        "interior_engine/catalog/group04_candidate/textures/wood_dark_ratio.jpg": "67731c82344209a50490b5938b2677b9d2d64b707d1c4568e07e0498f83f1866"
+      },
+      "license": "CC0-1.0",
+      "map": "wood_dark",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Wood052"
+    },
+    {
+      "archive_sha256": "89baf84c1c02dc5ca435896559ac2f53e6d6a2991f602aea43cafe83868dd1fc",
+      "asset": "Wood095",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/wood_light_normal.jpg": "dd11e091993540eb5be36ef571cd68bcc30de365f70319b485d5543d66f3fde0",
+        "interior_engine/catalog/group04_candidate/textures/wood_light_ratio.jpg": "8c541f21f73c01657ff4927a03ab10a4d86711f8a45152010426adc5ac86e45f"
+      },
+      "license": "CC0-1.0",
+      "map": "wood_light",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Wood095"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "interior_engine/catalog/group04_candidate/contracts/INT-B-112.json",
+      "sha256": "30e5117b88d69f1f223cd72a6f737ba4e9acbd6a6b6a0ec1e9a0e1a1fc964e38",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/items/group04_candidate_registrations.py",
+      "sha256": "7b47d2696d9857c56a1fd60da05e322b0a29492103623c9ca87dc17740f1f595",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/wood_dark_normal.jpg",
+      "sha256": "0fc323829a875eaf5ccf3e3091694922f54f4b22c060ea421a36330489c83d41",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/wood_dark_ratio.jpg",
+      "sha256": "67731c82344209a50490b5938b2677b9d2d64b707d1c4568e07e0498f83f1866",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/wood_light_normal.jpg",
+      "sha256": "dd11e091993540eb5be36ef571cd68bcc30de365f70319b485d5543d66f3fde0",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/wood_light_ratio.jpg",
+      "sha256": "8c541f21f73c01657ff4927a03ab10a4d86711f8a45152010426adc5ac86e45f",
+      "commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa"
+    }
+  ],
+  "checked_utc": "2026-12-27T00:50:27.560245+00:00"
+}

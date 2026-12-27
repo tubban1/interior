@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_breakfast_counter/form:buffet",
+  "attempt_id": "b04-INT-B-121-a2r1",
+  "contract_sha256": "1593140f5acb8c9f9ca0821a813b7a914df8a4f2f03dc760df6275c284f8ff78",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "39a68a4d1239f04be98710319887cc4e585e9c8c9dadc67863bf493a7c707fd3",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T00:44:03.494792+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c0da9d77dddf0ddf1e16b22d6f79cfb6952dd6e38cbe6e3eb1ed0033a8088d22"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "e04f767b4c511c043dfe3e87633df902eacade9d166ba26b8f8c429da2b6dbf1"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "9ff50137b1b6fef15669bad49eed3a01dedf9fe5502e01ecb6becd69f201da64"
+    }
+  ]
+}
