@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_wall_collaboration_board/form:magnetic",
+  "attempt_id": "b04-INT-B-135-a2r1",
+  "contract_sha256": "5113e4d5278b72331b650d129c5a3d3e219a8f52ee92b6ecee5df831b79627bf",
+  "source_commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840",
+  "previous_packet_sha256": "c20e8ba51b1f7f26a59759c17ec7c6bacaef65d6a0d9b8169939484875a90c9b",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T03:59:20.476512+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2b8d92542a3e2aab432d9e72e008c6664cd7e1b87d65ffa45f39b1ee8ac4bae2"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "05a7297e080bf9d05c2d1c33fb20dc9e368bff7441c69115345784fdf06f68ac"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "36de6a4e91aada1108f34d6d901e42a95f2093f54d1d0a431ec1ccbe953c6cc6"
+    }
+  ]
+}
