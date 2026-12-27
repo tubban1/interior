@@ -1,5 +1,5 @@
 {
-  "count": 403,
+  "count": 405,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -128,7 +128,9 @@
     "entryway_unit",
     "exercise_bike",
     "exercise_mat",
+    "expo_branding_lightbox",
     "expo_modular_booth_wall",
+    "expo_registration_desk",
     "fan",
     "fence_gate_latch",
     "fire_blanket",
@@ -24274,6 +24276,123 @@
     {
       "bbox_cm": {
         "max": [
+          77.5,
+          13.5,
+          0.0
+        ],
+        "min": [
+          -77.5,
+          -13.5,
+          -82.0
+        ],
+        "size": [
+          155.0,
+          27.0,
+          82.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 27.0,
+        "front_material_ref": "opal_diffuser",
+        "height_cm": 82.0,
+        "width_cm": 155.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 27.0,
+          "maximum": 29.7,
+          "minimum": 24.3,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 82.0,
+          "maximum": 90.2,
+          "minimum": 73.8,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 155.0,
+          "maximum": 170.5,
+          "minimum": 139.5,
+          "unit": "cm"
+        }
+      },
+      "family": "expo_branding_lightbox",
+      "form": "overhead",
+      "layout_rules": [
+        {
+          "description": "顶面连接中心，向下为负 Z",
+          "relation": "ceiling"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            77.5,
+            13.5,
+            0.0
+          ],
+          "min": [
+            -77.5,
+            -13.5,
+            -82.0
+          ],
+          "size": [
+            155.0,
+            27.0,
+            82.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 40.0
+        },
+        "description": "顶面连接中心，向下为负 Z",
+        "mount": "ceiling",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "depth_cm": {
+          "default": 27.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 29.7,
+          "minimum": 24.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_material_ref": {
+          "default": "opal_diffuser",
+          "description": "灯箱透光面表面候选材质 / component finish",
+          "enum": [
+            "opal_diffuser",
+            "frosted_diffuser"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height_cm": {
+          "default": 82.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 90.2,
+          "minimum": 73.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 155.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 170.5,
+          "minimum": 139.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           102.5,
           21.0,
           225.0
@@ -24438,6 +24557,183 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 225.5,
           "minimum": 184.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          77.5,
+          34.0,
+          107.0
+        ],
+        "min": [
+          -77.5,
+          -34.0,
+          0.0
+        ],
+        "size": [
+          155.0,
+          68.0,
+          107.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 68.0,
+        "front_clearance_cm": 90.0,
+        "front_material_ref": "natural_oak",
+        "height_cm": 107.0,
+        "module_count": 2,
+        "shelf_count": 1,
+        "width_cm": 155.0,
+        "work_surface_height_cm": 78
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 68.0,
+          "maximum": 74.8,
+          "minimum": 61.2,
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 90.0,
+          "maximum": 112.5,
+          "minimum": 76.5,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 107.0,
+          "maximum": 117.7,
+          "minimum": 96.3,
+          "unit": "cm"
+        },
+        "module_count": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "shelf_count": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 155.0,
+          "maximum": 170.5,
+          "minimum": 139.5,
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 78,
+          "maximum": 85.8,
+          "minimum": 70.2,
+          "unit": "cm"
+        }
+      },
+      "family": "expo_registration_desk",
+      "form": "front",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            77.5,
+            34.0,
+            107.0
+          ],
+          "min": [
+            -77.5,
+            -34.0,
+            0.0
+          ],
+          "size": [
+            155.0,
+            68.0,
+            107.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 90.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 68.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 74.8,
+          "minimum": 61.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_clearance_cm": {
+          "default": 90.0,
+          "description": "主要接近侧的布置预留 / approach envelope",
+          "maximum": 112.5,
+          "minimum": 76.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front_material_ref": {
+          "default": "natural_oak",
+          "description": "登记台台面表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height_cm": {
+          "default": 107.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 117.7,
+          "minimum": 96.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "module_count": {
+          "default": 2,
+          "description": "登记柜段数量 / repeated bays",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "shelf_count": {
+          "default": 1,
+          "description": "每列搁置层数 / support levels per bay",
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 155.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 170.5,
+          "minimum": 139.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 78,
+          "description": "可用工作面标高 / work plane elevation",
+          "maximum": 85.8,
+          "minimum": 70.2,
           "type": "number",
           "unit": "cm"
         }

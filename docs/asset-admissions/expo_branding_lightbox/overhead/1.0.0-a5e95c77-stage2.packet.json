@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:expo_branding_lightbox/form:overhead",
+  "attempt_id": "b04-INT-B-297-r1",
+  "contract_sha256": "c20df3b290917ce32968d5d26d67fcc2526afdd2580f79343e7fa5e00d229491",
+  "source_commit": "fc60a017aaa44e83ae7284aec515847eb9268d17",
+  "previous_packet_sha256": "9f637f57a24025a340f9e9d90e97629a40608149ee72f3aa8cb6666b81f2e5d6",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T16:01:31.103403+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a5e95c77947d3783d75cf01363cd9446787e2e4c36b3b8bfc1bc143221712226"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "c2d0f7b39957c0234a1a1b8d34c5702188253885f821e98fcd3219a53e9b30e3"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "2d8c11898a4820e4a2391cccd0d4f55eb7f3bc73f04424461bd036cb072d811e"
+    }
+  ]
+}
