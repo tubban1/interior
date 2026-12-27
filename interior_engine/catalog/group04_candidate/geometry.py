@@ -71,6 +71,8 @@ BRUSH_LINE_ITEMS=frozenset({122,172});BRUSH_LINES=False
 EVEN_FELT_ITEMS=frozenset({179});EVEN_FELT=False
 # Pale vinyl couch read as smooth plastic: stronger pebble relief and tone.
 RICH_VINYL_ITEMS=frozenset({226});RICH_VINYL=False
+# Curved upholstery whose bevelled UVs are recomputed from positions (see Builder.reproject).
+STABLE_UV_PARTS={147:('fan.cushion','curved.backrest')}
 def photo_map(lower,kind):
     if not PHOTO_SURFACE:return None
     if kind=='wood':return 'wood_dark' if not FINE_VENEER and any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'
@@ -260,7 +262,7 @@ def make_material(key):
 UV_PER_M=1.6
 class Builder:
     def __init__(self,dims,params):
-        self.dims=dims;self.scale=[v/100 for v in dims];self.params=params;self.objects=[];self.lights=[]
+        self.dims=dims;self.scale=[v/100 for v in dims];self.params=params;self.objects=[];self.lights=[];self.uv_frames={}
     def add_source(self,name,point,direction,kelvin,spread):
         data=bpy.data.lights.new(name,type='SPOT')
         data.energy=.65;data.color={'2700':(1,.70,.43),'3000':(1,.79,.60),'4000':(1,.89,.76)}[kelvin]
@@ -298,7 +300,19 @@ class Builder:
             for i in poly.loop_indices:
                 xyz=m.vertices[m.loops[i].vertex_index].co;uv.data[i].uv=(flip*xyz[ax]*k*su*eu+off[0],xyz[ay]*k*sv+off[1])
         obj=bpy.data.objects.new(name,m);bpy.context.scene.collection.objects.link(obj);self.objects.append(obj)
+        self.uv_frames[obj.name]=(ext,flip,k,su,sv,off)
         return obj
+    def reproject(self,name,mesh):
+        """Metre UVs of a frozen mesh straight from its vertex positions, in the frame create() used.
+
+        The bevel modifier interpolates UVs on curved upholstery with last-bit differences from run to run;
+        positions are stable, so projecting after the bevel makes the export byte-reproducible."""
+        ext,flip,k,su,sv,off=self.uv_frames[name];data=mesh.uv_layers['authored_m'].data
+        for poly in mesh.polygons:
+            axis=max(range(3),key=lambda j:abs(poly.normal[j]));ax,ay=((1,2),(0,2),(0,1))[axis]
+            if ext[ay]>ext[ax]:ax,ay=ay,ax
+            for i in poly.loop_indices:
+                q=mesh.vertices[mesh.loops[i].vertex_index].co;data[i].uv=(flip*q[ax]*k*su+off[0],q[ay]*k*sv+off[1])
     def mesh(self,name,vertices,faces,mat):return self.create(name,[self.pos(v) for v in vertices],faces,mat,recalc=True)
     def box(self,name,center,size,mat,bevel=.02):
         c=Vector(self.pos(center));q=Vector(self.pos(size))*.5
