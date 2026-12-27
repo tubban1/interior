@@ -1,5 +1,5 @@
 {
-  "asset_count": 394,
+  "asset_count": 397,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -33928,10 +33928,212 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072.json",
+      "admission_sha256": "4ef2e4b3634775d03c80d2c4f1d46bb3800b021d7ca0337f0c7b7dbf90f02a95",
+      "bbox": {
+        "max": [
+          39.0,
+          45.0,
+          110.0
+        ],
+        "min": [
+          -39.0,
+          -45.0,
+          0.0
+        ],
+        "size": [
+          78.0,
+          90.0,
+          110.0
+        ]
+      },
+      "family": "clinic_blood_draw_chair",
+      "form": "arm_support",
+      "glb_relative_path": "interior/clinic_blood_draw_chair/arm_support/1.0.0/506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4.glb",
+      "glb_sha256": "506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4",
+      "id": "clinic_blood_draw_chair_arm_support_a66cfbf2a08a184b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            39.0,
+            45.0,
+            110.0
+          ],
+          "min": [
+            -39.0,
+            -45.0,
+            0.0
+          ],
+          "size": [
+            78.0,
+            90.0,
+            110.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 90.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body_finish_ref": "grey_vinyl",
+        "depth_cm": 90.0,
+        "height_cm": 110.0,
+        "seat_depth_cm": 47,
+        "seat_height_cm": 48,
+        "width_cm": 78.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/clinic_blood_draw_chair/arm_support/1.0.0/506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4.glb",
+      "reviewed": true,
+      "size_bytes": 888552,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/clinic_medical_storage_cabinet/glass_door/1.0.0-06badb61.json",
+      "admission_sha256": "cdb4ec61c746a08d3d56a89e1e5e89be66a638a7a2c90f72bddea204508dab9c",
+      "bbox": {
+        "max": [
+          47.5,
+          22.5,
+          175.0
+        ],
+        "min": [
+          -47.5,
+          -22.5,
+          0.0
+        ],
+        "size": [
+          95.0,
+          45.0,
+          175.0
+        ]
+      },
+      "family": "clinic_medical_storage_cabinet",
+      "form": "glass_door",
+      "glb_relative_path": "interior/clinic_medical_storage_cabinet/glass_door/1.0.0/06badb61408d229d9d209b614a4c35c83fa7a9a6e510c9d5941c0065f308eaee.glb",
+      "glb_sha256": "06badb61408d229d9d209b614a4c35c83fa7a9a6e510c9d5941c0065f308eaee",
+      "id": "clinic_medical_storage_cabinet_glass_door_0ab1254fcdae4883",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            22.5,
+            175.0
+          ],
+          "min": [
+            -47.5,
+            -22.5,
+            0.0
+          ],
+          "size": [
+            95.0,
+            45.0,
+            175.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 80.0,
+          "开至90度前方维护区": 43.7,
+          "当前门尖向前伸出": 0.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body_finish_ref": "brushed_steel",
+        "depth_cm": 45.0,
+        "door_opening_deg": 0,
+        "height_cm": 175.0,
+        "width_cm": 95.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/clinic_medical_storage_cabinet/glass_door/1.0.0/06badb61408d229d9d209b614a4c35c83fa7a9a6e510c9d5941c0065f308eaee.glb",
+      "reviewed": true,
+      "size_bytes": 473004,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/nail_polish_display/wall_grid/1.0.0-0be9a383.json",
+      "admission_sha256": "6f55be1c5c4cbecba135739ecc26ff1fb42af7a89414af0a67fa70230ce96eca",
+      "bbox": {
+        "max": [
+          50.0,
+          0.0,
+          98.0
+        ],
+        "min": [
+          -50.0,
+          -15.0,
+          0.0
+        ],
+        "size": [
+          100.0,
+          15.0,
+          98.0
+        ]
+      },
+      "family": "nail_polish_display",
+      "form": "wall_grid",
+      "glb_relative_path": "interior/nail_polish_display/wall_grid/1.0.0/0be9a3839399310b1b3db3c28e5d8221fdcb26b732aedebe11dad8433855392b.glb",
+      "glb_sha256": "0be9a3839399310b1b3db3c28e5d8221fdcb26b732aedebe11dad8433855392b",
+      "id": "nail_polish_display_wall_grid_6009c412c92214cd",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            50.0,
+            0.0,
+            98.0
+          ],
+          "min": [
+            -50.0,
+            -15.0,
+            0.0
+          ],
+          "size": [
+            100.0,
+            15.0,
+            98.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 55.0
+        },
+        "description": "后安装面下缘中心",
+        "mount": "wall",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth_cm": 15.0,
+        "height_cm": 98.0,
+        "module_spacing_cm": 13,
+        "shelf_count": 5,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 100.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/nail_polish_display/wall_grid/1.0.0/0be9a3839399310b1b3db3c28e5d8221fdcb26b732aedebe11dad8433855392b.glb",
+      "reviewed": true,
+      "size_bytes": 683332,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 350,
-  "catalog_forms": 397,
+  "catalog_families": 353,
+  "catalog_forms": 400,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -33966,6 +34168,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 510712444,
+  "total_glb_bytes": 512757332,
   "version": 1
 }

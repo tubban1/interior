@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:nail_polish_display/form:wall_grid",
+  "attempt_id": "b04-INT-B-223-r1",
+  "contract_sha256": "04a021a763958fca878330027f0ea0dd541112257e283df0795f7f53967384c5",
+  "source_commit": "1e2933f8fd1826ccaa2c28b979131c5db9164621",
+  "previous_packet_sha256": "f857e8b4c530051cbf6beca3a9e59624f7bc00faeca3a6e63cfa04a3ae886383",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T09:43:13.744647+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0be9a3839399310b1b3db3c28e5d8221fdcb26b732aedebe11dad8433855392b"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "772477fd01f15d2ebe220b3b79f462e54fb9f9412e0dd0111dd8e3cc859fd729"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "24dd257024b6f10fabd912db9a749dedbd72ab64550828b950f75944b103b823"
+    }
+  ]
+}
