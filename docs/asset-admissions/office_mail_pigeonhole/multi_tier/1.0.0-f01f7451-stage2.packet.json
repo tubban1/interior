@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_mail_pigeonhole/form:multi_tier",
+  "attempt_id": "b04-INT-B-138-a2r1",
+  "contract_sha256": "18810f62152609f8b2223bc5c095641c5045aea0c6ef0c07ae7e1fb9b666883a",
+  "source_commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840",
+  "previous_packet_sha256": "a7ef7e4b909ac5550b7bb8e13d7245f585761440dda227b8ac9336ce83535c18",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T03:59:34.589431+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f01f74511eef676e97debedee03d30f8c60b009d0ce7245ed0939929acd14042"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "2a46eb27ea695fabf69c20d0dbd6df5ac9df62f55707a77a642eb4799374369c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "119bb8fffea2b1681e595976102c3acf822bd6e37cf07ac7004cc447c1ee4d83"
+    }
+  ]
+}

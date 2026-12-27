@@ -1,5 +1,5 @@
 {
-  "asset_count": 385,
+  "asset_count": 388,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -33329,10 +33329,209 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_mail_pigeonhole/multi_tier/1.0.0-f01f7451.json",
+      "admission_sha256": "0d615cc7f852ca7200eddad901a3a5dfa304435cf8271e4cf5e92f2ba9ec719b",
+      "bbox": {
+        "max": [
+          57.5,
+          19.0,
+          135.0
+        ],
+        "min": [
+          -57.5,
+          -19.0,
+          0.0
+        ],
+        "size": [
+          115.0,
+          38.0,
+          135.0
+        ]
+      },
+      "family": "office_mail_pigeonhole",
+      "form": "multi_tier",
+      "glb_relative_path": "interior/office_mail_pigeonhole/multi_tier/1.0.0/f01f74511eef676e97debedee03d30f8c60b009d0ce7245ed0939929acd14042.glb",
+      "glb_sha256": "f01f74511eef676e97debedee03d30f8c60b009d0ce7245ed0939929acd14042",
+      "id": "office_mail_pigeonhole_multi_tier_129506dd0c09e689",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            57.5,
+            19.0,
+            135.0
+          ],
+          "min": [
+            -57.5,
+            -19.0,
+            0.0
+          ],
+          "size": [
+            115.0,
+            38.0,
+            135.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 60.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 38.0,
+        "height_cm": 135.0,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 115.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_mail_pigeonhole/multi_tier/1.0.0/f01f74511eef676e97debedee03d30f8c60b009d0ce7245ed0939929acd14042.glb",
+      "reviewed": true,
+      "size_bytes": 2599392,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_printer_island/storage/1.0.0-bf01cfc7.json",
+      "admission_sha256": "655ea3ff3797266bedf371920fadfd28b239d2de3d375674b53ac389ddd3508c",
+      "bbox": {
+        "max": [
+          52.5,
+          34.0,
+          82.0
+        ],
+        "min": [
+          -52.5,
+          -34.0,
+          0.0
+        ],
+        "size": [
+          105.0,
+          68.0,
+          82.0
+        ]
+      },
+      "family": "office_printer_island",
+      "form": "storage",
+      "glb_relative_path": "interior/office_printer_island/storage/1.0.0/bf01cfc77c5b6d7a4203be6714f309aca75b57be69851a0494dcda411e12e631.glb",
+      "glb_sha256": "bf01cfc77c5b6d7a4203be6714f309aca75b57be69851a0494dcda411e12e631",
+      "id": "office_printer_island_storage_cb2ef6aab396644d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.5,
+            34.0,
+            82.0
+          ],
+          "min": [
+            -52.5,
+            -34.0,
+            0.0
+          ],
+          "size": [
+            105.0,
+            68.0,
+            82.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 85.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 68.0,
+        "height_cm": 82.0,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 105.0,
+        "work_surface_height_cm": 82
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_printer_island/storage/1.0.0/bf01cfc77c5b6d7a4203be6714f309aca75b57be69851a0494dcda411e12e631.glb",
+      "reviewed": true,
+      "size_bytes": 869500,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_wall_collaboration_board/magnetic/1.0.0-2b8d9254.json",
+      "admission_sha256": "4d34348cffc4de03e560a291fe4b10c103cf0678ba4af321cb70f7e3c59d197a",
+      "bbox": {
+        "max": [
+          77.5,
+          0.0,
+          95.0
+        ],
+        "min": [
+          -77.5,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          155.0,
+          4.0,
+          95.0
+        ]
+      },
+      "family": "office_wall_collaboration_board",
+      "form": "magnetic",
+      "glb_relative_path": "interior/office_wall_collaboration_board/magnetic/1.0.0/2b8d92542a3e2aab432d9e72e008c6664cd7e1b87d65ffa45f39b1ee8ac4bae2.glb",
+      "glb_sha256": "2b8d92542a3e2aab432d9e72e008c6664cd7e1b87d65ffa45f39b1ee8ac4bae2",
+      "id": "office_wall_collaboration_board_magnetic_e552aa5f12134dc9",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            77.5,
+            0.0,
+            95.0
+          ],
+          "min": [
+            -77.5,
+            -4.0,
+            0.0
+          ],
+          "size": [
+            155.0,
+            4.0,
+            95.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 70.0
+        },
+        "description": "后安装面下缘中心",
+        "mount": "wall",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth_cm": 4.0,
+        "height_cm": 95.0,
+        "mount_offset_cm": 2,
+        "mount_type": "wall_rail",
+        "surface_finish_ref": "white_enamel",
+        "width_cm": 155.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_wall_collaboration_board/magnetic/1.0.0/2b8d92542a3e2aab432d9e72e008c6664cd7e1b87d65ffa45f39b1ee8ac4bae2.glb",
+      "reviewed": true,
+      "size_bytes": 523816,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 341,
-  "catalog_forms": 388,
+  "catalog_families": 344,
+  "catalog_forms": 391,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -33367,6 +33566,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 498661136,
+  "total_glb_bytes": 502653844,
   "version": 1
 }

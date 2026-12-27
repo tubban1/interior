@@ -1,0 +1,47 @@
+{
+  "asset_glb_sha256": "2b8d92542a3e2aab432d9e72e008c6664cd7e1b87d65ffa45f39b1ee8ac4bae2",
+  "source_commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840",
+  "source": "self_generated",
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "reviewer": "system:claude/source-provenance-audit",
+  "external_uris_in_glb": [],
+  "basis": "Project-authored procedural recipe (INT-B-135) built from the recorded Git commit; GLB embeds no external URI; clean rebuild reproduced the reviewed GLB byte-for-byte (reproduction.json). Source-fact record, not a legal guarantee.",
+  "third_party_assets": [
+    {
+      "archive_sha256": "89baf84c1c02dc5ca435896559ac2f53e6d6a2991f602aea43cafe83868dd1fc",
+      "asset": "Wood095",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/wood_light_normal.jpg": "dd11e091993540eb5be36ef571cd68bcc30de365f70319b485d5543d66f3fde0",
+        "interior_engine/catalog/group04_candidate/textures/wood_light_ratio.jpg": "8c541f21f73c01657ff4927a03ab10a4d86711f8a45152010426adc5ac86e45f"
+      },
+      "license": "CC0-1.0",
+      "map": "wood_light",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Wood095"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "interior_engine/catalog/group04_candidate/contracts/INT-B-135.json",
+      "sha256": "5113e4d5278b72331b650d129c5a3d3e219a8f52ee92b6ecee5df831b79627bf",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    },
+    {
+      "path": "interior_engine/catalog/items/group04_candidate_registrations.py",
+      "sha256": "7b47d2696d9857c56a1fd60da05e322b0a29492103623c9ca87dc17740f1f595",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/wood_light_normal.jpg",
+      "sha256": "dd11e091993540eb5be36ef571cd68bcc30de365f70319b485d5543d66f3fde0",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/wood_light_ratio.jpg",
+      "sha256": "8c541f21f73c01657ff4927a03ab10a4d86711f8a45152010426adc5ac86e45f",
+      "commit": "460ba75b9b2befc567c98f0d12d9c1db8c335840"
+    }
+  ],
+  "checked_utc": "2026-12-27T04:17:33.797815+00:00"
+}

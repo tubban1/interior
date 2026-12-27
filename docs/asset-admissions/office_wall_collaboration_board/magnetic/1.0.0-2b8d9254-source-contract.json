@@ -1,0 +1,322 @@
+{
+ "calibration": {
+  "fit_offset_relative": [
+   7.162729191130042e-17,
+   -0.35714286189450306,
+   0.0
+  ],
+  "fit_scale": [
+   1.0000000307636887,
+   0.7142857397545367,
+   1.0000000125483464
+  ]
+ },
+ "contract": {
+  "family": "office_wall_collaboration_board",
+  "form": "magnetic",
+  "generator": "interior_engine/catalog/items/office_wall_collaboration_board.py",
+  "layout_rules": {
+   "axes": "X 为宽，−Y 为正面，+Z 朝上",
+   "post_registration_checks": [
+    "核对挂片间距和可书写面",
+    "核对供应方尺寸与固定节点，数字几何仅供展示。"
+   ],
+   "resolver": "../拟定合同.py",
+   "scope": "编辑参数须在生产生成器与 MCP 逐项实测；此处仅有离线设计响应。",
+   "板面高度联动": {
+    "上下包边合计_cm": 8.0,
+    "作用部件": "书写区净高",
+    "单位": "cm",
+    "计算": "整体外高减去固定上下包边合计厚度"
+   }
+  },
+  "metadata": {
+   "bbox_basis": "宿主局部坐标，基准姿态的设计包络；缺少网格和实物测量。",
+   "bbox_cm": [
+    [
+     -77.5,
+     -4.0,
+     0
+    ],
+    [
+     77.5,
+     0,
+     95.0
+    ]
+   ],
+   "clearance_cm": {
+    "front_minus_y": 70.0
+   },
+   "finish_targets": {
+    "磁吸板表层": "white_enamel"
+   },
+   "functional_dimensions_cm": {
+    "书写区净高": 87.0
+   },
+   "mount": {
+    "基点": "后安装面下缘中心",
+    "宿主": "墙",
+    "接头截面": "wall_rail",
+    "连接段长度_cm": 2
+   },
+   "prior_mount_options": "墙",
+   "role": "workstations",
+   "specific_components": "磁性板面、边框与安装挂片",
+   "support_surfaces": {
+    "宿主接触基准": "后安装面下缘中心",
+    "待复核的承托或接触部件": "磁性板面、边框与安装挂片"
+   }
+  },
+  "params": {
+   "depth_cm": {
+    "default": 4.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 4.4,
+    "minimum": 3.6,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 95.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 104.5,
+    "minimum": 85.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "mount_offset_cm": {
+    "default": 2,
+    "description": "基准面至主体安装面的间隔 / bracket stand-off",
+    "maximum": 3.5,
+    "minimum": 0.5,
+    "target": "连接件",
+    "type": "number",
+    "unit": "cm"
+   },
+   "mount_type": {
+    "default": "wall_rail",
+    "description": "同种宿主上的连接件 / mounting interface",
+    "enum": [
+     "wall_rail",
+     "wall_standoff"
+    ],
+    "target": "连接件",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "surface_finish_ref": {
+    "default": "white_enamel",
+    "description": "磁吸板表层表面候选材质 / component finish",
+    "enum": [
+     "white_enamel",
+     "pale_green_enamel"
+    ],
+    "slot_targets": [
+     "磁吸板表层"
+    ],
+    "target": "磁吸板表层",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 155.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 170.5,
+    "minimum": 139.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  },
+  "status": "PROPOSED_STAGE_0",
+  "version": "1.0"
+ },
+ "design_input": {
+  "access": 70.0,
+  "anchor": "后安装面下缘中心",
+  "excluded": {
+   "cable_management": "办公室协作磁吸板采用磁性板面、边框与安装挂片。本方案没有单独可切换的布线附件，专用供电或管线接口需按对应实物核对。",
+   "work_surface_height_cm": "办公室协作磁吸板采用磁性板面、边框与安装挂片。本件未设置可独立调整的工作台面；操作面、坐面或宿主标高分别管理。"
+  },
+  "feature": "书写区净高",
+  "feature_cm": 87.0,
+  "host": "墙",
+  "n": 135,
+  "params": {
+   "depth_cm": {
+    "default": 4.0,
+    "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+    "maximum": 4.4,
+    "minimum": 3.6,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "height_cm": {
+    "default": 95.0,
+    "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+    "maximum": 104.5,
+    "minimum": 85.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   },
+   "mount_offset_cm": {
+    "default": 2,
+    "description": "基准面至主体安装面的间隔 / bracket stand-off",
+    "maximum": 2.4,
+    "minimum": 0.5,
+    "target": "连接件",
+    "type": "number",
+    "unit": "cm"
+   },
+   "mount_type": {
+    "default": "wall_rail",
+    "description": "同种宿主上的连接件 / mounting interface",
+    "enum": [
+     "wall_rail",
+     "wall_standoff"
+    ],
+    "target": "连接件",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "surface_finish_ref": {
+    "default": "white_enamel",
+    "description": "磁吸板表层表面候选材质 / component finish",
+    "enum": [
+     "white_enamel",
+     "pale_green_enamel"
+    ],
+    "slot_targets": [
+     "磁吸板表层"
+    ],
+    "target": "磁吸板表层",
+    "type": "string",
+    "unit": "unitless"
+   },
+   "width_cm": {
+    "default": 155.0,
+    "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+    "maximum": 170.5,
+    "minimum": 139.5,
+    "target": "宿主坐标系包络",
+    "type": "number",
+    "unit": "cm"
+   }
+  }
+ },
+ "layout_rules": [
+  {
+   "description": "后安装面下缘中心",
+   "relation": "wall"
+  }
+ ],
+ "metadata": {
+  "bbox_cm": {
+   "max": [
+    77.5,
+    0,
+    95.0
+   ],
+   "min": [
+    -77.5,
+    -4.0,
+    0
+   ],
+   "size": [
+    155.0,
+    4.0,
+    95.0
+   ]
+  },
+  "clearance_cm": {
+   "front_minus_y": 70.0
+  },
+  "description": "后安装面下缘中心",
+  "mount": "wall",
+  "role": "other",
+  "support_surfaces": []
+ },
+ "name_zh": "办公室协作磁吸板",
+ "native_params": {
+  "depth_cm": {
+   "default": 4.0,
+   "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+   "maximum": 4.4,
+   "minimum": 3.6,
+   "type": "number",
+   "unit": "cm"
+  },
+  "height_cm": {
+   "default": 95.0,
+   "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+   "maximum": 104.5,
+   "minimum": 85.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "mount_offset_cm": {
+   "default": 2,
+   "description": "基准面至主体安装面的间隔 / bracket stand-off",
+   "maximum": 2.4,
+   "minimum": 0.5,
+   "type": "number",
+   "unit": "cm"
+  },
+  "mount_type": {
+   "default": "wall_rail",
+   "description": "同种宿主上的连接件 / mounting interface",
+   "enum": [
+    "wall_rail",
+    "wall_standoff"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "surface_finish_ref": {
+   "default": "white_enamel",
+   "description": "磁吸板表层表面候选材质 / component finish",
+   "enum": [
+    "white_enamel",
+    "pale_green_enamel"
+   ],
+   "type": "string",
+   "unit": "unitless"
+  },
+  "width_cm": {
+   "default": 155.0,
+   "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+   "maximum": 170.5,
+   "minimum": 139.5,
+   "type": "number",
+   "unit": "cm"
+  }
+ },
+ "port_notes": [
+  "mount_offset_cm maximum narrowed from 3.5 to 2.4 in native_params and design_input.params (contract.params keeps the source value). Reason: the envelope depth is the stack wall gap (= mount_offset) + frame + marker-tray lip, so the board body is depth_cm - mount_offset_cm. At the minimum depth 3.6 cm an offset of 2.4 cm leaves 1.2 cm (0.8 cm frame + 0.4 cm tray lip), the thinnest sensible board; larger offsets do not fit the declared depth range.",
+  "Recipe change: the board-to-wall gap now equals mount_offset_cm for both mount types (brackets or stand-off barrels span wall plane to board back). Default gap is 2.0 cm (was 1.2 cm) and the default frame is 1.3 cm thick (was 2.0 cm)."
+ ],
+ "provenance": {
+  "candidate_item_json_sha256": "9537ade6fa80c692c6fe76e2c3d14af47750e73dcd57884de0bf423487ec213a",
+  "pack": "V3_200x5/04",
+  "preview_glb_sha256": "1066f093769a632d67a7e7ec6073e6ee004ee49af021087665fdb81fc2e6a01a",
+  "recipe_sources_sha256": {
+   "forms101.py": "bd6c736796c5239bf630f97e0989b3c02bbe207bdac77ad37fa34cc3ac745c0a",
+   "forms151.py": "c21c2c1ddaefd0def1f0d8f460a3bc8c4bf027e6b4ab5a0d832f0f78f2c06f39",
+   "forms201.py": "79d1b8d5e114fdb665f2a52b1913b2b8bf13ca89eef834cc256442c09538b767",
+   "forms251.py": "e2b6200e7171213cf89d8c1239e470361c6a49030aa14e1ddfdf1bb299eed9bf",
+   "geometry.py": "e5209d984e7d20c134108c7d60032123bac8c23bad1d5a02fedf3627e5ccdee8",
+   "resolve_design.py": "8dea3a461788448cabeb6dda1955d5514cf70cb016c635baea206dc4c1bb529d",
+   "trolley_contract.py": "8be363208764ab1113fe121797c908971e9ec1f8290243942b60198c65da164e",
+   "后续合同解析.py": "ad3935c2a27d3e3ff426d98a3e363f4289f79d38fb6888974384860e4d95f5fe",
+   "连接147.py": "67c9053d3dc19eff1ba6f93d44329d2fdb024bb0007a67cb5d2429c345c82c1c",
+   "连接171.py": "fe6d90e82e80c845cfbb5ff8029afd17d4e59659e901bf7fd400aeff69121c4d",
+   "连接224.py": "9d8ec240b4ba45bd612a20d1bbd5d0872d493843004f15d90c529501858ef13d"
+  },
+  "scope": "Ported LOCAL_PREVIEW recipe; not reviewed, not published."
+ },
+ "task_id": "INT-B-135"
+}
