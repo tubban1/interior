@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_conference_coffee_station/form:mobile",
+  "attempt_id": "b04-INT-B-122-a2r2",
+  "contract_sha256": "59678d263a7fdd1e6626d107b8360083224266e6664975fad90bb841d6089340",
+  "source_commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea",
+  "previous_packet_sha256": "28d6cc29556d2fcc0919547b4c103e5780e4607f286a644c9f12031da91c32fc",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T23:08:35.864897+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0f583286c5d6516d1b79b6447274a52bfdcd12584a4a3a0e2ec3ba4289d41606"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "57a2aa8f216f2fa2f9ef70071b4412ae709605416f85c5f36a79a3e9d7d2c9cd"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "3408b997a1a6275662b760f88cfbbd623182c498d3db308b21551c841475f7c9"
+    }
+  ]
+}

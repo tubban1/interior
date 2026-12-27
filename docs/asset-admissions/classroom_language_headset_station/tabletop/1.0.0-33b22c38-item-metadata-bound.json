@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 18.0,
+    "front_clearance_cm": 20.0,
+    "height_cm": 28.0,
+    "surface_finish_ref": "warm_grey_abs",
+    "width_cm": 19.0
+  },
+  "bbox_cm": {
+    "max": [
+      9.5,
+      9.0,
+      28.0
+    ],
+    "min": [
+      -9.5,
+      -9.0,
+      0.0
+    ],
+    "size": [
+      19.0,
+      18.0,
+      28.0
+    ]
+  },
+  "clamps": [],
+  "family": "classroom_language_headset_station",
+  "form": "tabletop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6507,
+          0.6742,
+          0.6663
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "warm_grey_abs",
+        "mean_srgb": [
+          0.6471,
+          0.6588,
+          0.6588
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 10,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "classroom_language_headset_station_tabletop_b679b1ead0891795",
+  "layout_rules": [
+    {
+      "description": "台面接触中心",
+      "relation": "on_top"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        9.5,
+        9.0,
+        28.0
+      ],
+      "min": [
+        -9.5,
+        -9.0,
+        0.0
+      ],
+      "size": [
+        19.0,
+        18.0,
+        28.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 20.0
+    },
+    "description": "台面接触中心",
+    "mount": "surface",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3a10c1368be4e82fd5e1a251a97f8c6540cf4daf72b7779e50880736a453388a",
+  "version": "1.0"
+}

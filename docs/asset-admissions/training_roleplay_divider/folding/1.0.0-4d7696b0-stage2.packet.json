@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:training_roleplay_divider/form:folding",
+  "attempt_id": "b04-INT-B-179-r2",
+  "contract_sha256": "1f1ea5ed48006b473b7120218696fe33635c3cd87de96bda2615b0e5800e8c19",
+  "source_commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea",
+  "previous_packet_sha256": "91668aedb37f3d05a8e8edbcb2f4ce582c517503a0ace8766424c18a4cfdd378",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T23:09:09.294473+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4d7696b0c59b6c7e53905801078a9727813a0a1fdb1b7455e0ce00c7c26f8473"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "f9b702039a747d643481f8f6e36f4bda04d117ddb1c012dbe44bc910fdb7e660"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "81e97cdae042bb0d155975eae8fd0ebc92cf59015b1c30f7f86e8e27ff51bfa7"
+    }
+  ]
+}

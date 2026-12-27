@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "depth_cm": 88.0,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 180.0,
+    "module_count": 4,
+    "module_spacing_cm": 3,
+    "width_cm": 125.0
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      44.0,
+      180.0
+    ],
+    "min": [
+      -62.5,
+      -44.0,
+      0.0
+    ],
+    "size": [
+      125.0,
+      88.0,
+      180.0
+    ]
+  },
+  "clamps": [],
+  "family": "gallery_print_rack",
+  "form": "sliding",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 112,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "gallery_print_rack_sliding_d30879d87a229ed2",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        44.0,
+        180.0
+      ],
+      "min": [
+        -62.5,
+        -44.0,
+        0.0
+      ],
+      "size": [
+        125.0,
+        88.0,
+        180.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 95.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f6c2701737c93a7706e4851b28e0b35b82ad6f3a675fff96f5bbffd6b843d237",
+  "version": "1.0"
+}

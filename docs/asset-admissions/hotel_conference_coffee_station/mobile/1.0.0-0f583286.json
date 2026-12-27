@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-27T23:23:20.312545+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-6",
+  "asset_id": "hotel_conference_coffee_station_mobile_39218373ffbd8ba4",
+  "family": "hotel_conference_coffee_station",
+  "form": "mobile",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-desktop-browser.json",
+          "sha256": "19c0c85ff9ba7a992343c261073c27a13a7303cf813738dc1724a3e75bf0d437"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-desktop-browser.png",
+          "sha256": "5d50643969be776d7e8020ed15b499c5f9e69f614fe5cce7e904eb418de5913d"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-mobile-browser.json",
+          "sha256": "ec42a7857466bfa7029d7671571ef6ba8a8a596d1716f0124d2e58a52faf05d3"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-mobile-browser.png",
+          "sha256": "a3e68e55c580baf6ed2ae9c90719e4d7e405d333cf7fab468264973c365bf04e"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "7b4ba74cf370c49e734e4289227428ba439f95ab09a206a253fe529291ec062f",
+      "measured_bbox_cm": [
+        125.0,
+        66.0,
+        92.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-machine-item-bound.json",
+          "sha256": "a1789c83c602eabd1e75be682d5a2920f86fb9788bd0376511013dddbe1f34e0"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-item-metadata-bound.json",
+          "sha256": "7b4ba74cf370c49e734e4289227428ba439f95ab09a206a253fe529291ec062f"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-blender-reimport.json",
+          "sha256": "3408b997a1a6275662b760f88cfbbd623182c498d3db308b21551c841475f7c9"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-source-contract.json",
+          "sha256": "59678d263a7fdd1e6626d107b8360083224266e6664975fad90bb841d6089340"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-stage2.packet.json",
+          "sha256": "bb2bbfb8943e59166185b98789c73564f08aff0e18060e349c3220b800779153"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-stage3-ready.json",
+          "sha256": "de9a4116499b503d04b3cc3b01ac93fd9d2099f71c1cf4e13d501e6b0cc4a674"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-source-provenance.json",
+          "sha256": "041b07845c6d13b039b1ec09a41e1825e5aa43be596fd9efce8d730ce9bb7194"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-rights-verified.json",
+          "sha256": "37099c5a9fe51582644cd506996859730162ca4474c54ab378d031dc1acac02e"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-source-build.json",
+          "sha256": "57a2aa8f216f2fa2f9ef70071b4412ae709605416f85c5f36a79a3e9d7d2c9cd"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-source-reproduction.json",
+          "sha256": "cec43452869ec5118898a662a4ed76d8673ac9508faff711a694ad4883e35f1d"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-rights-recheck.json",
+          "sha256": "5cfec8142fb05374d40ca7a860e6888680e295551659fcf9c7f08a3fec2aa632"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-staging-receipt-remote-sha.json",
+          "sha256": "dc453bf524faebf17265014576a52a5e23bf53c2bd3604b148562c92d76bae0d"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-claude-windows-remote-get.json",
+          "sha256": "ae423f45a3e83fb5479ae9c176acb6c5ad6d978d785689cac724dd0b1dc6a8cf"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-release-workflow-run.json",
+          "sha256": "06239f4474ba44ec1c4213f2d5882534ce25b41ee79dd9a2d88877c168366484"
+        }
+      ],
+      "remote_sha256": "0f583286c5d6516d1b79b6447274a52bfdcd12584a4a3a0e2ec3ba4289d41606",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-remote-desktop-qa.json",
+          "sha256": "19c0c85ff9ba7a992343c261073c27a13a7303cf813738dc1724a3e75bf0d437"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-remote-desktop-qa.png",
+          "sha256": "5d50643969be776d7e8020ed15b499c5f9e69f614fe5cce7e904eb418de5913d"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-independent-vision-review.json",
+          "sha256": "169b69aad8295f4c1c0208adb20e61a5eb1cdb5c919230fadaed19ca81cc9c2e"
+        },
+        {
+          "path": "docs/asset-admissions/hotel_conference_coffee_station/mobile/1.0.0-0f583286-independent-reviewed-sheet.png",
+          "sha256": "004c3f7765c1f8a13858291ae0267e59521c00992a7882cad692b9033840ac61"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "0f583286c5d6516d1b79b6447274a52bfdcd12584a4a3a0e2ec3ba4289d41606",
+  "producer_agent": "anthropic/claude-opus-5-6",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_conference_coffee_station/mobile/1.0.0/0f583286c5d6516d1b79b6447274a52bfdcd12584a4a3a0e2ec3ba4289d41606.glb",
+  "reviewed_at": "2026-12-27T17:13:09.341130+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "004c3f7765c1f8a13858291ae0267e59521c00992a7882cad692b9033840ac61",
+      "618ec9ff8240b1b3eb19a355540ce6893474b929d9bb05b15d060b4f775e3b75",
+      "7ba39d11fa05fbd6902164361152b8862b30d9da69926d887caa31ea74e89adb",
+      "baa2bd0b577ba7f0ee1d67183887d0bdfcb4e9a2773bb2592b5ce41c0c5aceb4",
+      "e3bc0783f2e50734a89a3b074d2e1a067c8fc33576bae7919a118c3cf741ccf7",
+      "7bd151dfb0e315ff5b7a2bfa81ead1b7ec658b872288de4befaa6ea7bf72d88d",
+      "d296fc1124f67858fe7cf4ddc1342c33eff8d430e67692e21508a59806397b98",
+      "83d559fa0daadfe7f509f3bd4bc73aca122e2206692c2919aaa37b61d6727bed"
+    ],
+    "confidence": 0.96,
+    "decision": "approve",
+    "glb_sha256": "0f583286c5d6516d1b79b6447274a52bfdcd12584a4a3a0e2ec3ba4289d41606",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "004c3f7765c1f8a13858291ae0267e59521c00992a7882cad692b9033840ac61"
+  }
+}

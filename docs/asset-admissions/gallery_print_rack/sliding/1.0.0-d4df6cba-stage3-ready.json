@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:gallery_print_rack/form:sliding",
+  "attempt_id": "b04-INT-B-295-r2",
+  "contract_sha256": "e7b275519faae54f3c4d7fec93acab1020f15cfde26f0f9bef42603e6931161a",
+  "source_commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea",
+  "previous_packet_sha256": "5ebce885529ab51935cf043f1e455ac59f147a52c4232102efba1f78fb0d67a9",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T23:09:29.676320+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d4df6cbaed929777f0cec3aa2c8e84aeada0e2fe291299fc3dff093a5fe6684c"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "c628622368969816159f20464b81be6a2a3fd92bf156977427348ec09ac10abf"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "bb80a55c6d46ad7a776f473924bd65a53fae3957f43906a812b622d756d2d8b1"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "2d9291dd14e98d864d4af094e97af06d8bf1f229d45bd49fe9de81a939362c7a"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "dcb8a9b61ae6089c585fe48daa74a79960f5912a100460489ae1bc7f1b00c22d"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "4c6e8b204a0116bc335bd24e62afe69024f8ad08e2f9040d1e67e121a26ebf2e"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "30d4edb359a336e3f477b2cf4583714c695464f69dc23edf5ec3f69b8b2b72c8"
+    }
+  ]
+}

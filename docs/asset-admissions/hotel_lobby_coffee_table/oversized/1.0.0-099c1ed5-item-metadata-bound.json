@@ -1,0 +1,119 @@
+{
+  "actual_params": {
+    "depth_cm": 82,
+    "front_clearance_cm": 55,
+    "front_material_ref": "oiled_oak",
+    "height_cm": 42,
+    "shelf_count": 1,
+    "width_cm": 145,
+    "work_surface_height_cm": 42
+  },
+  "bbox_cm": {
+    "max": [
+      72.5,
+      41.0,
+      42.0
+    ],
+    "min": [
+      -72.5,
+      -41.0,
+      0.0
+    ],
+    "size": [
+      145.0,
+      82.0,
+      42.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_lobby_coffee_table",
+  "form": "oversized",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "charcoal",
+        "mean_srgb": [
+          0.2863,
+          0.3059,
+          0.3059
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oiled_oak",
+        "mean_srgb": [
+          0.7767,
+          0.6009,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 10,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_lobby_coffee_table_oversized_522e6fdefd88bc37",
+  "layout_rules": [
+    {
+      "description": "茶几底架投影中心，主要接近边朝 −Y",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        72.5,
+        41.0,
+        42.0
+      ],
+      "min": [
+        -72.5,
+        -41.0,
+        0.0
+      ],
+      "size": [
+        145.0,
+        82.0,
+        42.0
+      ]
+    },
+    "clearance_cm": {
+      "front_access": 55.0
+    },
+    "description": "茶几底架投影中心，主要接近边朝 −Y",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9545b511781b13a85bddf263d5d6406ebd8967db7f601367d58bd1c8ae126cab",
+  "version": "1.0"
+}
