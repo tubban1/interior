@@ -58,7 +58,7 @@ def inputs(n, entry, edits):
 def create_item(n, params):
     entry = definition(n); item = entry['contract']
     edits = {k: v for k, v in params.items() if v != item['params'][k]['default']}
-    vals, box, answer = inputs(n, entry, edits); dims = np.array([vals[k] for k in AXES]); FORM_PBR.clear()
+    vals, box, answer = inputs(n, entry, edits); dims = np.array([vals[k] for k in AXES]); FORM_PBR.clear(); _geometry.SHEETS.clear()
     for s in item['params'].values():
         for key, pbr in s.get('appearance_proposals', {}).items():
             FORM_PBR[key] = {'sRGB': pbr.get('base_color_srgb', ''), 'roughness': pbr.get('roughness', .5)}
@@ -83,6 +83,7 @@ def create_item(n, params):
         mesh = bpy.data.meshes.new_from_object(evaluated, depsgraph=dg, preserve_all_data_layers=True)
         if ob.name.startswith(_geometry.STABLE_UV_PARTS.get(n, ('\0',))): b.reproject(ob.name, mesh)
         mesh.transform(ob.matrix_world); ob.modifiers.clear(); ob.matrix_world = Matrix.Identity(4); ob.data = mesh
+        if ob.name in _geometry.SHEETS: _geometry.sheet(ob, *_geometry.SHEETS[ob.name])
         # Curved parts built from segments shade smooth; creases above SMOOTH_ANGLE stay sharp. Bevelled
         # boxes keep their authored (hardened) custom normals.
         if not mesh.has_custom_normals:

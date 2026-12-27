@@ -2,7 +2,7 @@
 Recipe coordinates in centimetres around the footprint centre, front towards -Y.
 """
 from math import sin, cos, tan, pi, ceil, radians
-from .geometry import tune, clear_glazing
+from .geometry import tune, clear_glazing, sheet
 
 class Parts:
     def __init__(self,b):
@@ -540,8 +540,10 @@ def hotel(n,s,p,m,res):
         t=p.get('panel_thickness_cm',2.4)
         # Guest face laps the side edges; sides and counter sit behind / between: plain butt joints
         # without coplanar overlapping faces (the dark bands at the front corners).
-        for x in [-(w-t)/2,(w-t)/2]:s.box('concierge.side',x,t/2,(h+6)/2,t,d-t,h-6,'walnut',.13)
-        s.box('guest.face',0,-(d-t)/2,h/2,w,t,h,m,.13)
+        for x in [-(w-t)/2,(w-t)/2]:
+            # Straight-grained sheets, a different part of the veneer per panel: no knot shared with the guest face.
+            sheet(s.box('concierge.side',x,t/2,(h+6)/2,t,d-t,h-6,'walnut',.13),2.4,d/48,.55 if x>0 else .15,.17,x<0)
+        sheet(s.box('guest.face',0,-(d-t)/2,h/2,w,t,h,m,.13),2.56,w/76,.05,.885)
         cy0=-d/2+t;cy1=-d*.18
         s.shelf('visitor.counter',0,(cy0+cy1)/2,h,w-2*t,cy1-cy0,m,3)
         s.shelf('staff.writing.surface',0,d*.08,a['书写台离地'],w-2*t,d*.77,'oak',2.7)
@@ -659,7 +661,16 @@ def office(n,s,p,m,res):
         for xx1 in (xx-lw/2,xx+lw/2):s.box('door.stile',xx1,front,zc,3,3,hc,'graphite')
         for z in (6,h-7):s.box('door.rail',xx,front+.1,z,lw-2.9,2.8,4,'graphite')
         sa=xx+lw/2+1.4;se=w/2-rail+.2
-        s.box('glazed.side.light',(sa+se)/2,front,zc,se-sa,1.6,hc,'clear_glass')
+        if n!=129:s.box('glazed.side.light',(sa+se)/2,front,zc,se-sa,1.6,hc,'clear_glass')
+        else:
+            # Two framed panes with a mullion, glazing channels and the frosted safety bands required on full-height glass.
+            mx=(sa+se)/2;s.box('side.light.mullion',mx,front,zc,3,3,hc,'graphite')
+            panes=[(xx-lw/2+1.5,xx+lw/2-1.5)]
+            for x0,x1 in ((sa,mx-1.5),(mx+1.5,se)):
+                panes.append((x0,x1));s.box('glazed.side.light',(x0+x1)/2,front,zc,x1-x0+.2,1.6,hc-6,'clear_glass')
+                for z in (6,h-7):s.box('side.light.channel',(x0+x1)/2,front+.1,z,x1-x0+.1,2.8,4,'graphite')
+            for x0,x1 in panes:
+                for zb in (92,150):s.box('safety.band',(x0+x1)/2,front-.85,zb*h/225,x1-x0-3,.12,6,'frosted_glass',0)
         s.cyl('door.handle.boss',xx+lw/2-2,front-.9,h*.46,3.6,2.8,3.6,'steel','Y')
         s.rod('door.lever',(xx+lw/2-2,front-2,h*.46),(xx+lw/2-11,front-2,h*.46),1.0,'steel')
         for y in (d*.22,-d*.22):s.box('ceiling.led',0,y,h-5.2,w*.53,3,1.3,'diffuser')
@@ -684,7 +695,7 @@ def office(n,s,p,m,res):
             mat.diffuse_color=(*mat.diffuse_color[:3],.18)
         if n==129:
             # Dark, very thin body: no veil over the interior; the higher IOR keeps a faint sky reflection.
-            clear_glazing(s.b.objects,'entrance.glass',.05,(.08,.10,.10,1));tune(s.b.objects,'entrance.glass',IOR=1.8)
+            clear_glazing(s.b.objects,'entrance.glass',.13,(.20,.30,.28,1));tune(s.b.objects,'entrance.glass',IOR=1.8)
             tune(s.b.objects,'ceiling.led',**{'Emission Strength':14.})
     elif n==128:
         panel=p.get('panel_thickness_cm',3)
@@ -697,12 +708,12 @@ def office(n,s,p,m,res):
             xi=x-side*(sd/2+.5);xb=side*(w/2-10.5)+side*.3
             for j in (-1,1):s.rounding(s.box('individual.seat',(xi+xb)/2,j*d*.245,41,abs(xb-xi),d*.485,11,'sage_weave',.32),6)
             s.rounding(s.box('padded.back',side*(w/2-5.5),0,(h+35)/2,10,d-1.6,h-35,'sage_weave',.3),6)
-            s.box('booth.outer.shell',side*(w/2-panel/2),0,h/2,panel,d,h,'walnut')
+            sheet(s.box('booth.outer.shell',side*(w/2-panel/2),0,h/2,panel,d,h,'walnut'),h/50,h/99,.05 if side>0 else .5,.30,side<0)  # one sheet per face: no repeat up the panel
         s.lathe_axis('table.foot',0,0,2,w*.27,d*.55,4,[(0,0),(.97,0),(1,.12),(1,.4),(.95,.75),(.86,1),(0,1)],'graphite','Z',128)
         s.cyl('table.stem',0,0,(wz-2)/2,8,8,wz-2,'steel',seg=64)
         s.cyl('table.spider.plate',0,0,wz-2.8-.6,30,30,1.2,'steel',seg=96)
         # Table reaches to within knee clearance of the seat fronts.
-        s.shelf('booth.table',0,0,wz,w*.42,d*.8,m,2.8)
+        s.shelf('booth.table',0,0,wz,w*.42,d*.8,m,2.8);sheet(next(o for o in s.b.objects if o.name.startswith('booth.table')),2.5,w*.42/75,.1,.885)  # straight grain, continuous over the top
         cable_guide(s,p,0,d*.30,wz-3.2,w*.22)
     elif n==130:
         wing=a['回转翼有效深'];md=min(80,d*.55)
