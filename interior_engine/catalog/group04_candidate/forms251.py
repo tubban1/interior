@@ -522,9 +522,10 @@ def build(n,b):
             x=xcm/w
             for z in (.081,.938):plate(b,'roller.track',x,0,z,.044,.8078,.046,'metal')
             yy=-.08 if j==0 else .05
-            for y in (yy-.38,yy+.38):
-                upright(b,x,y,.099,.923,m)
-                b.cyl('frame.roller',(x,y,.107),(.040,.063,.027),'steel','X',12)
+            for y in (yy-.38,yy+.38):upright(b,x,y,.099,.923,m)
+            # Rollers sit inboard of the end posts, so both stay on the track in the extended position too.
+            for y in (yy-.27,yy+.27):b.cyl('frame.roller',(x,y,.107),(.040,.063,.027),'steel','X',32)
+            for z in (.30,.72):b.cyl('frame.rear_buffer',(x,yy+.4059,z),(2.4/w,.0113,2.4/h),'rubber','Y',32)  # soft stop when pushed home
             for z in (.111,.903):plate(b,'picture.rail',x,yy,z,.029,.795,.033,m)
             for z in positions(7,.17,.84):b.rod('hanging.grid',(x,yy-.37,z),(x,yy+.37,z),.005,'metal')
             for y in positions(6,yy-.32,yy+.32):b.rod('hanging.grid',(x,y,.117),(x,y,.89),.005,'metal')
