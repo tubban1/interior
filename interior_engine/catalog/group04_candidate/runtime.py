@@ -81,6 +81,7 @@ def create_item(n, params):
     for ob in b.objects:
         evaluated = ob.evaluated_get(dg)
         mesh = bpy.data.meshes.new_from_object(evaluated, depsgraph=dg, preserve_all_data_layers=True)
+        if ob.name.startswith(_geometry.STABLE_UV_PARTS.get(n, ('\0',))): b.reproject(ob.name, mesh)
         mesh.transform(ob.matrix_world); ob.modifiers.clear(); ob.matrix_world = Matrix.Identity(4); ob.data = mesh
         # Curved parts built from segments shade smooth; creases above SMOOTH_ANGLE stay sharp. Bevelled
         # boxes keep their authored (hardened) custom normals.
