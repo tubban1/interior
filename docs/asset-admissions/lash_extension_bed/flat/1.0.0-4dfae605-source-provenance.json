@@ -1,0 +1,47 @@
+{
+  "asset_glb_sha256": "4dfae6057cf149e039dfebbb220358af10b5cfe24531a4fec7cb0a9546240b9b",
+  "source_commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea",
+  "source": "self_generated",
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "reviewer": "system:claude/source-provenance-audit",
+  "external_uris_in_glb": [],
+  "basis": "Project-authored procedural recipe (INT-B-226) built from the recorded Git commit; GLB embeds no external URI; clean rebuild reproduced the reviewed GLB byte-for-byte (reproduction.json). Source-fact record, not a legal guarantee.",
+  "third_party_assets": [
+    {
+      "archive_sha256": "b256e88100ff1a8491cdd1d6c54cc8e84c55a6177d9aefeb1af1f5ee9f660254",
+      "asset": "Leather025",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/vinyl_normal.jpg": "f9efe6f5a1cb5dcee7b0398cd96cab9399d6beab35edb1d8e592f6e6b7f699a7",
+        "interior_engine/catalog/group04_candidate/textures/vinyl_ratio.jpg": "6e86ae69cd52fb320efcf7a0ca09ead3946d119f53f58c43c5eea62d525f2aba"
+      },
+      "license": "CC0-1.0",
+      "map": "vinyl",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Leather025"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "interior_engine/catalog/group04_candidate/contracts/INT-B-226.json",
+      "sha256": "cd47f5979d10b7239097c4b1c21779859f1f630fa5280617e8eda0b577077ebc",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    },
+    {
+      "path": "interior_engine/catalog/items/group04_candidate_registrations.py",
+      "sha256": "7b47d2696d9857c56a1fd60da05e322b0a29492103623c9ca87dc17740f1f595",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/vinyl_normal.jpg",
+      "sha256": "f9efe6f5a1cb5dcee7b0398cd96cab9399d6beab35edb1d8e592f6e6b7f699a7",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/vinyl_ratio.jpg",
+      "sha256": "6e86ae69cd52fb320efcf7a0ca09ead3946d119f53f58c43c5eea62d525f2aba",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    }
+  ],
+  "checked_utc": "2026-12-27T23:37:08.244985+00:00"
+}

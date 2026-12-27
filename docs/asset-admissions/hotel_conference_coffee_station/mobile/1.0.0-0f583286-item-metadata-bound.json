@@ -1,0 +1,164 @@
+{
+  "actual_params": {
+    "depth_cm": 66.0,
+    "front_clearance_cm": 80.0,
+    "front_material_ref": "brushed_steel",
+    "height_cm": 92.0,
+    "module_count": 2,
+    "shelf_count": 1,
+    "width_cm": 125.0,
+    "work_surface_height_cm": 92
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      33.0,
+      92.0
+    ],
+    "min": [
+      -62.5,
+      -33.0,
+      0.0
+    ],
+    "size": [
+      125.0,
+      66.0,
+      92.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_conference_coffee_station",
+  "form": "mobile",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.6507,
+          0.6742,
+          0.6663
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4856,
+          0.5251,
+          0.533
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oak",
+        "mean_srgb": [
+          0.7767,
+          0.6009,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6688,
+          0.7123,
+          0.7282
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3946,
+          0.4415,
+          0.4767
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 54,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_conference_coffee_station_mobile_39218373ffbd8ba4",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        33.0,
+        92.0
+      ],
+      "min": [
+        -62.5,
+        -33.0,
+        0.0
+      ],
+      "size": [
+        125.0,
+        66.0,
+        92.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 80.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a2f755a5c65390108755817ae49e794067ca2c51599efc6b646875ce3a37b41c",
+  "version": "1.0"
+}

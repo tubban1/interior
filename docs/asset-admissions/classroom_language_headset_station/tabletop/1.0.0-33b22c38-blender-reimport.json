@@ -1,0 +1,105 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.19,
+    0.18,
+    0.28
+  ],
+  "imported_object_count": 11,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "brushed_steel": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6507,
+          0.6742,
+          0.6663
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0003,
+        "mean_srgb": [
+          0.6509,
+          0.6739,
+          0.6663
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "graphite": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.2784,
+          0.298,
+          0.3137
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "warm_grey_abs": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6471,
+          0.6588,
+          0.6588
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.6431,
+          0.6588,
+          0.6627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 10,
+  "ok": true,
+  "sha256": "33b22c38c5801495bb367c4955593d788894d0d39dc56717a4f04197509fc645"
+}

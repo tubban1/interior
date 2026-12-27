@@ -1,0 +1,121 @@
+{
+  "actual_params": {
+    "depth_cm": 42.0,
+    "height_cm": 175.0,
+    "surface_finish_ref": "grey_felt",
+    "width_cm": 220.0
+  },
+  "bbox_cm": {
+    "max": [
+      110.0,
+      21.0,
+      175.0
+    ],
+    "min": [
+      -110.0,
+      -21.0,
+      0.0
+    ],
+    "size": [
+      220.0,
+      42.0,
+      175.0
+    ]
+  },
+  "clamps": [],
+  "family": "training_roleplay_divider",
+  "form": "folding",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6706,
+          0.6941,
+          0.702
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "grey_felt",
+        "mean_srgb": [
+          0.6477,
+          0.6595,
+          0.6595
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 30,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "training_roleplay_divider_folding_2557272305a257d6",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        110.0,
+        21.0,
+        175.0
+      ],
+      "min": [
+        -110.0,
+        -21.0,
+        0.0
+      ],
+      "size": [
+        220.0,
+        42.0,
+        175.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 75.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7dfc4dbde737a858c9c7804af1cfd81a5e20bb6de5e2c5a8b71196f9a5182073",
+  "version": "1.0"
+}

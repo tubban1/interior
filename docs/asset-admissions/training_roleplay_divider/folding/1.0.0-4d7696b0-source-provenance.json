@@ -1,0 +1,47 @@
+{
+  "asset_glb_sha256": "4d7696b0c59b6c7e53905801078a9727813a0a1fdb1b7455e0ce00c7c26f8473",
+  "source_commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea",
+  "source": "self_generated",
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "reviewer": "system:claude/source-provenance-audit",
+  "external_uris_in_glb": [],
+  "basis": "Project-authored procedural recipe (INT-B-179) built from the recorded Git commit; GLB embeds no external URI; clean rebuild reproduced the reviewed GLB byte-for-byte (reproduction.json). Source-fact record, not a legal guarantee.",
+  "third_party_assets": [
+    {
+      "archive_sha256": "10ce98f31a2fd336d2bcb82731d35502932f38da42446980bc91a08166d5fb53",
+      "asset": "Fabric034",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/felt_normal.jpg": "1e04b31549968158c36920ee97d065f5b9518289742472927104547eab33bdb2",
+        "interior_engine/catalog/group04_candidate/textures/felt_ratio.jpg": "1975c78e13b4dff35732592088e979808cee328463753f552e704432edb84546"
+      },
+      "license": "CC0-1.0",
+      "map": "felt",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Fabric034"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "interior_engine/catalog/group04_candidate/contracts/INT-B-179.json",
+      "sha256": "1f1ea5ed48006b473b7120218696fe33635c3cd87de96bda2615b0e5800e8c19",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    },
+    {
+      "path": "interior_engine/catalog/items/group04_candidate_registrations.py",
+      "sha256": "7b47d2696d9857c56a1fd60da05e322b0a29492103623c9ca87dc17740f1f595",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/felt_normal.jpg",
+      "sha256": "1e04b31549968158c36920ee97d065f5b9518289742472927104547eab33bdb2",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    },
+    {
+      "path": "interior_engine/catalog/group04_candidate/textures/felt_ratio.jpg",
+      "sha256": "1975c78e13b4dff35732592088e979808cee328463753f552e704432edb84546",
+      "commit": "1ae944a583f3c8a56beefe5b063a8151e6de58ea"
+    }
+  ],
+  "checked_utc": "2026-12-27T23:43:33.998284+00:00"
+}
