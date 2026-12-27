@@ -376,7 +376,9 @@ def build(n,b):
                 if n==287:  # lift the lowest shelf to a usable exhibit height whenever the stack leaves room
                     first=max(.08,min(.30,ceiling-floor-.20-(p['shelf_count']-1)*p['module_spacing_cm']/h))
                 z=min(ceiling-.035,floor+(first+j*p['module_spacing_cm']/h))
-            board(b,z,.91,.86,glass)
+            # 286: white opal glass decks. Two more clear layers inside a four-sided glass case left the
+            # decks invisible and stacked more see-through faces than a renderer resolves (dark band).
+            board(b,z,.91,.86,'opal' if n==286 else glass)
             if n==300:
                 for x in (-.44,.44):plate(b,'shelf.clip',x,0,z-.022,.06,.07,.036,'chrome')
             else:  # slim shelf pins at the four corners
@@ -399,6 +401,14 @@ def build(n,b):
             xf=Matrix.Translation((0,rear,0))@Matrix.Diagonal((1,keep,1,1))@Matrix.Translation((0,-rear,0))
             for ob in b.objects:ob.data.transform(xf)
         if n!=300:clear_glazing([o for o in b.objects if o.data.materials[0].name==glass],'',.10)
+        if n==286:
+            # Every veneered face is its own sheet: shift the grain per face so no figure repeats.
+            tops=[o for o in b.objects if o.name.startswith(('exhibit.pedestal','shelf.deck')) and o.data.materials[0].name==m]
+            for part_no,ob in enumerate(tops):
+                uv=ob.data.uv_layers['authored_m'].data
+                for poly in ob.data.polygons:
+                    axis=max(range(3),key=lambda j:abs(poly.normal[j]));k=part_no*3+axis*2+(poly.normal[axis]>0)
+                    for i in poly.loop_indices:uv[i].uv=(uv[i].uv[0]+.6*(k*.381966%1),uv[i].uv[1]+.6*(k*.618034%1))
         angle=p.get('door_opening_deg',0)
         if angle:
             from mathutils import Matrix,Vector
