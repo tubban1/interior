@@ -65,7 +65,7 @@ FINE_VENEER_ITEMS=frozenset({106,122,123,128,147,223,286,298});FINE_VENEER=False
 # Crisper wood for close views (review finding: soft grain): denser tile and a light sharpening of the map.
 CRISP_WOOD_ITEMS=frozenset({106,122,123,128,138,139,146,147,223,234,286,288,294,298});CRISP_WOOD=False;CRISP_COVER=(1.6,.8)
 # Visible long brushing lines on large stainless tops (review finding: uniformly flat grey counter).
-BRUSH_LINE_ITEMS=frozenset({122});BRUSH_LINES=False
+BRUSH_LINE_ITEMS=frozenset({122,172});BRUSH_LINES=False
 def photo_map(lower,kind):
     if not PHOTO_SURFACE:return None
     if kind=='wood':return 'wood_dark' if not FINE_VENEER and any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'

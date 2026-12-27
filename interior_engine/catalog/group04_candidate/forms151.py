@@ -1,7 +1,7 @@
 """Education, office and medical furniture. Axes +Z up, -Y front; dimensional details in cm."""
 import math
 from mathutils import Matrix,Vector
-from .geometry import clear_glazing
+from .geometry import clear_glazing, tune
 
 METAL='brushed_steel'
 EDGE='graphite'
@@ -654,7 +654,15 @@ def education(n,g):
         g.path('saddle.rail',pts,.45,METAL,20)
         for x in (pts[0][0],pts[-1][0]):g.ell('saddle.rail.end',x,0,zc(x)-T/2-.35,1.0,1.0,1.0,METAL)
         g.cyl('stem.head',0,0,h-3.9,3.0,3.0,2.2,METAL,seg=48)
-        if p.get('cable_management'):g.cable(0,d*.31,3.2)  # cable fitting stands clear of the post collar
+        if p.get('cable_management'):
+            g.cable(0,d*.31,3.2)  # cable fitting stands clear of the post collar
+            # Moulded saddle foot: the ring sits in it, the foot is seated 2 mm into the base.
+            g.turned('cable.guide.foot',0,d*.31,2.45,2.6,2.6,.7,[(0,0),(1,0),(1,.35),(.86,.75),(.62,1),(0,1)],'black','Z',48)
+        tune(g.b.objects,'headset.stem',**{'Metallic':1.,'Roughness':.27})
+        tune([ob],'',Roughness=.82)
+        for node in ob.data.materials[0].node_tree.nodes:
+            if node.type=='NORMAL_MAP':node.inputs['Strength'].default_value=.40  # soft-touch pebble grain on the pad
+        for loop in ob.data.uv_layers['authored_m'].data:loop.uv=(loop.uv[0]*3.5,loop.uv[1]*3.5)  # fine pebble grain
     elif n==173:
         for x in (-w*.43,w*.43):
             g.box('floor.runner',x,0,2.3,5,d,4.6,EDGE)
