@@ -51,6 +51,7 @@ FACTORY_WOOD=('oak','walnut','dark_wood')  # the exporter fixes these names to a
 FACTORY_WEAVE=('linen','linen_oat','linen_sheer','sofa_fabric','fabric_clay','fabric_ochre','fabric_ink','fabric_blush')
 GRAIN_STRETCH=.35  # wood UV runs 0.35 tile per metre along the grain, so one baked tile covers ~1.7 m of board
 def bake_tile(key,kind):
+    if kind=='brushed' and BRUSH_LINES:return .6
     return .5 if key in FACTORY_WOOD else .2 if key in FACTORY_WEAVE else TILE_M[kind]
 # 2026-12-26: items whose open review finding was the generated grain or weave use photographic CC0 detail maps
 # (textures/SOURCES.json). Each map stores the colour ratio to its mean, so the authored swatch is kept.
@@ -59,9 +60,13 @@ PHOTO_ITEMS=frozenset({101,102,105,106,110,112,117,120,121,122,123,128,129,130,1
  163,179,193,223,226,234,286,287,288,294,298});PHOTO_SURFACE=False
 PHOTO_COVER={'wood_light':(2.4,1.2),'wood_dark':(1.9,1.1),'weave':(.45,.45),'felt':(.6,.6),'carpet':(.5,.5),'vinyl':(.4,.4)}
 PHOTO_NORMAL={'wood_light':.35,'wood_dark':.10,'weave':.45,'felt':.5,'carpet':.8,'vinyl':.35}
+# 2026-12-27: items not yet approved whose dark veneer read as repeated stripes use the calmer fine-grain map.
+FINE_VENEER_ITEMS=frozenset({106,122,128,147,223,286,298});FINE_VENEER=False
+# Visible long brushing lines on large stainless tops (review finding: uniformly flat grey counter).
+BRUSH_LINE_ITEMS=frozenset({122});BRUSH_LINES=False
 def photo_map(lower,kind):
     if not PHOTO_SURFACE:return None
-    if kind=='wood':return 'wood_dark' if any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'
+    if kind=='wood':return 'wood_dark' if not FINE_VENEER and any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'
     if kind=='leather':return 'vinyl'
     if kind=='weave':return 'felt' if 'felt' in lower else 'carpet' if 'carpet' in lower or 'rug' in lower else 'weave'
     return None
@@ -101,7 +106,7 @@ def surface_images(key,kind,swatch):
     if img and nrm:return img,nrm
     import numpy as np
     rng=np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:4],'big'))
-    s=1024 if kind=='wood' else 256;y,x=np.mgrid[:s,:s];u=x/s;v=y/s
+    s=1024 if kind=='wood' or (kind=='brushed' and BRUSH_LINES) else 256;y,x=np.mgrid[:s,:s];u=x/s;v=y/s
     if kind=='wood':
         # Flat-sawn board: growth rings are contours of the distance to two virtual log piths lying under the
         # board. Where the cut passes close to a pith the rings open into cathedral arches; further away they
@@ -126,6 +131,9 @@ def surface_images(key,kind,swatch):
         weft=_noise(np,rng,s,5,s//2);warp=_noise(np,rng,s,s//2,5);slub=_fbm(np,rng,s,3,48,3)
         heather=.55*weft+.45*warp;height=heather+.6*slub
         shade=1+.065*heather+.03*slub+.03*_fbm(np,rng,s,2,2,2)
+    elif kind=='brushed' and BRUSH_LINES:
+        lines=.6*_noise(np,rng,s,3,s//3)+.4*_noise(np,rng,s,5,s//8);cloud=_fbm(np,rng,s,2,3,3)
+        height=lines;shade=1+.16*lines+.10*cloud
     elif kind=='brushed' and not LEGACY_SURFACE:
         # Fine isotropic satin finish: no directional lines (they tile into visible bands) and flat colour.
         height=rng.standard_normal((s,s));shade=np.ones((s,s))
