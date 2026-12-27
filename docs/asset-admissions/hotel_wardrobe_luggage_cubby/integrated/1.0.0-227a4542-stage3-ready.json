@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:hotel_wardrobe_luggage_cubby/form:integrated",
+  "attempt_id": "b04-INT-B-117-a2r1",
+  "contract_sha256": "3469c1972d603d51a935e690e0a0a4e7ec149ed104cd73c4aef8de731dba9d08",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "436906fe0ed9b987c7ee8b8c144c6ccaa8a820933a5cb98332a62794d1b784ed",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T00:43:58.486894+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "227a4542c508ab13eb8e030c25ab3e31cdbb92337865e1c68527a37f7de85dab"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "4a4bbe069e32e6a29086f9fbe3ff218e03f1b9a510a3bca69335fc0e60a4ed23"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "cc1eac5521a613fb264c62db98fc977ba788108d081edabe0b4bb0f5c2e3fbc5"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "b214de471ef0db75d8d84fc6d5fc0d3342da3c12ed65f5fc6ae0385303f7a658"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "1f13f191f42f4292fb93dbcc1629c5c976857978e2483f3281a739d6450cbd14"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "1cc9f8e0cad0fc88bc314d4636e3b3959dc01389a87969cc8f8cafaa6685be38"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "308b02f567d51914e4af19605e2ace0ba89b9c398e4f4019f4872c6c2735e276"
+    }
+  ]
+}

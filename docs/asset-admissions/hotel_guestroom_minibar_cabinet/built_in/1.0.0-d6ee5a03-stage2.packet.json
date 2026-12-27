@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_guestroom_minibar_cabinet/form:built_in",
+  "attempt_id": "b04-INT-B-112-a2r1",
+  "contract_sha256": "30e5117b88d69f1f223cd72a6f737ba4e9acbd6a6b6a0ec1e9a0e1a1fc964e38",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "1ce40a0382c73f1681d20aa1889a487322e40a4c1e828fa290c4e4980c1c13bc",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T00:43:41.633458+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d6ee5a0326b82de29ccb11509148a16013c20af4cfe7b13675987f0dd3c07310"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "f92f00ef5aaad27d0b55c4e4784b7f658216232ad5d1977afee1c75b4d2d1a53"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "bece57e56a0969f006ca788226b24e6f86bca83bd44c4eecae1b4d5c6ca79730"
+    }
+  ]
+}

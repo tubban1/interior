@@ -1,0 +1,130 @@
+{
+  "actual_params": {
+    "depth_cm": 75.0,
+    "front_clearance_cm": 95.0,
+    "front_material_ref": "light_quartz",
+    "height_cm": 95.0,
+    "module_count": 3,
+    "width_cm": 240.0,
+    "work_surface_height_cm": 95
+  },
+  "bbox_cm": {
+    "max": [
+      120.0,
+      37.5,
+      95.0
+    ],
+    "min": [
+      -120.0,
+      -37.5,
+      0.0
+    ],
+    "size": [
+      240.0,
+      75.0,
+      95.0
+    ]
+  },
+  "clamps": [],
+  "family": "hotel_breakfast_counter",
+  "form": "buffet",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "charcoal",
+        "mean_srgb": [
+          0.2863,
+          0.3059,
+          0.3059
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "light_quartz",
+        "mean_srgb": [
+          1.0,
+          0.9294,
+          0.7765
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4701,
+          0.3137,
+          0.2232
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 19,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hotel_breakfast_counter_buffet_3bc20e7db24060b4",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        120.0,
+        37.5,
+        95.0
+      ],
+      "min": [
+        -120.0,
+        -37.5,
+        0.0
+      ],
+      "size": [
+        240.0,
+        75.0,
+        95.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 95.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c991430379e8b1c5fa775d2e1978f91db6eea1d3ff5498e8c47c83116055445e",
+  "version": "1.0"
+}

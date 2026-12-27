@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_wardrobe_luggage_cubby/form:integrated",
+  "attempt_id": "b04-INT-B-117-a2r1",
+  "contract_sha256": "3469c1972d603d51a935e690e0a0a4e7ec149ed104cd73c4aef8de731dba9d08",
+  "source_commit": "5aed1e7f70dc19c13a8900f56cc5baa3b45111aa",
+  "previous_packet_sha256": "c150f86fee29d78877bce3c51fe34a083332051242cb402c80cdb22259fd78e2",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T00:43:57.289189+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "227a4542c508ab13eb8e030c25ab3e31cdbb92337865e1c68527a37f7de85dab"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "7a4018d722505572824303b123f11dcb75480bc90b9db5e34a943f365b23a771"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "5c9cd4780ab3457b08f6246f97c5a5abe5e6df488e53e9278e6f28de5745f702"
+    }
+  ]
+}

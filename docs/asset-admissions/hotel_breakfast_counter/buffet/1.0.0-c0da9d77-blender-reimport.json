@@ -1,0 +1,122 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    2.4,
+    0.75,
+    0.95
+  ],
+  "imported_object_count": 20,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 5,
+    "materials": {
+      "brushed_steel": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "charcoal": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2863,
+          0.3059,
+          0.3059
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.2863,
+          0.3098,
+          0.3098
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "light_quartz": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          1.0,
+          0.9294,
+          0.7765
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          1.0,
+          0.9294,
+          0.7765
+        ],
+        "normal_map": false,
+        "transmission": 0.0,
+        "uses_image": false
+      },
+      "metal": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.4863,
+          0.5176,
+          0.5294
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "walnut": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4701,
+          0.3137,
+          0.2232
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.001,
+        "mean_srgb": [
+          0.4691,
+          0.313,
+          0.2233
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 19,
+  "ok": true,
+  "sha256": "c0da9d77dddf0ddf1e16b22d6f79cfb6952dd6e38cbe6e3eb1ed0033a8088d22"
+}
