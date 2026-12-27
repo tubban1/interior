@@ -1,5 +1,5 @@
 {
-  "asset_count": 400,
+  "asset_count": 402,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -34328,10 +34328,144 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/expo_branding_lightbox/overhead/1.0.0-a5e95c77.json",
+      "admission_sha256": "0f4a0f917cc3ebe692dd27fee9accaf77ef1ef2b993c83d80730d68f2ab81c68",
+      "bbox": {
+        "max": [
+          77.5,
+          13.5,
+          0.0
+        ],
+        "min": [
+          -77.5,
+          -13.5,
+          -82.0
+        ],
+        "size": [
+          155.0,
+          27.0,
+          82.0
+        ]
+      },
+      "family": "expo_branding_lightbox",
+      "form": "overhead",
+      "glb_relative_path": "interior/expo_branding_lightbox/overhead/1.0.0/a5e95c77947d3783d75cf01363cd9446787e2e4c36b3b8bfc1bc143221712226.glb",
+      "glb_sha256": "a5e95c77947d3783d75cf01363cd9446787e2e4c36b3b8bfc1bc143221712226",
+      "id": "expo_branding_lightbox_overhead_5c999a52078dc76c",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            77.5,
+            13.5,
+            0.0
+          ],
+          "min": [
+            -77.5,
+            -13.5,
+            -82.0
+          ],
+          "size": [
+            155.0,
+            27.0,
+            82.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 40.0
+        },
+        "description": "顶面连接中心，向下为负 Z",
+        "mount": "ceiling",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "depth_cm": 27.0,
+        "front_material_ref": "opal_diffuser",
+        "height_cm": 82.0,
+        "width_cm": 155.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/expo_branding_lightbox/overhead/1.0.0/a5e95c77947d3783d75cf01363cd9446787e2e4c36b3b8bfc1bc143221712226.glb",
+      "reviewed": true,
+      "size_bytes": 165860,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/expo_registration_desk/front/1.0.0-3528c8f5.json",
+      "admission_sha256": "acd44f51dfad218f5b5f48560a39c567b71149c402d0311d5877ff34c4a30644",
+      "bbox": {
+        "max": [
+          77.5,
+          34.0,
+          107.0
+        ],
+        "min": [
+          -77.5,
+          -34.0,
+          0.0
+        ],
+        "size": [
+          155.0,
+          68.0,
+          107.0
+        ]
+      },
+      "family": "expo_registration_desk",
+      "form": "front",
+      "glb_relative_path": "interior/expo_registration_desk/front/1.0.0/3528c8f5a45e58eaab9d52da1bdf52d27ab9cf510fc40f9a616506132c041592.glb",
+      "glb_sha256": "3528c8f5a45e58eaab9d52da1bdf52d27ab9cf510fc40f9a616506132c041592",
+      "id": "expo_registration_desk_front_e9085ea37870563c",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            77.5,
+            34.0,
+            107.0
+          ],
+          "min": [
+            -77.5,
+            -34.0,
+            0.0
+          ],
+          "size": [
+            155.0,
+            68.0,
+            107.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 90.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 68.0,
+        "front_clearance_cm": 90.0,
+        "front_material_ref": "natural_oak",
+        "height_cm": 107.0,
+        "module_count": 2,
+        "shelf_count": 1,
+        "width_cm": 155.0,
+        "work_surface_height_cm": 78
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/expo_registration_desk/front/1.0.0/3528c8f5a45e58eaab9d52da1bdf52d27ab9cf510fc40f9a616506132c041592.glb",
+      "reviewed": true,
+      "size_bytes": 611164,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 356,
-  "catalog_forms": 403,
+  "catalog_families": 358,
+  "catalog_forms": 405,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -34366,6 +34500,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 514222316,
+  "total_glb_bytes": 514999340,
   "version": 1
 }

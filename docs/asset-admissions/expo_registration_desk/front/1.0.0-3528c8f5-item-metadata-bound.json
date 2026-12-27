@@ -1,0 +1,120 @@
+{
+  "actual_params": {
+    "depth_cm": 68.0,
+    "front_clearance_cm": 90.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 107.0,
+    "module_count": 2,
+    "shelf_count": 1,
+    "width_cm": 155.0,
+    "work_surface_height_cm": 78
+  },
+  "bbox_cm": {
+    "max": [
+      77.5,
+      34.0,
+      107.0
+    ],
+    "min": [
+      -77.5,
+      -34.0,
+      0.0
+    ],
+    "size": [
+      155.0,
+      68.0,
+      107.0
+    ]
+  },
+  "clamps": [],
+  "family": "expo_registration_desk",
+  "form": "front",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "wood",
+        "mean_srgb": [
+          0.7414,
+          0.5655,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 10,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "expo_registration_desk_front_e9085ea37870563c",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        77.5,
+        34.0,
+        107.0
+      ],
+      "min": [
+        -77.5,
+        -34.0,
+        0.0
+      ],
+      "size": [
+        155.0,
+        68.0,
+        107.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 90.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a5ce5ac23501c5c2409460434d5c13c76d2ef3d5a5050c925c84a02e8f71f4f1",
+  "version": "1.0"
+}

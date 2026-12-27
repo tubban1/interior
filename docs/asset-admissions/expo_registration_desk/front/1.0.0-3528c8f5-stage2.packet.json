@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:expo_registration_desk/form:front",
+  "attempt_id": "b04-INT-B-298-r1",
+  "contract_sha256": "9a25ddc1da93f1a5803e21967caf897fc90312fa64d613a9f9ab2adf0efbf891",
+  "source_commit": "fc60a017aaa44e83ae7284aec515847eb9268d17",
+  "previous_packet_sha256": "97a8cad5d19fec3f1bb1bd99de87b7dec3ae95f2ff7092a16cef15ba00534eb6",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T16:01:58.361973+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3528c8f5a45e58eaab9d52da1bdf52d27ab9cf510fc40f9a616506132c041592"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "f28c6cbc78b86c1aaf5a9efa450fae082c06b621ac40a88567b308004997d6c0"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "c663f2c0beb1348bf157ec8976113ba459e85d687181ada7e47a19917ae8a744"
+    }
+  ]
+}

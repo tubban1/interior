@@ -1,0 +1,116 @@
+{
+  "actual_params": {
+    "depth_cm": 27.0,
+    "front_material_ref": "opal_diffuser",
+    "height_cm": 82.0,
+    "width_cm": 155.0
+  },
+  "bbox_cm": {
+    "max": [
+      77.5,
+      13.5,
+      0.0
+    ],
+    "min": [
+      -77.5,
+      -13.5,
+      -82.0
+    ],
+    "size": [
+      155.0,
+      27.0,
+      82.0
+    ]
+  },
+  "clamps": [],
+  "family": "expo_branding_lightbox",
+  "form": "overhead",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6706,
+          0.6941,
+          0.702
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "opal_diffuser",
+        "mean_srgb": [
+          0.9216,
+          0.9176,
+          0.8745
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 10,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "expo_branding_lightbox_overhead_5c999a52078dc76c",
+  "layout_rules": [
+    {
+      "description": "顶面连接中心，向下为负 Z",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        77.5,
+        13.5,
+        0.0
+      ],
+      "min": [
+        -77.5,
+        -13.5,
+        -82.0
+      ],
+      "size": [
+        155.0,
+        27.0,
+        82.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 40.0
+    },
+    "description": "顶面连接中心，向下为负 Z",
+    "mount": "ceiling",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "97d1d851da41d8ead7041a5b4eccd1412cb7a032d1e61f1685b717a21436c332",
+  "version": "1.0"
+}
