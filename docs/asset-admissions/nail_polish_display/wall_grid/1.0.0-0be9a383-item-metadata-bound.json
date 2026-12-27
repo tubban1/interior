@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "depth_cm": 15.0,
+    "height_cm": 98.0,
+    "module_spacing_cm": 13,
+    "shelf_count": 5,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 100.0
+  },
+  "bbox_cm": {
+    "max": [
+      50.0,
+      0.0,
+      98.0
+    ],
+    "min": [
+      -50.0,
+      -15.0,
+      0.0
+    ],
+    "size": [
+      100.0,
+      15.0,
+      98.0
+    ]
+  },
+  "clamps": [],
+  "family": "nail_polish_display",
+  "form": "wall_grid",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "stainless",
+        "mean_srgb": [
+          0.6627,
+          0.7059,
+          0.7216
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 49,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "nail_polish_display_wall_grid_6009c412c92214cd",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        50.0,
+        0.0,
+        98.0
+      ],
+      "min": [
+        -50.0,
+        -15.0,
+        0.0
+      ],
+      "size": [
+        100.0,
+        15.0,
+        98.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 55.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4bdea72fe9af91ca38c8f9ff0ec351baee40a507ecaeb621a9db88ab09af2502",
+  "version": "1.0"
+}

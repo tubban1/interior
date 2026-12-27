@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-27T09:46:10.780595+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-6",
+  "asset_id": "clinic_blood_draw_chair_arm_support_a66cfbf2a08a184b",
+  "family": "clinic_blood_draw_chair",
+  "form": "arm_support",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-desktop-browser.json",
+          "sha256": "e8b99878f38e61657773b260b67e8031a44932d15cb6b3a29114b02d4dbfe46a"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-desktop-browser.png",
+          "sha256": "60092089b960ca63ff074bb4f5f1f7d97fc8244f517bf1f41b1c310156950fdc"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-mobile-browser.json",
+          "sha256": "7bf2fbb499ff4677824f9b20f637bc4f6474deb34acc81b8255f1b672d96ab21"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-mobile-browser.png",
+          "sha256": "51b18141b49b4e3d28003bde2f94e7fedaf6292d4bf21c4509a64a45b6373f63"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "31522512a36dba6c46cf7f24e793f6308ad22305a63485746ff25720b3e96f0c",
+      "measured_bbox_cm": [
+        78.0,
+        90.0,
+        110.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-machine-item-bound.json",
+          "sha256": "b58c0beab40c0ff37afeba7bc543721e907c982c0bd155430f184ada74fde43b"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-item-metadata-bound.json",
+          "sha256": "31522512a36dba6c46cf7f24e793f6308ad22305a63485746ff25720b3e96f0c"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-blender-reimport.json",
+          "sha256": "d0a73f3a758d2bca310e48eafaf2d1878971aca0eac86147775b1f504633de22"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-source-contract.json",
+          "sha256": "73195c1c20bc9b8d46c3d3d33f819dc7beb230209a35f0a7db23b208e6ec6b4f"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-stage2.packet.json",
+          "sha256": "bf52a6bdc25b2b072d4bbee44be1cbdeb263e974a8a33efb44109c1b3c7c8c08"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-stage3-ready.json",
+          "sha256": "503755f6fb372be151f46afabb67b5fadcf8a488deccdb818e07d3736729bd03"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-source-provenance.json",
+          "sha256": "768dbfe3c715553c9d5324ea27f0b97dbed279a7c094e44b7ba7051cf907de8b"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-rights-verified.json",
+          "sha256": "a57354767073f4a88168c1818a8fc94a0b202dd5f2e9fcee5d0e146b6fd510e7"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-source-build.json",
+          "sha256": "7e3605f7297ad64e4a2751a6bd0685023cd0375a21f984852eba66caea153820"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-source-reproduction.json",
+          "sha256": "7fcacfeb8fda30590b8e7a4bac36bf04692dadd409a54eb61e4f21836692f7de"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-rights-recheck.json",
+          "sha256": "459a58b2f1f7ac91fc714639f1f2b9c6add30ffdd37edc8ba19eb045b9244649"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-staging-receipt-remote-sha.json",
+          "sha256": "a2e3fa5bafa32d59b64fbe02473cebe9f92c64b6e5e437477a01e455e27ec932"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-claude-windows-remote-get.json",
+          "sha256": "48a945f54f7f0ffde1d0d18f961c40b8f15d4e5f097ae26afa2ce44d89438474"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-release-workflow-run.json",
+          "sha256": "3862983f28fb2d558ae14e3e8dfec19b4309cc59ba6f1667b139b3bb2673bf53"
+        }
+      ],
+      "remote_sha256": "506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-remote-desktop-qa.json",
+          "sha256": "e8b99878f38e61657773b260b67e8031a44932d15cb6b3a29114b02d4dbfe46a"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-remote-desktop-qa.png",
+          "sha256": "60092089b960ca63ff074bb4f5f1f7d97fc8244f517bf1f41b1c310156950fdc"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-independent-vision-review.json",
+          "sha256": "e047eacb96174271191a1831cfddfce726df3b5deb0b487615cfd75a29afdc5f"
+        },
+        {
+          "path": "docs/asset-admissions/clinic_blood_draw_chair/arm_support/1.0.0-506fb072-independent-reviewed-sheet.png",
+          "sha256": "34ae7bb5d822298926f52ddb42fafd125daee063d61cda965b8f3251569a9ca6"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4",
+  "producer_agent": "anthropic/claude-opus-5-6",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/clinic_blood_draw_chair/arm_support/1.0.0/506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4.glb",
+  "reviewed_at": "2026-12-27T08:50:17.040970+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "34ae7bb5d822298926f52ddb42fafd125daee063d61cda965b8f3251569a9ca6",
+      "2b3d74a11f68a6c0d1fa55aec1ad24b094c953be88d7686f6c14b02b9a14a61c",
+      "8a16d4696fedf5fcf86b725eb53ac37b366d390d6d8989fe8ef6f74e81806308",
+      "377195ac051daef1b065274099b988309e75a295dbdb6fd67ef0bbb00da326d8",
+      "016f620e75c5f65d53c5972f5cfd2f1ac6b6dacc05c2b54bd4e92cc0a5a1ed0a",
+      "57b2a3eee7a1619c202588747aac3bc4830ead7a70de0ee9817942845828bde2",
+      "f4a1ee2a195d289024e76ccf216c38667b0c652adbcd51da1c882fdc0b495f9b",
+      "d55b0bc397ce6ee52e293b501bffc77d69a062c637bfaf838f617020391bae86"
+    ],
+    "confidence": 0.95,
+    "decision": "approve",
+    "glb_sha256": "506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "34ae7bb5d822298926f52ddb42fafd125daee063d61cda965b8f3251569a9ca6"
+  }
+}

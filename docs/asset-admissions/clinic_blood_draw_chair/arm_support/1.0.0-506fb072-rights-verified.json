@@ -1,0 +1,36 @@
+{
+  "asset_glb_sha256": "506fb072577651d508165048dc5e34c2f1ad8d38144e1bfe06ddad8ee23155e4",
+  "author": "Interior",
+  "basis": [
+    "Geometry is generated procedurally by repository code from in-repo JSON contracts.",
+    "Wood, fabric or vinyl detail comes from ambientCG CC0-1.0 texture maps committed in the repository (see third_party_assets); other surfaces are generated procedurally.",
+    "No external model or scan is used and the generator downloads nothing.",
+    "Rebuilding from clean committed source 1e2933f8fd18 in Blender 5.2.3 reproduced the reviewed GLB byte-for-byte (see reproduction.json)."
+  ],
+  "generator": {
+    "contract": "interior_engine/catalog/group04_candidate/contracts/INT-B-193.json",
+    "recipes": "interior_engine/catalog/group04_candidate/",
+    "registration": "interior_engine/catalog/items/group04_candidate_registrations.py",
+    "task": "INT-B-193"
+  },
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "schema_version": "interior.rights.v1",
+  "source": "self_generated",
+  "source_commit": "1e2933f8fd1826ccaa2c28b979131c5db9164621",
+  "third_party_assets": [
+    {
+      "archive_sha256": "b256e88100ff1a8491cdd1d6c54cc8e84c55a6177d9aefeb1af1f5ee9f660254",
+      "asset": "Leather025",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/vinyl_normal.jpg": "f9efe6f5a1cb5dcee7b0398cd96cab9399d6beab35edb1d8e592f6e6b7f699a7",
+        "interior_engine/catalog/group04_candidate/textures/vinyl_ratio.jpg": "6e86ae69cd52fb320efcf7a0ca09ead3946d119f53f58c43c5eea62d525f2aba"
+      },
+      "license": "CC0-1.0",
+      "map": "vinyl",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Leather025"
+    }
+  ],
+  "verified_by": "anthropic/claude-opus-5-6"
+}

@@ -1,0 +1,141 @@
+{
+  "actual_params": {
+    "body_finish_ref": "brushed_steel",
+    "depth_cm": 45.0,
+    "door_opening_deg": 0,
+    "height_cm": 175.0,
+    "width_cm": 95.0
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      22.5,
+      175.0
+    ],
+    "min": [
+      -47.5,
+      -22.5,
+      0.0
+    ],
+    "size": [
+      95.0,
+      45.0,
+      175.0
+    ]
+  },
+  "clamps": [],
+  "family": "clinic_medical_storage_cabinet",
+  "form": "glass_door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brass",
+        "mean_srgb": [
+          0.7529,
+          0.6039,
+          0.3255
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "clear_glass",
+        "mean_srgb": [
+          0.6343,
+          0.6872,
+          0.68
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 29,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "clinic_medical_storage_cabinet_glass_door_0ab1254fcdae4883",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        22.5,
+        175.0
+      ],
+      "min": [
+        -47.5,
+        -22.5,
+        0.0
+      ],
+      "size": [
+        95.0,
+        45.0,
+        175.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 80.0,
+      "开至90度前方维护区": 43.7,
+      "当前门尖向前伸出": 0.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3c31f2beb25ac9052c878712e7987fa37280f9e92469324471138aa2f2fefc0a",
+  "version": "1.0"
+}
