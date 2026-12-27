@@ -379,6 +379,11 @@ def build(n,b):
             # 286: white opal glass decks. Two more clear layers inside a four-sided glass case left the
             # decks invisible and stacked more see-through faces than a renderer resolves (dark band).
             board(b,z,.91,.86,'opal' if n==286 else glass)
+            if n==287:  # polished edge of the pane: the green line that makes a clear shelf readable
+                t=.5;ey,ex=.43+(t/2-.1)/d,.455+(t/2-.1)/w
+                for s in (-1,1):
+                    b.box('shelf.polished_edge',(0,s*ey,z),(.91+(2*t-.2)/w,t/d,.0262),'glazing_edge',.25)
+                    b.box('shelf.polished_edge',(s*ex,0,z),(t/w,.86-.2/d,.0262),'glazing_edge',.25)
             if n==300:
                 for x in (-.44,.44):plate(b,'shelf.clip',x,0,z-.022,.06,.07,.036,'chrome')
             else:  # slim shelf pins at the four corners

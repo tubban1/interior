@@ -24,6 +24,7 @@ PALETTE = {
  'woven':'c9b8a0','cloth':'b4a18a','polymer':'b6c0bb','enamel':'dddccf','opal':'ebeadf','felt':'838a80',
  'granite':'9d9c94','mineral':'d6d5c9','ply':'bea17a','gravel':'9c998c','charcoal':'494e4e','petal':'dfaaa7',
  'perforated':'717979','steelblue':'748fa6','forest':'496d52','led':'ffe4a4','display':'293a41','lightblue':'bfd7d9'}
+PALETTE['glazing_edge']='7fa79c'
 PALETTE.update({'oat_braid':'c2aa80','slate_weave':'63737a','olive_weave':'879274','indigo_quilt':'445477','sand_quilt':'c6ac89',
  'brushed_steel':'a6acaa','dark_cast':'46433e','satin_steel':'a2a9b0','smoked_glass':'43515b','smoke_glass':'87928e',
  'light_2700k':'ffd29a','light_3000k':'ffdfb3','light_4000k':'fff2df','natural_oak':'be9264','smoked_oak':'806147',
