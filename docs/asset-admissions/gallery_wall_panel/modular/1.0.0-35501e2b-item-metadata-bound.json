@@ -1,0 +1,119 @@
+{
+  "actual_params": {
+    "depth_cm": 42.0,
+    "front_material_ref": "natural_oak",
+    "height_cm": 217.0,
+    "module_count": 2,
+    "mount_offset_cm": 2,
+    "mount_type": "floor_feet",
+    "width_cm": 105.0
+  },
+  "bbox_cm": {
+    "max": [
+      52.5,
+      21.0,
+      217.0
+    ],
+    "min": [
+      -52.5,
+      -21.0,
+      0.0
+    ],
+    "size": [
+      105.0,
+      42.0,
+      217.0
+    ]
+  },
+  "clamps": [],
+  "family": "gallery_wall_panel",
+  "form": "modular",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "gallery_wall_panel_modular_06305428029eb6fa",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.5,
+        21.0,
+        217.0
+      ],
+      "min": [
+        -52.5,
+        -21.0,
+        0.0
+      ],
+      "size": [
+        105.0,
+        42.0,
+        217.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 75.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5b9f9f3f0ac4d5a652aacab3936a8aaa607dfef6b3aef0f1ef6637631b8ee5cd",
+  "version": "1.0"
+}

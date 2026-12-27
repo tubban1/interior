@@ -1,0 +1,193 @@
+{
+  "admission_assembled_at": "2026-12-27T13:51:39.385764+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-6",
+  "asset_id": "museum_art_plinth_rectangular_890cf04b6c67ff96",
+  "family": "museum_art_plinth",
+  "form": "rectangular",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-desktop-browser.json",
+          "sha256": "7317560b85576a01a2c18304ce3b65f411dc2881c1a432816ebaf03ce3cafe99"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-desktop-browser.png",
+          "sha256": "d2830ca8e95179907efb869390130839a13e644e6f540f50a18a57776fecc8be"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-mobile-browser.json",
+          "sha256": "592ba0ac854e871c0947e47fd22749cd20b1db70e8d7938487dbbcfca11c01db"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-mobile-browser.png",
+          "sha256": "a208ed1eb32550b2a6e8ffeecd4d258fd9a484509f64a9c98ffabb525b7135bc"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "e4b04d3b96ce05c5cb4a965a267469641bc1226bdff44d2c70b9d2c40dd3b611",
+      "measured_bbox_cm": [
+        87.0,
+        72.0,
+        90.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-machine-item-bound.json",
+          "sha256": "aa8cdaae799743179a1b3492245f87b7cf926803c13c1b3f1b68752027e17a6b"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-item-metadata-bound.json",
+          "sha256": "e4b04d3b96ce05c5cb4a965a267469641bc1226bdff44d2c70b9d2c40dd3b611"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-blender-reimport.json",
+          "sha256": "21982b112105c62603d9b988e9b98363928fbbe882b671b85797ecd08ee9fe84"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-source-contract.json",
+          "sha256": "e784514279b313c29e1fbba133b61fba5bf1bdba5f80e9e139548f644a476e94"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-stage2.packet.json",
+          "sha256": "d05a4cb5b26cdf42a5870e55fc00e6cee76a074bddfefb1c0a6197d4209483eb"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-stage3-ready.json",
+          "sha256": "049d5bdecba6624edb42ca1ef9bbb83195b302d9033fdd49755227d966c9c324"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-b04-machine-qa/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-source-provenance.json",
+          "sha256": "6dbb89a534bb8ec8f1fbe4d00320d6e8cdc086ba0db29644b8bb5bb61a6b0202"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-rights-verified.json",
+          "sha256": "87aa16908b0e00f6621b88e66ce54b76bc10d364756542fb48f4bd7a97e63474"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-source-build.json",
+          "sha256": "5642ca14f182d9f23f1b2aeac69dfb5b5206d8861d528ff243268f175cb03c6f"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-source-reproduction.json",
+          "sha256": "95816ff2d7e4223f8920a1742c59d3ba8bfecb2016a4388202bd0056c22ff9b6"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-rights-recheck.json",
+          "sha256": "b9935c4534ae984c11cdbad7a6d911f8e3ebafa3e4efb4e0c92e9e26229bc117"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions, incl. batch S). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-staging-receipt-remote-sha.json",
+          "sha256": "7b1a52bb5959cb3947d6612f3bb8bcec282900a1058742a0b51e1c291f1991e8"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-claude-windows-remote-get.json",
+          "sha256": "5dc53cf42d2e746656aaa4de385d6202f715295462444ed3e95ad80c9e3ca590"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-release-workflow-run.json",
+          "sha256": "0dcb7005760e74815224764f80fe162d2eb717f5fc11b60f6400f54afb0affc1"
+        }
+      ],
+      "remote_sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-remote-desktop-qa.json",
+          "sha256": "7317560b85576a01a2c18304ce3b65f411dc2881c1a432816ebaf03ce3cafe99"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-remote-desktop-qa.png",
+          "sha256": "d2830ca8e95179907efb869390130839a13e644e6f540f50a18a57776fecc8be"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-independent-vision-review.json",
+          "sha256": "ffd33a352297d06926dc4fb40a4998b464d77a82cfe258d7a19cb49a1bdcf612"
+        },
+        {
+          "path": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e-independent-reviewed-sheet.png",
+          "sha256": "a2b097f964f87305408c27ea65e9fa83d2b0abcb450c4298258a85f5e4e948ac"
+        }
+      ],
+      "qualification": "Independent Codex CLI vision review recorded in the Stage-3 visual_review.json (underlying model version not exposed by CLI); reviewer label copied verbatim.",
+      "reviewer": "vision:openai/codex-cli",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137",
+  "producer_agent": "anthropic/claude-opus-5-6",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/museum_art_plinth/rectangular/1.0.0/6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137.glb",
+  "reviewed_at": "2026-12-27T13:01:03.096430+00:00",
+  "reviewer": "vision:openai/codex-cli",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "all_visual_evidence_sha256": [
+      "a2b097f964f87305408c27ea65e9fa83d2b0abcb450c4298258a85f5e4e948ac",
+      "55ceacd7b3d2f703d457c3deba10496d310209f6d18e2927e49c8318dfc1f5e1",
+      "f0b4da0c5cdcd2f47e3ecff0d3bd390e4c481a57902d5a5cf83ff7257a2ecbec",
+      "05acd132de0366abbfdc6d92895035d264b8d6b6a54944099cb5c43c07142e13",
+      "82e635f0babdae674dde6c478d4dc6f6cbf5e11ea667e1303845fa62f9e5735f",
+      "26b905ca06459c180d829e2d8b8a85aa3e70ee53f578d34ed0fe4522f28dfa53",
+      "dcba1012bb3ff4fadc7ad8759910b4f1b01324f84d4362933ef32ed5982e9f8f",
+      "a2ea97003a4d6b7193acd672eba4eac1743f41bad6a7ede225d40d8b388c684e"
+    ],
+    "confidence": 0.98,
+    "decision": "approve",
+    "glb_sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137",
+    "issues": [],
+    "model_id": "vision:openai/codex-cli",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "a2b097f964f87305408c27ea65e9fa83d2b0abcb450c4298258a85f5e4e948ac"
+  }
+}

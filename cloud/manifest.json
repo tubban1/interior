@@ -1,5 +1,5 @@
 {
-  "asset_count": 397,
+  "asset_count": 400,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -34130,10 +34130,208 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/gallery_wall_panel/modular/1.0.0-35501e2b.json",
+      "admission_sha256": "81c8bd6afee3cf6dbf0a6240fc706e366c77e6dd26120289dffb8955d07aed6e",
+      "bbox": {
+        "max": [
+          52.5,
+          21.0,
+          217.0
+        ],
+        "min": [
+          -52.5,
+          -21.0,
+          0.0
+        ],
+        "size": [
+          105.0,
+          42.0,
+          217.0
+        ]
+      },
+      "family": "gallery_wall_panel",
+      "form": "modular",
+      "glb_relative_path": "interior/gallery_wall_panel/modular/1.0.0/35501e2b4f1746fb114a5ea44727c7bc5c75da6d97ed4a04ff8be79099fd432e.glb",
+      "glb_sha256": "35501e2b4f1746fb114a5ea44727c7bc5c75da6d97ed4a04ff8be79099fd432e",
+      "id": "gallery_wall_panel_modular_06305428029eb6fa",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.5,
+            21.0,
+            217.0
+          ],
+          "min": [
+            -52.5,
+            -21.0,
+            0.0
+          ],
+          "size": [
+            105.0,
+            42.0,
+            217.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 75.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 42.0,
+        "front_material_ref": "natural_oak",
+        "height_cm": 217.0,
+        "module_count": 2,
+        "mount_offset_cm": 2,
+        "mount_type": "floor_feet",
+        "width_cm": 105.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/gallery_wall_panel/modular/1.0.0/35501e2b4f1746fb114a5ea44727c7bc5c75da6d97ed4a04ff8be79099fd432e.glb",
+      "reviewed": true,
+      "size_bytes": 499060,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/museum_art_plinth/rectangular/1.0.0-6b28552e.json",
+      "admission_sha256": "205b271290a29932a6303a9bc42a8006ff82417664c49d6ef6e646d21ef6aae1",
+      "bbox": {
+        "max": [
+          43.5,
+          36.0,
+          90.0
+        ],
+        "min": [
+          -43.5,
+          -36.0,
+          0.0
+        ],
+        "size": [
+          87.0,
+          72.0,
+          90.0
+        ]
+      },
+      "family": "museum_art_plinth",
+      "form": "rectangular",
+      "glb_relative_path": "interior/museum_art_plinth/rectangular/1.0.0/6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137.glb",
+      "glb_sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137",
+      "id": "museum_art_plinth_rectangular_890cf04b6c67ff96",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            43.5,
+            36.0,
+            90.0
+          ],
+          "min": [
+            -43.5,
+            -36.0,
+            0.0
+          ],
+          "size": [
+            87.0,
+            72.0,
+            90.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 80.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 72.0,
+        "front_material_ref": "natural_oak",
+        "height_cm": 90.0,
+        "width_cm": 87.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/museum_art_plinth/rectangular/1.0.0/6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137.glb",
+      "reviewed": true,
+      "size_bytes": 431724,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/spa_sauna_heater_guard/wooden/1.0.0-1f49773e.json",
+      "admission_sha256": "e8e8747103800c8c54452f0d8308080c72f9cb92ca709fabad8aaa26277a086c",
+      "bbox": {
+        "max": [
+          43.0,
+          43.0,
+          86.0
+        ],
+        "min": [
+          -43.0,
+          -43.0,
+          0.0
+        ],
+        "size": [
+          86.0,
+          86.0,
+          86.0
+        ]
+      },
+      "family": "spa_sauna_heater_guard",
+      "form": "wooden",
+      "glb_relative_path": "interior/spa_sauna_heater_guard/wooden/1.0.0/1f49773e837858d802ce7d3aab137d03ac2ff7e1a1fab280bd9fd2214a34823f.glb",
+      "glb_sha256": "1f49773e837858d802ce7d3aab137d03ac2ff7e1a1fab280bd9fd2214a34823f",
+      "id": "spa_sauna_heater_guard_wooden_ad2b17f013c3e39e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            43.0,
+            43.0,
+            86.0
+          ],
+          "min": [
+            -43.0,
+            -43.0,
+            0.0
+          ],
+          "size": [
+            86.0,
+            86.0,
+            86.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 80.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 86.0,
+        "height_cm": 86.0,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 86.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/spa_sauna_heater_guard/wooden/1.0.0/1f49773e837858d802ce7d3aab137d03ac2ff7e1a1fab280bd9fd2214a34823f.glb",
+      "reviewed": true,
+      "size_bytes": 534200,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 353,
-  "catalog_forms": 400,
+  "catalog_families": 356,
+  "catalog_forms": 403,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -34168,6 +34366,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 512757332,
+  "total_glb_bytes": 514222316,
   "version": 1
 }
