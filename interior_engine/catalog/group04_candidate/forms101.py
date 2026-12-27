@@ -650,7 +650,7 @@ def office(n,s,p,m,res):
         for side in (-1,1):
             s.box('acoustic.shell',side*(w-wall)/2,0,zc,wall,d-2*rail+.2,hc,'sage_weave')
             for y in [-(d-rail)/2,(d-rail)/2]:s.box('pod.corner',side*(w-rail)/2,y,zc,rail,rail,hc,'graphite')
-        s.box('rear.acoustic.panel',0,d/2-wall/2,zc,w-2*rail+.2,wall,hc,'felt')
+        s.box('rear.acoustic.panel',0,d/2-wall/2,zc,w-2*rail+.2,wall,hc,'sage_weave' if n==129 else 'felt')
         front=-d/2+1.5;lw=(w-6)*(.64 if n!=129 else .34)
         xx=-w/2+rail+lw/2
         # Door: stiles in front of the corner post line, rails between the stiles set 2 mm back, and
@@ -683,8 +683,9 @@ def office(n,s,p,m,res):
             shader.inputs['IOR'].default_value=1.48
             mat.diffuse_color=(*mat.diffuse_color[:3],.18)
         if n==129:
-            clear_glazing(s.b.objects,'entrance.glass',.06,(.97,.985,.98,1))
-            tune(s.b.objects,'ceiling.led',**{'Emission Strength':6.})
+            # Dark, very thin body: no veil over the interior; the higher IOR keeps a faint sky reflection.
+            clear_glazing(s.b.objects,'entrance.glass',.05,(.08,.10,.10,1));tune(s.b.objects,'entrance.glass',IOR=1.8)
+            tune(s.b.objects,'ceiling.led',**{'Emission Strength':14.})
     elif n==128:
         panel=p.get('panel_thickness_cm',3)
         for side in (-1,1):
