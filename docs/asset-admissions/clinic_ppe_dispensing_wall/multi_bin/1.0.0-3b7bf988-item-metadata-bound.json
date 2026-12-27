@@ -1,0 +1,120 @@
+{
+  "actual_params": {
+    "body_finish_ref": "warm_grey_abs",
+    "depth_cm": 16.0,
+    "door_opening_deg": 0,
+    "height_cm": 52.0,
+    "mount_offset_cm": 2,
+    "mount_type": "wall_rail",
+    "width_cm": 63.0
+  },
+  "bbox_cm": {
+    "max": [
+      31.5,
+      0.0,
+      52.0
+    ],
+    "min": [
+      -31.5,
+      -16.0,
+      0.0
+    ],
+    "size": [
+      63.0,
+      16.0,
+      52.0
+    ]
+  },
+  "clamps": [],
+  "family": "clinic_ppe_dispensing_wall",
+  "form": "multi_bin",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "aluminium",
+        "mean_srgb": [
+          0.6706,
+          0.6941,
+          0.702
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "warm_grey_abs",
+        "mean_srgb": [
+          0.6471,
+          0.6588,
+          0.6588
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 21,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "clinic_ppe_dispensing_wall_multi_bin_84f23b850b56bb18",
+  "layout_rules": [
+    {
+      "description": "后安装面下缘中心",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        31.5,
+        0.0,
+        52.0
+      ],
+      "min": [
+        -31.5,
+        -16.0,
+        0.0
+      ],
+      "size": [
+        63.0,
+        16.0,
+        52.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 45.0,
+      "上掀净高": 0.0
+    },
+    "description": "后安装面下缘中心",
+    "mount": "wall",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "07881aa984ed34d4133825816cd48ca2079a11af6b6554cdf2ec09a2b3430748",
+  "version": "1.0"
+}

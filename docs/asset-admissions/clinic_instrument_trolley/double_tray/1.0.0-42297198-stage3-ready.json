@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:clinic_instrument_trolley/form:double_tray",
+  "attempt_id": "b04-INT-B-186-r2",
+  "contract_sha256": "5ccdd788de60d1b5c19a6b84737efa486c5c558d563d6251e291d3938916f764",
+  "source_commit": "1e2933f8fd1826ccaa2c28b979131c5db9164621",
+  "previous_packet_sha256": "de0c64a4cc5ca7c721a2718fe8691dd360f500cc708d3b6224e84d07b28650d4",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T07:32:12.523041+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "422971988fb8fd9a511a3ce6bd3d594289e2c15b5680ada11c792a0731a10560"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "a5d8a2f5b256483eff9cb7244b6f49c90220b69ea9f371252b511323aa7302e3"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "87a93302a7d91b3f0e4a2e66909467f5cf78de1a9a8b77c5bfb7e497302fca6d"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "471e4062d23d36c9cc3317e3a610ea505c94a5661538ff6d3db8c7c7cba940e8"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "d6f629fbfb8755053f7ab17f8732c45699252b8ba0bb447e6a216a57a212e18c"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "e7a4b2f00f50c10e1f3f80e425fdc2d23742185ea826466b6e484daf33a1fa07"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "09cff0b9ab4f2ecc4fa8297af450ebe58700acff1c3b6824d97f9557489ce632"
+    }
+  ]
+}
