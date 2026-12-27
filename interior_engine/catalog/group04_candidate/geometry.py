@@ -61,7 +61,9 @@ PHOTO_ITEMS=frozenset({101,102,105,106,110,112,117,120,121,122,123,128,129,130,1
 PHOTO_COVER={'wood_light':(2.4,1.2),'wood_dark':(1.9,1.1),'weave':(.45,.45),'felt':(.6,.6),'carpet':(.5,.5),'vinyl':(.4,.4)}
 PHOTO_NORMAL={'wood_light':.35,'wood_dark':.10,'weave':.45,'felt':.5,'carpet':.8,'vinyl':.35}
 # 2026-12-27: items not yet approved whose dark veneer read as repeated stripes use the calmer fine-grain map.
-FINE_VENEER_ITEMS=frozenset({106,122,128,147,223,286,298});FINE_VENEER=False
+FINE_VENEER_ITEMS=frozenset({106,122,123,128,147,223,286,298});FINE_VENEER=False
+# Crisper wood for close views (review finding: soft grain): denser tile and a light sharpening of the map.
+CRISP_WOOD_ITEMS=frozenset({106,122,123,138,139,146,147,223,234,286,288,294,298});CRISP_WOOD=False;CRISP_COVER=(1.6,.8)
 # Visible long brushing lines on large stainless tops (review finding: uniformly flat grey counter).
 BRUSH_LINE_ITEMS=frozenset({122});BRUSH_LINES=False
 def photo_map(lower,kind):
@@ -78,7 +80,10 @@ def photo_images(key,name,swatch):
     src=bpy.data.images.load(str(folder/(name+'_ratio.jpg')));w,h=src.size
     a=np.empty(w*h*4,np.float32);src.pixels.foreach_get(a);bpy.data.images.remove(src);a=a.reshape(h,w,4)
     base=np.array([int(swatch[i:i+2],16)/255 for i in (0,2,4)],np.float32)
-    ratio=a[:,:,:3]*2;lift=.30*max(0.,.45-float(base@np.array([.2126,.7152,.0722])))
+    ratio=a[:,:,:3]*2
+    if CRISP_WOOD and name.startswith('wood'):
+        soft=sum(np.roll(ratio,(i,j),(0,1)) for i in (-1,0,1) for j in (-1,0,1))/9;ratio=np.clip(ratio+.8*(ratio-soft),0,2)
+    lift=.30*max(0.,.45-float(base@np.array([.2126,.7152,.0722])))
     a[:,:,:3]=np.clip(base*ratio+lift*(ratio-1),0,1);a[:,:,3]=1
     img=bpy.data.images.new('Texture_'+key,width=w,height=h,alpha=False);img.pixels.foreach_set(a.ravel());img.pack()
     nrm=bpy.data.images.load(str(folder/(name+'_normal.jpg')));nrm.name='Normal_'+key;nrm.pack()
@@ -262,7 +267,7 @@ class Builder:
         k=.92+.16*seed[2]/255;flip=-1 if seed[3]&1 else 1;su=GRAIN_STRETCH if material.get('g04_kind')=='wood' else 1;sv=1
         photo=material.get('g04_photo')
         if photo:
-            tile=bake_tile(str(mat),material['g04_kind']);su,sv=(tile/c for c in PHOTO_COVER[photo])
+            tile=bake_tile(str(mat),material['g04_kind']);su,sv=(tile/c for c in (CRISP_COVER if CRISP_WOOD and photo.startswith('wood') else PHOTO_COVER[photo]))
             off=(seed[0]/255*tile,seed[1]/255*tile)
         long_axis=max(range(3),key=lambda j:ext[j]);solid=bool(photo) and photo.startswith('wood')
         for poly in m.polygons:
