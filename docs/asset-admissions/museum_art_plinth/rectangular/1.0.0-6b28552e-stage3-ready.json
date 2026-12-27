@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:museum_art_plinth/form:rectangular",
+  "attempt_id": "b04-INT-B-288-r1",
+  "contract_sha256": "e784514279b313c29e1fbba133b61fba5bf1bdba5f80e9e139548f644a476e94",
+  "source_commit": "ba20406e6908e64ba8fee18a77951c6bf0b692be",
+  "previous_packet_sha256": "5e848e51bcdf7cbc940f43ccbc53ba28465b066d0ebfe39eade66871567cad75",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T13:38:44.445050+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "aa8cdaae799743179a1b3492245f87b7cf926803c13c1b3f1b68752027e17a6b"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "ffd33a352297d06926dc4fb40a4998b464d77a82cfe258d7a19cb49a1bdcf612"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "a2b097f964f87305408c27ea65e9fa83d2b0abcb450c4298258a85f5e4e948ac"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "e4b04d3b96ce05c5cb4a965a267469641bc1226bdff44d2c70b9d2c40dd3b611"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "95816ff2d7e4223f8920a1742c59d3ba8bfecb2016a4388202bd0056c22ff9b6"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "87aa16908b0e00f6621b88e66ce54b76bc10d364756542fb48f4bd7a97e63474"
+    }
+  ]
+}

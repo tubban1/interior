@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:museum_art_plinth/form:rectangular",
+  "attempt_id": "b04-INT-B-288-r1",
+  "contract_sha256": "e784514279b313c29e1fbba133b61fba5bf1bdba5f80e9e139548f644a476e94",
+  "source_commit": "ba20406e6908e64ba8fee18a77951c6bf0b692be",
+  "previous_packet_sha256": "a050653e7d6307615f512664c2b2f9cfc5c9a105aa5fd7d04747dcf10b2e0998",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T13:38:41.726696+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "5642ca14f182d9f23f1b2aeac69dfb5b5206d8861d528ff243268f175cb03c6f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "21982b112105c62603d9b988e9b98363928fbbe882b671b85797ecd08ee9fe84"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.87,
+    0.72,
+    0.9
+  ],
+  "imported_object_count": 8,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "charcoal": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2863,
+          0.3059,
+          0.3059
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.2863,
+          0.3098,
+          0.3098
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "natural_oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0035,
+        "mean_srgb": [
+          0.7452,
+          0.5728,
+          0.3962
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "wood": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7414,
+          0.5655,
+          0.3927
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0027,
+        "mean_srgb": [
+          0.74,
+          0.5645,
+          0.3954
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 7,
+  "ok": true,
+  "sha256": "6b28552e000b00336ea0d82e4e24506d7a44b3058fff21a285abcbdede643137"
+}

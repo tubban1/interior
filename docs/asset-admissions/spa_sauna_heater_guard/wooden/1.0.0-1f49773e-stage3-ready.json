@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:spa_sauna_heater_guard/form:wooden",
+  "attempt_id": "b04-INT-B-234-r1",
+  "contract_sha256": "b158420ee1dc53a31d763fd1b54bdd835093c30ac48f0514f488b6c9e893caba",
+  "source_commit": "7340bd49479e96aa14b8157a3a960fc826e1e579",
+  "previous_packet_sha256": "599cd4cd66d92297b2858b025aef57e9587a9de1f37c4d12197dcaae5d9eaf8d",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-27T13:38:30.753608+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "1f49773e837858d802ce7d3aab137d03ac2ff7e1a1fab280bd9fd2214a34823f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "1ba5b6648266f48c3c1332581afc6e610d74d3eef3f7a79e2c08d84f3a1932ff"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "88ce8da6ff3f9d50faf163f1e76f63333632d3b481cfbab3ade98476c88afa14"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "3ddc483777f6a9a48ddb8571dee291098a97756433c5b81c8d229a12514cc64a"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "9b3527cf76411a2da12ceffe2713b0190f0332b97a8f6f1f6f3f64b347a7bff0"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "ad9c0d2be57a02612373c7866f4ca8591f8de11367862bdff04fe5fe44cb7518"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "424b3103c3cdb163d6219e486e2bb0d0e225d7c8a8b0dee14905c6fe16978623"
+    }
+  ]
+}
