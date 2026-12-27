@@ -366,6 +366,15 @@ def build(n,b):
         board(b,.981,.98,.98,m if n!=287 else 'metal')
         glass='smoked_glass' if p.get('glass_transmission')=='slight_tint' else 'clear_glass'
         door_parts=[plate(b,'glazed.front',0,-.467,(1+lo)/2,.92,.012,.94-lo,glass)]
+        if n!=300:
+            # Framed door leaf: the pane sits in slim stiles and rails, and the knob is fixed to the lock stile.
+            fin='black_anodized' if n==286 else 'satin_steel';sw,dt,z0,z1=3.,1.2 if n==286 else 1.,lo+.027,.965
+            for s in (-1,1):door_parts.append(plate(b,'door.stile',s*(.4565-sw/2/w),-.467,(z0+z1)/2,sw/w,dt/d,z1-z0,fin))
+            for z in (z0+sw/2/h,z1-sw/2/h):door_parts.append(plate(b,'door.rail',0,-.467,z,.913-(2*sw-.2)/w,(dt-.2)/d,sw/h,fin))
+        if n==286:
+            for z in (lo+.0235+.4/h,.9685-.4/h):  # glazing beads seat the fixed panes on the deck and under the top
+                for x in posts:plate(b,'glazing.bead',x,0,z,1.4/w,.877,.9/h,'black_anodized')
+                plate(b,'glazing.bead',0,.467,z,.916,1.4/d,.9/h,'black_anodized')
         plate(b,'cabinet.back',0,.467,(1+lo)/2,.93,.018,.95-lo,m if n==287 else glass)
         for x in posts:plate(b,'side.glazing',x,0,(1+lo)/2,.011,.90,.95-lo,'metal' if n==287 else glass)
         floor=lo+.02;ceiling=.96
@@ -378,23 +387,32 @@ def build(n,b):
                 z=min(ceiling-.035,floor+(first+j*p['module_spacing_cm']/h))
             # 286: white opal glass decks. Two more clear layers inside a four-sided glass case left the
             # decks invisible and stacked more see-through faces than a renderer resolves (dark band).
-            board(b,z,.91,.86,'opal' if n==286 else glass)
+            deck_h=.025 if n==300 else 1.6/h if n==286 else 1./h
+            plate(b,'shelf.deck',0,0,z,.91,.86,deck_h,'opal' if n==286 else glass)
             if n==287:  # polished edge of the pane: the green line that makes a clear shelf readable
                 t=.5;ey,ex=.43+(t/2-.1)/d,.455+(t/2-.1)/w
                 for s in (-1,1):
-                    b.box('shelf.polished_edge',(0,s*ey,z),(.91+(2*t-.2)/w,t/d,.0262),'glazing_edge',.25)
-                    b.box('shelf.polished_edge',(s*ex,0,z),(t/w,.86-.2/d,.0262),'glazing_edge',.25)
+                    b.box('shelf.polished_edge',(0,s*ey,z),(.91+(2*t-.2)/w,t/d,1.1/h),'edge_glass',.25)
+                    b.box('shelf.polished_edge',(s*ex,0,z),(t/w,.86-.2/d,1.1/h),'edge_glass',.25)
             if n==300:
                 for x in (-.44,.44):plate(b,'shelf.clip',x,0,z-.022,.06,.07,.036,'chrome')
+            elif n==286:  # a steel rail on each side, let into the front and rear posts, carries the deck
+                for x in (-1,1):plate(b,'shelf.support.rail',x*(.457-.25/w),0,z-deck_h/2-.8/h,2.4/w,.877,1.6/h,'black_anodized')
             else:  # slim shelf pins at the four corners
                 for x in (-.452,.452):
-                    for y in (-.36,.36):b.cyl('shelf.pin',(x,y,z-.0125-.45/h),(2.6/w,.9/d,.9/h),'chrome','X',24)
+                    for y in (-.36,.36):b.cyl('shelf.pin',(x,y,z-deck_h/2-.45/h),(2.6/w,.9/d,.9/h),'chrome','X',24)
         for z in (lo+.10,.86):
             if n==300:b.cyl('showcase.hinge',(-.45,-.47,z),(.036,.05,.055),'chrome',segments=12)
             else:
                 b.cyl('showcase.hinge',(-.4555,-.472,z),(1.2/w,1.2/d,6/h),'chrome',segments=32)
                 b.box('showcase.hinge.leaf',(-.4555+1.8/w,-.4755,z),(3/w,.35/d,5/h),'chrome',.3)
-        door_parts.append(b.cyl('door.lock',(.42,-.476,.55),(.038,.041,.043),'metal','Y',16))
+        if n==300:door_parts.append(b.cyl('door.lock',(.42,-.476,.55),(.038,.041,.043),'metal','Y',16))
+        else:
+            # Turned knob: domed grip, neck and rose, seated on the lock stile.
+            y1=-.467-dt/2/d;ln=1.35
+            grip=[(.88*math.sin(a*math.pi/16),.30*(1-math.cos(a*math.pi/16))) for a in range(9)]
+            grip+=[(.86,.40),(.70,.50),(.52,.60),(.50,.80),(.97,.82),(1,.86),(1,1),(0,1)]
+            door_parts.append(b.surface('door.knob',(.4565-sw/2/w,y1-(ln/2-.02)/d,.62),(2.7/w,ln/d,2.7/h),grip,'satin_steel',64,'Y',True))
         seat=lambda y:y
         if n==287:
             # Recessed mounting. The front plane is the wall-face datum; the whole case body sits
@@ -405,7 +423,8 @@ def build(n,b):
             rear=b.pos((0,back,0))[1]
             xf=Matrix.Translation((0,rear,0))@Matrix.Diagonal((1,keep,1,1))@Matrix.Translation((0,-rear,0))
             for ob in b.objects:ob.data.transform(xf)
-        if n!=300:clear_glazing([o for o in b.objects if o.data.materials[0].name==glass],'',.10)
+        if n!=300:clear_glazing([o for o in b.objects if o.data.materials[0].name==glass],'',.15 if n==286 else .12,(.32,.42,.40,1))
+        if n==287:tune(b.objects,'shelf.polished_edge',Alpha=.55,Roughness=.05)
         if n==286:
             # Every veneered face is its own sheet: shift the grain per face so no figure repeats.
             tops=[o for o in b.objects if o.name.startswith(('exhibit.pedestal','shelf.deck')) and o.data.materials[0].name==m]

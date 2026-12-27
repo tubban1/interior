@@ -24,7 +24,7 @@ PALETTE = {
  'woven':'c9b8a0','cloth':'b4a18a','polymer':'b6c0bb','enamel':'dddccf','opal':'ebeadf','felt':'838a80',
  'granite':'9d9c94','mineral':'d6d5c9','ply':'bea17a','gravel':'9c998c','charcoal':'494e4e','petal':'dfaaa7',
  'perforated':'717979','steelblue':'748fa6','forest':'496d52','led':'ffe4a4','display':'293a41','lightblue':'bfd7d9'}
-PALETTE['glazing_edge']='7fa79c'
+PALETTE['glazing_edge']='7fa79c';PALETTE['edge_glass']='9dbfb6'
 PALETTE.update({'oat_braid':'c2aa80','slate_weave':'63737a','olive_weave':'879274','indigo_quilt':'445477','sand_quilt':'c6ac89',
  'brushed_steel':'a6acaa','dark_cast':'46433e','satin_steel':'a2a9b0','smoked_glass':'43515b','smoke_glass':'87928e',
  'light_2700k':'ffd29a','light_3000k':'ffdfb3','light_4000k':'fff2df','natural_oak':'be9264','smoked_oak':'806147',
@@ -198,6 +198,21 @@ def clear_glazing(objects,prefix,alpha=.10,body=(.36,.43,.42,1)):
     """Low-iron display glazing: thin, colourless and nearly free of haze, with a faint surface reflection."""
     # A mid-tone body keeps the lit, alpha-blended pane from veiling what stands behind it.
     tune(objects,prefix,**{'Base Color':body,'Alpha':alpha,'Roughness':0.,'IOR':1.45,'Transmission Weight':0.})
+SHEETS={}  # part name -> sheet() arguments; runtime repeats the projection on the bevelled mesh (byte-stable UVs)
+def sheet(ob,along,across,u0=0.,v0=0.,mirror=False):
+    """Lay one continuous veneer sheet on a wooden part: metres covered by the tile along/across the grain, start as tile fraction."""
+    # The knotted band of the light veneer map lies at v .65-.88; v0=.885 with a face up to .76*across wide stays in the
+    # straight grain, and a face no wider than `across` shows every figure once.
+    SHEETS[ob.name]=(along,across,u0,v0,mirror);tile=bake_tile(ob.data.materials[0].name,'wood');me=ob.data
+    lo=[min(v.co[j] for v in me.vertices) for j in range(3)];ext=[max(v.co[j] for v in me.vertices)-lo[j] for j in range(3)]
+    data=me.uv_layers['authored_m'].data
+    for poly in me.polygons:
+        axis=max(range(3),key=lambda j:abs(poly.normal[j]));ax,ay=((1,2),(0,2),(0,1))[axis]
+        if ext[ay]>ext[ax]:ax,ay=ay,ax
+        for i in poly.loop_indices:
+            q=me.vertices[me.loops[i].vertex_index].co;s=q[ay]-lo[ay]
+            if mirror:s=ext[ay]-s
+            data[i].uv=(((q[ax]-lo[ax])/along+u0)*tile,(s/across+v0)*tile)
 def rgb(hexcode):
     def linear(i):
         s=int(hexcode[i:i+2],16)/255
@@ -307,6 +322,9 @@ class Builder:
 
         The bevel modifier interpolates UVs on curved upholstery with last-bit differences from run to run;
         positions are stable, so projecting after the bevel makes the export byte-reproducible."""
+        # The bevel pinches the wedge's end corners into coincident points: weld them so no zero-area triangle is exported.
+        bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=2e-5)
+        bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=2e-5);bm.to_mesh(mesh);bm.free();mesh.update()
         ext,flip,k,su,sv,off=self.uv_frames[name];data=mesh.uv_layers['authored_m'].data
         for poly in mesh.polygons:
             axis=max(range(3),key=lambda j:abs(poly.normal[j]));ax,ay=((1,2),(0,2),(0,1))[axis]
