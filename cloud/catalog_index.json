@@ -1,5 +1,5 @@
 {
-  "count": 394,
+  "count": 397,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -70,7 +70,9 @@
     "classroom_teacher_podium",
     "classroom_whiteboard_wall",
     "cleaning_closet",
+    "clinic_instrument_trolley",
     "clinic_physiotherapy_parallel_bars",
+    "clinic_ppe_dispensing_wall",
     "clinic_sample_pass_box",
     "clock",
     "closet_system",
@@ -201,6 +203,7 @@
     "lamp",
     "laundry_basket",
     "laundry_cabinet",
+    "library_book_trolley",
     "locker",
     "magazine_rack",
     "mail_sorter",
@@ -14242,6 +14245,138 @@
     {
       "bbox_cm": {
         "max": [
+          38.5,
+          23.5,
+          92.0
+        ],
+        "min": [
+          -38.5,
+          -23.5,
+          0.0
+        ],
+        "size": [
+          77.0,
+          47.0,
+          92.0
+        ]
+      },
+      "default_params": {
+        "body_finish_ref": "brushed_steel",
+        "depth_cm": 47.0,
+        "height_cm": 92.0,
+        "wheel_diameter_cm": 10,
+        "width_cm": 77.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 47.0,
+          "maximum": 51.7,
+          "minimum": 42.3,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 92.0,
+          "maximum": 101.2,
+          "minimum": 82.8,
+          "unit": "cm"
+        },
+        "wheel_diameter_cm": {
+          "default": 10,
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 77.0,
+          "maximum": 84.7,
+          "minimum": 69.3,
+          "unit": "cm"
+        }
+      },
+      "family": "clinic_instrument_trolley",
+      "form": "double_tray",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            38.5,
+            23.5,
+            92.0
+          ],
+          "min": [
+            -38.5,
+            -23.5,
+            0.0
+          ],
+          "size": [
+            77.0,
+            47.0,
+            92.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 70.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body_finish_ref": {
+          "default": "brushed_steel",
+          "description": "器械托盘表面候选材质 / component finish",
+          "enum": [
+            "brushed_steel",
+            "graphite_powder_coat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 47.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 51.7,
+          "minimum": 42.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 92.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 101.2,
+          "minimum": 82.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wheel_diameter_cm": {
+          "default": 10,
+          "description": "四轮踏面外径 / caster tread diameter",
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 77.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 84.7,
+          "minimum": 69.3,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           41.0,
           155.0,
           105.0
@@ -14350,6 +14485,165 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 90.2,
           "minimum": 73.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          31.5,
+          0.0,
+          52.0
+        ],
+        "min": [
+          -31.5,
+          -16.0,
+          0.0
+        ],
+        "size": [
+          63.0,
+          16.0,
+          52.0
+        ]
+      },
+      "default_params": {
+        "body_finish_ref": "warm_grey_abs",
+        "depth_cm": 16.0,
+        "door_opening_deg": 0,
+        "height_cm": 52.0,
+        "mount_offset_cm": 2,
+        "mount_type": "wall_rail",
+        "width_cm": 63.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 16.0,
+          "maximum": 17.6,
+          "minimum": 14.4,
+          "unit": "cm"
+        },
+        "door_opening_deg": {
+          "default": 0,
+          "maximum": 90,
+          "minimum": 0,
+          "unit": "degrees"
+        },
+        "height_cm": {
+          "default": 52.0,
+          "maximum": 57.2,
+          "minimum": 46.8,
+          "unit": "cm"
+        },
+        "mount_offset_cm": {
+          "default": 2,
+          "maximum": 3.5,
+          "minimum": 0.5,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 63.0,
+          "maximum": 69.3,
+          "minimum": 56.7,
+          "unit": "cm"
+        }
+      },
+      "family": "clinic_ppe_dispensing_wall",
+      "form": "multi_bin",
+      "layout_rules": [
+        {
+          "description": "后安装面下缘中心",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            31.5,
+            0.0,
+            52.0
+          ],
+          "min": [
+            -31.5,
+            -16.0,
+            0.0
+          ],
+          "size": [
+            63.0,
+            16.0,
+            52.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 45.0,
+          "上掀净高": 0.0
+        },
+        "description": "后安装面下缘中心",
+        "mount": "wall",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body_finish_ref": {
+          "default": "warm_grey_abs",
+          "description": "分配仓外板表面候选材质 / component finish",
+          "enum": [
+            "warm_grey_abs",
+            "black_abs"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 16.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 17.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door_opening_deg": {
+          "default": 0,
+          "description": "上铰补给盖开度 / opening angle",
+          "maximum": 90,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "height_cm": {
+          "default": 52.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 57.2,
+          "minimum": 46.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "mount_offset_cm": {
+          "default": 2,
+          "description": "基准面至主体安装面的间隔 / bracket stand-off",
+          "maximum": 3.5,
+          "minimum": 0.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "mount_type": {
+          "default": "wall_rail",
+          "description": "同种宿主上的连接件 / mounting interface",
+          "enum": [
+            "wall_rail",
+            "wall_standoff"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 63.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 69.3,
+          "minimum": 56.7,
           "type": "number",
           "unit": "cm"
         }
@@ -35909,6 +36203,157 @@
           "surface_height_cm": 86.0
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          45.0,
+          29.0,
+          105.0
+        ],
+        "min": [
+          -45.0,
+          -29.0,
+          0.0
+        ],
+        "size": [
+          90.0,
+          58.0,
+          105.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 58.0,
+        "height_cm": 105.0,
+        "surface_finish_ref": "brushed_steel",
+        "wheel_count": 4,
+        "wheel_diameter_cm": 12,
+        "width_cm": 90.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 58.0,
+          "maximum": 63.8,
+          "minimum": 52.2,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 105.0,
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "unit": "cm"
+        },
+        "wheel_count": {
+          "default": 4,
+          "maximum": 6,
+          "minimum": 4,
+          "unit": "unitless"
+        },
+        "wheel_diameter_cm": {
+          "default": 12,
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 90.0,
+          "maximum": 99.0,
+          "minimum": 81.0,
+          "unit": "cm"
+        }
+      },
+      "family": "library_book_trolley",
+      "form": "double_sided",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            45.0,
+            29.0,
+            105.0
+          ],
+          "min": [
+            -45.0,
+            -29.0,
+            0.0
+          ],
+          "size": [
+            90.0,
+            58.0,
+            105.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 65.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 58.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 63.8,
+          "minimum": 52.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 105.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 115.5,
+          "minimum": 94.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "brushed_steel",
+          "description": "双面书架层板表面候选材质 / component finish",
+          "enum": [
+            "brushed_steel",
+            "graphite_powder_coat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "wheel_count": {
+          "default": 4,
+          "description": "成对脚轮，四轮或六轮 / paired caster count",
+          "enum": [
+            4,
+            6
+          ],
+          "maximum": 6,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "wheel_diameter_cm": {
+          "default": 12,
+          "description": "四轮踏面外径 / caster tread diameter",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 90.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 99.0,
+          "minimum": 81.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

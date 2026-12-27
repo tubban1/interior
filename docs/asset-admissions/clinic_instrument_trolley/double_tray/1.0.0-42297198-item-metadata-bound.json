@@ -1,0 +1,106 @@
+{
+  "actual_params": {
+    "body_finish_ref": "brushed_steel",
+    "depth_cm": 47.0,
+    "height_cm": 92.0,
+    "wheel_diameter_cm": 10,
+    "width_cm": 77.0
+  },
+  "bbox_cm": {
+    "max": [
+      38.5,
+      23.5,
+      92.0
+    ],
+    "min": [
+      -38.5,
+      -23.5,
+      0.0
+    ],
+    "size": [
+      77.0,
+      47.0,
+      92.0
+    ]
+  },
+  "clamps": [],
+  "family": "clinic_instrument_trolley",
+  "form": "double_tray",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "brushed_steel",
+        "mean_srgb": [
+          0.651,
+          0.6745,
+          0.6667
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 37,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "clinic_instrument_trolley_double_tray_e176c574f10402da",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        38.5,
+        23.5,
+        92.0
+      ],
+      "min": [
+        -38.5,
+        -23.5,
+        0.0
+      ],
+      "size": [
+        77.0,
+        47.0,
+        92.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 70.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5eb742c08642c448493f8711a7b818fb0d2deaf8e23bd33abd31baf2486bb99f",
+  "version": "1.0"
+}
