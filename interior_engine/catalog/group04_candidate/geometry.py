@@ -68,6 +68,8 @@ CRISP_WOOD_ITEMS=frozenset({106,122,123,128,138,139,146,147,223,234,286,288,294,
 BRUSH_LINE_ITEMS=frozenset({122,172});BRUSH_LINES=False
 # Large felt panels: the slow cloudy tone of the photo shows as a repeating blotch, so only its fibre detail is kept.
 EVEN_FELT_ITEMS=frozenset({179});EVEN_FELT=False
+# Pale vinyl couch read as smooth plastic: stronger pebble relief and tone.
+RICH_VINYL_ITEMS=frozenset({226});RICH_VINYL=False
 def photo_map(lower,kind):
     if not PHOTO_SURFACE:return None
     if kind=='wood':return 'wood_dark' if not FINE_VENEER and any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'
@@ -93,6 +95,7 @@ def photo_images(key,name,swatch):
     if EVEN_FELT and name=='felt':
         detail=fibre_detail(ratio.mean(2));lim=2*float(detail.std())
         ratio=1+np.clip(detail,-lim,lim)[:,:,None]
+    if RICH_VINYL and name=='vinyl':ratio=np.clip(1+2.2*(ratio-1),0,2)
     lift=.30*max(0.,.45-float(base@np.array([.2126,.7152,.0722])))
     a[:,:,:3]=np.clip(base*ratio+lift*(ratio-1),0,1);a[:,:,3]=1
     img=bpy.data.images.new('Texture_'+key,width=w,height=h,alpha=False);img.pixels.foreach_set(a.ravel());img.pack()
@@ -249,7 +252,7 @@ def make_material(key):
         nn=mat.node_tree.nodes.new('ShaderNodeTexImage');nn.image=nrm;nrm.colorspace_settings.name='Non-Color'
         nm=mat.node_tree.nodes.new('ShaderNodeNormalMap');dark=sum(tint)/3<.06
         nm.inputs['Strength'].default_value=(NORMAL_STRENGTH[kind] if LEGACY_SURFACE or kind not in ('grain','brushed') else .03)*(1.6 if dark else 1)  # dark finishes read through their sheen
-        if photo:nm.inputs['Strength'].default_value=PHOTO_NORMAL[photo]
+        if photo:nm.inputs['Strength'].default_value=.85 if RICH_VINYL and photo=='vinyl' else PHOTO_NORMAL[photo]
         mat.node_tree.links.new(nn.outputs['Color'],nm.inputs['Color']);mat.node_tree.links.new(nm.outputs['Normal'],p.inputs['Normal'])
     return mat
 
