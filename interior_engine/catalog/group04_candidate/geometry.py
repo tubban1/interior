@@ -66,12 +66,19 @@ FINE_VENEER_ITEMS=frozenset({106,122,123,128,147,223,286,298});FINE_VENEER=False
 CRISP_WOOD_ITEMS=frozenset({106,122,123,128,138,139,146,147,223,234,286,288,294,298});CRISP_WOOD=False;CRISP_COVER=(1.6,.8)
 # Visible long brushing lines on large stainless tops (review finding: uniformly flat grey counter).
 BRUSH_LINE_ITEMS=frozenset({122,172});BRUSH_LINES=False
+# Large felt panels: the slow cloudy tone of the photo shows as a repeating blotch, so only its fibre detail is kept.
+EVEN_FELT_ITEMS=frozenset({179});EVEN_FELT=False
 def photo_map(lower,kind):
     if not PHOTO_SURFACE:return None
     if kind=='wood':return 'wood_dark' if not FINE_VENEER and any(k in lower for k in ('walnut','dark','smoked','mahogany')) else 'wood_light'
     if kind=='leather':return 'vinyl'
     if kind=='weave':return 'felt' if 'felt' in lower else 'carpet' if 'carpet' in lower or 'rug' in lower else 'weave'
     return None
+def fibre_detail(plane):
+    import numpy as np
+    h,w=plane.shape;fy,fx=np.fft.fftfreq(h)[:,None]*h,np.fft.rfftfreq(w)[None]*w
+    keep=1-np.exp(-(fy*fy+fx*fx)/(2*40.**2))  # keeps features under ~1.5 cm of a 60 cm tile; stays periodic
+    return np.fft.irfft2(np.fft.rfft2(plane)*keep,s=(h,w)).astype(np.float32)
 def photo_images(key,name,swatch):
     img=bpy.data.images.get('Texture_'+key);nrm=bpy.data.images.get('Normal_'+key)
     if img and nrm:return img,nrm
@@ -83,10 +90,18 @@ def photo_images(key,name,swatch):
     ratio=a[:,:,:3]*2
     if CRISP_WOOD and name.startswith('wood'):
         soft=sum(np.roll(ratio,(i,j),(0,1)) for i in (-1,0,1) for j in (-1,0,1))/9;ratio=np.clip(ratio+.8*(ratio-soft),0,2)
+    if EVEN_FELT and name=='felt':
+        detail=fibre_detail(ratio.mean(2));lim=2*float(detail.std())
+        ratio=1+np.clip(detail,-lim,lim)[:,:,None]
     lift=.30*max(0.,.45-float(base@np.array([.2126,.7152,.0722])))
     a[:,:,:3]=np.clip(base*ratio+lift*(ratio-1),0,1);a[:,:,3]=1
     img=bpy.data.images.new('Texture_'+key,width=w,height=h,alpha=False);img.pixels.foreach_set(a.ravel());img.pack()
-    nrm=bpy.data.images.load(str(folder/(name+'_normal.jpg')));nrm.name='Normal_'+key;nrm.pack()
+    nrm=bpy.data.images.load(str(folder/(name+'_normal.jpg')));nrm.name='Normal_'+key
+    if EVEN_FELT and name=='felt':
+        w,h=nrm.size;a=np.empty(w*h*4,np.float32);nrm.pixels.foreach_get(a);a=a.reshape(h,w,4)
+        for c in (0,1):a[:,:,c]=np.clip(.5+.5*fibre_detail(a[:,:,c]),0,1)
+        bpy.data.images.remove(nrm);nrm=bpy.data.images.new('Normal_'+key,width=w,height=h,alpha=False,is_data=True);nrm.pixels.foreach_set(a.ravel())
+    nrm.pack()
     return img,nrm
 def surface_kind(lower,metal):
     for kind,keys in (('wood',WOOD_KEYS),('weave',WEAVE_KEYS),('leather',LEATHER_KEYS),('stone',STONE_KEYS)):

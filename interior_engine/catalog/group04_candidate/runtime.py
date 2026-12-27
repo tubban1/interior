@@ -67,6 +67,7 @@ def create_item(n, params):
     _geometry.FINE_VENEER = n in _geometry.FINE_VENEER_ITEMS
     _geometry.CRISP_WOOD = n in _geometry.CRISP_WOOD_ITEMS
     _geometry.BRUSH_LINES = n in _geometry.BRUSH_LINE_ITEMS
+    _geometry.EVEN_FELT = n in _geometry.EVEN_FELT_ITEMS
     b = Builder(dims.tolist(), vals); b.layout = item['layout_rules']; b.resolved = answer
     recipe = importlib.import_module(__package__ + '.forms' + str(101 + 50 * ((n - 101) // 50)))
     recipe.build(n, b)

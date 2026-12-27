@@ -737,7 +737,8 @@ def education(n,g):
             g.rotate(g.b.objects[first:],'Z',turn,(x,0,h*.5))
             # End columns carry the stabilising outriggers.
             xleft=x-projected/2;y=-math.sin(math.radians(turn))*fw/2
-            for zz in (h*.20,h*.79):g.cyl('hinge.knuckle',xleft,y,zz,3.8,3.8,7,METAL,seg=14 if n==192 else 48)
+            # The free outer edge of 179 carries no hinge; only the joints between leaves do.
+            for zz in () if n==179 and j==0 else (h*.20,h*.79):g.cyl('hinge.knuckle',xleft,y,zz,3.8,3.8,7,METAL,seg=14 if n==192 else 48)
             if j in (0,count-1):
                 xx=xleft if j==0 else x+projected/2
                 yy=y if j==0 else -y
