@@ -63,7 +63,7 @@ PHOTO_NORMAL={'wood_light':.35,'wood_dark':.10,'weave':.45,'felt':.5,'carpet':.8
 # 2026-12-27: items not yet approved whose dark veneer read as repeated stripes use the calmer fine-grain map.
 FINE_VENEER_ITEMS=frozenset({106,122,123,128,147,223,286,298});FINE_VENEER=False
 # Crisper wood for close views (review finding: soft grain): denser tile and a light sharpening of the map.
-CRISP_WOOD_ITEMS=frozenset({106,122,123,138,139,146,147,223,234,286,288,294,298});CRISP_WOOD=False;CRISP_COVER=(1.6,.8)
+CRISP_WOOD_ITEMS=frozenset({106,122,123,128,138,139,146,147,223,234,286,288,294,298});CRISP_WOOD=False;CRISP_COVER=(1.6,.8)
 # Visible long brushing lines on large stainless tops (review finding: uniformly flat grey counter).
 BRUSH_LINE_ITEMS=frozenset({122});BRUSH_LINES=False
 def photo_map(lower,kind):
@@ -275,7 +275,7 @@ class Builder:
             ax,ay=((1,2),(0,2),(0,1))[axis]
             if ext[ay]>ext[ax]:ax,ay=ay,ax
             # Sawn end of a board: ring lines across the thickness instead of stretched long grain.
-            eu=.04 if solid and axis==long_axis and ext[axis]>2.5*ext[ax] else 1
+            eu=.04 if solid and axis==long_axis and ext[axis]>2.5*ext[ax] and not (CRISP_WOOD and ext[ay]>.12) else 1  # a broad end is a veneered panel
             for i in poly.loop_indices:
                 xyz=m.vertices[m.loops[i].vertex_index].co;uv.data[i].uv=(flip*xyz[ax]*k*su*eu+off[0],xyz[ay]*k*sv+off[1])
         obj=bpy.data.objects.new(name,m);bpy.context.scene.collection.objects.link(obj);self.objects.append(obj)

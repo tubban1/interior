@@ -690,7 +690,7 @@ def office(n,s,p,m,res):
         for side in (-1,1):
             x=side*w*.365;sd=w*.22
             # Plinth runs from the seat front to the inside of the outer shell: no open slot behind it.
-            pa=abs(x)-sd/2;pe=w/2-panel+.1;s.box('booth.plinth',side*(pa+pe)/2,0,20,pe-pa,d-5,40,'walnut')
+            pa=abs(x)-sd/2;pe=w/2-panel+.1;s.box('booth.plinth',side*(pa+pe)/2,0,18.1,pe-pa,d-5,36.2,'walnut')  # top just inside the cushion underside, below its rounded edge
             # Lofted seat cushions and a deeper padded back (rounded edges), tucked inside the shell.
             # Seat cushions stop 3 mm into the padded back (no pinched corners buried in the back).
             xi=x-side*(sd/2+.5);xb=side*(w/2-10.5)+side*.3
