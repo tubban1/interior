@@ -479,11 +479,18 @@ def salon(n,b,mat):
             box('upper.long_rail',(x,0,z-.13),(.075,.83,.065),M)
         for y in (-.32,.33):box('upper.cross_rail',(0,y,z-.13),(.71,.05,.065 if n==228 else .058),M)
         if n==226:
-            box('bed.lash_cushion',(0,0,z-.10),(.98,.99,.14),mat,.34).modifiers['edge_softening'].segments=6
-            for dz in (-.030,.030):seam_band(b,'cushion.edge_seam',z-.10+dz,.986,.9925,.5*.14*h+.2,.55,mat)
-            crowned_pillow(b,'head.pillow',(0,.33,z-.034),(feature(b,'头枕宽',38)/w,.19,.085),'ivory')
+            box('bed.lash_cushion',(0,0,z-.115),(.98,.99,.13),mat,.34).modifiers['edge_softening'].segments=6
+            # Both welts sit on the straight part of the side wall and share the cushion's own corner
+            # radius, so they wrap the corners unbroken instead of standing off where the edge curves in.
+            rr=.5*.13*h*.68+.16
+            for dz in (-.0165,.0165):seam_band(b,'cushion.edge_seam',z-.115+dz,.984,.9916,rr,.45,mat,12)
+            # Head pad: a separate raised cushion resting on the couch, welted round its middle.
+            pw=feature(b,'头枕宽',38)/w
+            box('head.pillow',(0,.33,z-.0215),(pw,.19,.061),'ivory_vinyl',.42).modifiers['edge_softening'].segments=6
+            welt=seam_band(b,'head.pillow_welt',z-.0215,pw+.0045,.19+.0018,.5*.061*h*.84+.17,.40,'ivory_vinyl',12)
+            welt.data.transform(Matrix.Translation((0,.33*d/100,0)))  # seam_band builds around the origin
             for x in (-.33,.33):
-                for y in (-.34,.34):box('leg.mount_plate',(x*.95,y*.94,z-.169),(.15,.055,.013),M,.2)
+                for y in (-.34,.34):box('leg.mount_plate',(x*.95,y*.94,z-.184),(.15,.055,.013),M,.2)
         else:pierced_top(b,'massage.cushion_with_face_port',0,0,z-.13,.98,.99,.13,0,.34,.094,feature(b,'头孔长轴',19)/d*.50,mat)
     elif n==227:
         star(b,'chrome',.57,True)
