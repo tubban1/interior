@@ -1,0 +1,224 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 255.0,
+    "door_clearance_cm": 95,
+    "height_cm": 225.0,
+    "panel_thickness_cm": 2.4,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 310.0,
+    "work_surface_height_cm": 74
+  },
+  "bbox_cm": {
+    "max": [
+      155.0,
+      127.5,
+      225.0
+    ],
+    "min": [
+      -155.0,
+      -127.5,
+      0.0
+    ],
+    "size": [
+      310.0,
+      255.0,
+      225.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_meeting_pod",
+  "form": "six_seat",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black",
+        "mean_srgb": [
+          0.1569,
+          0.1765,
+          0.1922
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "clear_glass",
+        "mean_srgb": [
+          0.5838,
+          0.6097,
+          0.6097
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "diffuser",
+        "mean_srgb": [
+          0.9647,
+          0.9176,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "frosted_glass",
+        "mean_srgb": [
+          0.6706,
+          0.8039,
+          0.8353
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "grey_carpet",
+        "mean_srgb": [
+          0.6471,
+          0.66,
+          0.6613
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "ivory",
+        "mean_srgb": [
+          0.9176,
+          0.902,
+          0.8392
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "linen_weave",
+        "mean_srgb": [
+          0.8302,
+          0.7882,
+          0.6765
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7452,
+          0.5733,
+          0.3926
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sage_weave",
+        "mean_srgb": [
+          0.5819,
+          0.669,
+          0.5782
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 130,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_meeting_pod_six_seat_e5b6919c04220b96",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        155.0,
+        127.5,
+        225.0
+      ],
+      "min": [
+        -155.0,
+        -127.5,
+        0.0
+      ],
+      "size": [
+        310.0,
+        255.0,
+        225.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 100.0,
+      "门侧预留": 95.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "de15728a1c6df0b679450c9485459e59b32dec079a9c3566c03d20c41d04ad43",
+  "version": "1.0"
+}

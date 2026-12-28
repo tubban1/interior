@@ -1,5 +1,5 @@
 {
-  "count": 416,
+  "count": 417,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -252,6 +252,7 @@
     "office_lockable_personal_storage",
     "office_mail_pigeonhole",
     "office_manager_desk",
+    "office_meeting_pod",
     "office_mobile_storage_pedestal",
     "office_phone_booth",
     "office_pinboard_felt",
@@ -43699,6 +43700,180 @@
           "description": "可用工作面标高 / work plane elevation",
           "maximum": 82.5,
           "minimum": 67.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          155.0,
+          127.5,
+          225.0
+        ],
+        "min": [
+          -155.0,
+          -127.5,
+          0.0
+        ],
+        "size": [
+          310.0,
+          255.0,
+          225.0
+        ]
+      },
+      "default_params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 255.0,
+        "door_clearance_cm": 95,
+        "height_cm": 225.0,
+        "panel_thickness_cm": 2.4,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 310.0,
+        "work_surface_height_cm": 74
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 255.0,
+          "maximum": 280.5,
+          "minimum": 229.5,
+          "unit": "cm"
+        },
+        "door_clearance_cm": {
+          "default": 95,
+          "maximum": 105,
+          "minimum": 90,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 225.0,
+          "maximum": 247.5,
+          "minimum": 202.5,
+          "unit": "cm"
+        },
+        "panel_thickness_cm": {
+          "default": 2.4,
+          "maximum": 3.0,
+          "minimum": 1.8,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 310.0,
+          "maximum": 341.0,
+          "minimum": 279.0,
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 74,
+          "maximum": 81.4,
+          "minimum": 66.6,
+          "unit": "cm"
+        }
+      },
+      "family": "office_meeting_pod",
+      "form": "six_seat",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            155.0,
+            127.5,
+            225.0
+          ],
+          "min": [
+            -155.0,
+            -127.5,
+            0.0
+          ],
+          "size": [
+            310.0,
+            255.0,
+            225.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 100.0,
+          "门侧预留": 95.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": {
+          "default": "rear_clip",
+          "description": "布线附件截面 / cable guide profile",
+          "enum": [
+            "rear_clip",
+            "rear_guide_channel"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 255.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 280.5,
+          "minimum": 229.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door_clearance_cm": {
+          "default": 95,
+          "description": "开门侧保留深度 / door-side reservation",
+          "maximum": 105,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 225.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 247.5,
+          "minimum": 202.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "panel_thickness_cm": {
+          "default": 2.4,
+          "description": "围护板成品厚 / enclosure thickness",
+          "maximum": 3.0,
+          "minimum": 1.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "舱内会议桌表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 310.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 341.0,
+          "minimum": 279.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 74,
+          "description": "可用工作面标高 / work plane elevation",
+          "maximum": 81.4,
+          "minimum": 66.6,
           "type": "number",
           "unit": "cm"
         }
