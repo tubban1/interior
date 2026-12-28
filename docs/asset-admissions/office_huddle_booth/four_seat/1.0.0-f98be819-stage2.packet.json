@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_huddle_booth/form:four_seat",
+  "attempt_id": "b04-INT-B-128-a3r0",
+  "contract_sha256": "31743cd1a38e366b9b9c8aed5f2b73ba273634bcceb1ca2366b6bf36bacb83c9",
+  "source_commit": "4b08a4e7651ee98024c936ea8831fcf5f876c2ce",
+  "previous_packet_sha256": "393fe41e881da8dbc3b78ee91f51d4819911b6047d3066c62290b4d28f0a4484",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-28T03:12:45.926108+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f98be819c02d54937ad422d290abe7ea6c20199a7409f67116d338c60f747f12"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "f381fae29621968d6824827ce3d51cf4f44593214e5cbd5bf8565860c2894e7b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "27d10947f6cd88e8f883111992616daf858a35dd50b14f1ec352bbde7369d88c"
+    }
+  ]
+}
