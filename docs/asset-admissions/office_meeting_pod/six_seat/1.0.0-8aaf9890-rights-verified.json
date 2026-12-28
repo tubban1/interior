@@ -1,0 +1,60 @@
+{
+  "asset_glb_sha256": "8aaf9890f4192c8e06971fd0bdb511967b8321a27cf0570c7f7f4526eb73d64c",
+  "author": "Interior",
+  "basis": [
+    "Geometry is generated procedurally by repository code from in-repo JSON contracts.",
+    "Wood, fabric or vinyl detail comes from ambientCG CC0-1.0 texture maps committed in the repository (see third_party_assets); other surfaces are generated procedurally.",
+    "No external model or scan is used and the generator downloads nothing.",
+    "Rebuilding from clean committed source 36bc9595c97f in Blender 5.2.3 reproduced the reviewed GLB byte-for-byte (see reproduction.json)."
+  ],
+  "generator": {
+    "contract": "interior_engine/catalog/group04_candidate/contracts/INT-B-129.json",
+    "recipes": "interior_engine/catalog/group04_candidate/",
+    "registration": "interior_engine/catalog/items/group04_candidate_registrations.py",
+    "task": "INT-B-129"
+  },
+  "license": "original; surface maps CC0-1.0 (ambientCG)",
+  "license_verified": true,
+  "schema_version": "interior.rights.v1",
+  "source": "self_generated",
+  "source_commit": "36bc9595c97faa57bd9f1f39c116a92865b170dc",
+  "third_party_assets": [
+    {
+      "archive_sha256": "f5c459f278a3b50dc5c2bf535b8c3b6fd4bb6fc458c836b64023961b167fe4f6",
+      "asset": "Carpet012",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/carpet_normal.jpg": "adb552ea38ffc12317f1e595eddae232e4b1fdf1abbfc33f3a5610cee5e5a08e",
+        "interior_engine/catalog/group04_candidate/textures/carpet_ratio.jpg": "1f09071f314fa53e5afb37cd6f13cf6f2d690c7717d15cd0121ac878cbc03ce3"
+      },
+      "license": "CC0-1.0",
+      "map": "carpet",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Carpet012"
+    },
+    {
+      "archive_sha256": "82d4d00ccf901cf4707c5489005945ab8574933fc60437e26c6737f0436699e0",
+      "asset": "Fabric030",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/weave_normal.jpg": "b44e8a5bf45c1108f053b79ad1290ad0916d7f8ff6be1ab32e180ea30d17d755",
+        "interior_engine/catalog/group04_candidate/textures/weave_ratio.jpg": "fa5efe0ccf2289950dc5aad9dd5c27c864afe813cea2bcd179c5350ac1ee9644"
+      },
+      "license": "CC0-1.0",
+      "map": "weave",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Fabric030"
+    },
+    {
+      "archive_sha256": "89baf84c1c02dc5ca435896559ac2f53e6d6a2991f602aea43cafe83868dd1fc",
+      "asset": "Wood095",
+      "files": {
+        "interior_engine/catalog/group04_candidate/textures/wood_light_normal.jpg": "dd11e091993540eb5be36ef571cd68bcc30de365f70319b485d5543d66f3fde0",
+        "interior_engine/catalog/group04_candidate/textures/wood_light_ratio.jpg": "8c541f21f73c01657ff4927a03ab10a4d86711f8a45152010426adc5ac86e45f"
+      },
+      "license": "CC0-1.0",
+      "map": "wood_light",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Wood095"
+    }
+  ],
+  "verified_by": "anthropic/claude-opus-5-6"
+}

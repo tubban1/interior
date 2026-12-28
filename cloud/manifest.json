@@ -1,5 +1,5 @@
 {
-  "asset_count": 413,
+  "asset_count": 414,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -35212,10 +35212,80 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_meeting_pod/six_seat/1.0.0-8aaf9890.json",
+      "admission_sha256": "1e7e67c545d82f8e513de3f3194ae4c4c7d6ff7ae14864fb3b2cc721c04c7964",
+      "bbox": {
+        "max": [
+          155.0,
+          127.5,
+          225.0
+        ],
+        "min": [
+          -155.0,
+          -127.5,
+          0.0
+        ],
+        "size": [
+          310.0,
+          255.0,
+          225.0
+        ]
+      },
+      "family": "office_meeting_pod",
+      "form": "six_seat",
+      "glb_relative_path": "interior/office_meeting_pod/six_seat/1.0.0/8aaf9890f4192c8e06971fd0bdb511967b8321a27cf0570c7f7f4526eb73d64c.glb",
+      "glb_sha256": "8aaf9890f4192c8e06971fd0bdb511967b8321a27cf0570c7f7f4526eb73d64c",
+      "id": "office_meeting_pod_six_seat_e5b6919c04220b96",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            155.0,
+            127.5,
+            225.0
+          ],
+          "min": [
+            -155.0,
+            -127.5,
+            0.0
+          ],
+          "size": [
+            310.0,
+            255.0,
+            225.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 100.0,
+          "门侧预留": 95.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 255.0,
+        "door_clearance_cm": 95,
+        "height_cm": 225.0,
+        "panel_thickness_cm": 2.4,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 310.0,
+        "work_surface_height_cm": 74
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_meeting_pod/six_seat/1.0.0/8aaf9890f4192c8e06971fd0bdb511967b8321a27cf0570c7f7f4526eb73d64c.glb",
+      "reviewed": true,
+      "size_bytes": 3526880,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 369,
-  "catalog_forms": 416,
+  "catalog_families": 370,
+  "catalog_forms": 417,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -35250,6 +35320,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 525102236,
+  "total_glb_bytes": 528629116,
   "version": 1
 }

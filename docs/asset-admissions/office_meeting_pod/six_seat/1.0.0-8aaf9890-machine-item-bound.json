@@ -1,0 +1,45 @@
+{
+  "blender_reimport": true,
+  "blender_version": "5.2.3 LTS",
+  "checks": {
+    "all_meshes_have_uv": true,
+    "bbox_error_le_0_5cm": true,
+    "blender_reimport": true,
+    "gltf_valid": true,
+    "no_degenerate_triangles": true,
+    "no_duplicate_triangles": true,
+    "no_nonmanifold_edges": true,
+    "no_white_untextured_materials": true,
+    "reimport_report_sha_matches": true,
+    "verify_sha_matches": true,
+    "workflow_verify_ok": true
+  },
+  "facts": {
+    "bbox_cm": [
+      310.0,
+      255.0,
+      225.0
+    ],
+    "bytes": 3526880,
+    "material_count": 12,
+    "max_bbox_error_cm": 0.0,
+    "mesh_count": 130,
+    "totals": {
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 0,
+      "triangles": 19580,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+    }
+  },
+  "item_metadata_sha256": "9285a6840e0b1ca4ef21b5e0fd1a59d9c4cfa69ded92d4e4abb5257ae50719c9",
+  "ok": true,
+  "schema_version": "interior.b04.machine_qa.v1",
+  "sha256": "8aaf9890f4192c8e06971fd0bdb511967b8321a27cf0570c7f7f4526eb73d64c",
+  "sources": {
+    "import_check_sha256": "a2c9f4f75f36ec2d0f324e23cfe0eb5a63e99c1bb1754f41d8c034aae3660dc0",
+    "reimport_report_sha256": "019be4a5abce661241a2485975509731565b13f1050b18c8107af69545bc7db2",
+    "workflow_verify": "work-b04-int-b-129"
+  }
+}

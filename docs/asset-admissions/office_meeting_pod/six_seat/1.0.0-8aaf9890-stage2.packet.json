@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_meeting_pod/form:six_seat",
+  "attempt_id": "b04-INT-B-129-a3r1",
+  "contract_sha256": "963c0d22317460ba459ee49d38ee84afedfb4b207ff5e2791912b661bd6e16bd",
+  "source_commit": "36bc9595c97faa57bd9f1f39c116a92865b170dc",
+  "previous_packet_sha256": "8e2a1bf739fd056a9ccfdfccd3f47f319c8235e5f2ec477ed49fd0982fa8c705",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-28T04:25:28.551442+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8aaf9890f4192c8e06971fd0bdb511967b8321a27cf0570c7f7f4526eb73d64c"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "399086a3cedef176a8a4dae37143fb227d9dfed6938fc8481c8638e707b1259e"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "e8afaa0647694afef57353b05a23d6304c14c45fa183ffb316b650214849925d"
+    }
+  ]
+}
