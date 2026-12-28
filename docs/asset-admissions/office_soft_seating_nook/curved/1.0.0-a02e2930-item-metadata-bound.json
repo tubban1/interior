@@ -1,0 +1,112 @@
+{
+  "actual_params": {
+    "depth_cm": 90.0,
+    "height_cm": 100.0,
+    "seat_depth_cm": 50,
+    "seat_height_cm": 44,
+    "surface_finish_ref": "oat_weave",
+    "width_cm": 200.0
+  },
+  "bbox_cm": {
+    "max": [
+      100.0,
+      45.0,
+      100.0
+    ],
+    "min": [
+      -100.0,
+      -45.0,
+      0.0
+    ],
+    "size": [
+      200.0,
+      90.0,
+      100.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_soft_seating_nook",
+  "form": "curved",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "oat_weave",
+        "mean_srgb": [
+          0.6606,
+          0.6179,
+          0.5388
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_soft_seating_nook_curved_0b5eaaa8c591d044",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        100.0,
+        45.0,
+        100.0
+      ],
+      "min": [
+        -100.0,
+        -45.0,
+        0.0
+      ],
+      "size": [
+        200.0,
+        90.0,
+        100.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 80.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ac8bc96ce13b5a306c190160af313f23fd652f37056ab883fd04b4f843cd116e",
+  "version": "1.0"
+}

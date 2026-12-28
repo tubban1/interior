@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    2.0,
+    0.9,
+    1.0
+  ],
+  "imported_object_count": 23,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "graphite": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.2784,
+          0.298,
+          0.3137
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "oat_weave": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6606,
+          0.6179,
+          0.5388
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0024,
+        "mean_srgb": [
+          0.661,
+          0.6177,
+          0.5412
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "walnut": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0017,
+        "mean_srgb": [
+          0.4691,
+          0.3139,
+          0.2245
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 22,
+  "ok": true,
+  "sha256": "a02e2930170355ed11e5e75dafc9e277b10a6eee9ceeab1ebd94d9b826b5458f"
+}

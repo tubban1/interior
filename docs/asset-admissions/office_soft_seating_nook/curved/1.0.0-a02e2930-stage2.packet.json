@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:office_soft_seating_nook/form:curved",
+  "attempt_id": "b04-INT-B-147-a3r0",
+  "contract_sha256": "0b40c0f129cf6343ac3e2fc1b820e51db3b70c7b10a85f42e0def3bf878199c4",
+  "source_commit": "4b08a4e7651ee98024c936ea8831fcf5f876c2ce",
+  "previous_packet_sha256": "365920c99f2962636c970d9f6b98963bef94a59f2c75968db9eda9fc4a77d3a5",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-28T00:25:21.796664+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a02e2930170355ed11e5e75dafc9e277b10a6eee9ceeab1ebd94d9b826b5458f"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "7b52a50e6fcd4827adbe4ecfe088b44f508eed2cf32117cef394b1e735e49ae5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "a34ebc998272fa8bbcd5fd8674b398eb289e651f3faaa46ebb5f1fde40dc7184"
+    }
+  ]
+}
