@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:museum_display_vitrine/form:freestanding",
+  "attempt_id": "b04-INT-B-286-a2r0",
+  "contract_sha256": "01e439cbbb65b2b66ef79ab6941cca0f456ca5878c5cc5a3787c15bb569c2557",
+  "source_commit": "4b08a4e7651ee98024c936ea8831fcf5f876c2ce",
+  "previous_packet_sha256": "c8a2dc9f7de01cb7d31906ba6b76698cf0ea2ee8247ab430d5d1d9b5f603f01e",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-28T01:53:57.426005+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b120bab348224b8995a925984da1b4fbefe6744f7545d9990f2d41b06e221cdf"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "b6b7ad08f4eda13befb5b351469030eed827aaa4d9050c9d601ce6902208fd78"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "8035c9c2bb209cab640608ed2a5b9f60c35d56d6c4aecb86f8f48856f5f7d3b1"
+    }
+  ]
+}
