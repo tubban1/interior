@@ -1,0 +1,155 @@
+{
+  "actual_params": {
+    "depth_cm": 66.0,
+    "door_opening_deg": 0,
+    "front_material_ref": "natural_oak",
+    "glass_transmission": "clear_neutral",
+    "height_cm": 172.0,
+    "module_spacing_cm": 30,
+    "shelf_count": 2,
+    "width_cm": 115.0
+  },
+  "bbox_cm": {
+    "max": [
+      57.5,
+      33.0,
+      172.0
+    ],
+    "min": [
+      -57.5,
+      -33.0,
+      0.0
+    ],
+    "size": [
+      115.0,
+      66.0,
+      172.0
+    ]
+  },
+  "clamps": [],
+  "family": "museum_display_vitrine",
+  "form": "freestanding",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black_anodized",
+        "mean_srgb": [
+          0.2235,
+          0.251,
+          0.2745
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "clear_glass",
+        "mean_srgb": [
+          0.6012,
+          0.68,
+          0.6652
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "opal",
+        "mean_srgb": [
+          0.9216,
+          0.9176,
+          0.8745
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "satin_steel",
+        "mean_srgb": [
+          0.6353,
+          0.6627,
+          0.6902
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 32,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "museum_display_vitrine_freestanding_ec6cfdbb878dd87e",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        57.5,
+        33.0,
+        172.0
+      ],
+      "min": [
+        -57.5,
+        -33.0,
+        0.0
+      ],
+      "size": [
+        115.0,
+        66.0,
+        172.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 85.0,
+      "开至90度前方维护区": 101.2,
+      "当前门尖向前伸出": 0.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "39eaa77d3fb0c376d940dc566011f5a36b50686665643c4bf9e7f538fe686097",
+  "version": "1.0"
+}

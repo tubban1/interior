@@ -1,5 +1,5 @@
 {
-  "asset_count": 410,
+  "asset_count": 412,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -35000,10 +35000,154 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/museum_display_case_wall/recessed/1.0.0-a73066a5.json",
+      "admission_sha256": "3f25746bb8b943ca81b78b765bb3947ae5599594a523a426ef75c782a9f80669",
+      "bbox": {
+        "max": [
+          72.5,
+          47.0,
+          125.0
+        ],
+        "min": [
+          -72.5,
+          -2.0,
+          -0.0
+        ],
+        "size": [
+          145.0,
+          49.0,
+          125.0
+        ]
+      },
+      "family": "museum_display_case_wall",
+      "form": "recessed",
+      "glb_relative_path": "interior/museum_display_case_wall/recessed/1.0.0/a73066a5732b34a8e09ee9b094fa3713869d6e2138f6a5b5c48910741312246e.glb",
+      "glb_sha256": "a73066a5732b34a8e09ee9b094fa3713869d6e2138f6a5b5c48910741312246e",
+      "id": "museum_display_case_wall_recessed_61377eee989dd599",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            72.5,
+            47.0,
+            125.0
+          ],
+          "min": [
+            -72.5,
+            -2.0,
+            -0.0
+          ],
+          "size": [
+            145.0,
+            49.0,
+            125.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 90.0,
+          "开至90度前方维护区": 130.5,
+          "当前门尖向前伸出": 0.0
+        },
+        "description": "墙面洞口下缘中心，向墙内为正 Y",
+        "mount": "wall",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth_cm": 49.0,
+        "door_opening_deg": 0,
+        "front_material_ref": "grey_felt",
+        "glass_transmission": "clear_neutral",
+        "height_cm": 125.0,
+        "module_spacing_cm": 30,
+        "mount_offset_cm": 2,
+        "mount_type": "recess_frame",
+        "shelf_count": 2,
+        "width_cm": 145.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/museum_display_case_wall/recessed/1.0.0/a73066a5732b34a8e09ee9b094fa3713869d6e2138f6a5b5c48910741312246e.glb",
+      "reviewed": true,
+      "size_bytes": 1005224,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/museum_display_vitrine/freestanding/1.0.0-b120bab3.json",
+      "admission_sha256": "2a8ff2b4294a4f9db3b6af01b4dee7cbe7e61a089aa04be7dc37eefd0d2f6db9",
+      "bbox": {
+        "max": [
+          57.5,
+          33.0,
+          172.0
+        ],
+        "min": [
+          -57.5,
+          -33.0,
+          0.0
+        ],
+        "size": [
+          115.0,
+          66.0,
+          172.0
+        ]
+      },
+      "family": "museum_display_vitrine",
+      "form": "freestanding",
+      "glb_relative_path": "interior/museum_display_vitrine/freestanding/1.0.0/b120bab348224b8995a925984da1b4fbefe6744f7545d9990f2d41b06e221cdf.glb",
+      "glb_sha256": "b120bab348224b8995a925984da1b4fbefe6744f7545d9990f2d41b06e221cdf",
+      "id": "museum_display_vitrine_freestanding_ec6cfdbb878dd87e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            57.5,
+            33.0,
+            172.0
+          ],
+          "min": [
+            -57.5,
+            -33.0,
+            0.0
+          ],
+          "size": [
+            115.0,
+            66.0,
+            172.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 85.0,
+          "开至90度前方维护区": 101.2,
+          "当前门尖向前伸出": 0.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 66.0,
+        "door_opening_deg": 0,
+        "front_material_ref": "natural_oak",
+        "glass_transmission": "clear_neutral",
+        "height_cm": 172.0,
+        "module_spacing_cm": 30,
+        "shelf_count": 2,
+        "width_cm": 115.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/museum_display_vitrine/freestanding/1.0.0/b120bab348224b8995a925984da1b4fbefe6744f7545d9990f2d41b06e221cdf.glb",
+      "reviewed": true,
+      "size_bytes": 880656,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 366,
-  "catalog_forms": 413,
+  "catalog_families": 368,
+  "catalog_forms": 415,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -35038,6 +35182,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 521730404,
+  "total_glb_bytes": 523616284,
   "version": 1
 }

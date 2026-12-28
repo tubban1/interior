@@ -1,0 +1,162 @@
+{
+  "actual_params": {
+    "depth_cm": 49.0,
+    "door_opening_deg": 0,
+    "front_material_ref": "grey_felt",
+    "glass_transmission": "clear_neutral",
+    "height_cm": 125.0,
+    "module_spacing_cm": 30,
+    "mount_offset_cm": 2,
+    "mount_type": "recess_frame",
+    "shelf_count": 2,
+    "width_cm": 145.0
+  },
+  "bbox_cm": {
+    "max": [
+      72.5,
+      47.0,
+      125.0
+    ],
+    "min": [
+      -72.5,
+      -2.0,
+      -0.0
+    ],
+    "size": [
+      145.0,
+      49.0,
+      125.0
+    ]
+  },
+  "clamps": [],
+  "family": "museum_display_case_wall",
+  "form": "recessed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "black_anodized",
+        "mean_srgb": [
+          0.2235,
+          0.251,
+          0.2745
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "chrome",
+        "mean_srgb": [
+          0.7647,
+          0.7961,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "clear_glass",
+        "mean_srgb": [
+          0.6012,
+          0.68,
+          0.6652
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "edge_glass",
+        "mean_srgb": [
+          0.6157,
+          0.749,
+          0.7137
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "grey_felt",
+        "mean_srgb": [
+          0.6492,
+          0.661,
+          0.661
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "metal",
+        "mean_srgb": [
+          0.4824,
+          0.5216,
+          0.5294
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "satin_steel",
+        "mean_srgb": [
+          0.6353,
+          0.6627,
+          0.6902
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      }
+    ],
+    "mesh_objects": 41,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "museum_display_case_wall_recessed_61377eee989dd599",
+  "layout_rules": [
+    {
+      "description": "墙面洞口下缘中心，向墙内为正 Y",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        72.5,
+        47.0,
+        125.0
+      ],
+      "min": [
+        -72.5,
+        -2.0,
+        -0.0
+      ],
+      "size": [
+        145.0,
+        49.0,
+        125.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 90.0,
+      "开至90度前方维护区": 130.5,
+      "当前门尖向前伸出": 0.0
+    },
+    "description": "墙面洞口下缘中心，向墙内为正 Y",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "981836e42b948a436236fd84e03b33e374397a7459b8e5c09e28e1aa3ffe3b75",
+  "version": "1.0"
+}

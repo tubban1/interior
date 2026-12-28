@@ -1,5 +1,5 @@
 {
-  "count": 413,
+  "count": 415,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -232,6 +232,8 @@
     "mosquito_net",
     "mouse_pad",
     "museum_art_plinth",
+    "museum_display_case_wall",
+    "museum_display_vitrine",
     "museum_projection_screen",
     "nail_polish_display",
     "napkin_holder",
@@ -40723,6 +40725,382 @@
           "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
           "maximum": 95.7,
           "minimum": 78.3,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          72.5,
+          47.0,
+          125.0
+        ],
+        "min": [
+          -72.5,
+          -2.0,
+          -0.0
+        ],
+        "size": [
+          145.0,
+          49.0,
+          125.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 49.0,
+        "door_opening_deg": 0,
+        "front_material_ref": "grey_felt",
+        "glass_transmission": "clear_neutral",
+        "height_cm": 125.0,
+        "module_spacing_cm": 30,
+        "mount_offset_cm": 2,
+        "mount_type": "recess_frame",
+        "shelf_count": 2,
+        "width_cm": 145.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 49.0,
+          "maximum": 53.9,
+          "minimum": 44.1,
+          "unit": "cm"
+        },
+        "door_opening_deg": {
+          "default": 0,
+          "maximum": 90,
+          "minimum": 0,
+          "unit": "degrees"
+        },
+        "height_cm": {
+          "default": 125.0,
+          "maximum": 137.5,
+          "minimum": 112.5,
+          "unit": "cm"
+        },
+        "module_spacing_cm": {
+          "default": 30,
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "unit": "cm"
+        },
+        "mount_offset_cm": {
+          "default": 2,
+          "maximum": 3.5,
+          "minimum": 0.5,
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 145.0,
+          "maximum": 159.5,
+          "minimum": 130.5,
+          "unit": "cm"
+        }
+      },
+      "family": "museum_display_case_wall",
+      "form": "recessed",
+      "layout_rules": [
+        {
+          "description": "墙面洞口下缘中心，向墙内为正 Y",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            72.5,
+            47.0,
+            125.0
+          ],
+          "min": [
+            -72.5,
+            -2.0,
+            -0.0
+          ],
+          "size": [
+            145.0,
+            49.0,
+            125.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 90.0,
+          "开至90度前方维护区": 130.5,
+          "当前门尖向前伸出": 0.0
+        },
+        "description": "墙面洞口下缘中心，向墙内为正 Y",
+        "mount": "wall",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth_cm": {
+          "default": 49.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 53.9,
+          "minimum": 44.1,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door_opening_deg": {
+          "default": 0,
+          "description": "单扇维护门开度 / opening angle",
+          "maximum": 90,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "front_material_ref": {
+          "default": "grey_felt",
+          "description": "凹龛内衬板表面候选材质 / component finish",
+          "enum": [
+            "grey_felt",
+            "indigo_felt"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "glass_transmission": {
+          "default": "clear_neutral",
+          "description": "透射玻璃候选光学外观 / glazing preset",
+          "enum": [
+            "clear_neutral",
+            "slight_tint"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height_cm": {
+          "default": 125.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 137.5,
+          "minimum": 112.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "module_spacing_cm": {
+          "default": 30,
+          "description": "相邻层面垂直节距 / repeat spacing",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "mount_offset_cm": {
+          "default": 2,
+          "description": "基准面至主体安装面的间隔 / bracket stand-off",
+          "maximum": 3.5,
+          "minimum": 0.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "mount_type": {
+          "default": "recess_frame",
+          "description": "同种宿主上的连接件 / mounting interface",
+          "enum": [
+            "recess_frame",
+            "recess_flange"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "shelf_count": {
+          "default": 2,
+          "description": "每列搁置层数 / support levels per bay",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 145.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 159.5,
+          "minimum": 130.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          57.5,
+          33.0,
+          172.0
+        ],
+        "min": [
+          -57.5,
+          -33.0,
+          0.0
+        ],
+        "size": [
+          115.0,
+          66.0,
+          172.0
+        ]
+      },
+      "default_params": {
+        "depth_cm": 66.0,
+        "door_opening_deg": 0,
+        "front_material_ref": "natural_oak",
+        "glass_transmission": "clear_neutral",
+        "height_cm": 172.0,
+        "module_spacing_cm": 30,
+        "shelf_count": 2,
+        "width_cm": 115.0
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 66.0,
+          "maximum": 72.6,
+          "minimum": 59.4,
+          "unit": "cm"
+        },
+        "door_opening_deg": {
+          "default": 0,
+          "maximum": 90,
+          "minimum": 0,
+          "unit": "degrees"
+        },
+        "height_cm": {
+          "default": 172.0,
+          "maximum": 189.2,
+          "minimum": 154.8,
+          "unit": "cm"
+        },
+        "module_spacing_cm": {
+          "default": 30,
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 115.0,
+          "maximum": 126.5,
+          "minimum": 103.5,
+          "unit": "cm"
+        }
+      },
+      "family": "museum_display_vitrine",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            57.5,
+            33.0,
+            172.0
+          ],
+          "min": [
+            -57.5,
+            -33.0,
+            0.0
+          ],
+          "size": [
+            115.0,
+            66.0,
+            172.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 85.0,
+          "开至90度前方维护区": 101.2,
+          "当前门尖向前伸出": 0.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": {
+          "default": 66.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 72.6,
+          "minimum": 59.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door_opening_deg": {
+          "default": 0,
+          "description": "单扇陈列门开度 / opening angle",
+          "maximum": 90,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "front_material_ref": {
+          "default": "natural_oak",
+          "description": "展柜底座面板表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "glass_transmission": {
+          "default": "clear_neutral",
+          "description": "透射玻璃候选光学外观 / glazing preset",
+          "enum": [
+            "clear_neutral",
+            "slight_tint"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height_cm": {
+          "default": 172.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 189.2,
+          "minimum": 154.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "module_spacing_cm": {
+          "default": 30,
+          "description": "相邻层面垂直节距 / repeat spacing",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "default": 2,
+          "description": "每列搁置层数 / support levels per bay",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 115.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 126.5,
+          "minimum": 103.5,
           "type": "number",
           "unit": "cm"
         }
