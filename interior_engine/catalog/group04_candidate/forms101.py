@@ -658,14 +658,14 @@ def office(n,s,p,m,res):
         # Door: stiles in front of the corner post line, rails between the stiles set 2 mm back, and
         # the glass let 1 mm into the stiles and rails all round (no open slots at the corners).
         s.box('entrance.glass',xx,front,zc,lw-2.8,1.4,hc-6,'clear_glass')
-        for xx1 in (xx-lw/2,xx+lw/2):s.box('door.stile',xx1,front,zc,3,3,hc,'graphite')
-        for z in (6,h-7):s.box('door.rail',xx,front+.1,z,lw-2.9,2.8,4,'graphite')
+        for xx1 in (xx-lw/2+(1.5 if n==129 else 0),xx+lw/2):s.box('door.stile',xx1,front,zc,3,3,hc,'graphite')
+        for z in (6,h-7):s.box('door.rail',xx+(.75 if n==129 else 0),front+.1,z,lw-(4.4 if n==129 else 2.9),2.8,4,'graphite')
         sa=xx+lw/2+1.4;se=w/2-rail+.2
         if n!=129:s.box('glazed.side.light',(sa+se)/2,front,zc,se-sa,1.6,hc,'clear_glass')
         else:
             # Two framed panes with a mullion, glazing channels and the frosted safety bands required on full-height glass.
             mx=(sa+se)/2;s.box('side.light.mullion',mx,front,zc,3,3,hc,'graphite')
-            panes=[(xx-lw/2+1.5,xx+lw/2-1.5)]
+            panes=[(xx-lw/2+3,xx+lw/2-1.5)]
             for x0,x1 in ((sa,mx-1.5),(mx+1.5,se)):
                 panes.append((x0,x1));s.box('glazed.side.light',(x0+x1)/2,front,zc,x1-x0+.2,1.6,hc-6,'clear_glass')
                 for z in (6,h-7):s.box('side.light.channel',(x0+x1)/2,front+.1,z,x1-x0+.1,2.8,4,'graphite')
@@ -675,6 +675,10 @@ def office(n,s,p,m,res):
         s.rod('door.lever',(xx+lw/2-2,front-2,h*.46),(xx+lw/2-11,front-2,h*.46),1.0,'steel')
         for y in (d*.22,-d*.22):s.box('ceiling.led',0,y,h-5.2,w*.53,3,1.3,'diffuser')
         if n==129:
+            # Pale wool lining and carpet: the sage chairs and dark legs stand out, and the room reads as lit.
+            for side in (-1,1):s.box('wall.lining',side*(w/2-rail-.35),.1,zc,.8,d-2*rail-.2,hc,'linen_weave',0)
+            s.box('wall.lining',0,d/2-rail-.35,zc,w-2*rail-1.4,.8,hc,'linen_weave',0)
+            s.box('room.carpet',0,.1,4,w-2*rail-1.4,d-2*rail-1,.2,'grey_carpet',0)
             desk(s,0,0,wz,w*.6,a['桌面短边'],m,floor=4)
             for pos in (-1,0,1):
                 for side in (-1,1):seat_in_pod(s,pos*w*.20,side*d*.29,side,42,floor=4)
@@ -695,8 +699,8 @@ def office(n,s,p,m,res):
             mat.diffuse_color=(*mat.diffuse_color[:3],.18)
         if n==129:
             # Dark, very thin body: no veil over the interior; the higher IOR keeps a faint sky reflection.
-            clear_glazing(s.b.objects,'entrance.glass',.13,(.20,.30,.28,1));tune(s.b.objects,'entrance.glass',IOR=1.8)
-            tune(s.b.objects,'ceiling.led',**{'Emission Strength':14.})
+            clear_glazing(s.b.objects,'entrance.glass',.05,(.30,.33,.33,1));tune(s.b.objects,'entrance.glass',IOR=1.8)
+            tune(s.b.objects,'ceiling.led',**{'Emission Strength':32.})
     elif n==128:
         panel=p.get('panel_thickness_cm',3)
         for side in (-1,1):
