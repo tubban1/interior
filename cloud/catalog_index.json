@@ -1,5 +1,5 @@
 {
-  "count": 415,
+  "count": 416,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -248,6 +248,7 @@
     "office_focus_pod",
     "office_height_adjustable_podium",
     "office_hotdesk_bench",
+    "office_huddle_booth",
     "office_lockable_personal_storage",
     "office_mail_pigeonhole",
     "office_manager_desk",
@@ -43148,6 +43149,164 @@
           "description": "可用工作面标高 / work plane elevation",
           "maximum": 82.5,
           "minimum": 67.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          110.0,
+          75.0,
+          140.0
+        ],
+        "min": [
+          -110.0,
+          -75.0,
+          0.0
+        ],
+        "size": [
+          220.0,
+          150.0,
+          140.0
+        ]
+      },
+      "default_params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 150.0,
+        "height_cm": 140.0,
+        "panel_thickness_cm": 3,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 220.0,
+        "work_surface_height_cm": 73
+      },
+      "dimension_parameters": {
+        "depth_cm": {
+          "default": 150.0,
+          "maximum": 165.0,
+          "minimum": 135.0,
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 140.0,
+          "maximum": 154.0,
+          "minimum": 126.0,
+          "unit": "cm"
+        },
+        "panel_thickness_cm": {
+          "default": 3,
+          "maximum": 3.75,
+          "minimum": 2.25,
+          "unit": "cm"
+        },
+        "width_cm": {
+          "default": 220.0,
+          "maximum": 242.0,
+          "minimum": 198.0,
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 73,
+          "maximum": 80.3,
+          "minimum": 65.7,
+          "unit": "cm"
+        }
+      },
+      "family": "office_huddle_booth",
+      "form": "four_seat",
+      "layout_rules": [
+        {
+          "description": "底脚接地中心",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            110.0,
+            75.0,
+            140.0
+          ],
+          "min": [
+            -110.0,
+            -75.0,
+            0.0
+          ],
+          "size": [
+            220.0,
+            150.0,
+            140.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 80.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": {
+          "default": "rear_clip",
+          "description": "布线附件截面 / cable guide profile",
+          "enum": [
+            "rear_clip",
+            "rear_guide_channel"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth_cm": {
+          "default": 150.0,
+          "description": "含外露附件的闭合或基准姿态外廓深 / reference-pose depth",
+          "maximum": 165.0,
+          "minimum": 135.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height_cm": {
+          "default": 140.0,
+          "description": "含外露附件的闭合或基准姿态外廓高 / reference-pose height",
+          "maximum": 154.0,
+          "minimum": 126.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "panel_thickness_cm": {
+          "default": 3,
+          "description": "围护板成品厚 / enclosure thickness",
+          "maximum": 3.75,
+          "minimum": 2.25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "surface_finish_ref": {
+          "default": "natural_oak",
+          "description": "共用桌面表面候选材质 / component finish",
+          "enum": [
+            "natural_oak",
+            "walnut_veneer"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width_cm": {
+          "default": 220.0,
+          "description": "含外露附件的闭合或基准姿态外廓宽 / reference-pose width",
+          "maximum": 242.0,
+          "minimum": 198.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "work_surface_height_cm": {
+          "default": 73,
+          "description": "可用工作面标高 / work plane elevation",
+          "maximum": 80.3,
+          "minimum": 65.7,
           "type": "number",
           "unit": "cm"
         }

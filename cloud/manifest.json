@@ -1,5 +1,5 @@
 {
-  "asset_count": 412,
+  "asset_count": 413,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -35144,10 +35144,78 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_huddle_booth/four_seat/1.0.0-f98be819.json",
+      "admission_sha256": "eafac01c33bf56921e09ec00ba169d3af9133ba4d2abd702dff031f045ce71eb",
+      "bbox": {
+        "max": [
+          110.0,
+          75.0,
+          140.0
+        ],
+        "min": [
+          -110.0,
+          -75.0,
+          0.0
+        ],
+        "size": [
+          220.0,
+          150.0,
+          140.0
+        ]
+      },
+      "family": "office_huddle_booth",
+      "form": "four_seat",
+      "glb_relative_path": "interior/office_huddle_booth/four_seat/1.0.0/f98be819c02d54937ad422d290abe7ea6c20199a7409f67116d338c60f747f12.glb",
+      "glb_sha256": "f98be819c02d54937ad422d290abe7ea6c20199a7409f67116d338c60f747f12",
+      "id": "office_huddle_booth_four_seat_32303382c946b73d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            110.0,
+            75.0,
+            140.0
+          ],
+          "min": [
+            -110.0,
+            -75.0,
+            0.0
+          ],
+          "size": [
+            220.0,
+            150.0,
+            140.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 80.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cable_management": "rear_clip",
+        "depth_cm": 150.0,
+        "height_cm": 140.0,
+        "panel_thickness_cm": 3,
+        "surface_finish_ref": "natural_oak",
+        "width_cm": 220.0,
+        "work_surface_height_cm": 73
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_huddle_booth/four_seat/1.0.0/f98be819c02d54937ad422d290abe7ea6c20199a7409f67116d338c60f747f12.glb",
+      "reviewed": true,
+      "size_bytes": 1485952,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 368,
-  "catalog_forms": 415,
+  "catalog_families": 369,
+  "catalog_forms": 416,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -35182,6 +35250,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 523616284,
+  "total_glb_bytes": 525102236,
   "version": 1
 }

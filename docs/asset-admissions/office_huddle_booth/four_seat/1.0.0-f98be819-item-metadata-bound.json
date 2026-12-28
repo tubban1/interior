@@ -1,0 +1,146 @@
+{
+  "actual_params": {
+    "cable_management": "rear_clip",
+    "depth_cm": 150.0,
+    "height_cm": 140.0,
+    "panel_thickness_cm": 3,
+    "surface_finish_ref": "natural_oak",
+    "width_cm": 220.0,
+    "work_surface_height_cm": 73
+  },
+  "bbox_cm": {
+    "max": [
+      110.0,
+      75.0,
+      140.0
+    ],
+    "min": [
+      -110.0,
+      -75.0,
+      0.0
+    ],
+    "size": [
+      220.0,
+      150.0,
+      140.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_huddle_booth",
+  "form": "four_seat",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "graphite",
+        "mean_srgb": [
+          0.2745,
+          0.298,
+          0.3137
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "natural_oak",
+        "mean_srgb": [
+          0.7453,
+          0.5734,
+          0.3927
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "rubber",
+        "mean_srgb": [
+          0.1961,
+          0.2118,
+          0.2196
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "sage_weave",
+        "mean_srgb": [
+          0.5819,
+          0.669,
+          0.5782
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "steel",
+        "mean_srgb": [
+          0.3961,
+          0.4431,
+          0.4784
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "walnut",
+        "mean_srgb": [
+          0.4708,
+          0.3142,
+          0.2239
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 24,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_huddle_booth_four_seat_32303382c946b73d",
+  "layout_rules": [
+    {
+      "description": "底脚接地中心",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        110.0,
+        75.0,
+        140.0
+      ],
+      "min": [
+        -110.0,
+        -75.0,
+        0.0
+      ],
+      "size": [
+        220.0,
+        150.0,
+        140.0
+      ]
+    },
+    "clearance_cm": {
+      "front_minus_y": 80.0
+    },
+    "description": "底脚接地中心",
+    "mount": "floor",
+    "role": "other",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a992ce79e9781d374fc1a387d765d886cfd0d5af29e726269d4be23ef9361b3c",
+  "version": "1.0"
+}
