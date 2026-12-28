@@ -1,0 +1,33 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hotel_concierge_podium/form:compact",
+  "attempt_id": "b04-INT-B-123-a2r2",
+  "contract_sha256": "43ef77cca45661257efaf4c544552159b1c887ff71bbec58bfdd00d1606e1fba",
+  "source_commit": "4b08a4e7651ee98024c936ea8831fcf5f876c2ce",
+  "previous_packet_sha256": "2a577498e8e1645aff6dce59d9228cc53c94e501441957a57ec32fd96f8a8c93",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-28T00:25:08.457735+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "12f9774f2d655b98d450d790b63e687d37f0aa2c06595dc0f7997febc8269fff"
+    },
+    {
+      "role": "build_record",
+      "path": "repro_build.json",
+      "sha256": "95aca5089f9791c079d28390d3df6eebb241543c7fa04dd80715703c09042bf2"
+    },
+    {
+      "role": "reimport_record",
+      "path": "import_check.json",
+      "sha256": "608fd9ff0c1bd96cbb95be19fe565f7c2ef5c4f068ac3c393e22d676c5f9b34b"
+    }
+  ]
+}

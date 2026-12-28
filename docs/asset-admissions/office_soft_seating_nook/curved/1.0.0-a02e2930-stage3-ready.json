@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:office_soft_seating_nook/form:curved",
+  "attempt_id": "b04-INT-B-147-a3r0",
+  "contract_sha256": "0b40c0f129cf6343ac3e2fc1b820e51db3b70c7b10a85f42e0def3bf878199c4",
+  "source_commit": "4b08a4e7651ee98024c936ea8831fcf5f876c2ce",
+  "previous_packet_sha256": "72489cf2e1579cb41f8db3ccea1d15af664c8ea28e7cbe8901a325d32c0b0789",
+  "executor": {
+    "agent": "anthropic/claude-opus-5-6",
+    "host": "windows"
+  },
+  "created_at": "2026-12-28T00:25:25.185558+00:00",
+  "reason": null,
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a02e2930170355ed11e5e75dafc9e277b10a6eee9ceeab1ebd94d9b826b5458f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "1b12fb6af1d3dc0f6ed800e1f506e66bd587a658d72980b069d684ef440d85c5"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "71d802396bcd802cfaa236015419d3bda5f34c8e3f3e200a0adb8e3e17965d8d"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reimport_cycles.png",
+      "sha256": "66840446e4ff8f9ecc3f927c7683aa59d2ed10115fb7f0205ba0440db91af229"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "ced31e337d02624fba6811e62ac5d8288dea22f2e8f910a0aa54bfcec409dc9e"
+    },
+    {
+      "role": "source_reproduction",
+      "path": "reproduction.json",
+      "sha256": "7607cf306414ea6e17fd8aa214fe29d41b96ed7d497c362fbb265e40ea5a37a6"
+    },
+    {
+      "role": "rights_provenance",
+      "path": "rights_verified.json",
+      "sha256": "4eadf9ffcbc4afd4155f7db63b5e935b6e4ab64c092e3c2537b487ab8512ca9f"
+    }
+  ]
+}

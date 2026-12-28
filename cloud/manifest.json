@@ -1,5 +1,5 @@
 {
-  "asset_count": 408,
+  "asset_count": 410,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -34864,10 +34864,146 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hotel_concierge_podium/compact/1.0.0-12f9774f.json",
+      "admission_sha256": "361b67789735656bf8132aa704490eff41f821f0f3ce23274d18a08001966107",
+      "bbox": {
+        "max": [
+          47.5,
+          32.5,
+          112.0
+        ],
+        "min": [
+          -47.5,
+          -32.5,
+          0.0
+        ],
+        "size": [
+          95.0,
+          65.0,
+          112.0
+        ]
+      },
+      "family": "hotel_concierge_podium",
+      "form": "compact",
+      "glb_relative_path": "interior/hotel_concierge_podium/compact/1.0.0/12f9774f2d655b98d450d790b63e687d37f0aa2c06595dc0f7997febc8269fff.glb",
+      "glb_sha256": "12f9774f2d655b98d450d790b63e687d37f0aa2c06595dc0f7997febc8269fff",
+      "id": "hotel_concierge_podium_compact_dff1c054f2d6f890",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            32.5,
+            112.0
+          ],
+          "min": [
+            -47.5,
+            -32.5,
+            0.0
+          ],
+          "size": [
+            95.0,
+            65.0,
+            112.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 85.0,
+          "门侧预留": 48.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 65.0,
+        "door_clearance_cm": 48,
+        "front_material_ref": "natural_oak",
+        "height_cm": 112.0,
+        "panel_thickness_cm": 2.4,
+        "shelf_count": 1,
+        "width_cm": 95.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hotel_concierge_podium/compact/1.0.0/12f9774f2d655b98d450d790b63e687d37f0aa2c06595dc0f7997febc8269fff.glb",
+      "reviewed": true,
+      "size_bytes": 593440,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_soft_seating_nook/curved/1.0.0-a02e2930.json",
+      "admission_sha256": "ecd708753575f7b2f3a90f7a379f1d5bd47aa3c5198e8d3d91562eb0a8bd6970",
+      "bbox": {
+        "max": [
+          100.0,
+          45.0,
+          100.0
+        ],
+        "min": [
+          -100.0,
+          -45.0,
+          0.0
+        ],
+        "size": [
+          200.0,
+          90.0,
+          100.0
+        ]
+      },
+      "family": "office_soft_seating_nook",
+      "form": "curved",
+      "glb_relative_path": "interior/office_soft_seating_nook/curved/1.0.0/a02e2930170355ed11e5e75dafc9e277b10a6eee9ceeab1ebd94d9b826b5458f.glb",
+      "glb_sha256": "a02e2930170355ed11e5e75dafc9e277b10a6eee9ceeab1ebd94d9b826b5458f",
+      "id": "office_soft_seating_nook_curved_0b5eaaa8c591d044",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            100.0,
+            45.0,
+            100.0
+          ],
+          "min": [
+            -100.0,
+            -45.0,
+            0.0
+          ],
+          "size": [
+            200.0,
+            90.0,
+            100.0
+          ]
+        },
+        "clearance_cm": {
+          "front_minus_y": 80.0
+        },
+        "description": "底脚接地中心",
+        "mount": "floor",
+        "role": "other",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth_cm": 90.0,
+        "height_cm": 100.0,
+        "seat_depth_cm": 50,
+        "seat_height_cm": 44,
+        "surface_finish_ref": "oat_weave",
+        "width_cm": 200.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_soft_seating_nook/curved/1.0.0/a02e2930170355ed11e5e75dafc9e277b10a6eee9ceeab1ebd94d9b826b5458f.glb",
+      "reviewed": true,
+      "size_bytes": 1167828,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 364,
-  "catalog_forms": 411,
+  "catalog_families": 366,
+  "catalog_forms": 413,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -34902,6 +35038,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 519969136,
+  "total_glb_bytes": 521730404,
   "version": 1
 }
